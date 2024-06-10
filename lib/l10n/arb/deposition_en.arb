@@ -197,5 +197,8 @@
   "consentLetter":"Consent letter for settlement",
   "youCanUploadMaxSingleImagesText": "You can upload max 1 image",
   "rectify": "Rectify",
-  "updateAckSlip": "Update Acknowledgment slip"
+  "updateAckSlip": "Update Acknowledgment slip",
+  "currentReceipts":"Current receipts",
+  "unatchedReceipts":"Unbatched receipts",
+  "rejectedReceiptsTitlePrefix":"Rejected PIS#"
 }

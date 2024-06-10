@@ -1,10 +1,8 @@
 import "package:dls/assets/app_asset.dart";
 import "package:dls/assets/constants.dart";
-import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
-import "package:dls/widgets/buttons/filled_buttons/filled_button_widget.dart";
 import "package:dls/widgets/cards/deferred_card/kebab_menu_button.dart";
 import "package:dls/widgets/chips/applications_chip_widget.dart";
 import "package:flutter/material.dart";
@@ -19,21 +17,26 @@ import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/constants/deposition_widget_keys.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../core/extensions/context_extensions.dart";
-import "../../../../../core/utils/common_utils.dart";
 import "../../../../../core/utils/user_restrictions_dialog_helper.dart";
 import "../../../../collection_dashboard/presentation/bloc/collection_dashboard_bloc.dart";
 import "../../../../common/services/domain/repository/battery_manager.dart";
 import "../../../../common/utils/battery_status_dialog_helper.dart";
 import "../../../../widgets/custom_dialog_box_widget.dart";
+import "../../../bank_branch_deposition/domain/entities/bank_branch_adjusted_receipt_entity.dart";
 import "../../../bank_branch_deposition/domain/entities/bank_branch_deposition_entity.dart";
+import "../../../bank_branch_deposition/domain/entities/mapped_bank_detail_entity.dart";
 import "../../../bank_branch_deposition/presentation/ui/bank_branch_deposition_screen.dart";
 import "../../../common/components/deposition_card_widget.dart";
+import "../../../pis_details/domain/entities/pis_details_entity.dart";
 import "../../../pis_details/presentation/bloc/pis_details_bloc.dart";
 import "../../../pis_details/presentation/ui/pis_details_screen.dart";
+import "../../../rectify_pis/short_excess_amount/domain/enitities/rectify_pis_entity.dart";
+import "../../../remove_receipt_error/presentation/ui/components/select_receipts_with_checkbox_widget.dart";
 import "../../data/model/create_pay_in_slip_request_model.dart";
 import "../../domain/entities/create_pay_in_slip_entity.dart";
 import "../../domain/entities/unbatched_payment_entity.dart";
 import "../bloc/deposition_bloc.dart";
+import "components/confirm_button_widget.dart";
 import "components/receipts_with_error_widget.dart";
 import "unbatched_deposition_actions.dart";
 
@@ -96,13 +99,13 @@ class DepositionScreen extends StatelessWidget {
                   children: [
                     PISDetailsScreen(showRectifyPage: true),
                     showLoaderWidget(
-                        state.depositionState == DepositionStatus.initial)
+                        showLoader:
+                            state.depositionState == DepositionStatus.initial)
                   ],
                 ),
               )
             : UnBatchedDepositionScreen(
                 unbatchedDepositionActions: unbatchedDepositionActions,
-                isRectify: state.isRectify,
               ),
       );
     });
@@ -216,13 +219,11 @@ class DepositionScreen extends StatelessWidget {
 }
 
 class UnBatchedDepositionScreen extends StatelessWidget {
-  UnBatchedDepositionScreen(
-      {Key? key, this.unbatchedDepositionActions, this.isRectify});
+  UnBatchedDepositionScreen({Key? key, this.unbatchedDepositionActions});
 
   UnBatchedPaymentTypeEntity? unBatchedPaymentListEntity;
   CreatePayInSlipEntity? createPayInSlipEntity;
   final UnbatchedDepositionActions? unbatchedDepositionActions;
-  final bool? isRectify;
   @override
   Widget build(BuildContext context) {
     return VisibilityDetector(
@@ -282,19 +283,6 @@ class UnBatchedDepositionScreen extends StatelessWidget {
                   }
                 })
           ],
-          leadingIcon: (isRectify ?? false)
-              ? IconButton(
-                  icon: Icon(
-                    FOSIcons.back_icon,
-                    size: Constants.kSize16,
-                    color: context.getColor(AppColor.primary_dark_grey),
-                    semanticLabel: "backButton",
-                  ),
-                  onPressed: () {
-                    unbatchedDepositionActions?.onBackButtonTap();
-                  },
-                )
-              : null,
         ),
         body: BlocBuilder<DepositionBloc, DepositionDataState>(
           builder: (context, state) {
@@ -303,41 +291,71 @@ class UnBatchedDepositionScreen extends StatelessWidget {
                 state.depositionState ==
                     DepositionStatus.createPayInSlipFailure ||
                 state.depositionState ==
-                    DepositionStatus.createPayInSlipSuccess) {
+                    DepositionStatus.createPayInSlipSuccess ||
+                state.depositionState == DepositionStatus.rectifyPisSuccess) {
               DepositionChipFilterType selectedFilter =
-                  state.unBatchedPaymentEntity?.selectedFilterType ??
-                      DepositionChipFilterType.cash;
-              unBatchedPaymentListEntity = state.unBatchedPaymentEntity
-                  ?.getUnBatchedPaymentTypeEntityByType(selectedFilter);
-              List<ReceiptDataEntity>? receiptsList = [
-                ...unBatchedPaymentListEntity?.paymentTypeList
-                        ?.where((element) => !(element.hasError ?? true))
-                        .toList() ??
-                    []
-              ];
+                  DepositionChipFilterType.cash;
+              bool isRectifyPis = false;
+              List<ReceiptDataEntity> receiptsList = [];
+              double totalAmountSelectedReceipts = 0.0;
+
+              if (state.depositionState != DepositionStatus.rectifyPisSuccess) {
+                selectedFilter =
+                    state.unBatchedPaymentEntity?.selectedFilterType ??
+                        DepositionChipFilterType.cash;
+                unBatchedPaymentListEntity = state.unBatchedPaymentEntity
+                    ?.getUnBatchedPaymentTypeEntityByType(selectedFilter);
+                receiptsList = [
+                  ...unBatchedPaymentListEntity?.paymentTypeList
+                          ?.where((element) => !(element.hasError ?? true))
+                          .toList() ??
+                      []
+                ];
+              } else {
+                isRectifyPis = true;
+                for (ReceiptDataEntity element
+                    in state.selectedReceiptsToRectify ?? []) {
+                  totalAmountSelectedReceipts = totalAmountSelectedReceipts +
+                      (element.receiptAmount ?? 0);
+                }
+              }
+
               return Stack(
                 children: [
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Padding(
-                        padding: const EdgeInsets.symmetric(
-                            vertical: Constants.kPadding16,
-                            horizontal: Constants.kPadding8),
+                        padding: isRectifyPis
+                            ? EdgeInsets.only(
+                                left: Constants.kPadding8,
+                                top: Constants.kPadding16,
+                              )
+                            : EdgeInsets.symmetric(
+                                vertical: Constants.kPadding16,
+                                horizontal: Constants.kPadding8),
                         child: ApplicationChipWidget<DepositionChipFilterType>(
                           title: "",
                           isMandatory: false,
                           spacing: Constants.kPadding8,
                           options: DepositionChipFilterType.values,
                           chipLabelBuilder: (DepositionChipFilterType option) {
-                            return _getFilterName(
-                                option, context, state.unBatchedPaymentEntity);
+                            return isRectifyPis
+                                ? _getRejectedPisFilterName(
+                                    option,
+                                    context,
+                                    state.rectifyPisEntity
+                                            ?.totalCashReceiptsToRectify ??
+                                        0)
+                                : _getFilterName(option, context,
+                                    state.unBatchedPaymentEntity);
                           },
                           chipSuperScriptBuilder:
                               (DepositionChipFilterType option) => null,
                           defaultSelection: selectedFilter,
                           onChipSelection: (DepositionChipFilterType? val) {
-                            if (!state.isRectify) {
+                            if (state.depositionState !=
+                                DepositionStatus.rectifyPisSuccess) {
                               context.read<DepositionBloc>().add(
                                     OnTapDepositionChipFilterTypeEvent(
                                         depositionChipFilterType: val ??
@@ -360,101 +378,209 @@ class UnBatchedDepositionScreen extends StatelessWidget {
                                           unBatchedPaymentListEntity),
                                 )
                               : Center(child: NoDataFoundWidget())
-                          : _isUnBatchedPaymentListValid(receiptsList)
+                          : _isReceiptsNotEmpty(receiptsList,
+                                  rectifyPisEntity: state.rectifyPisEntity,
+                                  isRectifyPis: isRectifyPis)
                               ? Expanded(
                                   child: Column(
                                     children: [
-                                      Expanded(
-                                        flex: 8,
-                                        child: ListView.builder(
-                                          itemCount: receiptsList.length,
-                                          itemBuilder: (context, index) {
-                                            return Container(
-                                              margin: const EdgeInsets.only(
-                                                  left: Constants.kPadding16,
-                                                  right: Constants.kPadding16,
-                                                  bottom: Constants.kPadding16),
-                                              child: DepositionCardWidget(
-                                                  receiptDataEntity:
-                                                      receiptsList[index]),
-                                            );
-                                          },
-                                        ),
-                                      ),
-                                      Flexible(
-                                        child: Container(
-                                          padding: EdgeInsets.symmetric(
-                                              horizontal: Constants.kPadding16),
-                                          decoration: BoxDecoration(
-                                            color: context.getColor(
-                                                AppColor.secondary_light_blue2),
-                                            borderRadius: BorderRadius.circular(
-                                                Constants.kSize10),
-                                            boxShadow: [
-                                              BoxShadow(
-                                                color: Colors.grey
-                                                    .withOpacity(0.13),
-                                                spreadRadius: 2,
-                                                blurRadius: 5,
-                                                offset: Offset(0, 0),
+                                      isRectifyPis
+                                          ? Expanded(
+                                              flex: 8,
+                                              child: Padding(
+                                                padding: const EdgeInsets.only(
+                                                    right:
+                                                        Constants.kPadding16),
+                                                child: ListView(
+                                                  children: [
+                                                    if (state
+                                                            .rectifyPisEntity
+                                                            ?.currentPisReceiptsEntity
+                                                            .isNotEmpty ??
+                                                        false)
+                                                      SelectReceiptsWithCheckBoxWidget(
+                                                        key: UnBatchedDepositionWidgetKeys
+                                                            .currentReceiptsView,
+                                                        onTapSelected:
+                                                            (selectedValue,
+                                                                index) {
+                                                          context
+                                                              .read<
+                                                                  DepositionBloc>()
+                                                              .add(
+                                                                SelectManuallyReceiptsEvent(
+                                                                    selectedValue:
+                                                                        selectedValue,
+                                                                    index:
+                                                                        index,
+                                                                    rectifyReceiptType:
+                                                                        RectifyReceiptType
+                                                                            .currentReceipt),
+                                                              );
+                                                        },
+                                                        label:
+                                                            "${context.dispositionAndDepositionLocalization.currentReceipts} (${state.rectifyPisEntity?.currentPisReceiptsEntity.length})",
+                                                        receiptsData: state
+                                                                .rectifyPisEntity
+                                                                ?.currentPisReceiptsEntity ??
+                                                            [],
+                                                      ),
+                                                    if (state
+                                                            .rectifyPisEntity
+                                                            ?.pisDetailsEntityList
+                                                            ?.isNotEmpty ??
+                                                        false)
+                                                      ListView.builder(
+                                                          physics:
+                                                              NeverScrollableScrollPhysics(),
+                                                          shrinkWrap: true,
+                                                          itemCount: state
+                                                              .rectifyPisEntity
+                                                              ?.pisDetailsEntityList
+                                                              ?.length,
+                                                          itemBuilder:
+                                                              (context, index) {
+                                                            PISDetailsEntity
+                                                                rejectedPis =
+                                                                state.rectifyPisEntity!
+                                                                        .pisDetailsEntityList![
+                                                                    index];
+                                                            return SelectReceiptsWithCheckBoxWidget(
+                                                              key: UnBatchedDepositionWidgetKeys
+                                                                  .rejectedReceiptsView,
+                                                              onTapSelected:
+                                                                  (selectedValue,
+                                                                      idx) {
+                                                                context
+                                                                    .read<
+                                                                        DepositionBloc>()
+                                                                    .add(
+                                                                      SelectManuallyReceiptsEvent(
+                                                                          selectedValue:
+                                                                              selectedValue,
+                                                                          index:
+                                                                              idx,
+                                                                          rectifyReceiptType: RectifyReceiptType
+                                                                              .rejectedReceipt,
+                                                                          rejectedReceiptIndex:
+                                                                              index),
+                                                                    );
+                                                              },
+                                                              label:
+                                                                  "${context.dispositionAndDepositionLocalization.rejectedReceiptsTitlePrefix} ${rejectedPis.payInSlipNo}: ${rejectedPis.reason} (${rejectedPis.receiptDataEntity?.length})",
+                                                              receiptsData:
+                                                                  rejectedPis
+                                                                          .receiptDataEntity ??
+                                                                      [],
+                                                            );
+                                                          }),
+                                                    if (state
+                                                            .rectifyPisEntity
+                                                            ?.unBatchedPaymentEntity
+                                                            ?.cashListDetails
+                                                            ?.paymentTypeList
+                                                            ?.isNotEmpty ??
+                                                        false)
+                                                      SelectReceiptsWithCheckBoxWidget(
+                                                        key: UnBatchedDepositionWidgetKeys
+                                                            .unBatchedReceiptsView,
+                                                        onTapSelected:
+                                                            (selectedValue,
+                                                                index) {
+                                                          context
+                                                              .read<
+                                                                  DepositionBloc>()
+                                                              .add(
+                                                                SelectManuallyReceiptsEvent(
+                                                                    selectedValue:
+                                                                        selectedValue,
+                                                                    index:
+                                                                        index,
+                                                                    rectifyReceiptType:
+                                                                        RectifyReceiptType
+                                                                            .unBatchedReceipt),
+                                                              );
+                                                        },
+                                                        label:
+                                                            "${context.dispositionAndDepositionLocalization.unatchedReceipts} (${state.rectifyPisEntity?.unBatchedPaymentEntity?.cashListDetails?.paymentTypeList?.length})",
+                                                        receiptsData: state
+                                                                .rectifyPisEntity
+                                                                ?.unBatchedPaymentEntity
+                                                                ?.cashListDetails
+                                                                ?.paymentTypeList ??
+                                                            [],
+                                                      ),
+                                                  ],
+                                                ),
                                               ),
-                                            ],
-                                          ),
-                                          child: Row(
-                                            mainAxisAlignment:
-                                                MainAxisAlignment.spaceBetween,
-                                            children: [
-                                              Column(
-                                                crossAxisAlignment:
-                                                    CrossAxisAlignment.start,
-                                                mainAxisAlignment:
-                                                    MainAxisAlignment.center,
-                                                children: [
-                                                  Flexible(
-                                                    child: Text(
-                                                      "${CommonUtils.formatAmountWithCommas(unBatchedPaymentListEntity?.totalAmount ?? 0.0)}",
-                                                      style: Theme.of(context)
-                                                          .textTheme
-                                                          .displayLarge!
-                                                          .copyWith(
-                                                              fontWeight:
-                                                                  FontWeight
-                                                                      .w700),
-                                                    ),
-                                                  ),
-                                                  Text(
-                                                    "${context.dispositionAndDepositionLocalization.totalReceiptsText} (${unBatchedPaymentListEntity?.totalReceipts})",
-                                                    style: Theme.of(context)
-                                                        .textTheme
-                                                        .bodySmall,
-                                                  ),
-                                                ],
-                                              ),
-                                              FilledButtonWidget(
-                                                title: context
-                                                    .dispositionAndDepositionLocalization
-                                                    .confirmText,
-                                                width: Constants.kSize150,
-                                                onButtonPress: () {
-                                                  _onConfirmClick(receiptsList,
-                                                      selectedFilter, context);
+                                            )
+                                          //Normal deposition widget
+                                          : Expanded(
+                                              flex: 8,
+                                              child: ListView.builder(
+                                                itemCount: receiptsList.length,
+                                                itemBuilder: (context, index) {
+                                                  return Container(
+                                                    margin:
+                                                        const EdgeInsets.only(
+                                                            left: Constants
+                                                                .kPadding16,
+                                                            right: Constants
+                                                                .kPadding16,
+                                                            bottom: Constants
+                                                                .kPadding16),
+                                                    child: DepositionCardWidget(
+                                                        receiptDataEntity:
+                                                            receiptsList[
+                                                                index]),
+                                                  );
                                                 },
                                               ),
-                                            ],
+                                            ),
+                                      if (!isRectifyPis ||
+                                          (state.selectedReceiptsToRectify
+                                                  ?.isNotEmpty ??
+                                              false))
+                                        Flexible(
+                                          child: ConfirmButtonWidget(
+                                            totalReceipts: isRectifyPis
+                                                ? state
+                                                    .selectedReceiptsToRectify
+                                                    ?.length
+                                                : unBatchedPaymentListEntity
+                                                    ?.totalReceipts,
+                                            totalReceiptsAmount: isRectifyPis
+                                                ? totalAmountSelectedReceipts
+                                                : unBatchedPaymentListEntity
+                                                    ?.totalAmount,
+                                            onConfirmClick: () {
+                                              if (isRectifyPis) {
+                                                _navigateToBankBranchDeposition(
+                                                    context,
+                                                    state: state,
+                                                    totalAmountSelectedReceipts:
+                                                        totalAmountSelectedReceipts);
+                                              } else {
+                                                _onConfirmClick(receiptsList,
+                                                    selectedFilter, context);
+                                              }
+                                            },
                                           ),
-                                        ),
-                                      )
+                                        )
                                     ],
                                   ),
                                 )
                               : state.depositionState ==
-                                      DepositionStatus.unBatchedSuccess
+                                          DepositionStatus.unBatchedSuccess ||
+                                      state.depositionState ==
+                                          DepositionStatus.rectifyPisSuccess
                                   ? Center(child: NoDataFoundWidget())
                                   : IgnorePointer()
                     ],
                   ),
                   showLoaderWidget(
-                      state.depositionState == DepositionStatus.initial),
+                      showLoader:
+                          state.depositionState == DepositionStatus.initial),
                 ],
               );
             } else if (state.depositionState == DepositionStatus.failure) {
@@ -522,15 +648,76 @@ class UnBatchedDepositionScreen extends StatelessWidget {
     }
   }
 
-  bool _isUnBatchedPaymentListValid(List<ReceiptDataEntity>? receiptsList) {
+  String _getRejectedPisFilterName(DepositionChipFilterType option,
+      BuildContext context, int totalCashReceipts) {
+    switch (option) {
+      case DepositionChipFilterType.receiptsWithError:
+        return "${context.dispositionAndDepositionLocalization.receiptsWithErrorText}";
+      case DepositionChipFilterType.cash:
+        return "${context.dispositionAndDepositionLocalization.cashOnline} ($totalCashReceipts)";
+      case DepositionChipFilterType.cashOffline:
+        return "${context.dispositionAndDepositionLocalization.cashOffline}";
+      case DepositionChipFilterType.dD:
+        return "${context.dispositionAndDepositionLocalization.ddText}";
+      case DepositionChipFilterType.cheque:
+        return "${context.dispositionAndDepositionLocalization.chequeText}";
+    }
+  }
+
+  bool _isReceiptsNotEmpty(List<ReceiptDataEntity>? receiptsList,
+      {bool isRectifyPis = false, RectifyPisEntity? rectifyPisEntity}) {
+    if (isRectifyPis) {
+      return (rectifyPisEntity?.currentPisReceiptsEntity.isNotEmpty ?? false) ||
+          (rectifyPisEntity
+                  ?.unBatchedPaymentEntity?.cashListDetails?.totalReceipts !=
+              null) ||
+          (rectifyPisEntity?.pisDetailsEntityList?.isNotEmpty ?? false);
+    }
+
     return unBatchedPaymentListEntity != null &&
         unBatchedPaymentListEntity?.totalReceipts != null &&
         unBatchedPaymentListEntity?.totalAmount != null &&
         (receiptsList != null && receiptsList.isNotEmpty);
   }
+
+  void _navigateToBankBranchDeposition(BuildContext context,
+      {required DepositionDataState state,
+      required double totalAmountSelectedReceipts}) {
+    collectionGlobalNavigatorKey.currentState
+        ?.push(MaterialPageRoute(builder: (pageRouteContext) {
+      return BankBranchDepositionScreen(
+        bankBranchDepositionEntity: BankBranchDepositionEntity(
+            payInSlipNo: state.rejectedPisDetailsEntity?.payInSlipNo ?? "",
+            paymentMode: state.rejectedPisDetailsEntity?.paymentMode ?? "",
+            totalNoOfReceipts: state.selectedReceiptsToRectify?.length ?? 0,
+            payInSlipAmount: totalAmountSelectedReceipts,
+            receiptDetails:
+                state.rejectedPisDetailsEntity?.receiptDataEntity ?? [],
+            placeOfDepositType: PlaceOfDepositType.bank,
+            listAckPisEntity:
+                state.rejectedPisDetailsEntity?.listAckPisEntity ?? [],
+            isRectify: true,
+            selectedBankDetailEntity: MappedBankDetailEntity(
+              branchName: state.rejectedPisDetailsEntity?.branchName,
+              tcCode: state.rejectedPisDetailsEntity?.tcCode,
+              branchKey: state.rejectedPisDetailsEntity?.branchCode,
+            ),
+            reason: state.rejectedPisDetailsEntity?.reason,
+            reasonType: state.rejectedPisDetailsEntity?.reasonType,
+            isCashCollectedOffline:
+                state.rejectedPisDetailsEntity?.isCashCollectedOffline ?? false,
+            toBeAdjustedReceipt: state.selectedReceiptsToRectify
+                ?.map(
+                  (e) => BankBranchAdjustedReceiptEntity(
+                      receiptAmount: e.receiptAmount, receiptNo: e.receiptNo),
+                )
+                .toList()),
+      );
+    }));
+  }
 }
 
-Widget showLoaderWidget(bool showLoader) {
+Widget showLoaderWidget({required bool showLoader}) {
   if (showLoader) {
     return Container(
       padding: const EdgeInsets.only(bottom: kToolbarHeight),

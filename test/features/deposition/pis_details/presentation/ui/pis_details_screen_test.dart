@@ -10,6 +10,7 @@ import "package:fos_collection/features/deposition/pis_details/data/model/pis_de
 import "package:fos_collection/features/deposition/pis_details/data/repository_imp/pis_details_repository_impl.dart";
 import "package:fos_collection/features/deposition/pis_details/presentation/bloc/pis_details_bloc.dart";
 import "package:fos_collection/features/deposition/pis_details/presentation/ui/pis_details_screen.dart";
+import "package:fos_collection/features/deposition/rectify_pis/short_excess_amount/data/repository_imp/rectify_pis_repository_impl.dart";
 import "package:mocktail/mocktail.dart";
 import "package:network/utils/connectivity_info.dart";
 
@@ -26,6 +27,7 @@ class MockNetworkConnectivityInfo extends Mock
   Future<bool> isConnected() async {
     return true;
   }
+
   @override
   Future<bool> isInternetAvailable() async {
     return true;
@@ -34,9 +36,12 @@ class MockNetworkConnectivityInfo extends Mock
 
 void main() {
   late PISDetailsRepositoryImpl pisDetailsRepository;
+  late RectifyPisRepositoryImpl rectifyPisRepository;
   late MockNetworkConnectivityInfo mockNetworkConnectivityInfo;
   late MockPISDetailsSuccessApi mockPisDetailsSuccessApi;
   late MockPISDetailsFailureApi mockPisDetailsFailureApi;
+  late MockRectifyPisSuccessApi mockRectifyPisSuccessApi;
+  late MockRectifyPisFailureApi mockRectifyPisFailureApi;
   late MockNavigatorObserver navigatorObserver;
   late MockPISDetailsActions mockActions;
 
@@ -47,6 +52,8 @@ void main() {
     mockNetworkConnectivityInfo = MockNetworkConnectivityInfo();
     mockPisDetailsSuccessApi = MockPISDetailsSuccessApi();
     mockPisDetailsFailureApi = MockPISDetailsFailureApi();
+    mockRectifyPisSuccessApi = MockRectifyPisSuccessApi();
+    mockRectifyPisFailureApi = MockRectifyPisFailureApi();
     navigatorObserver = MockNavigatorObserver();
     mockActions = MockPISDetailsActions();
   });
@@ -55,7 +62,14 @@ void main() {
     pisDetailsRepository = PISDetailsRepositoryImpl(
         networkInfo: mockNetworkConnectivityInfo,
         pisDetailsApi: mockPisDetailsSuccessApi);
-    final PISDetailsBloc depositionBloc = PISDetailsBloc(pisDetailsRepository);
+
+    rectifyPisRepository = RectifyPisRepositoryImpl(
+        networkInfo: mockNetworkConnectivityInfo,
+        rectifyPisApi: mockRectifyPisSuccessApi);
+
+    final PISDetailsBloc depositionBloc = PISDetailsBloc(
+        pisDetailsRepo: pisDetailsRepository,
+        rectifyPisRepo: rectifyPisRepository);
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<PISDetailsBloc>(
@@ -86,7 +100,14 @@ void main() {
     pisDetailsRepository = PISDetailsRepositoryImpl(
         networkInfo: mockNetworkConnectivityInfo,
         pisDetailsApi: mockPisDetailsSuccessApi);
-    final PISDetailsBloc depositionBloc = PISDetailsBloc(pisDetailsRepository);
+
+    rectifyPisRepository = RectifyPisRepositoryImpl(
+        networkInfo: mockNetworkConnectivityInfo,
+        rectifyPisApi: mockRectifyPisSuccessApi);
+
+    final PISDetailsBloc depositionBloc = PISDetailsBloc(
+        pisDetailsRepo: pisDetailsRepository,
+        rectifyPisRepo: rectifyPisRepository);
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       mockObserver: navigatorObserver,
@@ -243,7 +264,13 @@ void main() {
     pisDetailsRepository = PISDetailsRepositoryImpl(
         networkInfo: mockNetworkConnectivityInfo,
         pisDetailsApi: mockPisDetailsFailureApi);
-    final PISDetailsBloc depositionBloc = PISDetailsBloc(pisDetailsRepository);
+
+    rectifyPisRepository = RectifyPisRepositoryImpl(
+        networkInfo: mockNetworkConnectivityInfo,
+        rectifyPisApi: mockRectifyPisFailureApi);
+    final PISDetailsBloc depositionBloc = PISDetailsBloc(
+        pisDetailsRepo: pisDetailsRepository,
+        rectifyPisRepo: rectifyPisRepository);
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<PISDetailsBloc>(

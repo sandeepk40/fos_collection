@@ -34,3 +34,16 @@ class FromRectifyClickEvent extends DepositionEvent {
   final RectifyPisEntity? rectifyPisEntity;
   FromRectifyClickEvent({this.rectifyPisEntity});
 }
+
+class SelectManuallyReceiptsEvent extends DepositionEvent {
+  final bool? selectedValue;
+  final int index;
+  final RectifyReceiptType rectifyReceiptType;
+  final int? rejectedReceiptIndex;
+
+  const SelectManuallyReceiptsEvent(
+      {this.selectedValue,
+      required this.index,
+      required this.rectifyReceiptType,
+      this.rejectedReceiptIndex});
+}

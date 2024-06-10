@@ -27,6 +27,7 @@ class AddAckPisWidget extends StatelessWidget {
     this.deleteServerImageAction,
     this.deleteCardAction,
     this.deleteCardButtonRequired = true,
+    this.isMandatory = true,
   });
   int index;
   AckPisEntity? ackPisEntity;
@@ -35,12 +36,13 @@ class AddAckPisWidget extends StatelessWidget {
   Function(XFile) onAckPisSelection;
   Function onAckPisDelete;
   bool deleteCardButtonRequired;
+  bool isMandatory;
 
   @override
   Widget build(BuildContext context) {
     return Column(
       children: [
-        if (index != 0 && deleteCardButtonRequired)
+        /*if (index != 0 && deleteCardButtonRequired)
           Padding(
             padding: const EdgeInsets.only(
                 right: Constants.kSize10, top: Constants.kSize10),
@@ -59,7 +61,7 @@ class AddAckPisWidget extends StatelessWidget {
                 ),
               ],
             ),
-          ),
+          ),*/
         if (ackPisEntity?.acknowledgementSlip != null)
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: Constants.kSize20),
@@ -83,17 +85,18 @@ class AddAckPisWidget extends StatelessWidget {
                               .labelMedium
                               ?.copyWith(fontWeight: FontWeight.w600),
                           children: <TextSpan>[
-                            TextSpan(
-                              text: kStar,
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .labelMedium
-                                  ?.copyWith(
-                                    fontWeight: FontWeight.w700,
-                                    color: context
-                                        .getColor(AppColor.dark_error_red),
-                                  ),
-                            ),
+                            if (isMandatory)
+                              TextSpan(
+                                text: kStar,
+                                style: Theme.of(context)
+                                    .textTheme
+                                    .labelMedium
+                                    ?.copyWith(
+                                      fontWeight: FontWeight.w700,
+                                      color: context
+                                          .getColor(AppColor.dark_error_red),
+                                    ),
+                              ),
                           ],
                         ),
                       ),
@@ -157,7 +160,7 @@ class AddAckPisWidget extends StatelessWidget {
                 imageList: ackPisEntity?.selectedAckSlipImage != null
                     ? [ackPisEntity!.selectedAckSlipImage!]
                     : [],
-                isImageMandatory: true,
+                isImageMandatory: isMandatory,
                 onCaptureSuccess: (imageList) {
                   onAckPisSelection(imageList.first);
                 },
@@ -175,17 +178,18 @@ class AddAckPisWidget extends StatelessWidget {
                           .labelMedium
                           ?.copyWith(fontWeight: FontWeight.w600),
                       children: <TextSpan>[
-                        TextSpan(
-                          text: kStar,
-                          style: Theme.of(context)
-                              .textTheme
-                              .labelMedium
-                              ?.copyWith(
-                                fontWeight: FontWeight.w700,
-                                color:
-                                    context.getColor(AppColor.dark_error_red),
-                              ),
-                        ),
+                        if (isMandatory)
+                          TextSpan(
+                            text: kStar,
+                            style: Theme.of(context)
+                                .textTheme
+                                .labelMedium
+                                ?.copyWith(
+                                  fontWeight: FontWeight.w700,
+                                  color:
+                                      context.getColor(AppColor.dark_error_red),
+                                ),
+                          ),
                       ],
                     ),
                   ),

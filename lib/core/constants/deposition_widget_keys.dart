@@ -3,6 +3,9 @@ import "package:flutter/material.dart";
 class UnBatchedDepositionWidgetKeys {
   static final dialogKey = Key("dialog_key");
   static final showLoaderKey = Key("k_showLoader_ImageViewWidget");
+  static final currentReceiptsView = Key("current_receipts_view");
+  static final rejectedReceiptsView = Key("rejected_receipts_view");
+  static final unBatchedReceiptsView = Key("unbatched_receipts_view");
 }
 
 class ViewPayInSlipWidgetKeys {

@@ -60,6 +60,7 @@ class BankBranchDepositionBloc
           networkInfo: NetworkConnectivityInfo(),
           bankBranchDepositionApi: SubmitBankBranchDepositionApi(
             CollectionNetworkClient().dio,
+            // DioHelper.getDioClientMockoon(),
           ),
         );
     this.mmfslBranchListRepository = mmfslBranchListRepository ??
@@ -162,6 +163,7 @@ class BankBranchDepositionBloc
     emit(state.copyWith(
       key: UniqueKey(),
       isSubmitEnable: _validateData(),
+      isAddEnable: _enableAddButton(),
       depositionState: BankBranchDepositionStateStatus.loaded,
       bankBranchDepositionEntity: bankBranchDepositionEntity,
     ));
@@ -175,6 +177,7 @@ class BankBranchDepositionBloc
       emit(state.copyWith(
         key: UniqueKey(),
         isSubmitEnable: _validateData(),
+        isAddEnable: _enableAddButton(),
         bankBranchDepositionEntity: bankBranchDepositionEntity,
       ));
     }
@@ -210,6 +213,7 @@ class BankBranchDepositionBloc
     emit(state.copyWith(
         key: UniqueKey(),
         isSubmitEnable: _validateData(),
+        isAddEnable: _enableAddButton(),
         depositionState: BankBranchDepositionStateStatus.loaded,
         bankBranchDepositionEntity: bankBranchDepositionEntity));
   }
@@ -229,6 +233,7 @@ class BankBranchDepositionBloc
     emit(state.copyWith(
       key: UniqueKey(),
       isSubmitEnable: _validateData(),
+      isAddEnable: _enableAddButton(),
       depositionState: BankBranchDepositionStateStatus.initial,
       bankBranchDepositionEntity: bankBranchDepositionEntity,
     ));
@@ -269,6 +274,7 @@ class BankBranchDepositionBloc
     emit(state.copyWith(
         key: UniqueKey(),
         isSubmitEnable: _validateData(),
+        isAddEnable: _enableAddButton(),
         depositionState: BankBranchDepositionStateStatus.loaded,
         bankBranchDepositionEntity: bankBranchDepositionEntity));
   }
@@ -287,24 +293,33 @@ class BankBranchDepositionBloc
       if (bankBranchDepositionEntity.listAckPisEntity.isEmpty) {
         return false;
       }
-      for (var element in bankBranchDepositionEntity.listAckPisEntity) {
+      if (bankBranchDepositionEntity.listAckPisEntity.isNotEmpty) {
+        final element = bankBranchDepositionEntity.listAckPisEntity.first;
+        if (element.selectedAckSlipImage == null &&
+            element.acknowledgementSlip == null) {
+          return false;
+        } else {
+          return true;
+        }
+      }
+      /*for (var element in bankBranchDepositionEntity.listAckPisEntity) {
         if (element.selectedAckSlipImage == null &&
             element.acknowledgementSlip == null) {
           return false;
         }
-      }
-    }
-
-    if (bankBranchDepositionEntity.placeOfDepositType ==
-        PlaceOfDepositType.mmfslBranch) {
-      if ((bankBranchDepositionEntity.bankBranch?.isEmpty ?? true) ||
-          (bankBranchDepositionEntity.bankBranchCode?.isEmpty ?? true)) {
-        return false;
-      }
-    } else {
-      return true;
+      }*/
     }
     return false;
+  }
+
+  bool _enableAddButton() {
+    for (var element in bankBranchDepositionEntity.listAckPisEntity) {
+      if (element.selectedAckSlipImage == null &&
+          element.acknowledgementSlip == null) {
+        return false;
+      }
+    }
+    return true;
   }
 
   FutureOr<void> _submitBankBranchDeposition(
@@ -386,6 +401,7 @@ class BankBranchDepositionBloc
     emit(state.copyWith(
       key: UniqueKey(),
       isSubmitEnable: _validateData(),
+      isAddEnable: _enableAddButton(),
       depositionState: BankBranchDepositionStateStatus.loaded,
       bankBranchDepositionEntity: bankBranchDepositionEntity,
     ));
@@ -398,6 +414,7 @@ class BankBranchDepositionBloc
     emit(state.copyWith(
       key: UniqueKey(),
       isSubmitEnable: _validateData(),
+      isAddEnable: _enableAddButton(),
       bankBranchDepositionEntity: bankBranchDepositionEntity,
     ));
   }
@@ -409,6 +426,7 @@ class BankBranchDepositionBloc
     emit(state.copyWith(
       key: UniqueKey(),
       isSubmitEnable: _validateData(),
+      isAddEnable: _enableAddButton(),
       bankBranchDepositionEntity: bankBranchDepositionEntity,
     ));
   }
@@ -419,9 +437,11 @@ class BankBranchDepositionBloc
         .listAckPisEntity[event.index].acknowledgementSlip = null;
     bankBranchDepositionEntity
         .listAckPisEntity[event.index].acknowledgementSlipName = null;
+    bankBranchDepositionEntity.listAckPisEntity[event.index].ackIndex = null;
     emit(state.copyWith(
       key: UniqueKey(),
       isSubmitEnable: _validateData(),
+      isAddEnable: _enableAddButton(),
       bankBranchDepositionEntity: bankBranchDepositionEntity,
     ));
   }

@@ -122,4 +122,8 @@ class GoogleMapInfo {
   static const String mapKey = "AIzaSyBCzSH4W6a6aznkI7npaje2cgNmJaWj7bQ";
 }
 
-enum DepositionNavigatePage { rejectedPisPage, unBatchedDepositionScreen }
+enum DepositionNavigatePage {
+  rejectedPisPage,
+  unBatchedDepositionScreen,
+  rectifiedDepositionScreen
+}

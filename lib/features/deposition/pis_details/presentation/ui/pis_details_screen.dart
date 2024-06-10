@@ -127,9 +127,6 @@ class PISDetailsScreen extends StatelessWidget {
             pisDetailsActions?.navigateToDepositionScreen(context, state);
           }
         },
-        // buildWhen: (preState, currentState) {
-        //   return currentState.pisDetailsState == PISDetailsStatus.success;
-        // },
         builder: (context, state) {
           if (state.pisDetailsState == PISDetailsStatus.success ||
               state.pisDetailsState == PISDetailsStatus.rectifyPis) {

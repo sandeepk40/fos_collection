@@ -8,6 +8,7 @@ import "package:fos_collection/core/constants/app_constants.dart";
 import "package:fos_collection/features/notifications/data/repository_impl/notifications_repository_impl.dart";
 import "package:fos_collection/features/notifications/domain/repositories/notifications_repository.dart";
 import "package:fos_collection/features/notifications/presentation/bloc/notification_bloc.dart";
+import "package:fos_collection/features/notifications/presentation/ui/component/un_read_notification_widget.dart";
 import "package:fos_collection/features/notifications/presentation/ui/notification_listing_screen.dart";
 import "package:mocktail/mocktail.dart";
 
@@ -225,4 +226,56 @@ void main() {
     await tester.binding.setSurfaceSize(Size(1064, 768));
     await tester.pumpAndSettle(const Duration(milliseconds: 400));
   });
+
+  testWidgets("Notifications => onTap Notification card",
+          (WidgetTester tester) async {
+        MockNotificationsSuccessApi mockNotificationsSuccessApi =
+        MockNotificationsSuccessApi();
+        notificationsRepositoryImpl = NotificationsRepositoryImpl(
+            notificationsDbDataSource: mockNotificationsSource,
+            networkConnectivityInfo: MockNetworkConnectivityInfo(),
+            notificationsApi: mockNotificationsSuccessApi);
+
+        final NotificationBloc notificationBloc = NotificationBloc(
+            notificationsRepository: notificationsRepositoryImpl,
+            accountDetailsRepository: mockAccountDetailsRepository,
+            networkConnectivityInfo: MockNetworkConnectivityInfo(),
+            notificationSource: mockNotificationsSource);
+
+        mockNavigatorObserver = MockNavigatorObserver();
+
+        when(() => mockNotificationsSource.deleteOldNotifications(any()))
+            .thenAnswer((_) => true);
+
+        when(() => mockNotificationsSource.deleteDuplicateNotifications(any()))
+            .thenAnswer((_) => Future.value(true));
+
+        when(() => mockNotificationsSource.saveGroupNotifications(any()))
+            .thenAnswer((_) => true);
+
+        when(() => mockNotificationsSource.fetchReceivedNotifications(any()))
+            .thenAnswer((_) => getCollectionsNotificationsDB());
+
+        when(() => mockNotificationsSource.markNotificationsAsRead(any()))
+            .thenAnswer((_) => Future.value(true));
+
+
+        final TestableWidgetWrapper widget = TestableWidgetWrapper(
+          mockObserver: mockNavigatorObserver,
+          childWidget: BlocProvider<NotificationBloc>(
+              create: (_) => notificationBloc..add(GetInitialValues()),
+              child: NotificationListingScreenView()),
+        );
+
+        await tester.pumpWidget(widget);
+        await tester.binding.setSurfaceSize(Size(1064, 768));
+        await tester.pumpAndSettle(const Duration(milliseconds: 400));
+        expect(find.byType(NotificationListingScreenView), findsWidgets);
+
+        expect(find.byType(UnReadNotificationCardWidget), findsWidgets);
+        final notificationTap = find.byType(GestureDetector).first;
+        expect(notificationTap, findsOneWidget);
+        await tester.tap(notificationTap);
+        await tester.pumpAndSettle();
+      });
 }

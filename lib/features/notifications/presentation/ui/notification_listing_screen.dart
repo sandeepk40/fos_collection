@@ -13,11 +13,9 @@ import "package:storage/storage_manager.dart";
 import "package:url_launcher/url_launcher_string.dart";
 import "../../../../core/collection_enums.dart";
 import "../../../../core/constants/app_constants.dart";
-import "../../../../core/constants/app_route.dart";
 import "../../../../core/constants/app_strings.dart";
 import "../../../../core/extensions/collection_localization_extension.dart";
 import "../../../accounts/account_details/domain/entities/account_details_entity.dart";
-import "../../../accounts/account_details/presentation/ui/accounts_details_screen.dart";
 import "../../../accounts/allocated_accounts/presentation/ui/allocated_accounts_actions.dart";
 import "../../../accounts/allocated_accounts/presentation/ui/allocated_accounts_screen.dart";
 import "../../../accounts/linked_loan/domain/entities/linked_loan_entity.dart";
@@ -33,21 +31,32 @@ import "../../../widgets/offline_widget.dart";
 import "../../domain/entities/notification_entity.dart";
 import "../bloc/notification_bloc.dart";
 import "component/un_read_notification_widget.dart";
+import "notification_listing_screen_actions.dart";
 
 class NotificationListingScreen extends StatelessWidget {
-  const NotificationListingScreen({super.key});
+  NotificationListingScreenActions? notificationListingScreenActions;
+  NotificationListingScreen(
+      {super.key,
+      NotificationListingScreenActions? notificationListingScreenActions}) {
+    this.notificationListingScreenActions =
+        notificationListingScreenActions ?? NotificationListingScreenActions();
+  }
 
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (context) => NotificationBloc()..add(GetInitialValues()),
-      child: NotificationListingScreenView(),
+      child: NotificationListingScreenView(
+        notificationListingScreenActions: notificationListingScreenActions,
+      ),
     );
   }
 }
 
 class NotificationListingScreenView extends StatefulWidget {
-  const NotificationListingScreenView({Key? key}) : super(key: key);
+  final NotificationListingScreenActions? notificationListingScreenActions;
+  const NotificationListingScreenView(
+      {Key? key, this.notificationListingScreenActions});
 
   @override
   State<NotificationListingScreenView> createState() =>
@@ -297,13 +306,14 @@ class NotificationListingScreenViewState
         break;
       case kNACHNotificationType:
         if (isOnline == true) {
-          _navigateToAccountDetailsScreen(
-              loanAccountNumber: item.loanAccountNumber ?? "",
-              paymentHistoryExpand: true);
+          widget.notificationListingScreenActions
+              ?.navigateToAccountDetailsScreen(
+                  loanAccountNumber: item.loanAccountNumber ?? "",
+                  paymentHistoryExpand: true);
         }
         break;
       case kSupervisorVisitAbmAcmNotificationType:
-        _navigateToAccountDetailsScreen(
+        widget.notificationListingScreenActions?.navigateToAccountDetailsScreen(
             loanAccountNumber: item.loanAccountNumber ?? "");
         break;
       case kSuperVisorVisitNotificationType:
@@ -312,22 +322,6 @@ class NotificationListingScreenViewState
       case kCCReferredNotificationType:
         break;
     }
-  }
-
-  Future<void> _navigateToAccountDetailsScreen(
-      {required String loanAccountNumber,
-      bool paymentHistoryExpand = false}) async {
-    collectionGlobalNavigatorKey.currentState?.push(MaterialPageRoute(
-        settings: RouteSettings(name: AppRouteNames.accountDetails),
-        builder: (context) {
-          return AccountDetailsScreen(
-              hpaNumber: loanAccountNumber,
-              contactNumbers: [],
-              userName: "",
-              customerEmail: "",
-              contactAddresses: [],
-              paymentHistoryExpand: paymentHistoryExpand);
-        }));
   }
 
   Future<void> _navigateToPisDetailsScreen(String pisNumber) async {
@@ -369,7 +363,7 @@ class NotificationListingScreenViewState
       case kSupervisorSelfNotificationSubType:
       case kFESelfNotificationSubType:
       case kAutoClosedReceivedPaymentNotificationSubType:
-        _navigateToAccountDetailsScreen(
+        widget.notificationListingScreenActions?.navigateToAccountDetailsScreen(
             loanAccountNumber: item?.loanAccountNumber ?? "");
         break;
       default:

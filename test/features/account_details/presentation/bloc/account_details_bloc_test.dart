@@ -352,7 +352,6 @@ void main() {
         accountDetailsRepo: mockAccountDetailsRepository,
         paymentHistoryRepo: mockPaymentHistoryRepository,
         resendReceiptRepo: mockResendReceiptRepository,
-        userInfoRepo: mockUserInfoRepository,
         recordPaymentPrintRepo: mockRecordPaymentPrintRepository,
         allocatedAccountsRepository: mockAllocatedAccountsRepository,
         latLongRepo: mockLatLongRepository,

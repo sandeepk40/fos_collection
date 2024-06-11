@@ -49,7 +49,6 @@ void main() {
         bankBranchDepositionBloc = BankBranchDepositionBloc(
             bankBranchDepositionRepository: mockBankBranchDepositionRepository,
             unDepositedPaymentsRepository: mockUnDepositedPaymentsRepository,
-            userInfoRepository: mockUserRepository,
             userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
             systemStatusManagerImp: mockSystemStatusManager,
             mmfslBranchListRepository: mockMMFSLBranchListRepository,

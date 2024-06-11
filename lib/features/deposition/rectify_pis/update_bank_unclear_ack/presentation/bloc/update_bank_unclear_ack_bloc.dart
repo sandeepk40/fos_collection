@@ -7,10 +7,9 @@ import "package:image_picker/image_picker.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
 
+import "../../../../../../core/utils/user_session_info.dart";
 import "../../../../../../network/network_service.dart";
-import "../../../../../common/user/data/repository_impl/user_info_repository_impl.dart";
 import "../../../../../common/user/domain/entities/user_info_entity.dart";
-import "../../../../../common/user/domain/repository/user_info_repository.dart";
 import "../../../../../disposition/record_ptp/data/datasource/remote/undeposited_payments_api.dart";
 import "../../../../../disposition/record_ptp/data/repository_impl/undeposited_payments_repository_impl.dart";
 import "../../../../../disposition/record_ptp/domain/repositories/undeposited_payments_repository.dart";
@@ -18,7 +17,6 @@ import "../../../../bank_branch_deposition/data/datasource/remote/submit_bank_br
 import "../../../../bank_branch_deposition/data/model/bank_branch_deposition_response_model.dart";
 import "../../../../bank_branch_deposition/data/repository_imp/bank_branch_deposition_repository_impl.dart";
 import "../../../../bank_branch_deposition/domain/entities/bank_branch_deposition_entity.dart";
-import "../../../../bank_branch_deposition/domain/entities/mapped_bank_detail_entity.dart";
 import "../../../../bank_branch_deposition/domain/repositories/bank_branch_deposition_repository.dart";
 import "../../../../bank_branch_deposition/domain/repositories/user_bank_list_repository.dart";
 
@@ -30,14 +28,12 @@ class UpdateBankUnclearAckBloc
   late BankBranchDepositionEntity bankBranchDepositionEntity;
   late BankBranchDepositionRepository bankBranchDepositionRepository;
   late UnDepositedPaymentsRepository unDepositedPaymentsRepository;
-  late UserInfoRepository userInfoRepository;
   int counter = 0;
 
   UpdateBankUnclearAckBloc({
     BankBranchDepositionRepository? bankBranchDepositionRepository,
     UserBankListRepository? userBankListRepository,
     UnDepositedPaymentsRepository? unDepositedPaymentsRepository,
-    UserInfoRepository? userInfoRepository,
   }) : super(UpdateBankUnclearAckState(key: ValueKey(0))) {
     this.bankBranchDepositionRepository = bankBranchDepositionRepository ??
         BankBranchDepositionRepositoryImpl(
@@ -54,7 +50,6 @@ class UpdateBankUnclearAckBloc
           unDepositedPaymentsApi:
               UnDepositedPaymentsApi(CollectionNetworkClient().dio),
         );
-    this.userInfoRepository = userInfoRepository ?? UserInfoRepositoryImpl();
 
     on<GetInitialDetailsEvent>(_getInitialDetails);
     on<SelectAcknowledgmentSlipEvent>(_selectAcknowledgmentSlip);
@@ -65,8 +60,7 @@ class UpdateBankUnclearAckBloc
   FutureOr<void> _getInitialDetails(GetInitialDetailsEvent event,
       Emitter<UpdateBankUnclearAckState> emit) async {
     bankBranchDepositionEntity = event.bankBranchDepositionEntity;
-    final UserInfoEntity userInfoEntity =
-        await userInfoRepository.getUserInfo();
+    final UserInfoEntity userInfoEntity = UserSessionInfo().userInfoEntity;
     bankBranchDepositionEntity.executiveBranchCode = userInfoEntity.branchCode;
     if (bankBranchDepositionEntity.listAckPisEntity.length == 1) {
       bankBranchDepositionEntity.listAckPisEntity[0].acknowledgementSlip = null;

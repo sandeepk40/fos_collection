@@ -1,4 +1,3 @@
-import "package:database/master/master_database_connector.dart";
 import "package:dls/widgets/buttons/filled_buttons/filled_button_widget.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
@@ -12,7 +11,6 @@ import "package:fos_collection/features/common/soa/data/repository_impl/soa_repo
 import "package:fos_collection/features/disposition/record_ptp/data/repository_impl/record_ptp_repository_manager_impl.dart";
 import "package:fos_collection/features/disposition/record_ptp/presentation/bloc/record_ptp_bloc.dart";
 import "package:fos_collection/features/disposition/record_ptp/presentation/ui/view_soa_screen.dart";
-import "package:mocktail/mocktail.dart";
 import "package:webview_flutter/webview_flutter.dart";
 import "../../mock_data/mock_view_soa_data.dart";
 import "../../../../common/testable_widget_wrapper.dart";
@@ -60,7 +58,7 @@ void main() {
         systemStatusManager: MockSystemStatusManager(),
         configMasterDataRepository: MockConfigMasterDataRepository(),
         userLocationDbDataSourceImpl: MockUserLocationDbDataSourceImpl(),
-        userInfoRepository: MockUserInfoRepository());
+        );
     SOABloc soaBloc = SOABloc(
         soaRepository: SOARepositoryImpl(
       networkInfo: MockNetworkConnectivityInfo(),
@@ -108,7 +106,7 @@ void main() {
         systemStatusManager: MockSystemStatusManager(),
         configMasterDataRepository: MockConfigMasterDataRepository(),
         userLocationDbDataSourceImpl: MockUserLocationDbDataSourceImpl(),
-        userInfoRepository: MockUserInfoRepository());
+        );
     SOABloc soaBloc = SOABloc(
         soaRepository: SOARepositoryImpl(
       networkInfo: MockNetworkConnectivityInfo(),
@@ -163,7 +161,7 @@ void main() {
         systemStatusManager: MockSystemStatusManager(),
         configMasterDataRepository: MockConfigMasterDataRepository(),
         userLocationDbDataSourceImpl: MockUserLocationDbDataSourceImpl(),
-        userInfoRepository: MockUserInfoRepository());
+        );
     SOABloc soaBloc = SOABloc(
         soaRepository: SOARepositoryImpl(
       networkInfo: MockNetworkConnectivityInfo(),
@@ -219,7 +217,7 @@ void main() {
         systemStatusManager: MockSystemStatusManager(),
         configMasterDataRepository: MockConfigMasterDataRepository(),
         userLocationDbDataSourceImpl: MockUserLocationDbDataSourceImpl(),
-        userInfoRepository: MockUserInfoRepository());
+        );
     SOABloc soaBloc = SOABloc(
         soaRepository: SOARepositoryImpl(
       networkInfo: MockNetworkConnectivityInfo(),
@@ -273,7 +271,7 @@ void main() {
         systemStatusManager: MockSystemStatusManager(),
         configMasterDataRepository: MockConfigMasterDataRepository(),
         userLocationDbDataSourceImpl: MockUserLocationDbDataSourceImpl(),
-        userInfoRepository: MockUserInfoRepository());
+        );
     SOABloc soaBloc = SOABloc(
         soaRepository: SOARepositoryImpl(
       networkInfo: MockNetworkConnectivityInfo(),

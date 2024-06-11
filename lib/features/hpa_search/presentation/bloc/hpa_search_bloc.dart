@@ -1,11 +1,11 @@
 import "dart:async";
 import "package:bloc/bloc.dart";
-import "package:database/user/user_account_database_connectorImpl.dart";
 import "package:equatable/equatable.dart";
 import "package:meta/meta.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
 import "../../../../core/constants/app_constants.dart";
+import "../../../../core/utils/user_session_info.dart";
 import "../../../../network/network_service.dart";
 import "../../../common/account/data/datasource/local/allocated_accounts_db_datasource.dart";
 import "../../../common/account/data/datasource/remote/allocated_account_api.dart";
@@ -15,15 +15,12 @@ import "../../../common/account/domain/entities/allocated_account_request_entity
 import "../../../common/account/domain/repositories/allocated_accounts_repository.dart";
 import "../../../common/services/data/respository_impl/battery_manager_impl.dart";
 import "../../../common/services/domain/repository/battery_manager.dart";
-import "../../../common/user/data/repository_impl/user_info_repository_impl.dart";
 import "../../../common/user/domain/entities/user_info_entity.dart";
-import "../../../common/user/domain/repository/user_info_repository.dart";
 part "hpa_search_event.dart";
 part "hpa_search_state.dart";
 
 class HpaSearchBloc extends Bloc<HpaSearchEvent, HpaSearchDataState> {
   late AllocatedAccountsRepository allocatedAccountsRepository;
-  late UserInfoRepository userInfoRepository;
   late NetworkConnectivityInfo connectivityInfo;
   final BatteryManager _batteryManager;
   int stateCounter = 0;
@@ -31,7 +28,6 @@ class HpaSearchBloc extends Bloc<HpaSearchEvent, HpaSearchDataState> {
   HpaSearchBloc({
     NetworkConnectivityInfo? connectivityInfo,
     AllocatedAccountsRepository? allocatedAccountsRepository,
-    UserInfoRepository? userInfoRepository,
     BatteryManager? batteryManager,
   })  : _batteryManager = batteryManager ?? BatteryManagerImpl(),
         super(HpaSearchDataState(hpaSearchStatus: HpaSearchStatus.initial)) {
@@ -41,10 +37,6 @@ class HpaSearchBloc extends Bloc<HpaSearchEvent, HpaSearchDataState> {
             accountListingDbDataSource: AllocatedAccountsDbDataSourceImpl(),
             allocatedAccountApi:
                 AllocatedAccountApi(CollectionNetworkClient().dio));
-    this.userInfoRepository = userInfoRepository ??
-        UserInfoRepositoryImpl(
-            userAccountDatabaseConnector: UserAccountDatabaseConnectorImpl(
-                buildNumber: databaseSchemaVersion));
     this.connectivityInfo = connectivityInfo ?? NetworkConnectivityInfo();
 
     on<HpaNumberSearchEvent>(_onSearchHpaNumber);
@@ -79,7 +71,7 @@ class HpaSearchBloc extends Bloc<HpaSearchEvent, HpaSearchDataState> {
 
   FutureOr<void> _onSearchHpaNumber(
       HpaNumberSearchEvent event, Emitter<HpaSearchDataState> emit) async {
-    final userInfoEntity = await userInfoRepository.getUserInfo();
+    final userInfoEntity = UserSessionInfo().userInfoEntity;
 
     event.allocatedAccountsReqEntity?.pageNumber = 1;
     event.allocatedAccountsReqEntity?.pageSize = kPageSize;

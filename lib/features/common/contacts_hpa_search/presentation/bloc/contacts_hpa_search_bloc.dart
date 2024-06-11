@@ -1,37 +1,33 @@
-import 'dart:async';
+import "dart:async";
 
-import 'package:bloc/bloc.dart';
-import "package:database/user/user_account_database_connectorImpl.dart";
+import "package:bloc/bloc.dart";
 import "package:flutter/material.dart";
-import 'package:meta/meta.dart';
+import "package:meta/meta.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
 
-import '../../../../../core/constants/app_constants.dart';
-import '../../../../../network/network_service.dart';
-import '../../../account/data/datasource/local/allocated_accounts_db_datasource.dart';
-import '../../../account/data/datasource/remote/allocated_account_api.dart';
-import '../../../account/data/repository_imp/allocated_accounts_repository_impl.dart';
-import '../../../account/domain/entities/allocated_account_entity.dart';
-import '../../../account/domain/entities/allocated_account_request_entity.dart';
-import '../../../account/domain/repositories/allocated_accounts_repository.dart';
-import '../../../user/data/repository_impl/user_info_repository_impl.dart';
-import '../../../user/domain/entities/user_info_entity.dart';
-import '../../../user/domain/repository/user_info_repository.dart';
+import "../../../../../core/constants/app_constants.dart";
+import "../../../../../core/utils/user_session_info.dart";
+import "../../../../../network/network_service.dart";
+import "../../../account/data/datasource/local/allocated_accounts_db_datasource.dart";
+import "../../../account/data/datasource/remote/allocated_account_api.dart";
+import "../../../account/data/repository_imp/allocated_accounts_repository_impl.dart";
+import "../../../account/domain/entities/allocated_account_entity.dart";
+import "../../../account/domain/entities/allocated_account_request_entity.dart";
+import "../../../account/domain/repositories/allocated_accounts_repository.dart";
+import "../../../user/domain/entities/user_info_entity.dart";
 
-part 'contacts_hpa_search_event.dart';
+part "contacts_hpa_search_event.dart";
 
-part 'contacts_hpa_search_state.dart';
+part "contacts_hpa_search_state.dart";
 
 class ContactsHpaSearchBloc
     extends Bloc<AddAddressSearchHpaEvent, AddAddressSearchDataState> {
   late AllocatedAccountsRepository allocatedAccountsRepository;
-  late UserInfoRepository userInfoRepository;
   int counter = 0;
 
   ContactsHpaSearchBloc({
     AllocatedAccountsRepository? allocatedAccountsRepository,
-    UserInfoRepository? userInfoRepository,
   }) : super(AddAddressSearchDataState(
             hpaSearchStatus: AddAddressSearchStatus.initial)) {
     this.allocatedAccountsRepository = allocatedAccountsRepository ??
@@ -40,10 +36,6 @@ class ContactsHpaSearchBloc
             accountListingDbDataSource: AllocatedAccountsDbDataSourceImpl(),
             allocatedAccountApi:
                 AllocatedAccountApi(CollectionNetworkClient().dio));
-    this.userInfoRepository = userInfoRepository ??
-        UserInfoRepositoryImpl(
-            userAccountDatabaseConnector: UserAccountDatabaseConnectorImpl(
-                buildNumber: databaseSchemaVersion));
     on<HpaNumberSearchEvent>(_onSearchHpaNumber);
   }
 
@@ -54,7 +46,7 @@ class ContactsHpaSearchBloc
 
   FutureOr<void> _onSearchHpaNumber(HpaNumberSearchEvent event,
       Emitter<AddAddressSearchDataState> emit) async {
-    final userInfoEntity = await userInfoRepository.getUserInfo();
+    final userInfoEntity = UserSessionInfo().userInfoEntity;
 
     event.allocatedAccountsReqEntity?.pageNumber = 1;
     event.allocatedAccountsReqEntity?.pageSize = kPageSize;

@@ -6,10 +6,9 @@ import "package:flutter/material.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
 import "package:url_launcher/url_launcher.dart";
-
-import "../../../../core/constants/app_constants.dart";
 import "../../../../core/constants/app_strings.dart";
 import "../../../../core/entity/contact_number_entity.dart";
+import "../../../../core/utils/user_session_info.dart";
 import "../../../../network/network_service.dart";
 import "../../account/data/datasource/local/allocated_accounts_db_datasource.dart";
 import "../../account/data/datasource/remote/allocated_account_api.dart";
@@ -141,8 +140,8 @@ class CloudTelephonyBloc
       var parsedUrl = Uri.parse(kPhoneCallAction + contactNumber);
       await launchUrl(parsedUrl);
     } else {
-      if ((loggedInUserMobileNumber ?? "").isNotEmpty) {
-        await _onlineCallClick(contactNumber, loggedInUserMobileNumber!, emit);
+      if (UserSessionInfo().userInfoEntity.mobileNo?.isNotEmpty ?? false) {
+        await _onlineCallClick(contactNumber, UserSessionInfo().userInfoEntity.mobileNo ?? "", emit);
       } else {
         emit(state.copyWith(
             key: ValueKey(counter++),

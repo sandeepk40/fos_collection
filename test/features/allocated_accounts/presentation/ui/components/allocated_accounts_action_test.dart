@@ -108,8 +108,7 @@ void main() async {
         accountListingRepo: accountsRepositoryImpl,
         filterRepositoryRepo: filterRepositoryImpl,
         onlineCallRepo: onlineCallRepositoryImpl,
-        callStatusRepository: callStatusRepositoryImpl,
-        userInfoRepository: mockUserInfoRepository);
+        callStatusRepository: callStatusRepositoryImpl);
 
     final widget = TestableWidgetWrapperWithoutNavigator(
       childWidget: MultiBlocProvider(
@@ -147,7 +146,7 @@ void main() async {
         filterRepositoryRepo: filterRepositoryImpl,
         onlineCallRepo: onlineCallRepositoryImpl,
         callStatusRepository: callStatusRepositoryImpl,
-        userInfoRepository: mockUserInfoRepository);
+    );
 
     final widget = TestableWidgetWrapperWithoutNavigator(
       childWidget: MultiBlocProvider(
@@ -178,7 +177,7 @@ void main() async {
         filterRepositoryRepo: filterRepositoryImpl,
         onlineCallRepo: onlineCallRepositoryImpl,
         callStatusRepository: callStatusRepositoryImpl,
-        userInfoRepository: mockUserInfoRepository);
+    );
 
     final widget = TestableWidgetWrapperWithoutNavigator(
       childWidget: MultiBlocProvider(

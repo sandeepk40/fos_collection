@@ -4,6 +4,7 @@ import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/core/constants/app_constants.dart";
 import "package:fos_collection/core/constants/app_strings.dart";
 import "package:fos_collection/core/entity/contact_number_entity.dart";
+import "package:fos_collection/core/utils/user_session_info.dart";
 import "package:fos_collection/features/accounts/allocated_accounts/allocated_accounts_constants.dart";
 import "package:fos_collection/features/common/account/data/repository_imp/call_status_repository_impl.dart";
 import "package:fos_collection/features/common/account/data/repository_imp/online_call_repository_impl.dart";
@@ -11,6 +12,7 @@ import "package:fos_collection/features/common/account/domain/entities/allocated
 import "package:fos_collection/features/common/account/domain/entities/call_status_entity.dart";
 import "package:fos_collection/features/common/account/domain/repositories/allocated_accounts_repository.dart";
 import "package:fos_collection/features/common/cloud_telephony/bloc/cloud_telephony_bloc.dart";
+import "package:fos_collection/features/common/user/domain/entities/user_info_entity.dart";
 import "package:mocktail/mocktail.dart";
 import "package:network/endpoints/common/error_response.dart";
 import "package:network/repository/models/result.dart";
@@ -77,12 +79,17 @@ void main() {
     late MockCallStatusRepository mockCallStatusRepository;
     late MockNetworkConnectivityInfo mockNetworkConnectivityInfo;
     late MockAllocatedAccountsRepository mockAllocatedAccountsRepository;
+    late UserSessionInfo userSessionInfo;
 
     setUp(() {
       mockOnlineCallRepository = MockOnlineCallRepository();
       mockCallStatusRepository = MockCallStatusRepository();
       mockNetworkConnectivityInfo = MockNetworkConnectivityInfo();
       mockAllocatedAccountsRepository = MockAllocatedAccountsRepository();
+      userSessionInfo = UserSessionInfo();
+      userSessionInfo.userInfoEntity = UserInfoEntity(
+          mobileNo: "8367771983"
+      );
       launchUri();
       cloudTelephonyBloc = CloudTelephonyBloc(
         onlineCallRepo: mockOnlineCallRepository,
@@ -144,7 +151,7 @@ void main() {
               status: AllocatedAccountsConstants.kCallStarted,
               message: "STARTED"))));
 
-      loggedInUserMobileNumber = "8367771983";
+
 
       // Act
       cloudTelephonyBloc.add(DecideOnlineCallEvent(
@@ -174,7 +181,7 @@ void main() {
         "Bloc States Verify when DecideOnlineCallEvent is added with single contact invalid",
         () async {
       // Arrange
-      loggedInUserMobileNumber = "8367771983";
+
       when(() => mockAllocatedAccountsRepository
           .fetchAccountForSelectedHPA("8172928")).thenAnswer(
         (_) => AllocatedAccountEntity(
@@ -210,7 +217,7 @@ void main() {
           contactNumberList: singleContactNumberEntity,
         ),
       );
-      loggedInUserMobileNumber = "";
+      userSessionInfo.userInfoEntity = UserInfoEntity(mobileNo: "");
 
       // Act
       cloudTelephonyBloc.add(DecideOnlineCallEvent(
@@ -286,7 +293,7 @@ void main() {
               status: AllocatedAccountsConstants.kCallStarted,
               message: "STARTED"))));
 
-      loggedInUserMobileNumber = "8367771983";
+
 
       // Act
       cloudTelephonyBloc.add(OnlineOfflineContactsCallEvent(
@@ -332,7 +339,7 @@ void main() {
               status: AllocatedAccountsConstants.kCallStarted,
               message: "Not Connected"))));
 
-      loggedInUserMobileNumber = "8367771983";
+
 
       // Act
       cloudTelephonyBloc.add(OnlineOfflineContactsCallEvent(
@@ -370,7 +377,7 @@ void main() {
               customerNumber: customerNumber, agentNumber: agentNumber))
           .thenAnswer((_) => Future.value(Fail(ErrorResponse("", [""]))));
 
-      loggedInUserMobileNumber = "8367771983";
+
 
       // Act
       cloudTelephonyBloc.add(OnlineOfflineContactsCallEvent(
@@ -394,7 +401,7 @@ void main() {
       // Arrange
       when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(true));
-      loggedInUserMobileNumber = "";
+      userSessionInfo.userInfoEntity = UserInfoEntity(mobileNo: "");
 
       // Act
       cloudTelephonyBloc.add(OnlineOfflineContactsCallEvent(
@@ -422,7 +429,7 @@ void main() {
               status: AllocatedAccountsConstants.kCallStarted,
               message: "STARTED"))));
 
-      loggedInUserMobileNumber = "8367771983";
+
 
       // Act
       cloudTelephonyBloc.add(OnlineCallStatusEvent(callerId: callerId));
@@ -451,7 +458,7 @@ void main() {
               status: AllocatedAccountsConstants.kCallCompleted,
               message: "COMPLETED"))));
 
-      loggedInUserMobileNumber = "8367771983";
+
 
       // Act
       cloudTelephonyBloc.add(OnlineCallStatusEvent(callerId: callerId));
@@ -478,7 +485,7 @@ void main() {
       when(() => mockCallStatusRepository.getCallStatus(callerId: callerId))
           .thenAnswer((_) => Future.value(Fail(ErrorResponse("", [""]))));
 
-      loggedInUserMobileNumber = "8367771983";
+
 
       // Act
       cloudTelephonyBloc.add(OnlineCallStatusEvent(callerId: callerId));
@@ -525,7 +532,7 @@ void main() {
               status: AllocatedAccountsConstants.kCallStarted,
               message: "STARTED"))));
 
-      loggedInUserMobileNumber = "8367771983";
+
 
       // Act
       cloudTelephonyBloc.add(DecideOnlineCallForLinkedLoanEvent(
@@ -555,7 +562,7 @@ void main() {
         "Bloc States Verify when DecideOnlineCallEvent is added with single contact invalid",
         () async {
       // Arrange
-      loggedInUserMobileNumber = "8367771983";
+
       when(() => mockAllocatedAccountsRepository
           .fetchAccountForSelectedHPA("8172928")).thenAnswer(
         (_) => AllocatedAccountEntity(
@@ -591,7 +598,7 @@ void main() {
           contactNumberList: singleContactNumberEntity,
         ),
       );
-      loggedInUserMobileNumber = "";
+      userSessionInfo.userInfoEntity = UserInfoEntity(mobileNo: "");
 
       // Act
       cloudTelephonyBloc.add(DecideOnlineCallForLinkedLoanEvent(

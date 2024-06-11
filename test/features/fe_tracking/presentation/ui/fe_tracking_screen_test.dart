@@ -3,7 +3,6 @@ import "package:flutter_bloc/flutter_bloc.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/features/fe_tracking/data/repository_impl/fe_tracking_repository_impl.dart";
 import "package:fos_collection/features/fe_tracking/presentation/bloc/fe_tracking_bloc.dart";
-import "package:fos_collection/features/fe_tracking/presentation/ui/components/fe_circular_marker_text_widget.dart";
 import "package:fos_collection/features/fe_tracking/presentation/ui/fe_tracking_screen.dart";
 import "package:google_maps_flutter/google_maps_flutter.dart";
 import "package:mocktail/mocktail.dart";
@@ -27,7 +26,7 @@ void main() {
     final FETrackingBloc feTrackingBloc = FETrackingBloc(
         feTrackingRepository: feTrackingRepositoryImpl,
         locationHelper: MockLocationHelper(),
-        userInfoRepository: MockUserInfoRepositoryWithReportees());
+        );
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<FETrackingBloc>(
@@ -52,7 +51,7 @@ void main() {
     final FETrackingBloc feTrackingBloc = FETrackingBloc(
         feTrackingRepository: feTrackingRepositoryImpl,
         locationHelper: MockLocationHelper(),
-        userInfoRepository: MockUserInfoRepositoryWithReportees());
+        );
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<FETrackingBloc>(
@@ -74,7 +73,7 @@ void main() {
     final FETrackingBloc feTrackingBloc = FETrackingBloc(
         feTrackingRepository: feTrackingRepositoryImpl,
         locationHelper: MockLocationHelper(),
-        userInfoRepository: MockUserInfoRepositoryWithReportees());
+        );
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<FETrackingBloc>(
@@ -97,7 +96,7 @@ void main() {
     final FETrackingBloc feTrackingBloc = FETrackingBloc(
         feTrackingRepository: feTrackingRepositoryImpl,
         locationHelper: MockLocationHelper(),
-        userInfoRepository: MockUserInfoRepositoryWithReportees());
+        );
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<FETrackingBloc>(

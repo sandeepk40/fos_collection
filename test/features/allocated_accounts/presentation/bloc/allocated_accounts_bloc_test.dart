@@ -71,8 +71,7 @@ void init() {
       filterRepositoryRepo: mockAllocatedAccountsFiltersRepository,
       onlineCallRepo: mockOnlineCallRepository,
       connectivityInfo: mockNetworkConnectivityInfo,
-      callStatusRepository: mockCallStatusRepository,
-      userInfoRepository: mockUserInfoRepository);
+      callStatusRepository: mockCallStatusRepository);
   allocatedAccountsBloc.filterMasterList = [
     CategoryEntity(
         name: AllocatedAccountsConstants.kCollectionStatusText,

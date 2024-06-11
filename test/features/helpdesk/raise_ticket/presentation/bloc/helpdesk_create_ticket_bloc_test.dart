@@ -2,6 +2,7 @@ import "package:dio/dio.dart";
 import "package:flutter/material.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/core/constants/app_strings.dart";
+import "package:fos_collection/core/utils/user_session_info.dart";
 import "package:fos_collection/features/common/master_config.dart";
 import "package:fos_collection/features/common/user/domain/entities/user_info_entity.dart";
 import "package:fos_collection/features/common/user/domain/repository/user_info_repository.dart";
@@ -41,19 +42,21 @@ void main() {
   late MockHelpdeskCreateTicketApi mockHelpdeskCreateTicketApi;
   late MockDio mockDio;
   late MockHelpdeskRepositoryImpl mockHelpdeskRepositoryImpl;
+  late UserSessionInfo userSessionInfo;
   setUp(() => {
         mockDio = MockDio(),
         mockUserInfoRepository = MockUserInfoRepository(),
-        mockUserInfoRepository = MockUserInfoRepository(),
+        userSessionInfo = UserSessionInfo(),
         mockNetworkConnectivityInfo = MockNetworkConnectivityInfo(),
         mockHelpdeskCreateTicketApi = MockHelpdeskCreateTicketApi(mockDio),
         mockHelpdeskRepositoryImpl = MockHelpdeskRepositoryImpl(
           mockNetworkConnectivityInfo,
           mockHelpdeskCreateTicketApi,
         ),
+        userSessionInfo.userInfoEntity = UserInfoEntity(emailId: ""),
         helpdeskBloc = RaiseTicketHelpDeskBloc(
-            helpdeskRepository: mockHelpdeskRepositoryImpl,
-            userInfoRepo: mockUserInfoRepository)
+          helpdeskRepository: mockHelpdeskRepositoryImpl,
+        )
       });
 
   RaiseATicketData data = RaiseATicketData();

@@ -260,7 +260,6 @@ void main() {
 
     final CollectPaymentBloc accountsBloc = CollectPaymentBloc(
         recordPtpMomRepository: recordPtpMomRepositoryImpl,
-        userInfoRepo: MockUserInfoRepository(),
         systemStatusManager: MockSystemStatusManager(),
         allocatedAccountsRepository: MockAllocatedAccountsRepository(),
         userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
@@ -309,7 +308,6 @@ void main() {
         recordPtpMomRepository: recordPtpMomRepositoryImpl,
         paymentRepository: paymentRepositoryImpl,
         userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
-        userInfoRepo: MockUserInfoRepository(),
         allocatedAccountsRepository: MockAllocatedAccountsRepository(),
         systemStatusManager: MockSystemStatusManager());
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
@@ -382,7 +380,6 @@ void main() {
     );
     final CollectPaymentBloc collectPaymentBloc = CollectPaymentBloc(
         recordPtpMomRepository: recordPtpMomRepositoryImpl,
-        userInfoRepo: MockUserInfoRepository(),
         userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
         allocatedAccountsRepository: MockAllocatedAccountsRepository(),
         systemStatusManager: MockSystemStatusManager(),
@@ -450,7 +447,6 @@ void main() {
     );
     final CollectPaymentBloc collectPaymentBloc = CollectPaymentBloc(
         recordPtpMomRepository: recordPtpMomRepositoryImpl,
-        userInfoRepo: MockUserInfoRepository(),
         userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
         systemStatusManager: MockSystemStatusManager(),
         allocatedAccountsRepository: MockAllocatedAccountsRepository(),
@@ -523,7 +519,6 @@ void main() {
     );
     final CollectPaymentBloc collectPaymentBloc = CollectPaymentBloc(
         recordPtpMomRepository: recordPtpMomRepositoryImpl,
-        userInfoRepo: MockUserInfoRepository(),
         userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
         systemStatusManager: MockSystemStatusManager(),
         allocatedAccountsRepository: MockAllocatedAccountsRepository(),
@@ -596,7 +591,6 @@ void main() {
     );
     final CollectPaymentBloc collectPaymentBloc = CollectPaymentBloc(
         recordPtpMomRepository: recordPtpMomRepositoryImpl,
-        userInfoRepo: MockUserInfoRepository(),
         userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
         systemStatusManager: MockSystemStatusManager(),
         allocatedAccountsRepository: MockAllocatedAccountsRepository(),
@@ -663,7 +657,6 @@ void main() {
     );
     final CollectPaymentBloc collectPaymentBloc = CollectPaymentBloc(
         recordPtpMomRepository: recordPtpMomRepositoryImpl,
-        userInfoRepo: MockUserInfoRepository(),
         userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
         systemStatusManager: MockSystemStatusManager(),
         allocatedAccountsRepository: MockAllocatedAccountsRepository(),
@@ -753,7 +746,6 @@ void main() {
     );
     final CollectPaymentBloc collectPaymentBloc = CollectPaymentBloc(
         recordPtpMomRepository: recordPtpMomRepositoryImpl,
-        userInfoRepo: MockUserInfoRepository(),
         userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
         systemStatusManager: MockSystemStatusManager(),
         allocatedAccountsRepository: MockAllocatedAccountsRepository(),
@@ -850,7 +842,6 @@ void main() {
     );
     final CollectPaymentBloc collectPaymentBloc = CollectPaymentBloc(
         recordPtpMomRepository: recordPtpMomRepositoryImpl,
-        userInfoRepo: MockUserInfoRepository(),
         userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
         systemStatusManager: MockSystemStatusManager(),
         allocatedAccountsRepository: MockAllocatedAccountsRepository(),
@@ -920,7 +911,6 @@ void main() {
     );
     final CollectPaymentBloc collectPaymentBloc = CollectPaymentBloc(
         recordPtpMomRepository: recordPtpMomRepositoryImpl,
-        userInfoRepo: MockUserInfoRepository(),
         userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
         systemStatusManager: MockSystemStatusManager(),
         allocatedAccountsRepository: MockAllocatedAccountsRepository(),

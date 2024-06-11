@@ -348,14 +348,14 @@ class _BankBranchDepositionViewState extends State<BankBranchDepositionView> {
                                                     SelectAcknowledgmentSlipEvent(
                                                         index));
                                           },
-                                          deleteCardAction: (value) {
+                                          /*deleteCardAction: (value) {
                                             BlocProvider.of<
                                                         BankBranchDepositionBloc>(
                                                     context)
                                                 .add(
                                                     DeleteBankBranchAckPisWidgetEvent(
                                                         value));
-                                          },
+                                          },*/
                                           deleteServerImageAction: (value) {
                                             BlocProvider.of<
                                                         BankBranchDepositionBloc>(
@@ -377,6 +377,8 @@ class _BankBranchDepositionViewState extends State<BankBranchDepositionView> {
                                         children: [
                                           Spacer(),
                                           InkWell(
+                                            key: BankBranchDepositionWidgetKeys
+                                                .addAckCardWidget,
                                             onTap: () {
                                               if (state.isAddEnable ?? false) {
                                                 BlocProvider.of<

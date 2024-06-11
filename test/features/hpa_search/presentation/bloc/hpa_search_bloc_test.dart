@@ -41,7 +41,7 @@ void main() {
         mockAllocatedAccountsRepository = MockAllocatedAccountsRepository(),
         hpaSearchBloc = HpaSearchBloc(
             allocatedAccountsRepository: mockAllocatedAccountsRepository,
-            userInfoRepository: mockUserInfoRepository),
+        ),
       });
 
   List<AllocatedAccountEntity> getAllocatedAccounts() {

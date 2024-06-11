@@ -262,30 +262,22 @@ class NotificationListingScreenViewState
       {bool? isOnline, NotificationState? state}) async {
     switch (item.notificationType) {
       case kAllocatedAccountsNotificationType:
-        collectionGlobalNavigatorKey.currentState
-            ?.push(MaterialPageRoute(builder: (context) {
-          return AllocatedAccountsPage(
-              allocatedAccountsActions: AllocatedAccountsActions(),
-              hpaNumbers: item.loanAccounts?.join(",") ?? "");
-        }));
+        widget.notificationListingScreenActions
+            ?.navigateToAllocatedAccountsScreen(
+                loanAccountNumber: item.loanAccounts?.join(",") ?? "");
         break;
       case kFESRVisitNotificationType:
       case kABMACMSRVisitNotificationType:
         if (isOnline == true) {
-          collectionGlobalNavigatorKey.currentState
-              ?.push(MaterialPageRoute(builder: (context) {
-            return AllocatedAccountsPage(
-                allocatedAccountsActions: AllocatedAccountsActions(),
-                hpaNumbers: item.loanAccounts?.join(",") ?? "");
-          }));
+          widget.notificationListingScreenActions
+              ?.navigateToAllocatedAccountsScreen(
+                  loanAccountNumber: item.loanAccounts?.join(",") ?? "");
         }
         break;
       case kHelpdeskNotificationType:
         if (isOnline ?? false) {
-          collectionGlobalNavigatorKey.currentState
-              ?.push(MaterialPageRoute(builder: (context) {
-            return TicketDetailScreen(ticketId: item.ticketid ?? "");
-          }));
+          widget.notificationListingScreenActions
+              ?.navigateToHelpDeskScreen(ticketId: item.ticketid ?? "");
         }
         break;
       case kDispositionLinkedLoanNotificationType:
@@ -349,14 +341,9 @@ class NotificationListingScreenViewState
       {NotificationEntity? item, bool? isOnline}) async {
     switch (item?.srVisitStatus) {
       case kSupervisorReviewCompletedNotificationSubType:
-        collectionGlobalNavigatorKey.currentState
-            ?.push(MaterialPageRoute(builder: (buildContext) {
-          return BlocProvider(
-            create: (buildContext) => DispositionHistoryBloc()
-              ..add(IntialDataEvent(hpaNumber: item?.loanAccountNumber ?? "")),
-            child: DispositionHistoryScreen(),
-          );
-        }));
+        widget.notificationListingScreenActions
+            ?.navigateToDispositionHistoryScreen(
+                loanAccountNumber: item?.loanAccountNumber ?? "");
         break;
       case kSupervisorJointNotificationSubType:
       case kSupervisorSelfNotificationSubType:

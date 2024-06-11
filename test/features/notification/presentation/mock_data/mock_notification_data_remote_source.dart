@@ -1,5 +1,6 @@
 import "dart:convert";
 
+import "package:database/collection/notifications/tables/collections_notifications_db.dart";
 import "package:fos_collection/core/constants/app_constants.dart";
 import "package:fos_collection/features/notifications/data/datasource/remote/notifications_api.dart";
 import "package:fos_collection/features/notifications/data/model/notifications_response_model.dart";
@@ -57,7 +58,149 @@ class MockNotificationListingScreenActions extends Mock
   @override
   Future<void> navigateToAccountDetailsScreen(
       {required String loanAccountNumber,
-      bool paymentHistoryExpand = false}) async {
-    collectionGlobalNavigatorKey.currentState?.push(accountDetailsScreen);
-  }
+      bool paymentHistoryExpand = false}) async {}
+
+  @override
+  Future<void> navigateToDispositionHistoryScreen(
+      {required String loanAccountNumber}) async {}
+
+  @override
+  Future<void> navigateToAllocatedAccountsScreen(
+      {required String loanAccountNumber}) async {}
+
+  @override
+  Future<void> navigateToHelpDeskScreen({required String ticketId}) async {}
+}
+
+List<CollectionsNotificationsDB> getNotificationsDB() {
+  List<CollectionsNotificationsDB> notificationDB = [
+    CollectionsNotificationsDB("66596585dfabd150dcd7f957",
+        notificationType: "SR_VISIT_COMPLETE",
+        notificationId: 1000000039,
+        notificationTime: DateTime.now(),
+        isNotificationRead: false,
+        loanAccountNumber: "001000000039",
+        srVisitStatus: "Supervisor review completed",
+        srVisitActDate: "2024-05-15"),
+    CollectionsNotificationsDB("66596585dfabd150dcd7f958",
+        notificationType: "SR_VISIT_COMPLETE",
+        notificationId: 1000000049,
+        notificationTime: DateTime.now(),
+        isNotificationRead: false,
+        loanAccountNumber: "12333",
+        srVisitStatus: "Supervisor joint visit",
+        srVisitActDate: "2024-05-15"),
+  ];
+  return notificationDB;
+}
+
+List<CollectionsNotificationsDB> getSRVisitStatusDB1() {
+  List<CollectionsNotificationsDB> notificationDB = [
+    CollectionsNotificationsDB("66596585dfabd150dcd7f958",
+        notificationType: "SR_VISIT_COMPLETE",
+        notificationId: 1000000049,
+        notificationTime: DateTime.now(),
+        isNotificationRead: false,
+        loanAccountNumber: "12333",
+        srVisitStatus: "Supervisor joint visit",
+        srVisitActDate: "2024-05-15"),
+    CollectionsNotificationsDB("66596585dfabd150dcd7f958",
+        notificationType: "SR_VISIT_COMPLETE",
+        notificationId: 1000000049,
+        notificationTime: DateTime.now(),
+        isNotificationRead: false,
+        loanAccountNumber: "12333",
+        srVisitStatus: "Supervisor self visit",
+        srVisitActDate: "2024-05-15"),
+    CollectionsNotificationsDB("66596585dfabd150dcd7f958",
+        notificationType: "SR_VISIT_COMPLETE",
+        notificationId: 1000000049,
+        notificationTime: DateTime.now(),
+        isNotificationRead: false,
+        loanAccountNumber: "12333",
+        srVisitStatus: "FE Revisit",
+        srVisitActDate: "2024-05-15"),
+    CollectionsNotificationsDB("66596585dfabd150dcd7f958",
+        notificationType: "SR_VISIT_COMPLETE",
+        notificationId: 1000000049,
+        notificationTime: DateTime.now(),
+        isNotificationRead: false,
+        loanAccountNumber: "12333",
+        srVisitStatus: "Auto Closed – Received Payment",
+        srVisitActDate: "2024-05-15")
+  ];
+  return notificationDB;
+}
+
+List<CollectionsNotificationsDB> getABMACMSRVisitDB() {
+  List<CollectionsNotificationsDB> notificationDB = [
+    CollectionsNotificationsDB("66596585dfabd150dcd7f958",
+        notificationType: "ABM_ACM_SR_VISIT",
+        notificationId: 1000000049,
+        notificationTime: DateTime.now(),
+        isNotificationRead: false,
+        loanAccountNumber: "12333",
+        srVisitStatus: "Supervisor self visit",
+        srVisitActDate: "2024-05-15"),
+    CollectionsNotificationsDB("66596585dfabd150dcd7f958",
+        notificationType: "ABM_ACM_SR_VISIT",
+        notificationId: 1000000049,
+        notificationTime: DateTime.now(),
+        isNotificationRead: false,
+        loanAccountNumber: "12333",
+        srVisitStatus: "Supervisor joint visit",
+        srVisitActDate: "2024-05-15")
+  ];
+  return notificationDB;
+}
+
+List<CollectionsNotificationsDB> getNACHTypeDB() {
+  List<CollectionsNotificationsDB> notificationDB = [
+    CollectionsNotificationsDB("66596585dfabd150dcd7f958",
+        notificationType: "NACH_NOTIFICATIONS",
+        notificationId: 1000000049,
+        notificationTime: DateTime.now(),
+        isNotificationRead: false,
+        loanAccountNumber: "12333",
+        nachStatus: "Success"),
+    CollectionsNotificationsDB("66596585dfabd150dcd7f958",
+        notificationType: "NACH_NOTIFICATIONS",
+        notificationId: 1000000049,
+        notificationTime: DateTime.now(),
+        isNotificationRead: false,
+        loanAccountNumber: "12333",
+        nachStatus: "Pending"),
+    CollectionsNotificationsDB("66596585dfabd150dcd7f958",
+        notificationType: "NACH_NOTIFICATIONS",
+        notificationId: 1000000049,
+        notificationTime: DateTime.now(),
+        isNotificationRead: false,
+        loanAccountNumber: "12333",
+        nachStatus: "Declined")
+  ];
+  return notificationDB;
+}
+
+List<CollectionsNotificationsDB> getAllocatedUserDB() {
+  List<CollectionsNotificationsDB> notificationDB = [
+    CollectionsNotificationsDB("66596585dfabd150dcd7f958",
+        notificationType: "allocationuser",
+        notificationId: 1000000049,
+        notificationTime: DateTime.now(),
+        isNotificationRead: false,
+        loanAccountNumber: "12333"),
+  ];
+  return notificationDB;
+}
+
+List<CollectionsNotificationsDB> getHelpDeskDB() {
+  List<CollectionsNotificationsDB> notificationDB = [
+    CollectionsNotificationsDB("66596585dfabd150dcd7f958",
+        notificationType: "HELPDESK",
+        notificationId: 1000000049,
+        notificationTime: DateTime.now(),
+        isNotificationRead: false,
+        loanAccountNumber: "12333"),
+  ];
+  return notificationDB;
 }

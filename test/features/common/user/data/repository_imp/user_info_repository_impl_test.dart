@@ -18,7 +18,8 @@ class MockNetworkConnectivityInfo extends Mock
 
 class MockDio extends Mock implements Dio {}
 
-class MockUserInfoDataDBSource extends Mock implements UserAccountDatabaseConnector {}
+class MockUserInfoDataDBSource extends Mock
+    implements UserAccountDatabaseConnector {}
 
 void main() {
   late MockUserInfoApi mockUserInfoApi;
@@ -73,8 +74,7 @@ void main() {
       reportingTo: "",
       verticalCode: "");
   UserInfoResponseData userInfoResponseData = UserInfoResponseData(
-    reporteesList: [],
-    rolesData: [], userData: userData);
+      reporteesList: [], rolesData: [], userData: userData, directReports: []);
   /*test("User Info Success Response", () async {
     var response =
         UserInfoResponseModel(status: "success", data: userInfoResponseData);

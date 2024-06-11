@@ -23,11 +23,6 @@ class HomeScreenSearchActions {
     Navigator.pop(context);
     collectionGlobalNavigatorKey.currentState
         ?.push(MaterialPageRoute(builder: (context) {
-      return AccountDetailsScreen(
-          hpaNumber: hpaNumber ?? "",
-          contactNumbers: [],
-          customerEmail: "",
-          contactAddresses: []);
       return RecordPtpPage(
         hpaNumber: hpaNumber ?? "",
         isAllocatedUser: false,

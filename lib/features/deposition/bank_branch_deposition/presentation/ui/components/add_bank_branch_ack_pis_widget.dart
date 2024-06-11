@@ -41,6 +41,7 @@ class AddAckPisWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Column(
+      key: BankBranchDepositionWidgetKeys.ackSlip,
       children: [
         /*if (index != 0 && deleteCardButtonRequired)
           Padding(
@@ -150,7 +151,7 @@ class AddAckPisWidget extends StatelessWidget {
             padding: const EdgeInsets.symmetric(
                 horizontal: Constants.kSize20, vertical: Constants.kSize10),
             child: ImageCaptureWidget(
-                key: BankBranchDepositionWidgetKeys.ackSlip,
+                // key: BankBranchDepositionWidgetKeys.ackSlip,
                 title: context.dispositionAndDepositionLocalization
                     .acknowledgementSlipText,
                 subTitle: "",

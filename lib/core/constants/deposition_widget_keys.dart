@@ -36,6 +36,7 @@ class BankBranchDepositionWidgetKeys {
   static final ackSlip = Key("ack_slip");
   static final dialogKey = Key("CustomDialogBoxWidget");
   static final loaderKey = ValueKey("k_showLoader_ImageViewWidget");
+  static final addAckCardWidget = ValueKey("add_ack_card_widget");
 }
 
 class RemoveErrReceiptsWidgetKeys {

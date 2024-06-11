@@ -143,6 +143,7 @@ void main() {
     // Click on kebabMenu
     await tester.tap(kebabMenu);
     await tester.pumpAndSettle();
+    verify(() => mockNavigatorObserver.didPush(any(), any()));
   });
   testWidgets("Report error On receipt Screen - Failure",
       (WidgetTester tester) async {

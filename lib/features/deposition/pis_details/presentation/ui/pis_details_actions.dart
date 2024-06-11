@@ -67,7 +67,7 @@ class PISDetailsActions {
     }
   }
 
-  Future<void> onReportErrorKebabMenuTap(context) async {
+  Future<void> onReportErrorKebabMenuTap(BuildContext context) async {
     collectionGlobalNavigatorKey.currentState
         ?.push(MaterialPageRoute(builder: (context) {
       return BlocProvider(
@@ -84,7 +84,6 @@ class PISDetailsActions {
                 navigateTo: DepositionNavigatePage.unBatchedDepositionScreen));
       }
     });
-    ;
   }
 
   Future<void> onViewPISKebabMenuTap() async {
@@ -102,7 +101,7 @@ class PISDetailsActions {
     );
   }
 
-  Future<void> onCancelPISKebabMenuTap(context) async {
+  Future<void> onCancelPISKebabMenuTap(BuildContext context) async {
     collectionGlobalNavigatorKey.currentState?.push(
       MaterialPageRoute(
         builder: (context) {

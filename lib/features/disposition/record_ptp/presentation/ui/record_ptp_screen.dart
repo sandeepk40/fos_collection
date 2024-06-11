@@ -223,12 +223,7 @@ class _RecordPtpViewState extends State<RecordPtpView> {
                                             ?.allocatedAccountEntity
                                             ?.contactNumberList ??
                                         []),
-                                hpaNumber: context
-                                        .read<RecordPtpBloc>()
-                                        .recordPtpMomEntity
-                                        .allocatedAccountEntity
-                                        ?.loanAccountNumber ??
-                                    "",
+                                hpaNumber: widget.hpaNumber,
                                 clusterId: state.recordPtpEntity
                                         ?.allocatedAccountEntity?.clusterId ??
                                     "",

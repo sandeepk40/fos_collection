@@ -61,6 +61,8 @@ class RemoteConfigRepositoryImpl extends RemoteConfigRepository {
                               RemoteConfigConstants.kOfflineMode],
                           refreshCollectionData: remoteConfigValues[
                               RemoteConfigConstants.kRefreshCollectionData]));
+      kOTPExpiryDuration =
+          remoteConfigValues[RemoteConfigConstants.kOtpTimeOut];
       if (!remoteConfigData) {
         return Result.apiFailure("Remote config data storage failure");
       }

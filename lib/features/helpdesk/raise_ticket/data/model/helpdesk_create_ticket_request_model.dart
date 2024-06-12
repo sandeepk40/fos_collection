@@ -18,7 +18,7 @@ class HelpdeskCreateTicketRequestModel {
   @JsonKey(name: "sub_category_2")
   final String subCategory2;
 
-  @JsonKey(name: "attachments")
+  @JsonKey(name: "s3Attachments")
   late List<UploadAttachments>? uploadTicketAttachmentsList;
 
   HelpdeskCreateTicketRequestModel(

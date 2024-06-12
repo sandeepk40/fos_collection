@@ -22,6 +22,9 @@ final accountDetailsScreen = MaterialPageRoute(builder: (_) => Container());
 final viewSOAScreenNavigator = MaterialPageRoute(builder: (_) => Container());
 final sendPaymentLinkNavigator = MaterialPageRoute(builder: (_) => Container());
 final collectPaymentNavigator = MaterialPageRoute(builder: (_) => Container());
+final onReportErrorScreen = MaterialPageRoute(builder: (_) => Container());
+final onRemoveErrReceiptScreen = MaterialPageRoute(builder: (_) => Container());
+final onCancelPisScreen = MaterialPageRoute(builder: (_) => Container());
 
 class TestableWidgetWrapper extends StatelessWidget {
   TestableWidgetWrapper(

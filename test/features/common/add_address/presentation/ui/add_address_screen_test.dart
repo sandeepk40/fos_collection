@@ -76,10 +76,12 @@ void main() {
           hpaNumber: "12345678",
           addAddressScreenActions: MockAddAddressScreenActions(),
           phoneNumber: "13333444",
+          clusterId: "",
+          email: "",
         ),
       ),
     );
-    
+
     await tester.pumpWidget(widget);
     await tester.binding.setSurfaceSize(Size(1064, 768));
     await tester.pumpAndSettle(const Duration(milliseconds: 400));
@@ -194,6 +196,8 @@ void main() {
           addressType: "Correspondence Address",
           phoneNumber: "12345678",
           hpaNumber: "12345678",
+          clusterId: "",
+          email: "",
           addAddressScreenActions: MockAddAddressScreenActions(),
         ),
       ),
@@ -240,6 +244,8 @@ void main() {
           addressType: "Correspondence Address",
           phoneNumber: "12345678",
           hpaNumber: "12345678",
+          clusterId: "",
+          email: "",
           addAddressScreenActions: MockAddAddressScreenActions(),
         ),
       ),
@@ -283,6 +289,8 @@ void main() {
           addressType: "Correspondence Address",
           phoneNumber: "123456789",
           hpaNumber: "12345678",
+          clusterId: "",
+          email: "",
           addAddressScreenActions: MockAddAddressScreenActions(),
         ),
       ),
@@ -327,6 +335,8 @@ void main() {
           addressType: "Correspondence Address",
           phoneNumber: "12345666",
           hpaNumber: "12345678",
+          clusterId: "",
+          email: "",
           addAddressScreenActions: MockAddAddressScreenActions(),
         ),
       ),
@@ -373,6 +383,8 @@ void main() {
           addressType: "Correspondence Address",
           phoneNumber: "12345666",
           hpaNumber: "12345678",
+          clusterId: "",
+          email: "",
           addAddressScreenActions: MockAddAddressScreenActions(),
         ),
       ),
@@ -412,6 +424,8 @@ void main() {
     addAddressBloc.add(SubmitButtonEvent(
         hpaNumber: "12345678",
         phoneNumber: "123456789",
+        clusterId: "",
+        email: "",
         addressType: "Correspondence Address"));
     await tester.pumpWidget(widget);
     await tester.binding.setSurfaceSize(Size(1064, 768));
@@ -448,6 +462,8 @@ void main() {
           addressType: "Correspondence Address",
           phoneNumber: "12345666",
           hpaNumber: "12345678",
+          clusterId: "",
+          email: "",
           addAddressScreenActions: MockAddAddressScreenActions(),
         ),
       ),
@@ -487,6 +503,8 @@ void main() {
     addAddressBloc.add(SubmitButtonEvent(
         hpaNumber: "12345678",
         phoneNumber: "123456789",
+        clusterId: "",
+        email: "",
         addressType: "Correspondence Address"));
     await tester.pumpWidget(widget);
     await tester.binding.setSurfaceSize(Size(1064, 768));
@@ -525,6 +543,8 @@ void main() {
           addressType: "Correspondence Address",
           phoneNumber: "12345666",
           hpaNumber: "12345678",
+          clusterId: "",
+          email: "",
           addAddressScreenActions: MockAddAddressScreenActions(),
         ),
       ),
@@ -592,6 +612,8 @@ void main() {
           addressType: "Correspondence Address",
           phoneNumber: "12345666",
           hpaNumber: "12345678",
+          clusterId: "",
+          email: "",
           addAddressScreenActions: MockAddAddressScreenActions(),
         ),
       ),
@@ -641,6 +663,8 @@ void main() {
           addressType: "Correspondence Address",
           phoneNumber: "12345666",
           hpaNumber: "12345678",
+          clusterId: "",
+          email: "",
           addAddressScreenActions: MockAddAddressScreenActions(),
         ),
       ),
@@ -669,6 +693,8 @@ void main() {
     addAddressBloc.add(SubmitButtonEvent(
         hpaNumber: "12345678",
         phoneNumber: "123456789",
+        clusterId: "",
+        email: "",
         addressType: "Correspondence Address"));
 
     await tester.pumpWidget(widget);
@@ -705,6 +731,8 @@ void main() {
           addressType: "Correspondence Address",
           phoneNumber: "12345666",
           hpaNumber: "12345678",
+          clusterId: "",
+          email: "",
           addAddressScreenActions: MockAddAddressScreenActions(),
         ),
       ),
@@ -733,6 +761,8 @@ void main() {
     addAddressBloc.add(SubmitButtonEvent(
         hpaNumber: "12345678",
         phoneNumber: "123456789",
+        clusterId: "",
+        email: "",
         addressType: "Correspondence Address"));
 
     await tester.pumpWidget(widget);
@@ -771,6 +801,8 @@ void main() {
           addressType: "Correspondence Address",
           phoneNumber: "12345666",
           hpaNumber: "12345678",
+          clusterId: "",
+          email: "",
           addAddressScreenActions: MockAddAddressScreenActions(),
         ),
       ),
@@ -799,6 +831,8 @@ void main() {
     addAddressBloc.add(SubmitButtonEvent(
         hpaNumber: "12345678",
         phoneNumber: "123456789",
+        clusterId: "",
+        email: "",
         addressType: "Correspondence Address"));
 
     await tester.pumpWidget(widget);
@@ -837,6 +871,8 @@ void main() {
           addressType: "Correspondence Address",
           phoneNumber: "12345666",
           hpaNumber: "12345678",
+          clusterId: "",
+          email: "",
           addAddressScreenActions: MockAddAddressScreenActions(),
         ),
       ),
@@ -865,6 +901,8 @@ void main() {
     addAddressBloc.add(SubmitButtonEvent(
         hpaNumber: "12345678",
         phoneNumber: "123456789",
+        clusterId: "",
+        email: "",
         addressType: "Correspondence Address"));
 
     await tester.pumpWidget(widget);
@@ -902,6 +940,8 @@ void main() {
           addressType: "Correspondence Address",
           phoneNumber: "12345666",
           hpaNumber: "12345678",
+          clusterId: "",
+          email: "",
           addAddressScreenActions: MockAddAddressScreenActions(),
         ),
       ),
@@ -936,6 +976,8 @@ void main() {
     addAddressBloc.add(SubmitButtonEvent(
         hpaNumber: "12345678",
         phoneNumber: "123456789",
+        clusterId: "",
+        email: "",
         addressType: "Correspondence Address"));
 
     await tester.pumpWidget(widget);
@@ -973,6 +1015,8 @@ void main() {
           addressType: "Correspondence Address",
           phoneNumber: "12345666",
           hpaNumber: "12345678",
+          clusterId: "",
+          email: "",
           addAddressScreenActions: MockAddAddressScreenActions(),
         ),
       ),
@@ -1008,6 +1052,8 @@ void main() {
     addAddressBloc.add(SubmitButtonEvent(
         hpaNumber: "12345678",
         phoneNumber: "123456789",
+        clusterId: "",
+        email: "",
         addressType: "Correspondence Address"));
 
     await tester.pumpWidget(widget);

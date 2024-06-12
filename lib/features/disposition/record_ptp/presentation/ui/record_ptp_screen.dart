@@ -211,24 +211,28 @@ class _RecordPtpViewState extends State<RecordPtpView> {
                             collectionGlobalNavigatorKey.currentState?.push(
                                 MaterialPageRoute(builder: (buildContext) {
                               return AddAddressScreen(
-                                  addressType:
-                                      CommonUtils.getAddressTypeNotAdded(state
-                                              .recordPtpEntity
-                                              ?.allocatedAccountEntity
-                                              ?.addressEntity ??
-                                          []),
-                                  phoneNumber:
-                                      CommonUtils.getPrimaryContactNumber(state
-                                              .recordPtpEntity
-                                              ?.allocatedAccountEntity
-                                              ?.contactNumberList ??
-                                          []),
-                                  hpaNumber: context
-                                          .read<RecordPtpBloc>()
-                                          .recordPtpMomEntity
-                                          .allocatedAccountEntity
-                                          ?.loanAccountNumber ??
-                                      "");
+                                addressType: CommonUtils.getAddressTypeNotAdded(
+                                    state
+                                            .recordPtpEntity
+                                            ?.allocatedAccountEntity
+                                            ?.addressEntity ??
+                                        []),
+                                phoneNumber:
+                                    CommonUtils.getPrimaryContactNumber(state
+                                            .recordPtpEntity
+                                            ?.allocatedAccountEntity
+                                            ?.contactNumberList ??
+                                        []),
+                                hpaNumber: widget.hpaNumber,
+                                clusterId: state.recordPtpEntity
+                                        ?.allocatedAccountEntity?.clusterId ??
+                                    "",
+                                email: state
+                                        .recordPtpEntity
+                                        ?.allocatedAccountEntity
+                                        ?.customerEmail ??
+                                    "",
+                              );
                             })).then((addAdressEntity) {
                               if (addAdressEntity != null) {
                                 context.read<RecordPtpBloc>().add(

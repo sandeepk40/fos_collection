@@ -11,11 +11,15 @@ class SubmitButtonEvent extends AddAddressEvent {
   final String hpaNumber;
   final String phoneNumber;
   final String addressType;
+  final String clusterId;
+  final String email;
 
   SubmitButtonEvent(
       {required this.hpaNumber,
       required this.phoneNumber,
-      required this.addressType});
+      required this.addressType,
+      required this.clusterId,
+      required this.email});
 }
 
 class LocateFromMapEvent extends AddAddressEvent {

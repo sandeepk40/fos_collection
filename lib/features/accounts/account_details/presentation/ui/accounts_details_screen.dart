@@ -363,19 +363,26 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                                 collectionGlobalNavigatorKey.currentState?.push(
                                     MaterialPageRoute(builder: (buildContext) {
                                   return AddAddressScreen(
-                                      addressType: CommonUtils
-                                          .getAddressTypeNotAddedAccountDetails(
-                                              state
-                                                  .accountDetailsEntity
-                                                  ?.borrowerDetailsEntity
-                                                  ?.contactAddress),
-                                      phoneNumber: CommonUtils
-                                          .getPrimaryContactNumberAccountDetails(
-                                              state
-                                                  .accountDetailsEntity
-                                                  ?.borrowerDetailsEntity
-                                                  ?.contactNumbers),
-                                      hpaNumber: widget.hpaNumber);
+                                    addressType: CommonUtils
+                                        .getAddressTypeNotAddedAccountDetails(
+                                            state
+                                                .accountDetailsEntity
+                                                ?.borrowerDetailsEntity
+                                                ?.contactAddress),
+                                    phoneNumber: CommonUtils
+                                        .getPrimaryContactNumberAccountDetails(
+                                            state
+                                                .accountDetailsEntity
+                                                ?.borrowerDetailsEntity
+                                                ?.contactNumbers),
+                                    hpaNumber: widget.hpaNumber,
+                                    clusterId: state
+                                            .accountDetailsEntity
+                                            ?.customerDetailsEntity
+                                            ?.clusterId ??
+                                        "",
+                                    email: widget.customerEmail,
+                                  );
                                 })).then((value) {
                                   if (value != null) {
                                     context.read<AccountDetailsBloc>().add(

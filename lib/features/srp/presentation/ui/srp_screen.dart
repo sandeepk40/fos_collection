@@ -15,6 +15,7 @@ import "package:flutter_bloc/flutter_bloc.dart";
 import "package:flutter_polyline_points/flutter_polyline_points.dart";
 import "package:google_maps_directions/google_maps_directions.dart";
 import "../../../../core/constants/app_constants.dart";
+import "../../../widgets/custom_dialog_box_widget.dart";
 import "srp_screen_actions.dart";
 import "package:google_maps_flutter/google_maps_flutter.dart";
 import "package:url_launcher/url_launcher.dart";
@@ -123,6 +124,8 @@ class _SRPScreenViewState extends State<SRPScreenView> {
             await _createMarkers(state);
           } else if (state.status == SRPStatus.failure) {
             CommonUtils.showSnackBar(state.errorMessage, context);
+          } else if (state.status == SRPStatus.timeoutFailurePopup) {
+            _showTimeoutPopup();
           }
         },
         builder: (context, state) {
@@ -357,5 +360,37 @@ class _SRPScreenViewState extends State<SRPScreenView> {
         await launchUrl(Uri.parse(kAppleGoolgeMapsAppStoreUrl));
       }
     }
+  }
+
+  void _showTimeoutPopup() {
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return CustomDialogBoxWidget(
+          key: ValueKey("k_DialogBoxWidget_OnBackPress"),
+          image: AppAsset.technical_error,
+          title: context.collectionCommonLocalization.srpAlert,
+          subTitle: RichText(
+            textAlign: TextAlign.center,
+            text: TextSpan(
+                text: context.collectionCommonLocalization.timeoutErrorSRP,
+                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    fontSize: Constants.kSize14,
+                    color: context.getColor(AppColor.primary_black))),
+          ),
+          primaryButtonTitle: context.collectionCommonLocalization.okText,
+          onPrimaryButtonClick: () {
+            Navigator.of(context).pop();
+            collectionGlobalNavigatorKey.currentState?.pop();
+          },
+          isCloseButtonVisible: true,
+          onCloseButtonClick: () {
+            Navigator.of(context).pop();
+            collectionGlobalNavigatorKey.currentState?.pop();
+          },
+        );
+      },
+      barrierDismissible: false,
+    );
   }
 }

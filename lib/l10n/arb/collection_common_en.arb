@@ -329,7 +329,9 @@
   "superVisorSelfVisitBody": "have been flagged for supervisor self visit. Please contact supervisor and schedule a follow up based on his/her planned visit.",
   "autoClosedReceivedPaymentBody": "have been auto completed for supervisor visit request as payment received.",
   "supervisorReviewCompletedBodyPrefix": "Supervisor review completed for",
-  "supervisorReviewCompletedBodySuffix": ". Please review the disposition posted by Supervisor."
+  "supervisorReviewCompletedBodySuffix": ". Please review the disposition posted by Supervisor.",
+  "srpAlert": "SRP Alert",
+  "timeoutErrorSRP": "SRP generation in progress. Please try after sometime. In case issue persists, please contact helpdesk."
 }
 
 

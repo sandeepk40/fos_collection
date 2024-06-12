@@ -93,8 +93,14 @@ class SRPBloc extends Bloc<SRPEvent, SRPState> {
   }
 
   void _handleFailure(Emitter<SRPState> emit, Fail failure) {
-    emit(state.copyWith(
-        errorMessage: failure.errorMessage ?? "", status: SRPStatus.failure));
+    if (failure.errorCode == kStatusCode408) {
+      emit(state.copyWith(
+          errorMessage: failure.errorMessage ?? "",
+          status: SRPStatus.timeoutFailurePopup));
+    } else {
+      emit(state.copyWith(
+          errorMessage: failure.errorMessage ?? "", status: SRPStatus.failure));
+    }
   }
 
   Future<void> _getShortestPath(

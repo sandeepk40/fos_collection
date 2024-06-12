@@ -3,6 +3,7 @@ import "package:network/endpoints/common/error_response.dart";
 import "package:network/utils/connectivity_info.dart";
 
 import "../../../../core/collection_enums.dart";
+import "../../../../core/constants/app_constants.dart";
 import "../../../../core/constants/app_strings.dart";
 import "../../../../core/entity/contact_number_entity.dart";
 import "../../../../core/extensions/enum_extensions.dart";
@@ -45,6 +46,9 @@ class SRPRepositoryImpl extends SRPRepository {
             return Result.apiFailure("No Data");
           }
         case APIStatus.failure:
+          if (response.status == kInterceptorError) {
+            return Result.failure(ErrorResponse(kStatusCode408, []));
+          }
           return Result.failure(response.errorResponse);
       }
     } catch (e) {

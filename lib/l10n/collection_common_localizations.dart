@@ -2034,6 +2034,18 @@ abstract class CollectionCommonLocalizations {
   /// In en, this message translates to:
   /// **'. Please review the disposition posted by Supervisor.'**
   String get supervisorReviewCompletedBodySuffix;
+
+  /// No description provided for @srpAlert.
+  ///
+  /// In en, this message translates to:
+  /// **'SRP Alert'**
+  String get srpAlert;
+
+  /// No description provided for @timeoutErrorSRP.
+  ///
+  /// In en, this message translates to:
+  /// **'SRP generation in progress. Please try after sometime. In case issue persists, please contact helpdesk.'**
+  String get timeoutErrorSRP;
 }
 
 class _CollectionCommonLocalizationsDelegate extends LocalizationsDelegate<CollectionCommonLocalizations> {

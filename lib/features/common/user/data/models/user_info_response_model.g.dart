@@ -35,8 +35,12 @@ UserInfoResponseData _$UserInfoResponseDataFromJson(
       userData: json['user'] == null
           ? null
           : UserData.fromJson(json['user'] as Map<String, dynamic>),
-      reporteesList: (json['directReports'] as List<dynamic>?)
+      reporteesList: (json['directReportsWithName'] as List<dynamic>?)
               ?.map((e) => Reportee.fromJson(e as Map<String, dynamic>))
+              .toList() ??
+          [],
+      directReports: (json['directReports'] as List<dynamic>?)
+              ?.map((e) => e as String)
               .toList() ??
           [],
       rolesData:
@@ -48,7 +52,8 @@ Map<String, dynamic> _$UserInfoResponseDataToJson(
         UserInfoResponseData instance) =>
     <String, dynamic>{
       'user': instance.userData,
-      'directReports': instance.reporteesList,
+      'directReportsWithName': instance.reporteesList,
+      'directReports': instance.directReports,
       'roles': instance.rolesData,
     };
 

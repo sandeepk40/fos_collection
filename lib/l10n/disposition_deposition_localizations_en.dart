@@ -447,6 +447,9 @@ class DispositionAndDepositionLocalizationsEn extends DispositionAndDepositionLo
   String get ptpDate => 'PTP Date';
 
   @override
+  String get followUpDate => 'Follow Up Date';
+
+  @override
   String get yes => 'Yes';
 
   @override

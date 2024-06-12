@@ -89,6 +89,12 @@ class DispositionHistoryDetailsRepositoryImpl
               titleValue: DateTimeHelper.changeDateFormat(
                   ptpMomHistoryDetailsModel.ptpDate)));
           break;
+        case kFollowUpDate:
+          listFields.add(DispositionHistoryFieldData(
+              title: control,
+              titleValue: DateTimeHelper.changeDateFormat(
+                  ptpMomHistoryDetailsModel.followUpDate)));
+          break;
         case kTime:
           listFields.add(DispositionHistoryFieldData(
               title: control, titleValue: ptpMomHistoryDetailsModel.time));
@@ -131,7 +137,7 @@ class DispositionHistoryDetailsRepositoryImpl
                   PtpMomHistoryAttachmentTypes.notaryAgreement)));
           break;
         case kRequestSuperVisorVisit:
-          if(ptpMomHistoryDetailsModel.enableSRVisit == true){
+          if (ptpMomHistoryDetailsModel.enableSRVisit == true) {
             listFields.add(DispositionHistoryFieldData(
                 title: control,
                 titleValue: ptpMomHistoryDetailsModel.enableSRVisit));

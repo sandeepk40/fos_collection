@@ -369,15 +369,7 @@ class _SRPScreenViewState extends State<SRPScreenView> {
         return CustomDialogBoxWidget(
           key: ValueKey("k_DialogBoxWidget_OnBackPress"),
           image: AppAsset.technical_error,
-          title: context.collectionCommonLocalization.srpAlert,
-          subTitle: RichText(
-            textAlign: TextAlign.center,
-            text: TextSpan(
-                text: context.collectionCommonLocalization.timeoutErrorSRP,
-                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    fontSize: Constants.kSize14,
-                    color: context.getColor(AppColor.primary_black))),
-          ),
+          title: context.collectionCommonLocalization.timeoutErrorSRP,
           primaryButtonTitle: context.collectionCommonLocalization.okText,
           onPrimaryButtonClick: () {
             Navigator.of(context).pop();

@@ -109,19 +109,26 @@ class PTPWidgetList extends StatelessWidget {
               collectionGlobalNavigatorKey.currentState
                   ?.push(MaterialPageRoute(builder: (context) {
                 return AddAddressScreen(
-                    addressType: CommonUtils.getAddressTypeNotAdded(state
-                            .recordPtpEntity
-                            ?.allocatedAccountEntity
-                            ?.addressEntity ??
-                        []),
-                    phoneNumber: CommonUtils.getPrimaryContactNumber(state
-                            .recordPtpEntity
-                            ?.allocatedAccountEntity
-                            ?.contactNumberList ??
-                        []),
-                    hpaNumber: state.recordPtpEntity?.allocatedAccountEntity
-                            ?.loanAccountNumber ??
-                        "");
+                  addressType: CommonUtils.getAddressTypeNotAdded(state
+                          .recordPtpEntity
+                          ?.allocatedAccountEntity
+                          ?.addressEntity ??
+                      []),
+                  phoneNumber: CommonUtils.getPrimaryContactNumber(state
+                          .recordPtpEntity
+                          ?.allocatedAccountEntity
+                          ?.contactNumberList ??
+                      []),
+                  hpaNumber: state.recordPtpEntity?.allocatedAccountEntity
+                          ?.loanAccountNumber ??
+                      "",
+                  clusterId: state
+                          .recordPtpEntity?.allocatedAccountEntity?.clusterId ??
+                      "",
+                  email: state.recordPtpEntity?.allocatedAccountEntity
+                          ?.customerEmail ??
+                      "",
+                );
               })).then((addAdressEntity) {
                 if (addAdressEntity != null) {
                   context.read<RecordPtpBloc>().add(

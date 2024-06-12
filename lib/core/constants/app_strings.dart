@@ -145,6 +145,7 @@ const String kCallText = "C";
 const String kVisitText = "V";
 const String kAmount = "Amount";
 const String kPtpDate = "PTP Date";
+const String kFollowUpDate = "Follow Up Date";
 const String kAddComments = "Add comments";
 const String kConsentLetter = "Consent letter";
 const String kHaveYouSeenVehicle = "Have you Seen Vehicle";
@@ -597,3 +598,6 @@ const String kSuccessText = "Success";
 const String kShortAmountSubmitted = "SHORT_AMOUNT_SUBMITTED";
 const String kExcessAmountSubmitted = "EXCESS_AMOUNT_SUBMITTED";
 const String kUnclearAck = "UNCLEAR_ACKNOWLEDGEMENT";
+
+const String kInterceptorError = "interceptor error";
+const String kStatusCode408 = "408";

@@ -363,6 +363,7 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
             clusterId: account.clusterId,
             loanAccountBranchCode: account.loanAccountBranchCode,
             is3BrokenPTP: account.is3BrokenPTP,
+            customerEmail: account.customerEmail,
             contactNumberList: account.contactNumberList
                 ?.map(
                   (e) => ContactNumberEntity(

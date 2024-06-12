@@ -241,6 +241,8 @@ class AddAddressRepositoryImpl extends AddAddressRepository {
       required String phoneNumber,
       required String addressType,
       required bool isLocateFromMap,
+      required String clusterId,
+      required String email,
       required AddAddressEntity addAddressEntity}) async {
     if (await networkInfo.isConnected() == false) {
       return Result.failure(ErrorResponse("", [noInternetConnection]));
@@ -264,7 +266,9 @@ class AddAddressRepositoryImpl extends AddAddressRepository {
           taluka: addAddressEntity.taluka,
           phoneNumber: phoneNumber,
           cityCode: addAddressEntity.cityVillageCode,
-          hpaNo: hpaNumber);
+          hpaNo: hpaNumber,
+          clusterId: clusterId,
+          email: email);
       AddAddressResponseModel responseModel = await _addAddressApi
           .addAddressForHpa(addAddressRequestModel: addAddressRequestModel);
       switch (checkResponseStatus(responseModel.status.toLowerCase())) {

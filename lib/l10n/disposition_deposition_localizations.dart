@@ -967,6 +967,12 @@ abstract class DispositionAndDepositionLocalizations {
   /// **'PTP Date'**
   String get ptpDate;
 
+  /// No description provided for @followUpDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow Up Date'**
+  String get followUpDate;
+
   /// No description provided for @yes.
   ///
   /// In en, this message translates to:

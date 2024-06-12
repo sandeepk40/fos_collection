@@ -36,8 +36,12 @@ class ContactsHpaSearchScreenActions {
     }));
   }
 
-  Future<void> openAddAddressScreen(List<AddressEntity>? addressEntity,
-      List<ContactNumberEntity>? contactNumberList, String? hpaNumber) async {
+  Future<void> openAddAddressScreen(
+      List<AddressEntity>? addressEntity,
+      List<ContactNumberEntity>? contactNumberList,
+      String? hpaNumber,
+      String? clusterId,
+      String? email) async {
     collectionGlobalNavigatorKey.currentState
         ?.push(MaterialPageRoute(builder: (context) {
       return AddAddressScreen(
@@ -45,6 +49,8 @@ class ContactsHpaSearchScreenActions {
         phoneNumber:
             CommonUtils.getPrimaryContactNumber(contactNumberList ?? []),
         hpaNumber: hpaNumber ?? "",
+        clusterId: clusterId ?? "",
+        email: email ?? "",
       );
     }));
   }

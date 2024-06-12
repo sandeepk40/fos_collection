@@ -43,7 +43,7 @@ int kSearchTextLength3 = 3;
 const int kOutboundSynPeriodInSecond = 300;
 int kWarningLowBatteryLevel = 20;
 int kDangerLowBatteryLevel = 10;
-int kOTPExpiryDuration = 90; // in seconds,configurable
+int kOTPExpiryDuration = 0; // in seconds,configurable
 int kOTPResendOptionTime = 30; // in seconds, configurable
 int kOTPResendMaxLimit = 3;
 

@@ -4,12 +4,10 @@ import "package:database/collection/user_location/user_location_db_source_impl.d
 import "../../../../../core/constants/app_constants.dart";
 
 abstract class UserLocationDbDataSource {
-  UserLocationData? getUserLocationData();
   Future<bool> storeUserLocationData(
       {required double latitude,
       required double longitude,
       required DateTime currentDate});
-  Future<bool> clearLandingPageDB();
 }
 
 class UserLocationDbDataSourceImpl extends UserLocationDbDataSource {
@@ -21,21 +19,13 @@ class UserLocationDbDataSourceImpl extends UserLocationDbDataSource {
   }
 
   @override
-  UserLocationData? getUserLocationData() {
-    return _userLocationDataDBSource.getUserLocationData();
-  }
-
-  @override
   Future<bool> storeUserLocationData(
       {required double latitude,
       required double longitude,
       required DateTime currentDate}) async {
-    return _userLocationDataDBSource.storeUserLocationData(UserLocationData(
-        dateTime: currentDate, latitude: latitude, longitude: longitude));
-  }
-
-  @override
-  Future<bool> clearLandingPageDB() {
-    return _userLocationDataDBSource.clearLandingPageDB();
+    //NOTE: Requirement changes as per COL-2150 so we need drop this method.
+    return true;
+    // return _userLocationDataDBSource.storeUserLocationData(UserLocationData(
+    //     dateTime: currentDate, latitude: latitude, longitude: longitude));
   }
 }

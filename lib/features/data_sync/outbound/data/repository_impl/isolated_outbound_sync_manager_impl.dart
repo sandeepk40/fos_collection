@@ -5,6 +5,7 @@ import "dart:developer" as developer;
 
 import "package:config/config.dart";
 import "package:database/collection/data_sync/tables/outbound_sync_event_db.dart";
+import "package:database/collection/remote_config/remote_config_db_source_impl.dart";
 import "package:database/collection/upload_debug/upload_debug_db_datasource.dart";
 import "package:event_bus/event_bus.dart";
 import "package:firebase_core/firebase_core.dart";
@@ -13,6 +14,9 @@ import "package:flutter/foundation.dart";
 import "package:flutter/services.dart";
 import "package:logger/logger.dart";
 import "package:network/networkmanager/http_override.dart";
+import "../../../../common/services/data/respository_impl/remote_config_repository_impl.dart";
+import "../../../../common/services/domain/repository/remote_config_repository.dart";
+import "../../../../common/services/remote_config/remote_config_manager.dart";
 import "../../../../common/user/user_info_imports.dart";
 import "../../../../common/utils/logger_env_parsing.dart";
 import "post_event_outbound_sync_event.dart";
@@ -41,6 +45,7 @@ import "ptp_outbound_sync_event.dart";
 class IsolateOutboundSyncManagerImpl implements IsolateOutboundSyncManager {
   final ConnectivityHelper _networkConnectivityInfo;
   final Future<void> Function(List<dynamic> args) _isolatedOutboundSyncCall;
+  final RemoteConfigRepository _remoteConfigRepository;
 
   @override
   bool isIsolateRunning = false;
@@ -58,10 +63,16 @@ class IsolateOutboundSyncManagerImpl implements IsolateOutboundSyncManager {
     required ConnectivityHelper networkConnectivityInfo,
     int? schedulerPeriodInSecond,
     required Future<void> Function(List<dynamic> args) isolatedOutboundSyncCall,
+    RemoteConfigRepository? remoteConfigRepository,
   })  : _networkConnectivityInfo = networkConnectivityInfo,
         _schedulerPeriodInSecond =
             schedulerPeriodInSecond ?? kOutboundSynPeriodInSecond,
-        _isolatedOutboundSyncCall = isolatedOutboundSyncCall {
+        _isolatedOutboundSyncCall = isolatedOutboundSyncCall,
+        _remoteConfigRepository = remoteConfigRepository ??
+            RemoteConfigRepositoryImpl(
+                remoteConfigDataDBSource: RemoteConfigDataDBSourceImpl(
+                    buildNumber: databaseSchemaVersion),
+                remoteConfigManager: RemoteConfigManager.shared) {
     startOutboundSyncScheduler();
 
     _networkConnectivityInfo.listenConnectivity((isOnline) {
@@ -116,7 +127,7 @@ class IsolateOutboundSyncManagerImpl implements IsolateOutboundSyncManager {
               .getPendingSyncEvents();
       if (pendingSyncEvents.isEmpty) {
         delegate?.onSyncAlreadyCompleted();
-        _stopOutboundSyncScheduler();
+        _syncStopped();
         eventBus.fire(OutboundSyncStatus.alreadySynced);
         isIsolateRunning = false;
         return;
@@ -142,14 +153,14 @@ class IsolateOutboundSyncManagerImpl implements IsolateOutboundSyncManager {
               break;
             case OutboundSyncStatus.finished:
               delegate?.onSyncCompleted();
-              _stopOutboundSyncScheduler();
+              _syncStopped();
               break;
             case OutboundSyncStatus.failed:
               delegate?.onSyncFailed();
               break;
             case OutboundSyncStatus.alreadySynced:
               delegate?.onSyncAlreadyCompleted();
-              _stopOutboundSyncScheduler();
+              _syncStopped();
               break;
             case OutboundSyncStatus.inProgress:
               break;
@@ -166,6 +177,11 @@ class IsolateOutboundSyncManagerImpl implements IsolateOutboundSyncManager {
       eventBus.fire(OutboundSyncStatus.inProgress);
       delegate?.onSyncInProgress();
     }
+  }
+
+  Future<void> _syncStopped() async {
+    _stopOutboundSyncScheduler();
+    await _remoteConfigRepository.storeRemoteConfigData();
   }
 }
 

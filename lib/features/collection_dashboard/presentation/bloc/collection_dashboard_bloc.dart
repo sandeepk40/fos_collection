@@ -2,7 +2,6 @@ import "dart:async";
 
 import "package:clock/clock.dart";
 
-import "package:database/collection/remote_config/remote_config_db_source_impl.dart";
 import "package:database/user/user_account_database_connectorImpl.dart";
 
 import "package:equatable/equatable.dart";
@@ -20,9 +19,7 @@ import "../../../../core/constants/app_strings.dart";
 import "package:database/collection/data_sync/ptp_mom_master_data_db_source_impl.dart";
 import "../../../../core/utils/user_session_info.dart";
 import "../../../common/master_config.dart";
-import "../../../common/services/data/respository_impl/remote_config_repository_impl.dart";
 import "../../../common/services/domain/repository/remote_config_repository.dart";
-import "../../../common/services/remote_config/remote_config_manager.dart";
 import "../../../common/user/user_info_imports.dart";
 import "../../../data_sync/inbound/data/repository_impl/allocated_accountsync_manager_impl.dart";
 import "../../../data_sync/inbound/data/repository_impl/config_master_data_repository_impl.dart";
@@ -53,7 +50,6 @@ class CollectionDashboardBloc
   late IsolateOutboundSyncManager isolateOutboundSyncManager;
   late ConfigMasterDataRepository configMasterDataRepository;
   late Storage localStorage;
-  late RemoteConfigRepository remoteConfigRepository;
   late UserInfoRepository userInfoRepository;
 
   CollectionDashboardBloc(
@@ -64,16 +60,10 @@ class CollectionDashboardBloc
       CommonServiceRepository? commonServiceRepository,
       IsolateOutboundSyncManager? isolateOutboundSyncManager,
       ConfigMasterDataRepository? configMasterDataRepository,
-      RemoteConfigRepository? remoteConfigRepository,
       UserInfoRepository? userInfoRepository,
       Storage? localStorage})
       : super(const CollectionDashboardDataState(
             tabIndex: 0, status: CollectionDashboardStatus.initial)) {
-    this.remoteConfigRepository = remoteConfigRepository ??
-        RemoteConfigRepositoryImpl(
-            remoteConfigDataDBSource: RemoteConfigDataDBSourceImpl(
-                buildNumber: databaseSchemaVersion),
-            remoteConfigManager: RemoteConfigManager.shared);
     this.connectivityInfo = connectivityInfo ?? NetworkConnectivityInfo();
     this.accountSyncManager =
         accountSyncManager ?? AllocatedAccountSyncManagerImpl();
@@ -217,7 +207,6 @@ class CollectionDashboardBloc
     }
     emit(state.copyWith(
         toastMessage: CollectionDashboardToastMessage.outboundSyncFinished));
-    await remoteConfigRepository.storeRemoteConfigData();
   }
 
   @override
@@ -233,9 +222,7 @@ class CollectionDashboardBloc
   }
 
   @override
-  Future<void> onSyncAlreadyCompleted() async {
-    await remoteConfigRepository.storeRemoteConfigData();
-  }
+  Future<void> onSyncAlreadyCompleted() async {}
 
   DateTime getOnlyDate(DateTime date) {
     return date.copyWith(

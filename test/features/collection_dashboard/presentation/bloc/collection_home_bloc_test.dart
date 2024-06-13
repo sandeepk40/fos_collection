@@ -3,8 +3,6 @@ import "package:database/collection/remote_config/remote_config_db_source_impl.d
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/features/collection_dashboard/presentation/bloc/collection_dashboard_bloc.dart";
 import "package:fos_collection/features/common/services/data/respository_impl/common_service_repository_impl.dart";
-import "package:fos_collection/features/common/services/data/respository_impl/remote_config_repository_impl.dart";
-import "package:fos_collection/features/common/services/domain/repository/remote_config_repository.dart";
 import "package:fos_collection/features/common/services/remote_config/remote_config_manager_impl.dart";
 import "package:fos_collection/features/common/user/user_info_imports.dart";
 import "package:fos_collection/features/data_sync/inbound/data/repository_impl/config_master_data_repository_impl.dart";
@@ -58,7 +56,6 @@ void main() {
   late MockIsolateOutboundSyncManager mockIsolateOutboundSyncManager;
   late MockConfigMasterDataRepository mockConfigMasterDataRepository;
   late MockStorage mockStorage;
-  late RemoteConfigRepository remoteConfigRepository;
   late MockUserInfoRepository mockUserInfoRepository;
 
   setUp(() {
@@ -71,9 +68,6 @@ void main() {
     mockConfigMasterDataRepository = MockConfigMasterDataRepository();
     mockUserInfoRepository = MockUserInfoRepository();
     mockStorage = MockStorage();
-    remoteConfigRepository = RemoteConfigRepositoryImpl(
-        remoteConfigManager: MockRemoteConfigService(),
-        remoteConfigDataDBSource: MockRemoteConfigDataDBSource());
     bloc = CollectionDashboardBloc(
         connectivityInfo: mockNetworkConnectivityInfo,
         accountSyncManager: mockAllocatedAccountSyncManager,
@@ -83,7 +77,6 @@ void main() {
         isolateOutboundSyncManager: mockIsolateOutboundSyncManager,
         configMasterDataRepository: mockConfigMasterDataRepository,
         localStorage: mockStorage,
-        remoteConfigRepository: remoteConfigRepository,
         userInfoRepository: mockUserInfoRepository);
   });
 
@@ -147,7 +140,7 @@ void main() {
     bloc.add(StartAccountSyncEvent());
 
     when(() => mockUserInfoRepository.getUserInfo()).thenAnswer(
-          (_) => Future.value(UserInfoEntity(
+      (_) => Future.value(UserInfoEntity(
           name: userInfoEntity.name,
           branchCode: userInfoEntity.branchCode,
           designationCode: userInfoEntity.designationCode,

@@ -11,7 +11,7 @@ void main (){
       "application_name" : "",
       "sub_category_1" : "",
       "sub_category_2" : "",
-      "attachments" : [],
+      "s3Attachments" : [],
     };
   });
 

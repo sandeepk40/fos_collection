@@ -12,7 +12,6 @@ import "package:flutter_bloc/flutter_bloc.dart";
 import "../../../../../../../core/components/no_data_found_widget.dart";
 import "../../../../../../../core/constants/app_strings.dart";
 import "../../../../../../../core/extensions/collection_localization_extension.dart";
-import "../../../../../../../core/extensions/context_extensions.dart";
 import "../../../../../bank_branch_deposition/domain/entities/bank_branch_deposition_entity.dart";
 import "../../../../../bank_branch_deposition/presentation/ui/components/add_bank_branch_ack_pis_widget.dart";
 import "../../bloc/update_bank_unclear_ack_bloc.dart";
@@ -21,9 +20,11 @@ class UpdateBankUnclearAckWidget extends StatelessWidget {
   UpdateBankUnclearAckWidget(
       {super.key,
       required this.bankBranchDepositionEntity,
-      required this.onSuccessSubmitPIS});
+      required this.onSuccessSubmitPIS,
+      required this.onFailureSubmitPIS});
   final BankBranchDepositionEntity bankBranchDepositionEntity;
   final Function(String) onSuccessSubmitPIS;
+  final Function(String) onFailureSubmitPIS;
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
@@ -33,6 +34,7 @@ class UpdateBankUnclearAckWidget extends StatelessWidget {
       child: UpdateBankUnclearAckView(
         bankBranchDepositionEntity: bankBranchDepositionEntity,
         onSuccessSubmitPIS: onSuccessSubmitPIS,
+        onFailureSubmitPIS: onFailureSubmitPIS,
       ),
     );
   }
@@ -41,21 +43,20 @@ class UpdateBankUnclearAckWidget extends StatelessWidget {
 class UpdateBankUnclearAckView extends StatelessWidget {
   final BankBranchDepositionEntity bankBranchDepositionEntity;
   final Function(String) onSuccessSubmitPIS;
+  final Function(String) onFailureSubmitPIS;
   UpdateBankUnclearAckView(
       {super.key,
       required this.bankBranchDepositionEntity,
-      required this.onSuccessSubmitPIS});
+      required this.onSuccessSubmitPIS,
+      required this.onFailureSubmitPIS});
 
   @override
   Widget build(BuildContext context) {
     return BlocConsumer<UpdateBankUnclearAckBloc, UpdateBankUnclearAckState>(
       listener: (context, state) {
         if (state.depositionState == UpdateBankUnclearAckStateStatus.failure) {
-          context.showSnackBarView(
-            state.errorMessage ??
-                context.collectionCommonLocalization.failureText,
-            key: ValueKey("snackbarview_bank_branch_deposition"),
-          );
+          onFailureSubmitPIS.call(state.errorMessage ??
+              context.collectionCommonLocalization.failureText);
         } else if (state.depositionState ==
             UpdateBankUnclearAckStateStatus.submitDepositionSuccess) {
           onSuccessSubmitPIS.call(_getSuccessMessage(context, state));
@@ -75,12 +76,13 @@ class UpdateBankUnclearAckView extends StatelessWidget {
                   ),
                   child: Row(
                     children: [
-                      Text(
-                        context
-                            .dispositionAndDepositionLocalization.updateAckSlip,
-                        style: Theme.of(context).textTheme.displayLarge,
+                      Expanded(
+                        child: Text(
+                          context.dispositionAndDepositionLocalization
+                              .updateAckSlip,
+                          style: Theme.of(context).textTheme.displayLarge,
+                        ),
                       ),
-                      Spacer(),
                       IconButton(
                         onPressed: () {
                           Navigator.pop(context);
@@ -103,12 +105,7 @@ class UpdateBankUnclearAckView extends StatelessWidget {
                               mainAxisSize: MainAxisSize.min,
                               children: [
                                 DropdownWidget(
-                                  dropdownItems: state
-                                          .bankBranchDepositionEntity
-                                          ?.listBankDetails
-                                          ?.map((e) => e.branchName ?? "")
-                                          .toList() ??
-                                      [],
+                                  dropdownItems: [],
                                   selectedItem: state
                                           .bankBranchDepositionEntity
                                           ?.selectedBankDetailEntity

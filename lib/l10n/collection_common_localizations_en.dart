@@ -977,4 +977,7 @@ class CollectionCommonLocalizationsEn extends CollectionCommonLocalizations {
 
   @override
   String get supervisorReviewCompletedBodySuffix => '. Please review the disposition posted by Supervisor.';
+
+  @override
+  String get timeoutErrorSRP => 'SRP generation in progress. Please try after sometime. In case issue persists, please contact helpdesk.';
 }

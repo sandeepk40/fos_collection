@@ -55,6 +55,7 @@ void main() {
           ticker: mockTicker,
           connectivityInfo: mockNetworkConnectivityInfo,
           addAddressRepository: mockAddAddressRepository);
+      kOTPExpiryDuration = 300;
     });
     test("Initial state should be correct", () {
       expect(verifyOtpBloc.state, isA<VerifyOtpDataState>());

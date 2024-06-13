@@ -598,3 +598,6 @@ const String kSuccessText = "Success";
 const String kShortAmountSubmitted = "SHORT_AMOUNT_SUBMITTED";
 const String kExcessAmountSubmitted = "EXCESS_AMOUNT_SUBMITTED";
 const String kUnclearAck = "UNCLEAR_ACKNOWLEDGEMENT";
+
+const String kInterceptorError = "interceptor error";
+const String kStatusCode408 = "408";

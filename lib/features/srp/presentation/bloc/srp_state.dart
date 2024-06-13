@@ -5,6 +5,7 @@ enum SRPStatus {
   success,
   loading,
   failure,
+  timeoutFailurePopup,
   receivedShortestPath,
   updateBottomSheet,
   none,

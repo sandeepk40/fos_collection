@@ -6,7 +6,6 @@ import "package:flutter_bloc/flutter_bloc.dart";
 import "package:image_picker/image_picker.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
-
 import "../../../../../../core/utils/user_session_info.dart";
 import "../../../../../../network/network_service.dart";
 import "../../../../../common/user/domain/entities/user_info_entity.dart";
@@ -96,6 +95,7 @@ class UpdateBankUnclearAckBloc
       Emitter<UpdateBankUnclearAckState> emit) async {
     if (_validateData()) {
       emit(state.copyWith(
+          key: ValueKey(counter++),
           depositionState: UpdateBankUnclearAckStateStatus.loading));
       Result<BankBranchDepositionResponseModel> result =
           await bankBranchDepositionRepository

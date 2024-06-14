@@ -8,6 +8,8 @@ import "package:device_info_plus/device_info_plus.dart";
 
 class BatteryManagerImpl implements BatteryManager {
   final Battery _battery;
+  int howManyTimeWarningBatteryToShow = 1;
+  static int warningBatteryStatusFetchCount = 0;
 
   BatteryManagerImpl({Battery? battery}) : _battery = battery ?? Battery();
 
@@ -23,10 +25,17 @@ class BatteryManagerImpl implements BatteryManager {
 
     int level = await _battery.batteryLevel;
     if (level <= kDangerLowBatteryLevel) {
+      BatteryManagerImpl.warningBatteryStatusFetchCount = 0;
       return BatteryLevelStatus.danger;
     } else if (level <= kWarningLowBatteryLevel) {
+      if (BatteryManagerImpl.warningBatteryStatusFetchCount >=
+          howManyTimeWarningBatteryToShow) {
+        return BatteryLevelStatus.healthy;
+      }
+      BatteryManagerImpl.warningBatteryStatusFetchCount += 1;
       return BatteryLevelStatus.warning;
     }
+    BatteryManagerImpl.warningBatteryStatusFetchCount = 0;
     return BatteryLevelStatus.healthy;
   }
 }

@@ -161,7 +161,7 @@ class CommonUtils {
         uiControlsFields.add(kPtpDate);
       }
       if (disposition == kFollowUp) {
-        uiControlsFields.add(kPtpDate);
+        uiControlsFields.add(kFollowUpDate);
         uiControlsFields.add(kChooseAddress);
       }
       uiControlsFields.add(kAddComments);

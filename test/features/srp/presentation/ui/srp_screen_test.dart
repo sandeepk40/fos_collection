@@ -556,7 +556,7 @@ void main() {
     expect(find.byType(Container), findsOneWidget);
   });
 
-  testWidgets("Load SRP Screen With Tap On Navigate Button",
+  testWidgets("Load SRP Screen With Tap On Navigate Button in iOS",
       (WidgetTester tester) async {
     srpRepositoryImpl = SRPRepositoryImpl(
       networkInfo: MockNetworkConnectivityInfo(),
@@ -588,7 +588,41 @@ void main() {
     final navigateButton = find.byType(FilledIconButtonWidget).first;
     await tester.tap(navigateButton);
     await tester.pumpAndSettle();
-  });
+  }, variant: TargetPlatformVariant.only(TargetPlatform.iOS));
+
+  testWidgets("Load SRP Screen With Tap On Navigate Button in Android",
+      (WidgetTester tester) async {
+    srpRepositoryImpl = SRPRepositoryImpl(
+      networkInfo: MockNetworkConnectivityInfo(),
+      srpApi: MockSRPSuccessApi(),
+    );
+    final SRPBloc srpBloc = SRPBloc(
+        srpRepository: srpRepositoryImpl,
+        locationHelper: MockLocationHelper(),
+        directionsRepository: MockDirectionsRepository());
+
+    final TestableWidgetWrapper widget = TestableWidgetWrapper(
+      mockObserver: MockNavigatorObserver(),
+      childWidget: MultiBlocProvider(
+        providers: [
+          BlocProvider<SRPBloc>(create: (_) => srpBloc),
+          BlocProvider<CloudTelephonyBloc>(create: (_) => cloudTelephonyBloc),
+        ],
+        child: SRPScreenView(srpScreenActions: MockSRPScreenActions()),
+      ),
+    );
+
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+
+    srpBloc.add(AddMarkerOnMapEvent());
+    await tester.pumpAndSettle();
+
+    final navigateButton = find.byType(FilledIconButtonWidget).first;
+    await tester.tap(navigateButton);
+    await tester.pumpAndSettle();
+  }, variant: TargetPlatformVariant.only(TargetPlatform.android));
 
   testWidgets("Load SRP Screen With Kebab Menu Tap",
       (WidgetTester tester) async {
@@ -746,6 +780,70 @@ void main() {
     await tester.pumpWidget(widget);
     await tester.binding.setSurfaceSize(Size(1064, 768));
     await tester.pumpAndSettle(const Duration(milliseconds: 400));
+  });
+
+  testWidgets("Load SRP Screen With Timeout Failure Popup - Ok Button Tap",
+      (WidgetTester tester) async {
+    srpRepositoryImpl = SRPRepositoryImpl(
+      networkInfo: MockNetworkConnectivityInfo(),
+      srpApi: MockSRPTimeoutFailureApi(),
+    );
+    final SRPBloc srpBloc = SRPBloc(
+        srpRepository: srpRepositoryImpl,
+        locationHelper: MockLocationHelper(),
+        directionsRepository: MockDirectionsRepository());
+
+    final TestableWidgetWrapper widget = TestableWidgetWrapper(
+      mockObserver: MockNavigatorObserver(),
+      childWidget: MultiBlocProvider(
+        providers: [
+          BlocProvider<SRPBloc>(create: (_) => srpBloc),
+          BlocProvider<CloudTelephonyBloc>(create: (_) => cloudTelephonyBloc),
+        ],
+        child: SRPScreenView(srpScreenActions: MockSRPScreenActions()),
+      ),
+    );
+
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+
+    final okButton = find.text("Ok");
+    expect(okButton, findsOneWidget);
+    await tester.tap(okButton);
+    await tester.pumpAndSettle();
+  });
+
+  testWidgets("Load SRP Screen With Timeout Failure Popup - Close Button Tap",
+      (WidgetTester tester) async {
+    srpRepositoryImpl = SRPRepositoryImpl(
+      networkInfo: MockNetworkConnectivityInfo(),
+      srpApi: MockSRPTimeoutFailureApi(),
+    );
+    final SRPBloc srpBloc = SRPBloc(
+        srpRepository: srpRepositoryImpl,
+        locationHelper: MockLocationHelper(),
+        directionsRepository: MockDirectionsRepository());
+
+    final TestableWidgetWrapper widget = TestableWidgetWrapper(
+      mockObserver: MockNavigatorObserver(),
+      childWidget: MultiBlocProvider(
+        providers: [
+          BlocProvider<SRPBloc>(create: (_) => srpBloc),
+          BlocProvider<CloudTelephonyBloc>(create: (_) => cloudTelephonyBloc),
+        ],
+        child: SRPScreenView(srpScreenActions: MockSRPScreenActions()),
+      ),
+    );
+
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+
+    final closeButton = find.byIcon(Icons.close);
+    expect(closeButton, findsOneWidget);
+    await tester.tap(closeButton);
+    await tester.pumpAndSettle();
   });
 
   testWidgets("Load SRP Screen With No Data Found",

@@ -1,19 +1,15 @@
-import "dart:io";
-
 import "package:dls/assets/app_asset.dart";
 import "package:dls/assets/constants.dart";
 import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:dls/colors/app_color.dart";
-import "package:dls/colors/app_colors.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/fonts/app_fonts.dart";
 import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
 import "package:dls/widgets/cards/deferred_card/kebab_menu_button.dart";
 import "package:dls/widgets/dialog_box/dialog_box_widget.dart";
+import "package:flutter/foundation.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
-import "package:flutter_polyline_points/flutter_polyline_points.dart";
-import "package:google_maps_directions/google_maps_directions.dart";
 import "../../../../core/constants/app_constants.dart";
 import "../../../widgets/custom_dialog_box_widget.dart";
 import "srp_screen_actions.dart";
@@ -343,7 +339,7 @@ class _SRPScreenViewState extends State<SRPScreenView> {
 
     url =
         "${SRPConstants.googleMapURL}${SRPConstants.kOrigin}=$origin&${SRPConstants.kDestination}=$destination";
-    if (Platform.isAndroid) {
+    if (debugDefaultTargetPlatformOverride == TargetPlatform.android) {
       if (await canLaunchUrl(Uri.parse(url))) {
         await launchUrl(Uri.parse(url));
       } else {

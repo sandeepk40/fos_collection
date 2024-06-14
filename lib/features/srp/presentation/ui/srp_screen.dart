@@ -272,7 +272,10 @@ class _SRPScreenViewState extends State<SRPScreenView> {
         icon: widget,
         infoWindow: InfoWindow(),
         onTap: () {
-          context.read<SRPBloc>().add(OnMarkerTapEvent(latLng: latLng));
+          // For current location no need tap event
+          if (startIndex != 0) {
+            context.read<SRPBloc>().add(OnMarkerTapEvent(latLng: latLng));
+          }
         }));
   }
 
@@ -339,7 +342,8 @@ class _SRPScreenViewState extends State<SRPScreenView> {
 
     url =
         "${SRPConstants.googleMapURL}${SRPConstants.kOrigin}=$origin&${SRPConstants.kDestination}=$destination";
-    if (debugDefaultTargetPlatformOverride == TargetPlatform.android) {
+    final platform = Theme.of(context).platform;
+    if (platform == TargetPlatform.android) {
       if (await canLaunchUrl(Uri.parse(url))) {
         await launchUrl(Uri.parse(url));
       } else {

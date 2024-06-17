@@ -108,9 +108,11 @@ class CollectionDashboardBloc
 
   FutureOr<void> _onTabChange(
       TabChangeEvent event, Emitter<CollectionDashboardDataState> emit) async {
+    emit(state.copyWith(key: UniqueKey()));
+    bool isOffline = await getNetworkStatus();
     emit(state.copyWith(
         tabIndex: event.tabIndex,
-        isOffline: await getNetworkStatus(),
+        isOffline: isOffline,
         key: UniqueKey(),
         depositionChipFilterType: event.depositionChipFilterType,
         depositionNavigatePage: event.depositionNavigatePage));
@@ -118,6 +120,7 @@ class CollectionDashboardBloc
 
   FutureOr<void> _onDataSync(StartAccountSyncEvent event,
       Emitter<CollectionDashboardDataState> emit) async {
+    emit(state.copyWith(status: CollectionDashboardStatus.loading));
     final userEntity = await userInfoRepository.getUserInfo();
     if (userEntity.name != null && userEntity.name.toString().isNotEmpty) {
       UserSessionInfo().loggedInUserName = userEntity.name;
@@ -128,7 +131,6 @@ class CollectionDashboardBloc
           status: CollectionDashboardStatus.loaded));
       return;
     }
-    emit(state.copyWith(status: CollectionDashboardStatus.loading));
     isolateOutboundSyncManager.executeOutbound();
     await Future.wait([
       configMasterDataRepository.fetchMasterConfigData(),

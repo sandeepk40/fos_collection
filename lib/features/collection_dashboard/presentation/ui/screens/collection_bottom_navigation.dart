@@ -181,6 +181,11 @@ class _CollectionBottomNavigationViewState
                             if (!isOnline && index == 3) {
                               return;
                             }
+                            if (index != _currentPageNotifier.value) {
+                              previousTabIndex = _currentPageNotifier.value;
+                              _currentPageNotifier.value = index;
+                            }
+                            _tabController.animateTo(index);
                             context
                                 .read<CollectionDashboardBloc>()
                                 .add(TabChangeEvent(tabIndex: index));
@@ -190,12 +195,6 @@ class _CollectionBottomNavigationViewState
                                   .read<CollectionDashboardBloc>()
                                   .add(FetchNotificationEvent());
                             }
-
-                            if (index != _currentPageNotifier.value) {
-                              previousTabIndex = _currentPageNotifier.value;
-                              _currentPageNotifier.value = index;
-                            }
-                            _tabController.animateTo(index);
                           },
                         ),
                         Positioned(
@@ -223,7 +222,11 @@ class _CollectionBottomNavigationViewState
                   }),
             ),
             if (state.status == CollectionDashboardStatus.loading ||
-                state.isShowLoader == true) ...[CustomLoadingIndicator()]
+                state.isShowLoader == true) ...[
+              Container(
+                color: Colors.transparent,
+              )
+            ]
           ],
         );
       },

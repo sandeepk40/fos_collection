@@ -201,5 +201,6 @@
   "updateAckSlip": "Update Acknowledgment slip",
   "currentReceipts":"Current receipts",
   "unatchedReceipts":"Unbatched receipts",
-  "rejectedReceiptsTitlePrefix":"Rejected PIS#"
+  "rejectedReceiptsTitlePrefix":"Rejected PIS#",
+  "insuranceClaimFormImage": "Insurance Claim Form Image";
 }

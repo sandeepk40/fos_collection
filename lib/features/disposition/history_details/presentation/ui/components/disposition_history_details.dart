@@ -169,6 +169,9 @@ class DispositionHistoryDetails extends StatelessWidget {
             .dispositionAndDepositionLocalization.haveYouSeenTheFIRText;
       case kDeathCertificateText:
         return context.dispositionAndDepositionLocalization.deathCertificate;
+      case kInsuranceClaimImage:
+        return context
+            .dispositionAndDepositionLocalization.insuranceClaimFormImage;
       default:
         return "";
     }

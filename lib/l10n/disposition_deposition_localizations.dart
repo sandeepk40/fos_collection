@@ -1224,6 +1224,12 @@ abstract class DispositionAndDepositionLocalizations {
   /// In en, this message translates to:
   /// **'Rejected PIS#'**
   String get rejectedReceiptsTitlePrefix;
+
+  /// No description provided for @insuranceClaimFormImage.
+  ///
+  /// In en, this message translates to:
+  /// **'Insurance Claim Form Image'**
+  String get insuranceClaimFormImage;
 }
 
 class _DispositionAndDepositionLocalizationsDelegate extends LocalizationsDelegate<DispositionAndDepositionLocalizations> {

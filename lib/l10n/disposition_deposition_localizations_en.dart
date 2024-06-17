@@ -574,4 +574,7 @@ class DispositionAndDepositionLocalizationsEn extends DispositionAndDepositionLo
 
   @override
   String get rejectedReceiptsTitlePrefix => 'Rejected PIS#';
+
+  @override
+  String get insuranceClaimFormImage => 'Insurance Claim Form Image';
 }

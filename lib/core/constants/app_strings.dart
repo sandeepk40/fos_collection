@@ -158,12 +158,14 @@ const String kRequestSuperVisorVisit = "Request for supervisor visit";
 const String kImageProof = "Image proof";
 const String kInsuranceImage = "Insurance Image";
 const String kFirImage = "FIR Image";
+const String kFIRDocument = "FIR";
 const String kPersonContacted = "Person contacted";
 const String kDisposition = "Disposition";
 const String kSubDisposition = "Sub-disposition";
 const String kDeathCertificateText = "Death Certificate";
 const String kPleaseMention = "Please mention";
 const String kVehicleInsurance = "Vehicle Insurance";
+const String kInsuranceClaimImage = "Insurance Claim Image";
 const String kCustomerNotAvailableAddress =
     "Customer is not available at address";
 const String kCustomerOutOFStation = "Customer is out of station";

@@ -72,7 +72,7 @@ class UserInfoEntity with EquatableMixin {
       ];
 }
 
-enum UserAccessType { fieldExecutive, abmOrACM, none }
+enum UserAccessType { fieldExecutive, abmOrACM }
 
 enum UserType {
   bau,
@@ -87,8 +87,7 @@ enum UserType {
   cbd,
   bdm,
   bpl,
-  b2w,
-  none
+  b2w
 }
 
 enum UserRole { businessAndCollections, collections, noAccess, none }

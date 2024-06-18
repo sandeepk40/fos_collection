@@ -76,10 +76,10 @@ class _CollectionBottomNavigationViewState
     return BlocConsumer<CollectionDashboardBloc, CollectionDashboardDataState>(
       listener: (context, state) {
         bool isOnline = state.isOffline;
-        // if (state.tabIndex == 3) {
-        //   _currentPageNotifier.value = state.tabIndex;
-        //   _tabController.animateTo(state.tabIndex);
-        // }
+        if (state.tabIndex == 3) {
+          _currentPageNotifier.value = state.tabIndex;
+          _tabController.animateTo(state.tabIndex);
+        }
         var toastMessage = state.toastMessage;
         if (toastMessage != null) {
           context.showSnackBarView(

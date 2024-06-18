@@ -191,22 +191,24 @@ class HomeScreenBloc extends Bloc<HomeScreenEvent, HomeScreenCompletedState> {
     required UserInfoEntity? userInfoEntity,
     required Emitter<HomeScreenCompletedState> emit,
   }) async {
-    if (userInfoEntity != null) {
+    HomeScreenEntity? homeScreenEntity;
+    if (userInfoEntity != null &&
+        userInfoEntity.userType != null &&
+        userInfoEntity.userAccessType != null) {
       final Result<HomeScreenEntity> resultHomeScreenData =
           await dashboardRepository.fetchDashboardDetails(
-        userType: userInfoEntity.userType ?? UserType.none,
+        userType: userInfoEntity.userType!,
         empId: userInfoEntity.empCode ?? "",
-        userAccessType: userInfoEntity.userAccessType ?? UserAccessType.none,
+        userAccessType: userInfoEntity.userAccessType!,
         isSuperVisor: userInfoEntity.isSupervisor(),
       );
       if (resultHomeScreenData is Success<HomeScreenEntity>) {
-        var homeScreenEntity = resultHomeScreenData.data;
-        await _updateHomeScreenData(
-            emit, HomeScreenStatus.landingPageDataLoaded,
-            homeScreenEntity: homeScreenEntity, userInfoEntity: userInfoEntity);
-        loadingStatusHandling(emit);
+        homeScreenEntity = resultHomeScreenData.data;
       }
     }
+    await _updateHomeScreenData(emit, HomeScreenStatus.landingPageDataLoaded,
+        homeScreenEntity: homeScreenEntity, userInfoEntity: userInfoEntity);
+    loadingStatusHandling(emit);
   }
 
   void handleFailure(Emitter<HomeScreenCompletedState> emit, Fail failure) {

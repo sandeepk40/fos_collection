@@ -48,7 +48,6 @@ class _CollectionBottomNavigationViewState
   late TabController _tabController;
   final _currentPageNotifier = ValueNotifier<int>(0);
   late double screenSizeWidth;
-  late bool isOnline;
   int previousTabIndex = 0;
   int tabIndexOnChanged = 0;
   final GlobalKey<ScaffoldState> _key = GlobalKey<ScaffoldState>();
@@ -76,7 +75,7 @@ class _CollectionBottomNavigationViewState
     screenSizeWidth = MediaQuery.of(context).size.width;
     return BlocConsumer<CollectionDashboardBloc, CollectionDashboardDataState>(
       listener: (context, state) {
-        isOnline = state.isOffline;
+        bool isOnline = state.isOffline;
         if (state.tabIndex == 3) {
           _currentPageNotifier.value = state.tabIndex;
           _tabController.animateTo(state.tabIndex);
@@ -107,6 +106,7 @@ class _CollectionBottomNavigationViewState
         tabIndexOnChanged = state.tabIndex;
       },
       builder: (context, state) {
+        bool isOnline = state.isOffline;
         return Stack(
           children: [
             Scaffold(

@@ -91,12 +91,9 @@ class _HomeScreenViewState extends State<HomeScreenView> {
   Widget build(BuildContext context) {
     return BlocConsumer<CollectionDashboardBloc, CollectionDashboardDataState>(
         listener: (dashboardContext, dashboardState) {
-    //  if (dashboardState.status == CollectionDashboardStatus.loaded ||
-    //      dashboardState.status == CollectionDashboardStatus.failure) {
-        context
-            .read<HomeScreenBloc>()
-            .add(CollectionInboundSyncStatusEvent(status: dashboardState.status));
-     // }
+      context
+          .read<HomeScreenBloc>()
+          .add(CollectionInboundSyncStatusEvent(status: dashboardState.status));
     }, builder: (dashboardContext, dashboardState) {
       return BlocConsumer<HomeScreenBloc, HomeScreenCompletedState>(
           listener: (context, state) {
@@ -163,7 +160,7 @@ class _HomeScreenViewState extends State<HomeScreenView> {
 
   Widget getHomeScreenWidget(HomeScreenCompletedState state) {
     HomeScreenEntity? homeScreenEntity = state.homeScreenEntity;
-    if(state.showLoader == true){
+    if (state.showLoader == true) {
       homeScreenEntity = null;
     }
     return CustomScrollView(
@@ -195,8 +192,7 @@ class _HomeScreenViewState extends State<HomeScreenView> {
                   ? null
                   : HomeHeaderWidget(
                       isSuperVisor: homeScreenEntity.isSuperVisor,
-                      xoXoDayIncentive:
-                          homeScreenEntity.xoxodayIncentive ?? "",
+                      xoXoDayIncentive: homeScreenEntity.xoxodayIncentive ?? "",
                       xoXoDayUrl: homeScreenEntity.xoxodayUrl ?? "",
                       onXOXOClick: (String url) {
                         if (state.isNetworkStatus) {
@@ -271,9 +267,9 @@ class _HomeScreenViewState extends State<HomeScreenView> {
                                     onGoActionTapped: () =>
                                         _openPerformanceDetailScreen())),
                             Visibility(
-                              visible: homeScreenEntity?.myTasksList
-                                      .isNotEmpty ??
-                                  false,
+                              visible:
+                                  homeScreenEntity?.myTasksList.isNotEmpty ??
+                                      false,
                               child: HomeMyTasksWidget(
                                   myTasksEntityList:
                                       homeScreenEntity?.myTasksList ?? [],
@@ -325,10 +321,8 @@ class _HomeScreenViewState extends State<HomeScreenView> {
                                   false,
                               child: HomeCollectionSummaryWidget(
                                   status: homeScreenEntity?.syncStatus,
-                                  lastSynced:
-                                      homeScreenEntity?.lastSynced,
-                                  isSuperVisor:
-                                      homeScreenEntity?.isSuperVisor,
+                                  lastSynced: homeScreenEntity?.lastSynced,
+                                  isSuperVisor: homeScreenEntity?.isSuperVisor,
                                   isOnline: state.isNetworkStatus,
                                   onGoActionTapped: () async {
                                     _openMyTeamsDetailScreen().then((value) {
@@ -343,9 +337,9 @@ class _HomeScreenViewState extends State<HomeScreenView> {
                                         .read<HomeScreenBloc>()
                                         .add(CollectionsRefreshEvent());
                                   },
-                                  myCollectionSummary: homeScreenEntity
-                                          ?.myCollectionSummary ??
-                                      []),
+                                  myCollectionSummary:
+                                      homeScreenEntity?.myCollectionSummary ??
+                                          []),
                             ),
                             Visibility(
                               visible: homeScreenEntity != null,

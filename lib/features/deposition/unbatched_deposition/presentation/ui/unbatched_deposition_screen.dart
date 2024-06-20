@@ -22,9 +22,7 @@ import "../../../../collection_dashboard/presentation/bloc/collection_dashboard_
 import "../../../../common/services/domain/repository/battery_manager.dart";
 import "../../../../common/utils/battery_status_dialog_helper.dart";
 import "../../../../widgets/custom_dialog_box_widget.dart";
-import "../../../bank_branch_deposition/domain/entities/bank_branch_adjusted_receipt_entity.dart";
 import "../../../bank_branch_deposition/domain/entities/bank_branch_deposition_entity.dart";
-import "../../../bank_branch_deposition/domain/entities/mapped_bank_detail_entity.dart";
 import "../../../bank_branch_deposition/presentation/ui/bank_branch_deposition_screen.dart";
 import "../../../common/components/deposition_card_widget.dart";
 import "../../../pis_details/domain/entities/pis_details_entity.dart";
@@ -41,15 +39,18 @@ import "components/receipts_with_error_widget.dart";
 import "unbatched_deposition_actions.dart";
 
 class DepositionScreen extends StatelessWidget {
-  DepositionScreen({
-    Key? key,
-    UnbatchedDepositionActions? actions,
-  }) : super(key: key) {
+  DepositionScreen(
+      {Key? key,
+      UnbatchedDepositionActions? actions,
+      PISDetailsBloc? pisDetailsBloc})
+      : super(key: key) {
     unbatchedDepositionActions = actions ?? UnbatchedDepositionActions();
+    this.pisDetailsBloc = pisDetailsBloc ?? PISDetailsBloc();
   }
 
   late final UnbatchedDepositionActions? unbatchedDepositionActions;
   late final CreatePayInSlipEntity? createPayInSlipEntity;
+  late final PISDetailsBloc pisDetailsBloc;
 
   @override
   Widget build(BuildContext context) {
@@ -91,7 +92,7 @@ class DepositionScreen extends StatelessWidget {
         child: (state.rejectedPisDetailsEntity?.payInSlipNo != null &&
                 state.navigateTo == DepositionNavigatePage.rejectedPisPage)
             ? BlocProvider(
-                create: (context) => PISDetailsBloc()
+                create: (context) => pisDetailsBloc
                   ..add(
                     ShowRejectedPISDetailsEvent(state.rejectedPisDetailsEntity),
                   ),
@@ -116,6 +117,7 @@ class DepositionScreen extends StatelessWidget {
         context: collectionGlobalNavigatorKey.currentContext!,
         builder: (dialogContext) {
           return CustomDialogBoxWidget(
+            key: UnBatchedDepositionWidgetKeys.errorDialogKey,
             title: context
                 .dispositionAndDepositionLocalization.rejectedPISErrorTitle,
             primaryButtonTitle:
@@ -179,7 +181,7 @@ class DepositionScreen extends StatelessWidget {
             context
                 .read<DepositionBloc>()
                 .add(GetDepositionUnBatchedPaymentsEvent());
-            unbatchedDepositionActions?.viewPISButtonClick(context);
+            unbatchedDepositionActions?.onViewPISKebabMenuTap();
           },
           secondaryButtonTitle: isMultiplePis
               ? null
@@ -555,11 +557,12 @@ class UnBatchedDepositionScreen extends StatelessWidget {
                                                     ?.totalAmount,
                                             onConfirmClick: () {
                                               if (isRectifyPis) {
-                                                _navigateToBankBranchDeposition(
-                                                    context,
-                                                    state: state,
-                                                    totalAmountSelectedReceipts:
-                                                        totalAmountSelectedReceipts);
+                                                unbatchedDepositionActions
+                                                    ?.navigateToBankBranchDeposition(
+                                                        context,
+                                                        state: state,
+                                                        totalAmountSelectedReceipts:
+                                                            totalAmountSelectedReceipts);
                                               } else {
                                                 _onConfirmClick(receiptsList,
                                                     selectedFilter, context);
@@ -678,42 +681,6 @@ class UnBatchedDepositionScreen extends StatelessWidget {
         unBatchedPaymentListEntity?.totalReceipts != null &&
         unBatchedPaymentListEntity?.totalAmount != null &&
         (receiptsList != null && receiptsList.isNotEmpty);
-  }
-
-  void _navigateToBankBranchDeposition(BuildContext context,
-      {required DepositionDataState state,
-      required double totalAmountSelectedReceipts}) {
-    collectionGlobalNavigatorKey.currentState
-        ?.push(MaterialPageRoute(builder: (pageRouteContext) {
-      return BankBranchDepositionScreen(
-        bankBranchDepositionEntity: BankBranchDepositionEntity(
-            payInSlipNo: state.rejectedPisDetailsEntity?.payInSlipNo ?? "",
-            paymentMode: state.rejectedPisDetailsEntity?.paymentMode ?? "",
-            totalNoOfReceipts: state.selectedReceiptsToRectify?.length ?? 0,
-            payInSlipAmount: totalAmountSelectedReceipts,
-            receiptDetails:
-                state.rejectedPisDetailsEntity?.receiptDataEntity ?? [],
-            placeOfDepositType: PlaceOfDepositType.bank,
-            listAckPisEntity:
-                state.rejectedPisDetailsEntity?.listAckPisEntity ?? [],
-            isRectify: true,
-            selectedBankDetailEntity: MappedBankDetailEntity(
-              branchName: state.rejectedPisDetailsEntity?.branchName,
-              tcCode: state.rejectedPisDetailsEntity?.tcCode,
-              branchKey: state.rejectedPisDetailsEntity?.branchCode,
-            ),
-            reason: state.rejectedPisDetailsEntity?.reason,
-            reasonType: state.rejectedPisDetailsEntity?.reasonType,
-            isCashCollectedOffline:
-                state.rejectedPisDetailsEntity?.isCashCollectedOffline ?? false,
-            toBeAdjustedReceipt: state.selectedReceiptsToRectify
-                ?.map(
-                  (e) => BankBranchAdjustedReceiptEntity(
-                      receiptAmount: e.receiptAmount, receiptNo: e.receiptNo),
-                )
-                .toList()),
-      );
-    }));
   }
 }
 

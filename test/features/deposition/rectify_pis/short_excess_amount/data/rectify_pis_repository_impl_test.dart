@@ -119,5 +119,70 @@ void main() {
       //Assert
       expect(result.status, Status.Success);
     });
+
+    test("Rectify Pay-In Slip when Network is not connected", () async {
+      RectifyPisResponseModel rectifyPisResponseModel =
+          RectifyPisResponseModel(status: "failure", rectifyPisData: null);
+      // Stub the `sound` method.
+      when(() => mockNetworkConnectivityInfo.isConnected())
+          .thenAnswer((_) => Future.value(false));
+      when(() => mockRectifyPisApi.getRectifiedPisDetails(
+              accountType: rectifyPisRequestModel.accountType,
+              paymentMode: rectifyPisRequestModel.paymentMode,
+              reasonType: rectifyPisRequestModel.reasonType,
+              reason: rectifyPisRequestModel.reason,
+              pisNo: rectifyPisRequestModel.pisNo))
+          .thenAnswer((_) => Future.value(rectifyPisResponseModel));
+      // act
+      Result<RectifyPisEntity> result =
+          await rectifyPisRepositoryImpl.fetchRectifiedPisDetails(
+              rectifyPisRequestModel: rectifyPisRequestModel);
+      //Assert
+      expect(result.status, Status.Failure);
+    });
+
+    test("Rectify Pay-In Slip when API failure", () async {
+      RectifyPisResponseModel rectifyPisResponseModel =
+          RectifyPisResponseModel(status: "failure", rectifyPisData: null);
+      // Stub the `sound` method.
+      when(() => mockNetworkConnectivityInfo.isConnected())
+          .thenAnswer((_) => Future.value(true));
+
+      when(() => mockRectifyPisApi.getRectifiedPisDetails(
+              accountType: rectifyPisRequestModel.accountType,
+              paymentMode: rectifyPisRequestModel.paymentMode,
+              reasonType: rectifyPisRequestModel.reasonType,
+              reason: rectifyPisRequestModel.reason,
+              pisNo: rectifyPisRequestModel.pisNo))
+          .thenAnswer((_) => Future.value(rectifyPisResponseModel));
+      // act
+      Result<RectifyPisEntity> result =
+          await rectifyPisRepositoryImpl.fetchRectifiedPisDetails(
+              rectifyPisRequestModel: rectifyPisRequestModel);
+      //Assert
+      expect(result.status, Status.Failure);
+    });
+
+    test("Rectify Pay-In Slip when API failure, failure => Api Error",
+        () async {
+      // Arrange
+      when(() => mockNetworkConnectivityInfo.isConnected())
+          .thenAnswer((_) => Future.value(true));
+      when(() => mockRectifyPisApi.getRectifiedPisDetails(
+              accountType: rectifyPisRequestModel.accountType,
+              paymentMode: rectifyPisRequestModel.paymentMode,
+              reasonType: rectifyPisRequestModel.reasonType,
+              reason: rectifyPisRequestModel.reason,
+              pisNo: rectifyPisRequestModel.pisNo))
+          .thenAnswer((_) => throw "Technical error occurred");
+
+      // Act
+      Result<RectifyPisEntity> result =
+          await rectifyPisRepositoryImpl.fetchRectifiedPisDetails(
+              rectifyPisRequestModel: rectifyPisRequestModel);
+      // Expect
+      expect((result as Fail<RectifyPisEntity>).errorMessage,
+          "Technical error occurred");
+    });
   });
 }

@@ -18,6 +18,10 @@ class CallWidget extends StatelessWidget {
   final String hpaNumber;
   final bool isCircleCallButton;
 
+  bool isContactNumberAvailable() {
+    return contactNumberEntity.first.phoneNumber?.isNotEmpty ?? false;
+  }
+
   @override
   Widget build(BuildContext context) {
     return isCircleCallButton
@@ -31,30 +35,40 @@ class CallWidget extends StatelessWidget {
                 width: Constants.kSize36,
                 height: Constants.kSize36,
               ),
+              onPressed: isContactNumberAvailable()
+                  ? () {
+                      context.read<CloudTelephonyBloc>().add(
+                          DecideOnlineCallEvent(
+                              contactNumberEntity: contactNumberEntity,
+                              hpaNumber: hpaNumber));
+                    }
+                  : null,
               child: Icon(
                 FOSIcons.phone_icon,
-                color: context.getColor(AppColor.secondary_blue),
+                color: isContactNumberAvailable()
+                    ? context.getColor(AppColor.secondary_blue)
+                    : context.getColor(AppColor.primary_disabled_grey),
                 size: Constants.kSize18,
               ),
-              onPressed: () {
-                context.read<CloudTelephonyBloc>().add(DecideOnlineCallEvent(
-                    contactNumberEntity: contactNumberEntity,
-                    hpaNumber: hpaNumber));
-              },
             ),
           )
         : InkWell(
-            onTap: () {
-              context.read<CloudTelephonyBloc>().add(DecideOnlineCallEvent(
-                  contactNumberEntity: contactNumberEntity,
-                  hpaNumber: hpaNumber));
-            },
+            onTap: isContactNumberAvailable()
+                ? () {
+                    context.read<CloudTelephonyBloc>().add(
+                        DecideOnlineCallEvent(
+                            contactNumberEntity: contactNumberEntity,
+                            hpaNumber: hpaNumber));
+                  }
+                : null,
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: <Widget>[
                 Icon(
                   FOSIcons.phone_icon,
-                  color: context.getColor(AppColor.primary_shadow_black),
+                  color: isContactNumberAvailable()
+                      ? context.getColor(AppColor.primary_shadow_black)
+                      : context.getColor(AppColor.primary_disabled_grey),
                   size: Constants.kSize16,
                 ),
                 const SizedBox(

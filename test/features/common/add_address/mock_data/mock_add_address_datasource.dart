@@ -86,6 +86,8 @@ class MockAddAddressRepository extends Mock implements AddAddressRepository {
       {required String hpaNumber,
       required String phoneNumber,
       required String addressType,
+      required String clusterId,
+      required String email,
       required bool isLocateFromMap,
       required AddAddressEntity addAddressEntity}) {
     return Future.value(
@@ -315,5 +317,7 @@ class MockAddAddressScreenActions extends Mock
       {required BuildContext context,
       required String hpaNumber,
       required String addressType,
+      required String clusterId,
+      required String email,
       required String phoneNumber}) async {}
 }

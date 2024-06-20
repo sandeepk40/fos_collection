@@ -360,7 +360,6 @@ class _TicketDetailViewState extends State<TicketDetailView> {
                                                         ?.comments ??
                                                     "",
                                                 labelText: kAddComments,
-                                                isMandatory: true,
                                                 onSelected: (selectedValue) {
                                                   context
                                                       .read<TicketDetailBloc>()

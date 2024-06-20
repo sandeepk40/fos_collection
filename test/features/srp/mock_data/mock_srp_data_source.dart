@@ -560,6 +560,8 @@ final srpWithExceptionInResponse = json.decode('{"status": "success",}');
 
 final failureResponse = json.decode(
     '''{"status":"failure","data":null,"errorCode":"400","errorResponse":{"code":"400","messages":["Technical error occurred"]}}''');
+final timeoutFailureResponse = json.decode(
+    '''{"status":"interceptor error","data":null,"errorCode":"400","errorResponse":{"code":"400","messages":["Technical error occurred"]}}''');
 final onlineCallResponse = json.decode(
     '''{"status":"success","data":{"message":"Call successfully placed","status":"success","call_id":"501b9e18-33fc-4bbc-a92b-443bd2ca4cad"}}''');
 
@@ -602,6 +604,14 @@ class MockSRPFailureApi extends Mock implements SRPApi {
   Future<SRPResponseModel> getSRPDetails() {
     // TODO: implement getSRPDetails
     return Future.value(SRPResponseModel.fromJson(failureResponse));
+  }
+}
+
+class MockSRPTimeoutFailureApi extends Mock implements SRPApi {
+  @override
+  Future<SRPResponseModel> getSRPDetails() {
+    // TODO: implement getSRPDetails
+    return Future.value(SRPResponseModel.fromJson(timeoutFailureResponse));
   }
 }
 

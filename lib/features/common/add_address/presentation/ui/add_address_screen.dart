@@ -34,11 +34,15 @@ class AddAddressScreen extends StatelessWidget {
       this.addAddressScreenActions,
       required this.hpaNumber,
       required this.addressType,
-      required this.phoneNumber});
+      required this.phoneNumber,
+      required this.clusterId,
+      required this.email});
 
   final String hpaNumber;
   final String phoneNumber;
   final String addressType;
+  final String clusterId;
+  final String email;
 
   final AddAddressScreenActions? addAddressScreenActions;
 
@@ -51,6 +55,8 @@ class AddAddressScreen extends StatelessWidget {
             hpaNumber: hpaNumber,
             phoneNumber: phoneNumber,
             addressType: addressType,
+            clusterId: clusterId,
+            email: email,
             addAddressScreenActions:
                 addAddressScreenActions ?? AddAddressScreenActions()),
       ),
@@ -64,12 +70,16 @@ class AddAdressView extends StatefulWidget {
       this.addAddressScreenActions,
       required this.hpaNumber,
       required this.addressType,
-      required this.phoneNumber});
+      required this.phoneNumber,
+      required this.clusterId,
+      required this.email});
 
   final AddAddressScreenActions? addAddressScreenActions;
   final String hpaNumber;
   final String phoneNumber;
   final String addressType;
+  final String clusterId;
+  final String email;
 
   @override
   State<AddAdressView> createState() => _AddAdressViewState();
@@ -472,7 +482,9 @@ class _AddAdressViewState extends State<AddAdressView> {
                                             context: context,
                                             addressType: widget.addressType,
                                             hpaNumber: widget.hpaNumber,
-                                            phoneNumber: widget.phoneNumber);
+                                            phoneNumber: widget.phoneNumber,
+                                            clusterId: widget.clusterId,
+                                            email: widget.email);
                                   }
                                 : null,
                         title: context.collectionCommonLocalization.submitText,

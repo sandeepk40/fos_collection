@@ -159,6 +159,7 @@
   "firImage":"FIR Image",
   "numberContacted":"Number contacted",
   "ptpDate":"PTP Date",
+  "followUpDate":"Follow Up Date",
   "yes":"Yes",
   "no":"No",
   "na":"NA",
@@ -200,5 +201,6 @@
   "updateAckSlip": "Update Acknowledgment slip",
   "currentReceipts":"Current receipts",
   "unatchedReceipts":"Unbatched receipts",
-  "rejectedReceiptsTitlePrefix":"Rejected PIS#"
+  "rejectedReceiptsTitlePrefix":"Rejected PIS#",
+  "insuranceClaimFormImage": "Insurance Claim Form Image";
 }

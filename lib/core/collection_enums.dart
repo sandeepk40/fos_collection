@@ -85,6 +85,7 @@ enum PtpMomHistoryAttachmentTypes {
   notaryAgreement,
   vehicleSeizeDocument,
   consentLetter,
+  vehicleInsuranceImage,
 }
 
 enum DispositionHistoryFilterType { ptpHistory, allMom }

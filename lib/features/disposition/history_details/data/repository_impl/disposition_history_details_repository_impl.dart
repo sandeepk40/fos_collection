@@ -89,6 +89,12 @@ class DispositionHistoryDetailsRepositoryImpl
               titleValue: DateTimeHelper.changeDateFormat(
                   ptpMomHistoryDetailsModel.ptpDate)));
           break;
+        case kFollowUpDate:
+          listFields.add(DispositionHistoryFieldData(
+              title: control,
+              titleValue: DateTimeHelper.changeDateFormat(
+                  ptpMomHistoryDetailsModel.followUpDate)));
+          break;
         case kTime:
           listFields.add(DispositionHistoryFieldData(
               title: control, titleValue: ptpMomHistoryDetailsModel.time));
@@ -110,11 +116,14 @@ class DispositionHistoryDetailsRepositoryImpl
                   PtpMomHistoryAttachmentTypes.medicalReport)));
           break;
         case kVehicleInsurance:
-          listFields.add(DispositionHistoryFieldData(
-              title: control,
-              attachmentEnity: getDispositionDocuments(
+          List<DispositionHistoryFieldEntity> insuranceImage =
+              getDispositionDocuments(
                   ptpMomHistoryDetailsModel.dispositionDocuments,
-                  PtpMomHistoryAttachmentTypes.insuranceClaim)));
+                  PtpMomHistoryAttachmentTypes.vehicleInsuranceImage);
+          if (insuranceImage.isNotEmpty) {
+            listFields.add(DispositionHistoryFieldData(
+                title: control, attachmentEnity: insuranceImage));
+          }
           break;
         case kVehicleSeizedByGovt:
           listFields.add(DispositionHistoryFieldData(
@@ -131,7 +140,7 @@ class DispositionHistoryDetailsRepositoryImpl
                   PtpMomHistoryAttachmentTypes.notaryAgreement)));
           break;
         case kRequestSuperVisorVisit:
-          if(ptpMomHistoryDetailsModel.enableSRVisit == true){
+          if (ptpMomHistoryDetailsModel.enableSRVisit == true) {
             listFields.add(DispositionHistoryFieldData(
                 title: control,
                 titleValue: ptpMomHistoryDetailsModel.enableSRVisit));
@@ -180,11 +189,15 @@ class DispositionHistoryDetailsRepositoryImpl
               title: control,
               titleValue: ptpMomHistoryDetailsModel.insuranceClaimSeen));
           if (ptpMomHistoryDetailsModel.insuranceClaimSeen) {
-            listFields.add(DispositionHistoryFieldData(
-                title: kInsuranceImage,
-                attachmentEnity: getDispositionDocuments(
+            List<DispositionHistoryFieldEntity> insuranceClaimDocument =
+                getDispositionDocuments(
                     ptpMomHistoryDetailsModel.dispositionDocuments,
-                    PtpMomHistoryAttachmentTypes.insuranceClaim)));
+                    PtpMomHistoryAttachmentTypes.insuranceClaim);
+            if (insuranceClaimDocument.isNotEmpty) {
+              listFields.add(DispositionHistoryFieldData(
+                  title: kInsuranceClaimImage,
+                  attachmentEnity: insuranceClaimDocument));
+            }
           }
           break;
         case kHaveYouSeenFIR:
@@ -207,6 +220,16 @@ class DispositionHistoryDetailsRepositoryImpl
             listFields.add(DispositionHistoryFieldData(
                 title: kDeathCertificateText,
                 attachmentEnity: deathCertificate));
+          }
+          break;
+        case kFIRDocument:
+          List<DispositionHistoryFieldEntity> firDocument =
+              getDispositionDocuments(
+                  ptpMomHistoryDetailsModel.dispositionDocuments,
+                  PtpMomHistoryAttachmentTypes.fir);
+          if (firDocument.isNotEmpty) {
+            listFields.add(DispositionHistoryFieldData(
+                title: kFirImage, attachmentEnity: firDocument));
           }
           break;
       }

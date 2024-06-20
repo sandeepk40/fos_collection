@@ -122,6 +122,8 @@ class DispositionHistoryDetails extends StatelessWidget {
         return context.dispositionAndDepositionLocalization.ptpAmount;
       case kPtpDate:
         return context.dispositionAndDepositionLocalization.ptpDate;
+      case kFollowUpDate:
+        return context.dispositionAndDepositionLocalization.followUpDate;
       case kTime:
         return context.dispositionAndDepositionLocalization.ptpTime;
       case kChooseAddress:
@@ -167,6 +169,9 @@ class DispositionHistoryDetails extends StatelessWidget {
             .dispositionAndDepositionLocalization.haveYouSeenTheFIRText;
       case kDeathCertificateText:
         return context.dispositionAndDepositionLocalization.deathCertificate;
+      case kInsuranceClaimImage:
+        return context
+            .dispositionAndDepositionLocalization.insuranceClaimFormImage;
       default:
         return "";
     }

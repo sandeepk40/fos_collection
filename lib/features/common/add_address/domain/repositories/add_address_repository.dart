@@ -18,6 +18,8 @@ abstract class AddAddressRepository {
       required String phoneNumber,
       required String addressType,
       required bool isLocateFromMap,
+      required String clusterId,
+      required String email,
       required AddAddressEntity addAddressEntity});
 
   Future<Result<AddAddressResponseModel>> addContactNumberForHpa(

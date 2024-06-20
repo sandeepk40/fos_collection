@@ -64,6 +64,8 @@ class AddAddressBloc extends Bloc<AddAddressEvent, AddAddressDataState> {
                 : false,
             phoneNumber: event.phoneNumber,
             addressType: event.addressType,
+            clusterId: event.clusterId,
+            email: event.email,
             addAddressEntity: addAddressEntity);
     if (result is Success<AddAddressResponseModel>) {
       emit(state.copyWith(
@@ -202,7 +204,7 @@ class AddAddressBloc extends Bloc<AddAddressEvent, AddAddressDataState> {
       LocateFromMapEvent event, Emitter<AddAddressDataState> emit) async {
     AddAddressEntity addAddressEntity =
         state.addAddressEntity ?? AddAddressEntity();
-    PinCodeAddressEnity? pinCodeAddressEnity=
+    PinCodeAddressEnity? pinCodeAddressEnity =
         addAddressRepository?.getAddressFromZipCode(event.pinCode);
     if (pinCodeAddressEnity != null) {
       addAddressEntity.addressLine1 = event.addressLine1;

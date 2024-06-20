@@ -261,8 +261,12 @@ class MockContactsHpaSearchScreenActions extends Mock
   Future<void> onBackButtonTap() async {}
 
   @override
-  Future<void> openAddAddressScreen(List<AddressEntity>? addressEntity,
-      List<ContactNumberEntity>? contactNumberList, String? hpaNumber) async {}
+  Future<void> openAddAddressScreen(
+      List<AddressEntity>? addressEntity,
+      List<ContactNumberEntity>? contactNumberList,
+      String? hpaNumber,
+      String? clusterId,
+      String? email) async {}
 }
 
 class MockUserInfoDataDBSource extends Mock

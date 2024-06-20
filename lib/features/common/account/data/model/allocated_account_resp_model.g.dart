@@ -96,6 +96,7 @@ AllocatedAccountModel _$AllocatedAccountModelFromJson(
           [],
       loanAccountBranchCode: json['branchCode'] as String? ?? '',
       is3BrokenPTP: json['is3BrokenPTP'] as bool? ?? false,
+      customerEmail: json['customerEmail'] as String? ?? '',
     );
 
 Map<String, dynamic> _$AllocatedAccountModelToJson(
@@ -137,6 +138,7 @@ Map<String, dynamic> _$AllocatedAccountModelToJson(
       'clusterId': instance.clusterId,
       'contactNumber': instance.contactNumberList,
       'branchCode': instance.loanAccountBranchCode,
+      'customerEmail': instance.customerEmail,
     };
 
 ContactNumberListModel _$ContactNumberListModelFromJson(

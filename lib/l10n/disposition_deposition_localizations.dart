@@ -967,6 +967,12 @@ abstract class DispositionAndDepositionLocalizations {
   /// **'PTP Date'**
   String get ptpDate;
 
+  /// No description provided for @followUpDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow Up Date'**
+  String get followUpDate;
+
   /// No description provided for @yes.
   ///
   /// In en, this message translates to:
@@ -1218,6 +1224,12 @@ abstract class DispositionAndDepositionLocalizations {
   /// In en, this message translates to:
   /// **'Rejected PIS#'**
   String get rejectedReceiptsTitlePrefix;
+
+  /// No description provided for @insuranceClaimFormImage.
+  ///
+  /// In en, this message translates to:
+  /// **'Insurance Claim Form Image'**
+  String get insuranceClaimFormImage;
 }
 
 class _DispositionAndDepositionLocalizationsDelegate extends LocalizationsDelegate<DispositionAndDepositionLocalizations> {

@@ -39,11 +39,6 @@ class MockNetworkConnectivityInfo extends Mock
 class MockUserLocationDbDataSourceImpl extends Mock
     implements UserLocationDbDataSourceImpl {
   @override
-  UserLocationData? getUserLocationData() {
-    return UserLocationData();
-  }
-
-  @override
   Future<bool> storeUserLocationData(
       {required double latitude,
       required double longitude,

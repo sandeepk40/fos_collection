@@ -86,16 +86,21 @@ class AddAddressScreenActions {
     );
   }
 
-  Future<void> submitButtonClick(
-      {required BuildContext context,
-      required String hpaNumber,
-      required String addressType,
-      required String phoneNumber}) async {
+  Future<void> submitButtonClick({
+    required BuildContext context,
+    required String hpaNumber,
+    required String addressType,
+    required String phoneNumber,
+    required String clusterId,
+    required String email,
+  }) async {
     BlocProvider.of<AddAddressBloc>(context).add(
       SubmitButtonEvent(
           hpaNumber: hpaNumber,
           phoneNumber: phoneNumber,
-          addressType: addressType),
+          addressType: addressType,
+          clusterId: clusterId,
+          email: email),
     );
   }
 

@@ -14,7 +14,7 @@ HelpdeskCreateTicketRequestModel _$HelpdeskCreateTicketRequestModelFromJson(
       applicationName: json['application_name'] as String,
       subCategory1: json['sub_category_1'] as String,
       subCategory2: json['sub_category_2'] as String,
-      uploadTicketAttachmentsList: (json['attachments'] as List<dynamic>?)
+      uploadTicketAttachmentsList: (json['s3Attachments'] as List<dynamic>?)
           ?.map((e) => UploadAttachments.fromJson(e as Map<String, dynamic>))
           .toList(),
     );
@@ -27,7 +27,7 @@ Map<String, dynamic> _$HelpdeskCreateTicketRequestModelToJson(
       'application_name': instance.applicationName,
       'sub_category_1': instance.subCategory1,
       'sub_category_2': instance.subCategory2,
-      'attachments': instance.uploadTicketAttachmentsList,
+      's3Attachments': instance.uploadTicketAttachmentsList,
     };
 
 UploadAttachments _$UploadAttachmentsFromJson(Map<String, dynamic> json) =>

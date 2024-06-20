@@ -157,10 +157,10 @@ class TicketDetailBloc extends Bloc<TicketDetailEvent, GetUserTicketDataState> {
   }
 
   void _checkSubmitValid() {
-    bool isValid = true;
-    if ((state.additionalData?.comments.isEmpty ?? false) ||
-        (state.additionalData?.files.isEmpty ?? false)) {
-      isValid = false;
+    bool isValid = false;
+    if ((state.additionalData?.comments.isNotEmpty ?? false) ||
+        (state.additionalData?.files.isNotEmpty ?? false)) {
+      isValid = true;
     }
     data.isSubmitEnabled = isValid;
   }

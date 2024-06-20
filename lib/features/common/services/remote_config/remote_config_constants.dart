@@ -7,4 +7,8 @@ class RemoteConfigConstants {
   static const String kMaintanceTitle = "MaintanceTitle";
   static const String kOfflineMode = "Offline_Mode";
   static const String kRefreshCollectionData = "Refresh_collection_Data";
+  static const String kOtpTimeOut = "OtpTimeOut";
+  static const String kDemonClientId = "demon_client_id";
+  static const String kDemonClientSecret = "demon_client_secret";
+  static const String kSmsNumber = "sms_number";
 }

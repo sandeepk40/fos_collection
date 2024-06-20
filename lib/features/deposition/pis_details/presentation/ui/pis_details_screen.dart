@@ -431,13 +431,17 @@ class PISDetailsScreen extends StatelessWidget {
             topRight: Radius.circular(Constants.kSize10)),
       ),
       isScrollControlled: true,
-      useSafeArea: true,
+      useSafeArea: false,
       context: mainContext ?? pisDetailScreenContext,
       builder: (updateBankUnclearAckContext) {
         return UpdateBankUnclearAckWidget(
           onSuccessSubmitPIS: (title) {
             Navigator.pop(updateBankUnclearAckContext);
             _showSuccessDialog(title, pisDetailScreenContext);
+          },
+          onFailureSubmitPIS: (failureText) {
+            Navigator.pop(updateBankUnclearAckContext);
+            pisDetailScreenContext.showSnackBarView(failureText);
           },
           bankBranchDepositionEntity: BankBranchDepositionEntity(
             payInSlipNo: state.pisDetailsEntity?.payInSlipNo ?? "",

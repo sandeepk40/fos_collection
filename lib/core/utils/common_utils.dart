@@ -120,7 +120,7 @@ class CommonUtils {
         uiControlsFields.add(kPtpDate);
       }
       if (disposition == kFollowUp) {
-        uiControlsFields.add(kPtpDate);
+        uiControlsFields.add(kFollowUpDate);
         uiControlsFields.add(kConatctNumber);
       }
       uiControlsFields.add(kAddComments);
@@ -161,7 +161,7 @@ class CommonUtils {
         uiControlsFields.add(kPtpDate);
       }
       if (disposition == kFollowUp) {
-        uiControlsFields.add(kPtpDate);
+        uiControlsFields.add(kFollowUpDate);
         uiControlsFields.add(kChooseAddress);
       }
       uiControlsFields.add(kAddComments);
@@ -192,8 +192,17 @@ class CommonUtils {
 
       if (subDisposition.toLowerCase() == "${kVehicleAccident.toLowerCase()}" ||
           subDisposition.toLowerCase() ==
-              "${kInsuranceClaimRejected.toLowerCase()}") {
+              "${kInsuranceClaimRejected.toLowerCase()}" ||
+          subDisposition.toLowerCase() ==
+              "${kInsuranceClaimPending.toLowerCase()}" ||
+          subDisposition.toLowerCase() ==
+              "${kCanNotPayVehicleTheftStolen.toLowerCase()}") {
         uiControlsFields.add(kVehicleInsurance);
+      }
+
+      if (subDisposition.toLowerCase() ==
+          "${kInsuranceClaimPending.toLowerCase()}") {
+        uiControlsFields.add(kInsuranceClaimImage);
       }
 
       if (subDisposition.toLowerCase() ==
@@ -213,29 +222,27 @@ class CommonUtils {
       if (subDisposition == kInsuranceClaimPending) {
         uiControlsFields.add(kSeenInsuranceClaimForm);
       }
+      if (disposition == kWillNotPay &&
+          subDisposition.toLowerCase() ==
+              "${kWillNotPayVehicleTheftStolen.toLowerCase()}") {
+        uiControlsFields.add(kHaveYouSeenFIR);
+      }
+
+      if (disposition == kCanNotPay &&
+          subDisposition.toLowerCase() ==
+              "${kCanNotPayVehicleTheftStolen.toLowerCase()}") {
+        uiControlsFields.add(kHaveYouSeenFIR);
+      }
+
+      if (subDisposition.toLowerCase() == "${kCustomerInJail.toLowerCase()}") {
+        uiControlsFields.add(kFIRDocument);
+      }
       if (subDisposition != kVehicleSeizedByGovt ||
           subDisposition != kCustomerNonContactble ||
           subDisposition != kCustomerShifted ||
           subDisposition.toLowerCase() !=
               "${kWillNotPayVehicleTheftStolen.toLowerCase()}") {
         uiControlsFields.add(kHaveYouSeenVehicle);
-      }
-
-      if (disposition == kWillNotPay &&
-          subDisposition.toLowerCase() !=
-              "${kWillNotPayVehicleTheftStolen.toLowerCase()}") {
-        uiControlsFields.add(kHaveYouSeenFIR);
-      }
-
-      if (disposition == kCanNotPay &&
-          subDisposition.toLowerCase() !=
-              "${kCanNotPayVehicleTheftStolen.toLowerCase()}") {
-        uiControlsFields.add(kHaveYouSeenFIR);
-      }
-
-      if (subDisposition.toLowerCase() ==
-          "${kCanNotPayVehicleTheftStolen.toLowerCase()}") {
-        uiControlsFields.add(kVehicleInsurance);
       }
     }
     return uiControlsFields;

@@ -1,20 +1,17 @@
-import "dart:io";
-
 import "package:dls/assets/app_asset.dart";
 import "package:dls/assets/constants.dart";
 import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:dls/colors/app_color.dart";
-import "package:dls/colors/app_colors.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/fonts/app_fonts.dart";
 import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
 import "package:dls/widgets/cards/deferred_card/kebab_menu_button.dart";
 import "package:dls/widgets/dialog_box/dialog_box_widget.dart";
+import "package:flutter/foundation.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
-import "package:flutter_polyline_points/flutter_polyline_points.dart";
-import "package:google_maps_directions/google_maps_directions.dart";
 import "../../../../core/constants/app_constants.dart";
+import "../../../widgets/custom_dialog_box_widget.dart";
 import "srp_screen_actions.dart";
 import "package:google_maps_flutter/google_maps_flutter.dart";
 import "package:url_launcher/url_launcher.dart";
@@ -123,6 +120,8 @@ class _SRPScreenViewState extends State<SRPScreenView> {
             await _createMarkers(state);
           } else if (state.status == SRPStatus.failure) {
             CommonUtils.showSnackBar(state.errorMessage, context);
+          } else if (state.status == SRPStatus.timeoutFailurePopup) {
+            _showTimeoutPopup();
           }
         },
         builder: (context, state) {
@@ -273,7 +272,10 @@ class _SRPScreenViewState extends State<SRPScreenView> {
         icon: widget,
         infoWindow: InfoWindow(),
         onTap: () {
-          context.read<SRPBloc>().add(OnMarkerTapEvent(latLng: latLng));
+          // For current location no need tap event
+          if (startIndex != 0) {
+            context.read<SRPBloc>().add(OnMarkerTapEvent(latLng: latLng));
+          }
         }));
   }
 
@@ -340,7 +342,8 @@ class _SRPScreenViewState extends State<SRPScreenView> {
 
     url =
         "${SRPConstants.googleMapURL}${SRPConstants.kOrigin}=$origin&${SRPConstants.kDestination}=$destination";
-    if (Platform.isAndroid) {
+    final platform = Theme.of(context).platform;
+    if (platform == TargetPlatform.android) {
       if (await canLaunchUrl(Uri.parse(url))) {
         await launchUrl(Uri.parse(url));
       } else {
@@ -357,5 +360,29 @@ class _SRPScreenViewState extends State<SRPScreenView> {
         await launchUrl(Uri.parse(kAppleGoolgeMapsAppStoreUrl));
       }
     }
+  }
+
+  void _showTimeoutPopup() {
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return CustomDialogBoxWidget(
+          key: ValueKey("k_DialogBoxWidget_OnBackPress"),
+          image: AppAsset.technical_error,
+          title: context.collectionCommonLocalization.timeoutErrorSRP,
+          primaryButtonTitle: context.collectionCommonLocalization.okText,
+          onPrimaryButtonClick: () {
+            Navigator.of(context).pop();
+            collectionGlobalNavigatorKey.currentState?.pop();
+          },
+          isCloseButtonVisible: true,
+          onCloseButtonClick: () {
+            Navigator.of(context).pop();
+            collectionGlobalNavigatorKey.currentState?.pop();
+          },
+        );
+      },
+      barrierDismissible: false,
+    );
   }
 }

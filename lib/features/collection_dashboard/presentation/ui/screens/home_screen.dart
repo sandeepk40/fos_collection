@@ -1,6 +1,10 @@
+import "package:appcheck/appcheck.dart";
+import "package:dls/assets/app_asset.dart";
 import "package:dls/assets/constants.dart";
 import "package:dls/colors/app_colors.dart";
+import "package:dls/fonts/app_fonts.dart";
 import "package:dls/widgets/appbar/new_dashboard_appbar_widget.dart";
+import "package:dls/widgets/dialog_box/custom_dialog_box_widget.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:network/utils/connectivity_info.dart";
@@ -67,7 +71,7 @@ class HomeScreenView extends StatefulWidget {
       icon: const Icon(Icons.menu), tooltip: "BackIcon", onPressed: () {});
 
   @override
-  State<HomeScreenView> createState() => _HomeScreenViewState();
+  State<HomeScreenView> createState() => _HomeScreenViewState(onLogout: onLogout);
 }
 
 class _HomeScreenViewState extends State<HomeScreenView> {
@@ -77,12 +81,18 @@ class _HomeScreenViewState extends State<HomeScreenView> {
     AppColors.primaryLightRed2,
     AppColors.primaryRedBackground1,
   ];
+  Function onLogout;
+  _HomeScreenViewState({required this.onLogout});
 
   @override
   void initState() {
     super.initState();
     context.read<HomeScreenBloc>().add(GetLandingCollectionsEvent());
     context.read<HomeScreenBloc>().add(UpdateNotificationCountEvent());
+    const package = "com.fos.demon";
+    AppCheck.checkAvailability(package).then(
+          (app) => {}
+    ).onError((error, stackTrace) async => await _openDeamonAppErrorScreen(context,onLogout));
   }
 
   @override
@@ -499,4 +509,36 @@ class _HomeScreenViewState extends State<HomeScreenView> {
       return MyTeamsDetailsScreen();
     }));
   }
+
+  Future _openDeamonAppErrorScreen(BuildContext buildContext, Function onLogout) async {
+      return showDialog(
+        context: buildContext,
+        builder: (BuildContext context) {
+          return WillPopScope(
+            onWillPop: () async {
+              // Prevent back button popup is shown
+              return false;
+            },
+            child: CustomDialogBoxWidget(
+              image: AppAsset.technical_error,
+              title: context.collectionCommonLocalization.deamonAppErrorTitle,
+              subTitle: RichText(
+                  textAlign: TextAlign.center,
+                  text: TextSpan(children: [
+                    TextSpan(
+                        text: context.collectionCommonLocalization
+                            .deamonAppErrorDescription,
+                        style: AppFonts.georamaRegular14)
+                  ])),
+              primaryButtonTitle:
+              context.collectionCommonLocalization.okText,
+              onPrimaryButtonClick: () {
+               onLogout;
+              },
+            ),
+          );
+        },
+        barrierDismissible: false,
+      );
+    }
 }

@@ -2040,6 +2040,18 @@ abstract class CollectionCommonLocalizations {
   /// In en, this message translates to:
   /// **'SRP generation in progress. Please try after sometime. In case issue persists, please contact helpdesk.'**
   String get timeoutErrorSRP;
+
+  /// No description provided for @deamonAppErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Access Denied'**
+  String get deamonAppErrorTitle;
+
+  /// No description provided for @deamonAppErrorDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Please contact helpdesk for resolution.'**
+  String get deamonAppErrorDescription;
 }
 
 class _CollectionCommonLocalizationsDelegate extends LocalizationsDelegate<CollectionCommonLocalizations> {

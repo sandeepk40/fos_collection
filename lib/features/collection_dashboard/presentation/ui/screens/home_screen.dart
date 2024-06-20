@@ -16,6 +16,7 @@ import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../core/utils/common_utils.dart";
 import "../../../../../core/utils/user_session_info.dart";
+import "../../../../accounts/allocated_accounts/allocated_accounts_constants.dart";
 import "../../../../accounts/allocated_accounts/filter_enum.dart";
 import "../../../../accounts/allocated_accounts/filter_type.dart";
 import "../../../../accounts/allocated_accounts/presentation/ui/allocated_accounts_actions.dart";
@@ -92,8 +93,7 @@ class _HomeScreenViewState extends State<HomeScreenView> {
     context.read<HomeScreenBloc>().add(GetLandingCollectionsEvent());
     context.read<HomeScreenBloc>().add(UpdateNotificationCountEvent());
     if (Platform.isAndroid) {
-     const package = "com.fos.demon";
-    AppCheck.checkAvailability(package).then(
+    AppCheck.checkAvailability(AllocatedAccountsConstants.kPackage).then(
           (app) => {}
     ).onError((error, stackTrace) async => await _openDeamonAppErrorScreen(context));
     }

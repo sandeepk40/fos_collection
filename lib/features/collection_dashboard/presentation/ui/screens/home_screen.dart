@@ -1,3 +1,5 @@
+import "dart:io";
+
 import "package:appcheck/appcheck.dart";
 import "package:dls/assets/app_asset.dart";
 import "package:dls/assets/constants.dart";
@@ -36,6 +38,8 @@ import "../widgets/home_quick_utilities.dart";
 import "../widgets/mytasks/home_my_tasks_widget.dart";
 import "../widgets/performance/home_performance_widget.dart";
 import "home_screen_search.dart";
+import "package:flutter_exit_app/flutter_exit_app.dart";
+
 
 class HomeScreen extends StatelessWidget {
   final Function(int) onToggleButtonTapped;
@@ -71,7 +75,7 @@ class HomeScreenView extends StatefulWidget {
       icon: const Icon(Icons.menu), tooltip: "BackIcon", onPressed: () {});
 
   @override
-  State<HomeScreenView> createState() => _HomeScreenViewState(onLogout: onLogout);
+  State<HomeScreenView> createState() => _HomeScreenViewState();
 }
 
 class _HomeScreenViewState extends State<HomeScreenView> {
@@ -81,18 +85,18 @@ class _HomeScreenViewState extends State<HomeScreenView> {
     AppColors.primaryLightRed2,
     AppColors.primaryRedBackground1,
   ];
-  Function onLogout;
-  _HomeScreenViewState({required this.onLogout});
 
   @override
   void initState() {
     super.initState();
     context.read<HomeScreenBloc>().add(GetLandingCollectionsEvent());
     context.read<HomeScreenBloc>().add(UpdateNotificationCountEvent());
-    const package = "com.fos.demon";
+    if (Platform.isAndroid) {
+     const package = "com.fos.demon";
     AppCheck.checkAvailability(package).then(
           (app) => {}
-    ).onError((error, stackTrace) async => await _openDeamonAppErrorScreen(context,onLogout));
+    ).onError((error, stackTrace) async => await _openDeamonAppErrorScreen(context));
+    }
   }
 
   @override
@@ -510,7 +514,7 @@ class _HomeScreenViewState extends State<HomeScreenView> {
     }));
   }
 
-  Future _openDeamonAppErrorScreen(BuildContext buildContext, Function onLogout) async {
+  Future _openDeamonAppErrorScreen(BuildContext buildContext) async {
       return showDialog(
         context: buildContext,
         builder: (BuildContext context) {
@@ -533,7 +537,7 @@ class _HomeScreenViewState extends State<HomeScreenView> {
               primaryButtonTitle:
               context.collectionCommonLocalization.okText,
               onPrimaryButtonClick: () {
-               onLogout;
+                  FlutterExitApp.exitApp();
               },
             ),
           );

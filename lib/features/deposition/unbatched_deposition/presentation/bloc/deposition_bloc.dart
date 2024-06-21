@@ -298,6 +298,7 @@ class DepositionBloc extends Bloc<DepositionEvent, DepositionDataState> {
   FutureOr<void> _selectManuallyReceiptsEvent(
       SelectManuallyReceiptsEvent event, Emitter<DepositionDataState> emit) {
     List<ReceiptDataEntity> selectedReceipts = [];
+    List<ReceiptDataEntity> toBeAdjustedReceipts = [];
     switch (event.rectifyReceiptType) {
       case RectifyReceiptType.currentReceipt:
         state.rectifyPisEntity?.currentPisReceiptsEntity[event.index]
@@ -328,6 +329,11 @@ class DepositionBloc extends Bloc<DepositionEvent, DepositionDataState> {
             .where((element) => element.isSelected)
             .toList() ??
         [];
+    List<ReceiptDataEntity> unSelectedCurrentReceipts = state
+            .rectifyPisEntity?.currentPisReceiptsEntity
+            .where((element) => !element.isSelected)
+            .toList() ??
+        [];
     List<ReceiptDataEntity> selectedRejectedReceipts = [];
     for (PISDetailsEntity item
         in state.rectifyPisEntity?.pisDetailsEntityList ?? []) {
@@ -346,11 +352,15 @@ class DepositionBloc extends Bloc<DepositionEvent, DepositionDataState> {
     selectedReceipts.addAll(selectedCurrentReceipts +
         selectedRejectedReceipts +
         selectedUnBatchedReceipts);
+
+    toBeAdjustedReceipts.addAll(unSelectedCurrentReceipts +
+        selectedRejectedReceipts +
+        selectedUnBatchedReceipts);
     emit(state.copyWith(
-      key: ValueKey(_uniqueStateCounter()),
-      depositionState: DepositionStatus.rectifyPisSuccess,
-      selectedReceiptsToRectify: selectedReceipts,
-    ));
+        key: ValueKey(_uniqueStateCounter()),
+        depositionState: DepositionStatus.rectifyPisSuccess,
+        selectedReceiptsToRectify: selectedReceipts,
+        toBeAdjustedReceipts: toBeAdjustedReceipts));
   }
 
   int _uniqueStateCounter() {

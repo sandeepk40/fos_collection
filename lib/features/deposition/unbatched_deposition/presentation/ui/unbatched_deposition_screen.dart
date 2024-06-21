@@ -706,7 +706,7 @@ class UnBatchedDepositionScreen extends StatelessWidget {
             reasonType: state.rejectedPisDetailsEntity?.reasonType,
             isCashCollectedOffline:
                 state.rejectedPisDetailsEntity?.isCashCollectedOffline ?? false,
-            toBeAdjustedReceipt: state.selectedReceiptsToRectify
+            toBeAdjustedReceipt: state.toBeAdjustedReceipts
                 ?.map(
                   (e) => BankBranchAdjustedReceiptEntity(
                       receiptAmount: e.receiptAmount, receiptNo: e.receiptNo),

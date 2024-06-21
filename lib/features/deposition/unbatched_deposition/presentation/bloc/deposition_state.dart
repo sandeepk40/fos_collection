@@ -31,25 +31,28 @@ class DepositionDataState extends Equatable {
     final BankBranchDepositionEntity? bankBranchDepositionEntity,
     final DepositionNavigatePage? navigateTo,
     final List<ReceiptDataEntity>? selectedReceiptsToRectify,
+    final List<ReceiptDataEntity>? toBeAdjustedReceipts,
   }) {
     return DepositionDataState(
-        key: key ?? this.key,
-        depositionState: depositionState ?? this.depositionState,
-        unBatchedPaymentEntity:
-            unBatchedPaymentEntity?.copyWith() ?? this.unBatchedPaymentEntity,
-        createPayInSlipEntity:
-            createPayInSlipEntity?.copyWith() ?? this.createPayInSlipEntity,
-        restriction: restriction ?? null,
-        depositionListener: depositionListener ?? null,
-        rejectedPisDetailsEntity: rejectedPisDetailsEntity?.copyWith() ??
-            this.rejectedPisDetailsEntity,
-        rectifyPisEntity: rectifyPisEntity?.copyWith() ?? this.rectifyPisEntity,
-        isRectify: isRectify ?? false,
-        bankBranchDepositionEntity:
-            bankBranchDepositionEntity ?? this.bankBranchDepositionEntity,
-        navigateTo: navigateTo ?? this.navigateTo,
-        selectedReceiptsToRectify:
-            selectedReceiptsToRectify ?? this.selectedReceiptsToRectify);
+      key: key ?? this.key,
+      depositionState: depositionState ?? this.depositionState,
+      unBatchedPaymentEntity:
+          unBatchedPaymentEntity?.copyWith() ?? this.unBatchedPaymentEntity,
+      createPayInSlipEntity:
+          createPayInSlipEntity?.copyWith() ?? this.createPayInSlipEntity,
+      restriction: restriction ?? null,
+      depositionListener: depositionListener ?? null,
+      rejectedPisDetailsEntity:
+          rejectedPisDetailsEntity?.copyWith() ?? this.rejectedPisDetailsEntity,
+      rectifyPisEntity: rectifyPisEntity?.copyWith() ?? this.rectifyPisEntity,
+      isRectify: isRectify ?? false,
+      bankBranchDepositionEntity:
+          bankBranchDepositionEntity ?? this.bankBranchDepositionEntity,
+      navigateTo: navigateTo ?? this.navigateTo,
+      selectedReceiptsToRectify:
+          selectedReceiptsToRectify ?? this.selectedReceiptsToRectify,
+      toBeAdjustedReceipts: toBeAdjustedReceipts ?? this.toBeAdjustedReceipts,
+    );
   }
 
   final DepositionStatus depositionState;
@@ -65,21 +68,24 @@ class DepositionDataState extends Equatable {
   final BankBranchDepositionEntity? bankBranchDepositionEntity;
   final DepositionNavigatePage? navigateTo;
   final List<ReceiptDataEntity>? selectedReceiptsToRectify;
+  final List<ReceiptDataEntity>? toBeAdjustedReceipts;
 
-  const DepositionDataState(
-      {this.depositionState = DepositionStatus.initial,
-      this.key,
-      this.errorMessage,
-      this.unBatchedPaymentEntity,
-      this.createPayInSlipEntity,
-      this.restriction,
-      this.depositionListener,
-      this.rejectedPisDetailsEntity,
-      this.rectifyPisEntity,
-      this.isRectify = false,
-      this.bankBranchDepositionEntity,
-      this.navigateTo,
-      this.selectedReceiptsToRectify = const []});
+  const DepositionDataState({
+    this.depositionState = DepositionStatus.initial,
+    this.key,
+    this.errorMessage,
+    this.unBatchedPaymentEntity,
+    this.createPayInSlipEntity,
+    this.restriction,
+    this.depositionListener,
+    this.rejectedPisDetailsEntity,
+    this.rectifyPisEntity,
+    this.isRectify = false,
+    this.bankBranchDepositionEntity,
+    this.navigateTo,
+    this.selectedReceiptsToRectify = const [],
+    this.toBeAdjustedReceipts = const [],
+  });
 
   @override
   List<Object?> get props => [
@@ -93,6 +99,7 @@ class DepositionDataState extends Equatable {
         isRectify,
         bankBranchDepositionEntity,
         navigateTo,
-        selectedReceiptsToRectify
+        selectedReceiptsToRectify,
+        toBeAdjustedReceipts
       ];
 }

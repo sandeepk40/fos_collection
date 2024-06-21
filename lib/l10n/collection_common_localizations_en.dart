@@ -980,4 +980,10 @@ class CollectionCommonLocalizationsEn extends CollectionCommonLocalizations {
 
   @override
   String get timeoutErrorSRP => 'SRP generation in progress. Please try after sometime. In case issue persists, please contact helpdesk.';
+
+  @override
+  String get deamonAppErrorTitle => 'Access Denied';
+
+  @override
+  String get deamonAppErrorDescription => 'Please contact helpdesk for resolution.';
 }

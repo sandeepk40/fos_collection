@@ -1,6 +1,7 @@
 import "dart:io";
 
 import "package:appcheck/appcheck.dart";
+import "package:config/config.dart";
 import "package:dls/assets/app_asset.dart";
 import "package:dls/assets/constants.dart";
 import "package:dls/colors/app_colors.dart";
@@ -92,7 +93,7 @@ class _HomeScreenViewState extends State<HomeScreenView> {
     super.initState();
     context.read<HomeScreenBloc>().add(GetLandingCollectionsEvent());
     context.read<HomeScreenBloc>().add(UpdateNotificationCountEvent());
-    if (Platform.isAndroid) {
+    if (Config.manager.getBoolConfig(key: ConfigKeys.checkDaemonApp) && Platform.isAndroid) {
     AppCheck.checkAvailability(AllocatedAccountsConstants.kPackage).then(
           (app) => {}
     ).onError((error, stackTrace) async => await _openDeamonAppErrorScreen(context));

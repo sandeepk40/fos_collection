@@ -19,6 +19,9 @@ class CallWidget extends StatelessWidget {
   final bool isCircleCallButton;
 
   bool isContactNumberAvailable() {
+    if (contactNumberEntity.isEmpty) {
+      return false;
+    }
     return contactNumberEntity.first.phoneNumber?.isNotEmpty ?? false;
   }
 

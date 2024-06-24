@@ -453,6 +453,7 @@ const String kDdActionCode = "COLLPAY_DD";
 
 const String kInstallment = "INSTALLMENT";
 const String kTxtTotal = "TXN TOT";
+const String kRefundAmt = "REFUND AMT";
 const String kPymtType = "PYMT TYP";
 const String kCustName = "CUST NAME";
 const String kMobile = "MOBILE";

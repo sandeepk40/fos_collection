@@ -399,6 +399,11 @@ class PrinterUtils {
           element.value.toString(),
           printerType));
     });
+    if (double.parse(receiptEntity.refundAmount ?? "0.0") != 0) {
+      transactionBuffer.write(formatString(
+          kRefundAmt, receiptEntity.refundAmount ?? "0", printerType));
+    }
+
     transactionBuffer.write(
         formatString(kTxtTotal, receiptEntity.txtTotal ?? "0", printerType));
     transactionBuffer.write(

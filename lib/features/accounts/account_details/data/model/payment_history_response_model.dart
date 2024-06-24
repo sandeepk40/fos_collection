@@ -120,6 +120,9 @@ class PaymentsData {
   @JsonKey(name: "hdrKey", defaultValue: "")
   late String? receiptHeaderKey;
 
+  @JsonKey(name: "refundAmount", defaultValue: "0.0")
+  late String? refundAmount;
+
   @JsonKey(name: "amount", defaultValue: 0.00)
   late double? amount;
 
@@ -147,20 +150,20 @@ class PaymentsData {
   @JsonKey(name: "transactionDetails", defaultValue: [])
   late List<TransactionType>? transactionDetails;
 
-  PaymentsData({
-    this.paymentId,
-    this.receiptNo,
-    this.amount,
-    this.paymentDate,
-    this.paymentMode,
-    this.denominationList,
-    this.mobileNo,
-    this.instrumentNo,
-    this.instrumentDate,
-    this.ifscCode,
-    this.transactionDetails,
-    this.receiptHeaderKey,
-  });
+  PaymentsData(
+      {this.paymentId,
+      this.receiptNo,
+      this.amount,
+      this.paymentDate,
+      this.paymentMode,
+      this.denominationList,
+      this.mobileNo,
+      this.instrumentNo,
+      this.instrumentDate,
+      this.ifscCode,
+      this.transactionDetails,
+      this.receiptHeaderKey,
+      this.refundAmount});
 
   factory PaymentsData.fromJson(Map<String, dynamic> json) =>
       _$PaymentsDataFromJson(json);

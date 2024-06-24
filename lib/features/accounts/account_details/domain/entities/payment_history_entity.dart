@@ -22,6 +22,9 @@ class PaymentHistoryEntity extends Equatable {
   String? branch;
   String? gstinnumber;
   String? userId;
+  String? refundAmount;
+  String? receiptHeaderKey;
+  
 
   PaymentHistoryEntity({
     this.payments,
@@ -37,6 +40,8 @@ class PaymentHistoryEntity extends Equatable {
     this.branch,
     this.gstinnumber,
     this.userId,
+    this.refundAmount,
+    this.receiptHeaderKey
   });
 
   PaymentHistoryEntity copyWith(
@@ -52,6 +57,8 @@ class PaymentHistoryEntity extends Equatable {
       String? mahindraFinanceBranchAddress,
       String? branch,
       String? userId,
+      String? refundAmount,
+      String? receiptHeaderKey,
       String? gstinnumber}) {
     return PaymentHistoryEntity(
         currentNACHMandateStatus:
@@ -67,6 +74,8 @@ class PaymentHistoryEntity extends Equatable {
         branch: branch ?? this.branch,
         userId: userId ?? this.userId,
         gstinnumber: gstinnumber ?? this.gstinnumber,
+        refundAmount: refundAmount ?? this.refundAmount,
+        receiptHeaderKey: receiptHeaderKey ?? this.receiptHeaderKey,
         mahindraFinanceBranchAddress:
             mahindraFinanceBranchAddress ?? this.mahindraFinanceBranchAddress,
         principalPlaceForBusiness:
@@ -110,6 +119,7 @@ class PaymentHistoryItemEntity extends Equatable {
   late String? instrumentNo;
   late String? instrumentDate;
   late String? ifscCode;
+  late String? refundAmount;
   late List<TransactionType>? transactionDetails;
 
   PaymentHistoryItemEntity({
@@ -123,6 +133,7 @@ class PaymentHistoryItemEntity extends Equatable {
     this.instrumentNo,
     this.receiptHeaderKey,
     this.instrumentDate,
+    this.refundAmount,
     this.ifscCode,
     this.transactionDetails,
   });
@@ -135,6 +146,7 @@ class PaymentHistoryItemEntity extends Equatable {
       paymentDate: paymentDate,
       paymentMode: paymentMode,
       receiptHeaderKey: receiptHeaderKey,
+      refundAmount: refundAmount,
       denominationList: denominationList,
       mobileNo: mobileNo,
       instrumentNo: instrumentNo,
@@ -157,7 +169,8 @@ class PaymentHistoryItemEntity extends Equatable {
         instrumentDate,
         ifscCode,
         transactionDetails,
-        receiptHeaderKey
+        receiptHeaderKey,
+        refundAmount
       ];
 }
 
@@ -185,11 +198,13 @@ class PaymentReceiptEntity {
   String? branchAddr;
   String? qrCodeData;
   String? accountType;
+  String? refundAmount;
 
   PaymentReceiptEntity({
     this.branch,
     this.state,
     this.hdrKey,
+    this.refundAmount,
     this.macNo,
     this.contractNo,
     this.dateTime,
@@ -224,6 +239,7 @@ class PaymentReceiptEntity {
       state: paymentHistoryEntity.state,
       hdrKey: itemEntity.receiptHeaderKey,
       macNo: "",
+      refundAmount: itemEntity.refundAmount,
       contractNo: paymentHistoryEntity.hpaNo,
       dateTime: itemEntity.paymentDate,
       receiptNo: itemEntity.receiptNo,

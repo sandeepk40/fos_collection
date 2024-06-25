@@ -105,15 +105,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
   @override
   void initState() {
     super.initState();
-    try {
-      if (Platform.isAndroid) {
-        FlutterBluePlus.turnOn();
-        startScanning();
-      }
-    } catch (e) {
-      debugPrint(e.toString());
-    }
-
+    activateBluetooth();
     BlocProvider.of<AccountDetailsBloc>(context).add(GetAccountDetailsEvent(
         listContactNumbers: widget.listContactNumber,
         customerEmail: widget.customerEmail,
@@ -133,6 +125,17 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
           }
         });
       });
+  }
+
+  Future<void> activateBluetooth() async {
+    try {
+      if (Platform.isAndroid) {
+        await FlutterBluePlus.turnOn();
+        startScanning();
+      }
+    } catch (e) {
+      debugPrint(e.toString());
+    }
   }
 
 // This function is triggered when the user presses the back-to-top button

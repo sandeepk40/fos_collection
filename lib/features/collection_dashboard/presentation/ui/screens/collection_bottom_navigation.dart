@@ -48,7 +48,6 @@ class _CollectionBottomNavigationViewState
   late TabController _tabController;
   final _currentPageNotifier = ValueNotifier<int>(0);
   late double screenSizeWidth;
-  late bool isOnline;
   int previousTabIndex = 0;
   int tabIndexOnChanged = 0;
   final GlobalKey<ScaffoldState> _key = GlobalKey<ScaffoldState>();
@@ -76,7 +75,7 @@ class _CollectionBottomNavigationViewState
     screenSizeWidth = MediaQuery.of(context).size.width;
     return BlocConsumer<CollectionDashboardBloc, CollectionDashboardDataState>(
       listener: (context, state) {
-        isOnline = state.isOffline;
+        bool isOnline = state.isOffline;
         if (state.tabIndex == 3) {
           _currentPageNotifier.value = state.tabIndex;
           _tabController.animateTo(state.tabIndex);
@@ -107,6 +106,7 @@ class _CollectionBottomNavigationViewState
         tabIndexOnChanged = state.tabIndex;
       },
       builder: (context, state) {
+        bool isOnline = state.isOffline;
         return Stack(
           children: [
             Scaffold(
@@ -181,6 +181,11 @@ class _CollectionBottomNavigationViewState
                             if (!isOnline && index == 3) {
                               return;
                             }
+                            if (index != _currentPageNotifier.value) {
+                              previousTabIndex = _currentPageNotifier.value;
+                              _currentPageNotifier.value = index;
+                            }
+                            _tabController.animateTo(index);
                             context
                                 .read<CollectionDashboardBloc>()
                                 .add(TabChangeEvent(tabIndex: index));
@@ -190,12 +195,6 @@ class _CollectionBottomNavigationViewState
                                   .read<CollectionDashboardBloc>()
                                   .add(FetchNotificationEvent());
                             }
-
-                            if (index != _currentPageNotifier.value) {
-                              previousTabIndex = _currentPageNotifier.value;
-                              _currentPageNotifier.value = index;
-                            }
-                            _tabController.animateTo(index);
                           },
                         ),
                         Positioned(
@@ -223,7 +222,11 @@ class _CollectionBottomNavigationViewState
                   }),
             ),
             if (state.status == CollectionDashboardStatus.loading ||
-                state.isShowLoader == true) ...[CustomLoadingIndicator()]
+                state.isShowLoader == true) ...[
+              Container(
+                color: Colors.transparent,
+              )
+            ]
           ],
         );
       },

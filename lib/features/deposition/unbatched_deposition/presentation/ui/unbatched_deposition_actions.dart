@@ -4,6 +4,10 @@ import "../../../../../core/collection_enums.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_route.dart";
 import "../../../../helpdesk/raise_ticket/presentation/ui/raise_a_ticket_screen.dart";
+import "../../../bank_branch_deposition/domain/entities/bank_branch_adjusted_receipt_entity.dart";
+import "../../../bank_branch_deposition/domain/entities/bank_branch_deposition_entity.dart";
+import "../../../bank_branch_deposition/domain/entities/mapped_bank_detail_entity.dart";
+import "../../../bank_branch_deposition/presentation/ui/bank_branch_deposition_screen.dart";
 import "../../../cancel_pay_in_slip/presentation/bloc/cancel_pis_bloc.dart";
 import "../../../cancel_pay_in_slip/presentation/ui/cancel_pay_in_slip_screen.dart";
 import "../../../remove_receipt_error/presentation/bloc/remove_error_receipts_bloc.dart";
@@ -80,21 +84,6 @@ class UnbatchedDepositionActions {
     });
   }
 
-  Future<void> viewPISButtonClick(BuildContext context) async {
-    collectionGlobalNavigatorKey.currentState?.push(
-      MaterialPageRoute(
-        settings: RouteSettings(name: AppRouteNames.viewPayInSlip),
-        builder: (context) {
-          return BlocProvider(
-            create: (context) =>
-                ViewPayInSlipBloc()..add(GetViewPaySlipEvent()),
-            child: ViewPayInSlipScreen(),
-          );
-        },
-      ),
-    );
-  }
-
   Future<void> onRemoveErrReceiptsKebabMenuTap(context) async {
     collectionGlobalNavigatorKey.currentState?.push(
       MaterialPageRoute(
@@ -117,5 +106,41 @@ class UnbatchedDepositionActions {
 
   void onBackButtonTap() {
     collectionGlobalNavigatorKey.currentState?.pop();
+  }
+
+  Future<void> navigateToBankBranchDeposition(BuildContext context,
+      {required DepositionDataState state,
+      required double totalAmountSelectedReceipts}) async {
+    collectionGlobalNavigatorKey.currentState
+        ?.push(MaterialPageRoute(builder: (pageRouteContext) {
+      return BankBranchDepositionScreen(
+        bankBranchDepositionEntity: BankBranchDepositionEntity(
+            payInSlipNo: state.rejectedPisDetailsEntity?.payInSlipNo ?? "",
+            paymentMode: state.rejectedPisDetailsEntity?.paymentMode ?? "",
+            totalNoOfReceipts: state.selectedReceiptsToRectify?.length ?? 0,
+            payInSlipAmount: totalAmountSelectedReceipts,
+            receiptDetails:
+                state.rejectedPisDetailsEntity?.receiptDataEntity ?? [],
+            placeOfDepositType: PlaceOfDepositType.bank,
+            listAckPisEntity:
+                state.rejectedPisDetailsEntity?.listAckPisEntity ?? [],
+            isRectify: true,
+            selectedBankDetailEntity: MappedBankDetailEntity(
+              branchName: state.rejectedPisDetailsEntity?.branchName,
+              tcCode: state.rejectedPisDetailsEntity?.tcCode,
+              branchKey: state.rejectedPisDetailsEntity?.branchCode,
+            ),
+            reason: state.rejectedPisDetailsEntity?.reason,
+            reasonType: state.rejectedPisDetailsEntity?.reasonType,
+            isCashCollectedOffline:
+                state.rejectedPisDetailsEntity?.isCashCollectedOffline ?? false,
+            toBeAdjustedReceipt: state.selectedReceiptsToRectify
+                ?.map(
+                  (e) => BankBranchAdjustedReceiptEntity(
+                      receiptAmount: e.receiptAmount, receiptNo: e.receiptNo),
+                )
+                .toList()),
+      );
+    }));
   }
 }

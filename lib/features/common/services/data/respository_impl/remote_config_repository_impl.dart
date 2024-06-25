@@ -3,6 +3,7 @@ import "package:database/collection/remote_config/tables/remote_config_data.dart
 import "package:flutter/foundation.dart";
 import "package:network/repository/models/result.dart";
 import "package:realm/realm.dart";
+import "package:storage/storage_manager.dart";
 
 import "../../../../../core/constants/app_constants.dart";
 import "../../domain/entity/remote_config_entity.dart";
@@ -66,6 +67,12 @@ class RemoteConfigRepositoryImpl extends RemoteConfigRepository {
       if (!remoteConfigData) {
         return Result.apiFailure("Remote config data storage failure");
       }
+      Storage.secureManager.setItem(key: RemoteConfigConstants.kDemonClientId, value: remoteConfigValues[
+      RemoteConfigConstants.kDemonClientId]);
+      Storage.secureManager.setItem(key: RemoteConfigConstants.kDemonClientSecret, value: remoteConfigValues[
+      RemoteConfigConstants.kDemonClientSecret]);
+      Storage.secureManager.setItem(key: RemoteConfigConstants.kSmsNumber, value: remoteConfigValues[
+      RemoteConfigConstants.kSmsNumber]);
       return Result.success(true);
     } catch (e) {
       return Result.apiFailure(e);

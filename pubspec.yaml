@@ -69,6 +69,8 @@ dependencies:
   clock: ^1.1.1
   battery_plus: ^5.0.3
   device_info_plus: 9.1.2
+  appcheck: ^1.1.0
+  flutter_exit_app: ^1.1.2
 
   uuid: any
   permission_handler: any

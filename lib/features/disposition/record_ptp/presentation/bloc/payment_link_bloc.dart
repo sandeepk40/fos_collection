@@ -121,6 +121,15 @@ class PaymentLinkBloc extends Bloc<PaymentLinkEvent, PaymentLinkDataState> {
   FutureOr<void> _submitButtonClicked(
       PaymentLinkSubmitEvent event, Emitter<PaymentLinkDataState> emit) async {
     emit(state.copyWith(showLoader: true));
+    if (ptpEntity?.selectModeOfContact == kVisit &&
+        (ptpEntity?.longitude == null || ptpEntity?.latitude == null)) {
+      await CommonUtils.getCurrentPosition().then((position) {
+        if (position != null) {
+          ptpEntity?.latitude = position.latitude;
+          ptpEntity?.longitude = position.longitude;
+        }
+      });
+    }
     final Result<RecordPtpResponseModel> result =
         await recordPtpMomRepository.recordPtpMom(recordPtpEntity: ptpEntity);
     if (result is Success<RecordPtpResponseModel>) {

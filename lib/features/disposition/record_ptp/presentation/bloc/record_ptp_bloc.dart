@@ -819,6 +819,11 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
       {bool allowLinkedLoanDisposition = false}) async {
     emit(state.copyWith(
         showLoader: true, ptpMomState: RecordPtpStateStatus.loading));
+    if (recordPtpMomEntity.selectModeOfContact == kVisit &&
+        (recordPtpMomEntity.longitude == null ||
+            recordPtpMomEntity.latitude == null)) {
+      await _getLocationDetails(emit);
+    }
     UserInfoEntity userInfoEntity = UserSessionInfo().userInfoEntity;
     recordPtpMomEntity.isSupervisor = userInfoEntity.isSupervisor();
     recordPtpMomEntity.allowLinkedLoanDisposition = allowLinkedLoanDisposition;

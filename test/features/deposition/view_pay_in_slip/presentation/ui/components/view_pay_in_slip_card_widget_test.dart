@@ -15,11 +15,13 @@ void main() {
   );
 
   ViewPayInSlipCardWidget getViewPayInSlipCardWidget(
-    ViewPayInSlipType type,
-    List<PayInSlipBankDetailEntity> payInSlipBankDetailsEntity, {
+    ViewPayInSlipType type, {
     String placeOfDeposit = "",
-    String branch = "",
+    // String branch = "",
     String reason = "",
+    String branchName = "",
+    String branchCode = "",
+    String tcCode = "",
   }) {
     return ViewPayInSlipCardWidget(
       viewPayInSlipEntity: ViewPayInSlipEntity(
@@ -31,7 +33,9 @@ void main() {
         pisCreationDate: "24 May 2023",
         pisUpdatedDate: "28 May 2023",
         placeOfDeposit: placeOfDeposit,
-        listPayInSlipBankDetailEntity: payInSlipBankDetailsEntity,
+        branchName: branchName,
+        branchCode: branchCode,
+        tcCode: tcCode,
         reason: reason,
       ),
     );
@@ -45,7 +49,6 @@ void main() {
           "View Pay In Slip In Crated Status",
           getViewPayInSlipCardWidget(
             ViewPayInSlipType.created,
-            [],
           ),
         )
         ..addScenario(
@@ -53,13 +56,9 @@ void main() {
           getViewPayInSlipCardWidget(
             ViewPayInSlipType.rejected,
             placeOfDeposit: "Bank",
-            [
-              PayInSlipBankDetailEntity(
-                branchName: "HDFC - CA - 002323223",
-                branchCode: "SAD",
-                tcCode: "12123",
-              ),
-            ],
+            branchName: "HDFC - CA - 002323223",
+            branchCode: "SAD",
+            tcCode: "12123",
             reason:
                 "Reason: Pay-in slip & bank acknowledgement slip amount mismatch",
           ),
@@ -69,12 +68,8 @@ void main() {
           getViewPayInSlipCardWidget(
             ViewPayInSlipType.pending,
             placeOfDeposit: "MFFSL",
-            [
-              PayInSlipBankDetailEntity(
-                branchName: "THANE",
-                branchCode: "SAD",
-              ),
-            ],
+            branchName: "THANE",
+            branchCode: "SAD",
           ),
         )
         ..addScenario(
@@ -82,13 +77,9 @@ void main() {
           getViewPayInSlipCardWidget(
             ViewPayInSlipType.completed,
             placeOfDeposit: "Bank",
-            [
-              PayInSlipBankDetailEntity(
-                branchName: "HDFC - CA - 002323223",
-                branchCode: "SAD",
-                tcCode: "12123",
-              ),
-            ],
+            branchName: "HDFC - CA - 002323223",
+            branchCode: "SAD",
+            tcCode: "12123",
           ),
         );
       await tester.pumpWidgetBuilder(builder.build(),

@@ -4,6 +4,7 @@ import "package:dls/assets/app_asset.dart";
 import "package:flutter/cupertino.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:fos_mobile_common/fos_mobile_common.dart";
+import "../../../../../core/utils/common_utils.dart";
 import "record_ptp_bloc.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
@@ -103,6 +104,15 @@ class PaymentLinkBloc extends Bloc<PaymentLinkEvent, PaymentLinkDataState> {
   FutureOr<void> _submitButtonClicked(
       PaymentLinkSubmitEvent event, Emitter<PaymentLinkDataState> emit) async {
     emit(state.copyWith(showLoader: true));
+    if (ptpEntity?.selectModeOfContact == kVisit &&
+        (ptpEntity?.longitude == null || ptpEntity?.latitude == null)) {
+      await CommonUtils.getCurrentPosition().then((position) {
+        if (position != null) {
+          ptpEntity?.latitude = position.latitude;
+          ptpEntity?.longitude = position.longitude;
+        }
+      });
+    }
     final Result<RecordPtpResponseModel> result =
         await recordPtpMomRepository.recordPtpMom(recordPtpEntity: ptpEntity);
     if (result is Success<RecordPtpResponseModel>) {

@@ -164,6 +164,15 @@ class CollectPaymentBloc
 
   FutureOr<void> _submitCollectPayment(SubmitCollectPaymentEvent event,
       Emitter<CollectPaymentDataState> emit) async {
+    if (paymentEntity.recordPtpEntity.longitude == null ||
+        paymentEntity.recordPtpEntity.latitude == null) {
+      await CommonUtils.getCurrentPosition().then((position) {
+        if (position != null) {
+          paymentEntity.recordPtpEntity.latitude = position.latitude;
+          paymentEntity.recordPtpEntity.longitude = position.longitude;
+        }
+      });
+    }
     final UserInfoEntity userInfoEntity =
         await userInfoRepository.getUserInfo();
     paymentEntity.branchId = userInfoEntity.branchCode;
@@ -286,21 +295,31 @@ class CollectPaymentBloc
         CollectionPaymentEntity(recordPtpEntity: event.recordPtpEntity!);
     if (paymentEntity.recordPtpEntity.allocatedAccountEntity?.accountType ==
         kAutofin) {
-      var list  = CommonUtils.getAutoFinTransactionList();
-     if (list.isNotEmpty) {
-         paymentEntity.transactionList = [
-        TransactionTypeData(
-            name: CommonUtils.getAutoFinTransactionList().first.name,
-            value:CommonUtils.getAmount(transactionType: CommonUtils.getAutoFinTransactionList().first.name,recordPtpEntity:  paymentEntity.recordPtpEntity)?? 0, code: 0),
-      ];
-     }
+      var list = CommonUtils.getAutoFinTransactionList();
+      if (list.isNotEmpty) {
+        paymentEntity.transactionList = [
+          TransactionTypeData(
+              name: CommonUtils.getAutoFinTransactionList().first.name,
+              value: CommonUtils.getAmount(
+                      transactionType:
+                          CommonUtils.getAutoFinTransactionList().first.name,
+                      recordPtpEntity: paymentEntity.recordPtpEntity) ??
+                  0,
+              code: 0),
+        ];
+      }
     } else {
-      var list  = CommonUtils.getFinOneTransactionList();
+      var list = CommonUtils.getFinOneTransactionList();
       if (list.isNotEmpty) {
         paymentEntity.transactionList = [
           TransactionTypeData(
               name: CommonUtils.getFinOneTransactionList().first.name,
-              value:CommonUtils.getAmount(transactionType: CommonUtils.getFinOneTransactionList().first.name, recordPtpEntity: paymentEntity.recordPtpEntity)?? 0, code: 0),
+              value: CommonUtils.getAmount(
+                      transactionType:
+                          CommonUtils.getFinOneTransactionList().first.name,
+                      recordPtpEntity: paymentEntity.recordPtpEntity) ??
+                  0,
+              code: 0),
         ];
       }
     }

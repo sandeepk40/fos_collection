@@ -937,6 +937,9 @@ void main() {
           subDispositionEntity;
       recordPtpMomBloc.recordPtpMomEntity.selectPersonContactedEntity =
           personContactedEntity;
+      recordPtpMomBloc.recordPtpMomEntity.latitude = 13.0;
+      recordPtpMomBloc.recordPtpMomEntity.longitude = 13.0;
+
       setFormData();
       setDialogData(status: success);
       when(() => mockAllocatedAccountsRepository.updateAllocatedAccounts(
@@ -978,6 +981,9 @@ void main() {
           subDispositionEntity;
       recordPtpMomBloc.recordPtpMomEntity.selectPersonContactedEntity =
           personContactedEntity;
+      recordPtpMomBloc.recordPtpMomEntity.latitude = 13.0;
+      recordPtpMomBloc.recordPtpMomEntity.longitude = 13.0;
+
       setFormData();
       setDialogData(status: success);
       when(() => mockAllocatedAccountsRepository.updateAllocatedAccounts(
@@ -1019,6 +1025,9 @@ void main() {
           subDispositionEntity;
       recordPtpMomBloc.recordPtpMomEntity.selectPersonContactedEntity =
           personContactedEntity;
+      recordPtpMomBloc.recordPtpMomEntity.latitude = 13.0;
+      recordPtpMomBloc.recordPtpMomEntity.longitude = 13.0;
+
       setFormData();
       setDialogData(status: success);
       when(() => mockAllocatedAccountsRepository.updateAllocatedAccounts(
@@ -1104,6 +1113,9 @@ void main() {
           subDispositionEntity;
       recordPtpMomBloc.recordPtpMomEntity.selectPersonContactedEntity =
           personContactedEntity;
+      recordPtpMomBloc.recordPtpMomEntity.latitude = 13.0;
+      recordPtpMomBloc.recordPtpMomEntity.longitude = 13.0;
+
       setFormData();
       setDialogData(status: success);
       when(() => mockAllocatedAccountsRepository.updateAllocatedAccounts(
@@ -1145,6 +1157,9 @@ void main() {
           subDispositionEntity;
       recordPtpMomBloc.recordPtpMomEntity.selectPersonContactedEntity =
           personContactedEntity;
+      recordPtpMomBloc.recordPtpMomEntity.latitude = 13.0;
+      recordPtpMomBloc.recordPtpMomEntity.longitude = 13.0;
+
       setFormData();
       setDialogData(status: success);
       when(() => mockAllocatedAccountsRepository.updateAllocatedAccounts(
@@ -1186,6 +1201,9 @@ void main() {
           subDispositionEntity;
       recordPtpMomBloc.recordPtpMomEntity.selectPersonContactedEntity =
           personContactedEntity;
+      recordPtpMomBloc.recordPtpMomEntity.latitude = 13.0;
+      recordPtpMomBloc.recordPtpMomEntity.longitude = 13.0;
+
       setFormData();
       setDialogData(status: failure);
       when(() => mockRecordPtpMomRepository.recordPtpMom(
@@ -1265,6 +1283,9 @@ void main() {
           subDispositionEntity;
       recordPtpMomBloc.recordPtpMomEntity.selectPersonContactedEntity =
           personContactedEntity;
+      recordPtpMomBloc.recordPtpMomEntity.latitude = 13.0;
+      recordPtpMomBloc.recordPtpMomEntity.longitude = 13.0;
+
       setFormData();
       setDialogData(status: success);
       when(() => mockAllocatedAccountsRepository.updateAllocatedAccounts(
@@ -1306,6 +1327,9 @@ void main() {
           subDispositionEntity;
       recordPtpMomBloc.recordPtpMomEntity.selectPersonContactedEntity =
           personContactedEntity;
+      recordPtpMomBloc.recordPtpMomEntity.latitude = 13.0;
+      recordPtpMomBloc.recordPtpMomEntity.longitude = 13.0;
+
       setFormData();
       setDialogData(status: success);
       when(() => mockAllocatedAccountsRepository.updateAllocatedAccounts(
@@ -1386,6 +1410,9 @@ void main() {
           subDispositionEntity;
       recordPtpMomBloc.recordPtpMomEntity.selectPersonContactedEntity =
           personContactedEntity;
+      recordPtpMomBloc.recordPtpMomEntity.latitude = 13.0;
+      recordPtpMomBloc.recordPtpMomEntity.longitude = 13.0;
+
       setFormData();
       setDialogData(status: success);
       when(() => mockAllocatedAccountsRepository.updateAllocatedAccounts(

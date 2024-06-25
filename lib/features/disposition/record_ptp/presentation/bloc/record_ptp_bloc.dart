@@ -667,6 +667,11 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
   FutureOr<void> _submitButtonClicked(
       RecordPtpFieldSubmitEvent event, Emitter<RecordPtpDataState> emit) async {
     emit(state.copyWith(showLoader: true));
+    if (recordPtpMomEntity.selectModeOfContact == kVisit &&
+        (recordPtpMomEntity.longitude == null ||
+            recordPtpMomEntity.latitude == null)) {
+      await _getLocationDetails(emit);
+    }
     userLocationDbDataSourceImpl.storeUserLocationData(
         latitude: recordPtpMomEntity.latitude ?? 0,
         longitude: recordPtpMomEntity.longitude ?? 0,

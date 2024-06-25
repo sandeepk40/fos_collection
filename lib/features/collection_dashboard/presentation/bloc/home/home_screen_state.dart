@@ -31,7 +31,8 @@ class HomeScreenCompletedState extends HomeScreenState {
       this.notificationCount = 0,
       this.status = HomeScreenStatus.none,
       this.stateCounter = 0,
-      this.homeScreenEntity});
+      this.homeScreenEntity,
+      this.showLoader});
 
   final List<AllocatedAccountEntity> listAccounts;
   final HomeScreenEntity? homeScreenEntity;
@@ -43,6 +44,7 @@ class HomeScreenCompletedState extends HomeScreenState {
   final bool isNetworkStatus;
   final int? notificationCount;
   final int? stateCounter;
+  final bool? showLoader;
 
   HomeScreenCompletedState copyWith(
       {List<AllocatedAccountEntity>? listAccounts,
@@ -54,7 +56,8 @@ class HomeScreenCompletedState extends HomeScreenState {
       bool? isNetworkStatus,
       HomeScreenStatus? status,
       HomeScreenEntity? homeScreenEntity,
-      int? stateCounter}) {
+      int? stateCounter,
+      bool? showLoader}) {
     return HomeScreenCompletedState(
         homeScreenEntity: homeScreenEntity ?? this.homeScreenEntity,
         listAccounts: listAccounts ?? this.listAccounts,
@@ -65,7 +68,8 @@ class HomeScreenCompletedState extends HomeScreenState {
         errorMessage: errorMessage ?? this.errorMessage,
         isNetworkStatus: isNetworkStatus ?? this.isNetworkStatus,
         status: status ?? this.status,
-        stateCounter: stateCounter ?? this.stateCounter);
+        stateCounter: stateCounter ?? this.stateCounter,
+        showLoader: showLoader ?? this.showLoader);
   }
 
   @override
@@ -79,6 +83,7 @@ class HomeScreenCompletedState extends HomeScreenState {
         notificationCount,
         errorMessage,
         status,
-        isNetworkStatus
+        isNetworkStatus,
+        showLoader
       ];
 }

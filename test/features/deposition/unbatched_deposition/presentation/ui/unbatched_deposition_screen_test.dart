@@ -5,25 +5,44 @@ import "package:flutter_bloc/flutter_bloc.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/core/collection_enums.dart";
 import "package:fos_collection/core/components/no_data_found_widget.dart";
+import "package:fos_collection/core/constants/app_constants.dart";
 import "package:fos_collection/core/constants/deposition_widget_keys.dart";
 import "package:fos_collection/features/common/user_location/data/local/user_location_db_data_source.dart";
-// import "package:fos_collection/features/deposition/common/components/chip_filter_list_widget.dart";
+import "package:fos_collection/features/deposition/bank_branch_deposition/domain/entities/mapped_bank_detail_entity.dart";
+import "package:fos_collection/features/deposition/pis_details/data/repository_imp/pis_details_repository_impl.dart";
+import "package:fos_collection/features/deposition/pis_details/domain/entities/pis_details_entity.dart";
+import "package:fos_collection/features/deposition/pis_details/presentation/bloc/pis_details_bloc.dart";
+import "package:fos_collection/features/deposition/pis_details/presentation/ui/pis_details_screen.dart";
+import "package:fos_collection/features/deposition/rectify_pis/short_excess_amount/data/repository_imp/rectify_pis_repository_impl.dart";
+import "package:fos_collection/features/deposition/rectify_pis/short_excess_amount/domain/enitities/rectify_pis_entity.dart";
 import "package:fos_collection/features/deposition/unbatched_deposition/data/datasource/remote/create_pay_in_slip_api.dart";
 import "package:fos_collection/features/deposition/unbatched_deposition/data/datasource/remote/payment_deposition_api.dart";
 import "package:fos_collection/features/deposition/unbatched_deposition/data/repository_imp/create_pay_in_slip_repository_impl.dart";
 import "package:fos_collection/features/deposition/unbatched_deposition/data/repository_imp/deposition_repository_impl.dart";
+import "package:fos_collection/features/deposition/unbatched_deposition/domain/entities/unbatched_payment_entity.dart";
 import "package:fos_collection/features/deposition/unbatched_deposition/presentation/bloc/deposition_bloc.dart";
-import "package:fos_collection/features/deposition/unbatched_deposition/presentation/ui/components/receipts_with_error_widget.dart";
 import "package:fos_collection/features/deposition/unbatched_deposition/presentation/ui/unbatched_deposition_screen.dart";
 import "package:fos_mobile_common/fos_mobile_common.dart";
 import "package:mocktail/mocktail.dart";
 import "package:network/utils/connectivity_info.dart";
 import "package:visibility_detector/visibility_detector.dart";
 import "../../../../common/testable_widget_wrapper.dart";
+import "../../../bank_branch_deposition/mock_data/mock_bank_branch_deposition_remote_data_source.dart";
+import "../../../pis_details/mock_data/mock_pis_details_screen_api.dart";
 import "../../mock_data/mock_unbatched_deposition_api.dart";
 import "package:dls/widgets/cards/deferred_card/kebab_menu_button.dart";
 
-class MockUnBatchedDepositionApi extends Mock implements DepositionPaymentApi {}
+class MockDepositionPaymentSuccessApi extends Mock
+    implements DepositionPaymentApi {}
+
+class MockDepositionPaymentWithRejectedPisSuccessApi extends Mock
+    implements DepositionPaymentApi {}
+
+class MockUnBatchedDepositionEmptyResponseApi extends Mock
+    implements DepositionPaymentApi {}
+
+class MockDepositionPaymentFailureApi extends Mock
+    implements DepositionPaymentApi {}
 
 class MockCreatePayInSlipApi extends Mock implements CreatePayInSlipApi {}
 
@@ -56,10 +75,140 @@ void main() {
   late MockCreatePayInSlipApi mockCreatePayInSlipApi;
   late DepositionRepositoryImpl depositionRepositoryImpl;
   late CreatePayInSlipRepositoryImpl createPayInSlipRepositoryImpl;
+  late PISDetailsRepositoryImpl pisDetailsRepository;
+  late RectifyPisRepositoryImpl rectifyPisRepository;
+  late PISDetailsBloc pisDetailsBloc;
   late MockNetworkConnectivityInfo mockNetworkConnectivityInfo;
   late MockUnbatchedDepositionActions mockActions;
   late MockNavigatorObserver mockNavigatorObserver;
   late MockUserLocationDbDataSourceImpl mockUserLocationDbDataSourceImpl;
+  late MockSystemStatusManagerNoData mockSystemStatusManagerNoData;
+  late MockDepositionPaymentSuccessApi mockDepositionPaymentSuccessApi;
+  late MockDepositionPaymentWithRejectedPisSuccessApi
+      mockDepositionPaymentWithRejectedPisSuccessApi;
+  late MockUnBatchedDepositionEmptyResponseApi
+      mockUnBatchedDepositionEmptyResponseApi;
+  late MockDepositionPaymentFailureApi mockDepositionPaymentFailureApi;
+  late MockPISDetailsCreatedSuccessApi mockPisDetailsCreatedSuccessApi;
+  late MockRectifyPisSuccessApi mockRectifyPisSuccessApi;
+
+  PISDetailsEntity pisDetailsEntity = PISDetailsEntity(
+    payInSlipNo: "F-100005825010624105607",
+    reason: "excess amount submitted",
+    reasonType: "EXCESS_AMOUNT_SUBMITTED",
+    paymentMode: "CASH",
+    status: "REJECTED",
+    totalAmount: 10000,
+    placeOfDeposit: "",
+    pisCreationDate: "",
+    bankDetailEntity:
+        MappedBankDetailEntity(tcCode: "", branchName: "", branchKey: ""),
+    branchCode: "",
+    branchName: "",
+    isCashCollectedOffline: false,
+    receiptDataEntity: [
+      ReceiptDataEntity(
+          status: "",
+          accountType: "FINONE",
+          receiptNo: "123434",
+          receiptAmount: 10000,
+          receiptDate: "",
+          customerName: "",
+          branch: "",
+          hpaNo: ""),
+    ],
+    tcCode: "",
+  );
+  RectifyPisEntity rectifyPisEntity = RectifyPisEntity(
+    totalCashReceiptsToRectify: 20000,
+    currentPisReceiptsEntity: [
+      ReceiptDataEntity(
+          receiptNo: "1004260265",
+          hpaNo: "6564053",
+          receiptAmount: 10000,
+          receiptDate: "19 Jun 2023",
+          customerName: "Rohan Pulgaonkar",
+          accountType: "FINNONE",
+          branch: "JNP",
+          paymentMode: "CASH",
+          hasError: false,
+          isSelected: true)
+    ],
+    pisDetailsEntityList: [
+      PISDetailsEntity(
+        payInSlipNo: "F-100005825010624105607",
+        reason: "excess amount submitted",
+        reasonType: "EXCESS_AMOUNT_SUBMITTED",
+        paymentMode: "CASH",
+        status: "REJECTED",
+        totalAmount: 10000,
+        placeOfDeposit: "",
+        pisCreationDate: "",
+        bankDetailEntity:
+            MappedBankDetailEntity(tcCode: "", branchName: "", branchKey: ""),
+        branchCode: "",
+        branchName: "",
+        isCashCollectedOffline: false,
+        receiptDataEntity: [
+          ReceiptDataEntity(
+              status: "",
+              accountType: "FINONE",
+              receiptNo: "123434",
+              receiptAmount: 10000,
+              receiptDate: "",
+              customerName: "",
+              branch: "",
+              hpaNo: ""),
+        ],
+        tcCode: "",
+      )
+    ],
+    unBatchedPaymentEntity: UnBatchedPaymentEntity(
+      selectedFilterType: DepositionChipFilterType.cash,
+      cashListDetails: UnBatchedPaymentTypeEntity(
+        paymentTypeList: [
+          ReceiptDataEntity(
+              receiptNo: "1004260261",
+              hpaNo: "6564049",
+              receiptAmount: 10000,
+              receiptDate: "19 Jun 2023",
+              customerName: "Anjali Shah",
+              branch: "JNP",
+              hasError: false)
+        ],
+        totalReceipts: 1,
+        totalAmount: 10000,
+      ),
+      chequeListDetails: UnBatchedPaymentTypeEntity(
+        paymentTypeList: [
+          ReceiptDataEntity(
+              receiptNo: "1004260264",
+              hpaNo: "6564052",
+              receiptAmount: 11000,
+              receiptDate: "19 Jun 2023",
+              customerName: "Amit Jha",
+              branch: "JNP",
+              hasError: true)
+        ],
+        totalReceipts: 1,
+        totalAmount: 11000,
+      ),
+      dDListDetails: UnBatchedPaymentTypeEntity(
+        paymentTypeList: [
+          ReceiptDataEntity(
+              receiptNo: "1004260265",
+              hpaNo: "6564053",
+              receiptAmount: 25000,
+              receiptDate: "19 Jun 2023",
+              customerName: "Rohan Pulgaonkar",
+              branch: "JNP",
+              hasError: false)
+        ],
+        totalReceipts: 1,
+        totalAmount: 25000,
+      ),
+    ),
+  );
 
   setUpAll(() async {
     TestWidgetsFlutterBinding.ensureInitialized();
@@ -68,38 +217,57 @@ void main() {
 
     registerFallbackValue(FakeRoute());
     WidgetsFlutterBinding.ensureInitialized();
+    mockNavigatorObserver = MockNavigatorObserver();
+
     mockCreatePayInSlipApi = MockCreatePayInSlipApi();
+    mockDepositionPaymentSuccessApi = MockDepositionPaymentSuccessApi();
+    mockDepositionPaymentWithRejectedPisSuccessApi =
+        MockDepositionPaymentWithRejectedPisSuccessApi();
+    mockUnBatchedDepositionEmptyResponseApi =
+        MockUnBatchedDepositionEmptyResponseApi();
+    mockDepositionPaymentFailureApi = MockDepositionPaymentFailureApi();
+
     mockNetworkConnectivityInfo = MockNetworkConnectivityInfo();
     mockActions = MockUnbatchedDepositionActions();
     mockUserLocationDbDataSourceImpl = MockUserLocationDbDataSourceImpl();
+    mockRectifyPisSuccessApi = MockRectifyPisSuccessApi();
+    mockPisDetailsCreatedSuccessApi = MockPISDetailsCreatedSuccessApi();
+    pisDetailsRepository = PISDetailsRepositoryImpl(
+        networkInfo: mockNetworkConnectivityInfo,
+        pisDetailsApi: mockPisDetailsCreatedSuccessApi);
+
+    rectifyPisRepository = RectifyPisRepositoryImpl(
+        networkInfo: mockNetworkConnectivityInfo,
+        rectifyPisApi: mockRectifyPisSuccessApi);
+
+    pisDetailsBloc = PISDetailsBloc(
+        pisDetailsRepo: pisDetailsRepository,
+        rectifyPisRepo: rectifyPisRepository);
   });
 
-  testWidgets("Un Batched list View with Data", (WidgetTester tester) async {
-    final MockUnBatchedDepositionSuccessApi mockUnBatchedDepositionSuccessApi =
-        MockUnBatchedDepositionSuccessApi();
+  testWidgets("Deposition :UnBatched list View with Data with helpdesk Tap",
+      (WidgetTester tester) async {
     depositionRepositoryImpl = DepositionRepositoryImpl(
       networkInfo: mockNetworkConnectivityInfo,
-      depositionPaymentApi: mockUnBatchedDepositionSuccessApi,
+      depositionPaymentApi: mockDepositionPaymentSuccessApi,
     );
     createPayInSlipRepositoryImpl = CreatePayInSlipRepositoryImpl(
       networkInfo: mockNetworkConnectivityInfo,
       createPayInSlipApi: mockCreatePayInSlipApi,
     );
     final DepositionBloc depositionBloc = DepositionBloc(
-      depositionUnBatchedPaymentRepo: depositionRepositoryImpl,
-      createPayInSlipRepo: createPayInSlipRepositoryImpl,
-      userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
-    );
-
-    mockNavigatorObserver = MockNavigatorObserver();
+        depositionUnBatchedPaymentRepo: depositionRepositoryImpl,
+        createPayInSlipRepo: createPayInSlipRepositoryImpl,
+        userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl);
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       mockObserver: mockNavigatorObserver,
       childWidget: BlocProvider<DepositionBloc>(
         create: (_) =>
             depositionBloc..add(GetDepositionUnBatchedPaymentsEvent()),
-        child: UnBatchedDepositionScreen(
-          unbatchedDepositionActions: mockActions,
+        child: DepositionScreen(
+          actions: mockActions,
+          pisDetailsBloc: pisDetailsBloc,
         ),
       ),
     );
@@ -108,10 +276,8 @@ void main() {
     await tester.pumpAndSettle(const Duration(milliseconds: 400));
 
     //UnBatchedDepositionScreen
+    expect(find.byType(DepositionScreen), findsWidgets);
     expect(find.byType(UnBatchedDepositionScreen), findsWidgets);
-    // TODO: Ashvinee please fix this issue
-    /*expect(find.byType(ApplicationChipWidget<DepositionChipFilterType>),
-        findsWidgets);*/
 
     await tester.tap(find.byType(kebabMenuButton));
     await tester.pumpAndSettle();
@@ -120,13 +286,81 @@ void main() {
     verify(() => mockNavigatorObserver.didPush(raiseATicketScreen, any()));
   });
 
-  testWidgets("Un Batched Screen Kebab menu ViewPayInSlipScreen tap",
+  testWidgets("Deposition :Rejected PIS with Data for rectification flow",
       (WidgetTester tester) async {
-    final MockUnBatchedDepositionSuccessApi mockUnBatchedDepositionSuccessApi =
-        MockUnBatchedDepositionSuccessApi();
     depositionRepositoryImpl = DepositionRepositoryImpl(
       networkInfo: mockNetworkConnectivityInfo,
-      depositionPaymentApi: mockUnBatchedDepositionSuccessApi,
+      depositionPaymentApi: mockDepositionPaymentWithRejectedPisSuccessApi,
+    );
+    createPayInSlipRepositoryImpl = CreatePayInSlipRepositoryImpl(
+      networkInfo: mockNetworkConnectivityInfo,
+      createPayInSlipApi: mockCreatePayInSlipApi,
+    );
+    final DepositionBloc depositionBloc = DepositionBloc(
+        depositionUnBatchedPaymentRepo: depositionRepositoryImpl,
+        createPayInSlipRepo: createPayInSlipRepositoryImpl,
+        userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl);
+
+    final TestableWidgetWrapper widget = TestableWidgetWrapper(
+      mockObserver: mockNavigatorObserver,
+      childWidget: BlocProvider<DepositionBloc>(
+        create: (_) =>
+            depositionBloc..add(GetDepositionUnBatchedPaymentsEvent()),
+        child: DepositionScreen(
+          actions: mockActions,
+          pisDetailsBloc: pisDetailsBloc,
+        ),
+      ),
+    );
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1440, 3120));
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+
+    //DepositionScreen
+    expect(find.byType(DepositionScreen), findsOneWidget);
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+
+    depositionBloc.emit(DepositionDataState(
+        navigateTo: DepositionNavigatePage.rejectedPisPage,
+        depositionState: DepositionStatus.unBatchedSuccess,
+        rejectedPisDetailsEntity: pisDetailsEntity));
+
+    await tester.pumpWidget(widget);
+    expect(find.byType(PISDetailsScreen), findsOneWidget);
+
+    depositionBloc.emit(DepositionDataState(
+        depositionState: DepositionStatus.rectifyPisSuccess,
+        rejectedPisDetailsEntity: pisDetailsEntity,
+        rectifyPisEntity: rectifyPisEntity));
+    await tester.pumpWidget(widget);
+
+    expect(find.byKey(UnBatchedDepositionWidgetKeys.currentReceiptsView),
+        findsWidgets);
+
+    final checkbox = find.byType(Checkbox, skipOffstage: false);
+    expect(checkbox, findsWidgets);
+
+    await tester.tap(checkbox.at(1));
+    await tester.pumpAndSettle();
+
+    final confirmButton = find.byType(FilledButtonWidget);
+    expect(confirmButton, findsOneWidget);
+    await tester.ensureVisible(confirmButton);
+
+    // Tap on Submit button
+    await tester.tap(
+      confirmButton,
+    );
+    await tester.pump();
+    verify(
+        () => mockNavigatorObserver.didPush(bankBranchDepositionScreen, any()));
+  });
+
+  testWidgets("Un Batched Screen Kebab menu ViewPayInSlipScreen tap",
+      (WidgetTester tester) async {
+    depositionRepositoryImpl = DepositionRepositoryImpl(
+      networkInfo: mockNetworkConnectivityInfo,
+      depositionPaymentApi: mockDepositionPaymentSuccessApi,
     );
     createPayInSlipRepositoryImpl = CreatePayInSlipRepositoryImpl(
       networkInfo: mockNetworkConnectivityInfo,
@@ -138,15 +372,14 @@ void main() {
       userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
     );
 
-    mockNavigatorObserver = MockNavigatorObserver();
-
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       mockObserver: mockNavigatorObserver,
       childWidget: BlocProvider<DepositionBloc>(
         create: (_) =>
             depositionBloc..add(GetDepositionUnBatchedPaymentsEvent()),
-        child: UnBatchedDepositionScreen(
-          unbatchedDepositionActions: mockActions,
+        child: DepositionScreen(
+          actions: mockActions,
+          pisDetailsBloc: pisDetailsBloc,
         ),
       ),
     );
@@ -161,14 +394,11 @@ void main() {
     verify(() => mockNavigatorObserver.didPush(viewPayInSlipScreen, any()));
   });
 
-  testWidgets("Un Batched Screen success Empty List resp",
+  testWidgets("Un Batched Screen Kebab menu Remove Reported Error tap",
       (WidgetTester tester) async {
-    final MockUnBatchedDepositionEmptyResponseApi
-        mockUnBatchedDepositionSuccessApi =
-        MockUnBatchedDepositionEmptyResponseApi();
     depositionRepositoryImpl = DepositionRepositoryImpl(
       networkInfo: mockNetworkConnectivityInfo,
-      depositionPaymentApi: mockUnBatchedDepositionSuccessApi,
+      depositionPaymentApi: mockDepositionPaymentSuccessApi,
     );
     createPayInSlipRepositoryImpl = CreatePayInSlipRepositoryImpl(
       networkInfo: mockNetworkConnectivityInfo,
@@ -180,15 +410,14 @@ void main() {
       userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
     );
 
-    mockNavigatorObserver = MockNavigatorObserver();
-
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       mockObserver: mockNavigatorObserver,
       childWidget: BlocProvider<DepositionBloc>(
         create: (_) =>
             depositionBloc..add(GetDepositionUnBatchedPaymentsEvent()),
-        child: UnBatchedDepositionScreen(
-          unbatchedDepositionActions: mockActions,
+        child: DepositionScreen(
+          actions: mockActions,
+          pisDetailsBloc: pisDetailsBloc,
         ),
       ),
     );
@@ -196,15 +425,19 @@ void main() {
     await tester.binding.setSurfaceSize(Size(1064, 768));
     await tester.pumpAndSettle(const Duration(milliseconds: 400));
 
-    // TODO: Ashvinee please fix this issue
-    /*expect(find.byType(NoDataFoundWidget), findsOneWidget);*/
+    await tester.tap(find.byType(kebabMenuButton));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text("Remove Reported Error"));
+    await tester.pumpAndSettle();
+    verify(
+        () => mockNavigatorObserver.didPush(onRemoveErrReceiptScreen, any()));
   });
-  testWidgets("Un Batched Screen In api failure", (WidgetTester tester) async {
-    final MockUnBatchedDepositionFailureApi mockUnBatchedDepositionFailureApi =
-        MockUnBatchedDepositionFailureApi();
+
+  testWidgets("Un Batched Screen Kebab menu Cancel Pay-In Slips tap",
+      (WidgetTester tester) async {
     depositionRepositoryImpl = DepositionRepositoryImpl(
       networkInfo: mockNetworkConnectivityInfo,
-      depositionPaymentApi: mockUnBatchedDepositionFailureApi,
+      depositionPaymentApi: mockDepositionPaymentSuccessApi,
     );
     createPayInSlipRepositoryImpl = CreatePayInSlipRepositoryImpl(
       networkInfo: mockNetworkConnectivityInfo,
@@ -216,15 +449,129 @@ void main() {
       userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
     );
 
-    mockNavigatorObserver = MockNavigatorObserver();
+    final TestableWidgetWrapper widget = TestableWidgetWrapper(
+      mockObserver: mockNavigatorObserver,
+      childWidget: BlocProvider<DepositionBloc>(
+        create: (_) =>
+            depositionBloc..add(GetDepositionUnBatchedPaymentsEvent()),
+        child: DepositionScreen(
+          actions: mockActions,
+          pisDetailsBloc: pisDetailsBloc,
+        ),
+      ),
+    );
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+
+    await tester.tap(find.byType(kebabMenuButton));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text("Cancel Pay-In Slips"));
+    await tester.pumpAndSettle();
+    verify(() => mockNavigatorObserver.didPush(onCancelPisScreen, any()));
+  });
+
+  testWidgets("Un Batched Screen Kebab menu Report error on receipt tap",
+      (WidgetTester tester) async {
+    depositionRepositoryImpl = DepositionRepositoryImpl(
+      networkInfo: mockNetworkConnectivityInfo,
+      depositionPaymentApi: mockDepositionPaymentSuccessApi,
+    );
+    createPayInSlipRepositoryImpl = CreatePayInSlipRepositoryImpl(
+      networkInfo: mockNetworkConnectivityInfo,
+      createPayInSlipApi: mockCreatePayInSlipApi,
+    );
+    final DepositionBloc depositionBloc = DepositionBloc(
+      depositionUnBatchedPaymentRepo: depositionRepositoryImpl,
+      createPayInSlipRepo: createPayInSlipRepositoryImpl,
+      userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
+    );
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       mockObserver: mockNavigatorObserver,
       childWidget: BlocProvider<DepositionBloc>(
         create: (_) =>
             depositionBloc..add(GetDepositionUnBatchedPaymentsEvent()),
-        child: UnBatchedDepositionScreen(
-          unbatchedDepositionActions: mockActions,
+        child: DepositionScreen(
+          actions: mockActions,
+          pisDetailsBloc: pisDetailsBloc,
+        ),
+      ),
+    );
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+
+    await tester.tap(find.byType(kebabMenuButton));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text("Report error on receipt"));
+    await tester.pumpAndSettle();
+    verify(() => mockNavigatorObserver.didPush(onReportErrorScreen, any()));
+  });
+
+  testWidgets("Deposition: Un Batched Screen success Empty List resp",
+      (WidgetTester tester) async {
+    depositionRepositoryImpl = DepositionRepositoryImpl(
+      networkInfo: mockNetworkConnectivityInfo,
+      depositionPaymentApi: mockUnBatchedDepositionEmptyResponseApi,
+    );
+    createPayInSlipRepositoryImpl = CreatePayInSlipRepositoryImpl(
+      networkInfo: mockNetworkConnectivityInfo,
+      createPayInSlipApi: mockCreatePayInSlipApi,
+    );
+    final DepositionBloc depositionBloc = DepositionBloc(
+        depositionUnBatchedPaymentRepo: depositionRepositoryImpl,
+        createPayInSlipRepo: createPayInSlipRepositoryImpl,
+        userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl);
+
+    final TestableWidgetWrapper widget = TestableWidgetWrapper(
+      mockObserver: mockNavigatorObserver,
+      childWidget: BlocProvider<DepositionBloc>(
+        create: (_) =>
+            depositionBloc..add(GetDepositionUnBatchedPaymentsEvent()),
+        child: DepositionScreen(
+          actions: mockActions,
+          pisDetailsBloc: pisDetailsBloc,
+        ),
+      ),
+    );
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+    //UnBatchedDepositionScreen
+    expect(find.byType(DepositionScreen), findsOneWidget);
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+
+    expect(find.byType(UnBatchedDepositionScreen), findsOneWidget);
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+    depositionBloc.emit(DepositionDataState(
+        depositionState: DepositionStatus.unBatchedSuccess));
+    await tester.pumpWidget(widget);
+    expect(find.byType(NoDataFoundWidget), findsOneWidget);
+  });
+
+  testWidgets("Un Batched Screen In api failure", (WidgetTester tester) async {
+    depositionRepositoryImpl = DepositionRepositoryImpl(
+      networkInfo: mockNetworkConnectivityInfo,
+      depositionPaymentApi: mockDepositionPaymentFailureApi,
+    );
+    createPayInSlipRepositoryImpl = CreatePayInSlipRepositoryImpl(
+      networkInfo: mockNetworkConnectivityInfo,
+      createPayInSlipApi: mockCreatePayInSlipApi,
+    );
+    final DepositionBloc depositionBloc = DepositionBloc(
+        depositionUnBatchedPaymentRepo: depositionRepositoryImpl,
+        createPayInSlipRepo: createPayInSlipRepositoryImpl,
+        userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl);
+
+    final TestableWidgetWrapper widget = TestableWidgetWrapper(
+      mockObserver: mockNavigatorObserver,
+      childWidget: BlocProvider<DepositionBloc>(
+        create: (_) =>
+            depositionBloc..add(GetDepositionUnBatchedPaymentsEvent()),
+        child: DepositionScreen(
+          actions: mockActions,
+          pisDetailsBloc: pisDetailsBloc,
         ),
       ),
     );
@@ -234,14 +581,12 @@ void main() {
     expect(find.text("Something went wrong !..."), findsWidgets);
   });
 
-  testWidgets("UnBatched FilledButtonWidget tap", (WidgetTester tester) async {
-    final MockUnBatchedDepositionSuccessApi mockUnBatchedDepositionSuccessApi =
-        MockUnBatchedDepositionSuccessApi();
+  testWidgets("UnBatched Confirm button tap", (WidgetTester tester) async {
     final MockCreatePISSuccessApi mockCreatePISSuccessApi =
         MockCreatePISSuccessApi();
     depositionRepositoryImpl = DepositionRepositoryImpl(
       networkInfo: mockNetworkConnectivityInfo,
-      depositionPaymentApi: mockUnBatchedDepositionSuccessApi,
+      depositionPaymentApi: mockDepositionPaymentSuccessApi,
     );
     createPayInSlipRepositoryImpl = CreatePayInSlipRepositoryImpl(
       networkInfo: mockNetworkConnectivityInfo,
@@ -254,90 +599,108 @@ void main() {
         userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
         systemStatusManagerImp: MockSystemStatusManager());
 
-    mockNavigatorObserver = MockNavigatorObserver();
-
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       mockObserver: mockNavigatorObserver,
       childWidget: BlocProvider<DepositionBloc>(
         create: (_) =>
             depositionBloc..add(GetDepositionUnBatchedPaymentsEvent()),
-        child: UnBatchedDepositionScreen(
-          unbatchedDepositionActions: mockActions,
+        child: DepositionScreen(
+          actions: mockActions,
+          pisDetailsBloc: pisDetailsBloc,
         ),
       ),
     );
     await tester.pumpWidget(widget);
-    await tester.binding.setSurfaceSize(Size(1064, 768));
-    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+    await tester.binding.setSurfaceSize(Size(1440, 3120));
+    await tester.pumpAndSettle();
+    expect(find.byType(DepositionScreen), findsOneWidget);
+    await tester.pumpAndSettle();
 
-    // TODO: Ashvinee please fix this issue
-    /*final submitButton = find.byType(FilledButtonWidget, skipOffstage: false);
-    expect(submitButton, findsOneWidget);
+    expect(find.byType(UnBatchedDepositionScreen), findsOneWidget);
+    await tester.pumpAndSettle();
+
+    depositionBloc.emit(DepositionDataState(
+        depositionState: DepositionStatus.unBatchedSuccess,
+        unBatchedPaymentEntity: rectifyPisEntity.unBatchedPaymentEntity));
+    await tester.pumpWidget(widget);
+
+    final confirmButton = find.byType(FilledButtonWidget);
+    expect(confirmButton, findsOneWidget);
     // Tap on Submit button
-    await tester.tap(submitButton, warnIfMissed: false);
+    await tester.tap(confirmButton, warnIfMissed: false);
     await tester.pumpAndSettle();
     expect(find.byKey(UnBatchedDepositionWidgetKeys.dialogKey), findsOneWidget);
 
     final viewPISButton = find.text("View all Pay-in Slips");
-    expect(viewPISButton, findsOneWidget);*/
+    expect(viewPISButton, findsOneWidget);
+    //TODO:  needs to fix
+    // await tester.tap(viewPISButton, warnIfMissed: false);
+    // await tester.pump();
+    // verify(() => mockNavigatorObserver.didPush(viewPayInSlipScreen, any()));
   });
 
-  testWidgets("UnBatched FilledButtonWidget tap with status error",
+  testWidgets("UnBatched Confirm button tap with rectify now",
       (WidgetTester tester) async {
-    final MockUnBatchedDepositionSuccessApi mockUnBatchedDepositionSuccessApi =
-        MockUnBatchedDepositionSuccessApi();
-    final MockCreatePISSuccessApi mockCreatePISSuccessApi =
-        MockCreatePISSuccessApi();
+    final MockCreatePISRectifyPisSuccessApi mockCreatePISRectifyPisSuccessApi =
+        MockCreatePISRectifyPisSuccessApi();
     depositionRepositoryImpl = DepositionRepositoryImpl(
       networkInfo: mockNetworkConnectivityInfo,
-      depositionPaymentApi: mockUnBatchedDepositionSuccessApi,
+      depositionPaymentApi: mockDepositionPaymentSuccessApi,
     );
     createPayInSlipRepositoryImpl = CreatePayInSlipRepositoryImpl(
       networkInfo: mockNetworkConnectivityInfo,
-      createPayInSlipApi: mockCreatePISSuccessApi,
+      createPayInSlipApi: mockCreatePISRectifyPisSuccessApi,
     );
 
     final DepositionBloc depositionBloc = DepositionBloc(
         depositionUnBatchedPaymentRepo: depositionRepositoryImpl,
         createPayInSlipRepo: createPayInSlipRepositoryImpl,
         userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
-        systemStatusManagerImp: MockSystemStatusErrorManager());
-
-    mockNavigatorObserver = MockNavigatorObserver();
+        systemStatusManagerImp: MockSystemStatusManager());
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       mockObserver: mockNavigatorObserver,
       childWidget: BlocProvider<DepositionBloc>(
         create: (_) =>
             depositionBloc..add(GetDepositionUnBatchedPaymentsEvent()),
-        child: UnBatchedDepositionScreen(
-          unbatchedDepositionActions: mockActions,
+        child: DepositionScreen(
+          actions: mockActions,
+          pisDetailsBloc: pisDetailsBloc,
         ),
       ),
     );
     await tester.pumpWidget(widget);
-    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.binding.setSurfaceSize(Size(1440, 3120));
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+    expect(find.byType(DepositionScreen), findsOneWidget);
     await tester.pumpAndSettle(const Duration(milliseconds: 400));
 
-    // TODO: Ashvinee please fix this issue
-    /*final submitButton = find.byType(FilledButtonWidget, skipOffstage: false);
-    expect(submitButton, findsOneWidget);
+    expect(find.byType(UnBatchedDepositionScreen), findsOneWidget);
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+    depositionBloc.emit(DepositionDataState(
+        depositionState: DepositionStatus.unBatchedSuccess,
+        unBatchedPaymentEntity: rectifyPisEntity.unBatchedPaymentEntity));
+    await tester.pumpWidget(widget);
+    final confirmButton = find.byType(FilledButtonWidget);
+    expect(confirmButton, findsOneWidget);
     // Tap on Submit button
-    await tester.tap(submitButton, warnIfMissed: false);
+    await tester.tap(confirmButton, warnIfMissed: false);
     await tester.pumpAndSettle();
-    expect(find.text("Please enable GPS to continue using the app"),
-        findsOneWidget);*/
+
+    expect(find.byKey(UnBatchedDepositionWidgetKeys.errorDialogKey),
+        findsOneWidget);
+
+    final rectifyButton = find.text("Rectify Now");
+    expect(rectifyButton, findsOneWidget);
   });
 
   testWidgets("UnBatched select chip filter selected",
       (WidgetTester tester) async {
-    final MockUnBatchedDepositionSuccessApi mockUnBatchedDepositionSuccessApi =
-        MockUnBatchedDepositionSuccessApi();
     final MockCreatePISSuccessApi mockCreatePISSuccessApi =
         MockCreatePISSuccessApi();
     depositionRepositoryImpl = DepositionRepositoryImpl(
       networkInfo: mockNetworkConnectivityInfo,
-      depositionPaymentApi: mockUnBatchedDepositionSuccessApi,
+      depositionPaymentApi: mockDepositionPaymentSuccessApi,
     );
     createPayInSlipRepositoryImpl = CreatePayInSlipRepositoryImpl(
       networkInfo: mockNetworkConnectivityInfo,
@@ -350,41 +713,42 @@ void main() {
         userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
         systemStatusManagerImp: MockSystemStatusManager());
 
-    mockNavigatorObserver = MockNavigatorObserver();
-
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       mockObserver: mockNavigatorObserver,
       childWidget: BlocProvider<DepositionBloc>(
         create: (_) =>
             depositionBloc..add(GetDepositionUnBatchedPaymentsEvent()),
-        child: UnBatchedDepositionScreen(
-          unbatchedDepositionActions: mockActions,
+        child: DepositionScreen(
+          actions: mockActions,
+          pisDetailsBloc: pisDetailsBloc,
         ),
       ),
     );
     await tester.pumpWidget(widget);
-    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.binding.setSurfaceSize(Size(1440, 3120));
     await tester.pumpAndSettle(const Duration(milliseconds: 400));
-    // TODO: Ashvinee please fix this issue
-    /*expect(find.byType(ApplicationChipWidget<DepositionChipFilterType>),
-        findsOneWidget);
-    final chip = find.byType(ChoiceChip, skipOffstage: false);
-    expect(chip, findsWidgets);
+    expect(find.byType(DepositionScreen), findsWidgets);
+    expect(find.byType(UnBatchedDepositionScreen), findsWidgets);
 
-//for cheque button
-    await tester.tap(chip.at(1));
-    await tester.pumpAndSettle();
+    //TODO - SANJAY FIX Below commented lines
+    // expect(find.byType(ApplicationChipWidget<DepositionChipFilterType>),
+    //     findsOneWidget);
+    // final chip = find.byType(ChoiceChip, skipOffstage: false);
+    // expect(chip, findsOneWidget);
 
-//for dd button
-    await tester.tap(chip.at(2));
-    await tester.pumpAndSettle();
+// //for cheque button
+//     await tester.tap(chip.at(1));
+//     await tester.pumpAndSettle();
+//
+// //for dd button
+//     await tester.tap(chip.at(2));
+//     await tester.pumpAndSettle();
+//
+// //for Receipt with error button
+//     await tester.tap(chip.last);
+//     await tester.pumpAndSettle();
 
-//for Receipt with error button
-    await tester.tap(chip.last);
-    await tester.pumpAndSettle();
-
-    expect(find.byType(ReceiptsWithErrorWidget), findsOneWidget);*/
-//TODO - SANJAY FIX Below commented lines
+    //expect(find.byType(ReceiptsWithErrorWidget), findsOneWidget);
 //     await tester.tap(find.byType(kebabMenuButton));
 //     await tester.pumpAndSettle();
 //     await tester.tap(find.text("Helpdesk"));

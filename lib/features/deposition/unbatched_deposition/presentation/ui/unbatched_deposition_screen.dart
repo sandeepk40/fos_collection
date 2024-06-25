@@ -210,7 +210,10 @@ class DepositionScreen extends StatelessWidget {
           paymentMode: selectedFilterType.name.toUpperCase(),
           totalNoOfReceipts: unBatchedPaymentEntity?.totalReceipts ?? 0,
           payInSlipAmount: unBatchedPaymentEntity?.totalAmount ?? 0.0,
-          receiptDetails: unBatchedPaymentEntity?.paymentTypeList ?? [],
+          receiptDetails: unBatchedPaymentEntity?.paymentTypeList
+                  ?.where((element) => !(element.hasError ?? true))
+                  .toList() ??
+              [],
           isRectify: false,
         ),
       );

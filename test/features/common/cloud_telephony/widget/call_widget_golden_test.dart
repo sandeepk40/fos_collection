@@ -1,6 +1,7 @@
 import "package:dls/theme/app_theme.dart";
 import "package:flutter/src/widgets/basic.dart";
 import "package:flutter_test/flutter_test.dart";
+import "package:fos_collection/core/entity/contact_number_entity.dart";
 import "package:fos_collection/features/common/account/data/repository_imp/call_status_repository_impl.dart";
 import "package:fos_collection/features/common/account/data/repository_imp/online_call_repository_impl.dart";
 import "package:fos_collection/features/common/account/domain/repositories/call_status_repository.dart";
@@ -45,7 +46,7 @@ void main() async {
               width: 100,
               child: CallWidget(
                 hpaNumber: "",
-                contactNumberEntity: [],
+                contactNumberEntity: [ContactNumberEntity(phoneNumber: "1234567890")],
                 isCircleCallButton: false,
               ),
             ));

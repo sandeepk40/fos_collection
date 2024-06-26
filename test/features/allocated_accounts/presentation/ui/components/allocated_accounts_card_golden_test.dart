@@ -2,6 +2,7 @@ import "package:flutter/cupertino.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/core/collection_enums.dart";
 import "package:fos_collection/core/constants/app_colors.dart";
+import "package:fos_collection/core/entity/contact_number_entity.dart";
 import "package:fos_collection/core/extensions/enum_extensions.dart";
 import "package:fos_collection/features/accounts/allocated_accounts/presentation/ui/components/allocated_account_card.dart";
 import "package:fos_collection/features/common/account/data/repository_imp/call_status_repository_impl.dart";
@@ -32,6 +33,7 @@ void main() async {
       RiskType risktype = RiskType.none,
       required CaseType caseType}) {
     return AllocatedAccountCard(
+      onTapCard: () {},
       accountName: "Rakesh Nair",
       loanAccountNumber: "LOREM123456354",
       amount: "10000.0",
@@ -45,7 +47,7 @@ void main() async {
       dDate: "05 Jun 23",
       lastEmiDate: "05 Jun 23",
       caseType: caseType,
-      contactNumberEntity: [],
+      contactNumberEntity: [ContactNumberEntity(phoneNumber: "1234567890")],
     );
   }
 
@@ -165,6 +167,7 @@ void main() async {
       RiskType risktype = RiskType.none,
       required CaseType caseType}) {
     return AllocatedAccountCard(
+        onTapCard: () {},
         accountName: "Rakesh Nair",
         loanAccountNumber: "LOREM123456354",
         amount: "10000.0",
@@ -176,7 +179,7 @@ void main() async {
         openingDPD: "10",
         currentDPD: "10",
         dDate: "05 Jun 23",
-        contactNumberEntity: [],
+        contactNumberEntity: [ContactNumberEntity(phoneNumber: "1234567890")],
         caseType: CaseType.PD);
   }
 

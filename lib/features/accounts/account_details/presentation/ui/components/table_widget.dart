@@ -72,7 +72,7 @@ TableRow _buildTableRow(
     tableCells.add(Padding(
       padding: const EdgeInsets.all(Constants.kPadding12),
       child: InkWell(
-        onTap: value.cellText.isNotEmpty
+        onTap: value.cellText.isNotEmpty && value.onTap != null
             ? () {
                 value.onTap!(context);
               }

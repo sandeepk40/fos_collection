@@ -150,10 +150,10 @@ RecordPtpEntity getRecordPtpEntity(
               AllocatedAccountsConstants.kVeryLowRisk)
           .riskTypeText,
     ),
-    selectSubDispositionEntity: SubDispositionDataOfflineModelEntity(
-        type, "", "", 0, false, false, false),
     latitude: 13.0,
     longitude: 13.0,
+    selectSubDispositionEntity: SubDispositionDataOfflineModelEntity(
+        type, "", "", 0, false, false, false),
   );
 }
 

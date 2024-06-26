@@ -31,6 +31,7 @@ int kFontBold = 2;
 int kFontNormal = 1;
 int kFontSize1 = 1;
 int kFontSize2 = 2;
+int kFontSize5 = 5;
 int kFontAlignLeft = 0;
 int kFontAlignCenter = 1;
 int kMaxTransactionsToShowPrintReceipt = 3;

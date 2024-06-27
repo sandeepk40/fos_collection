@@ -1,4 +1,3 @@
-
 import "entities/user_info_entity.dart";
 
 extension UserTypeExtension on UserType {
@@ -16,6 +15,11 @@ extension UserTypeExtension on UserType {
       case UserType.chb:
       case UserType.cnp:
       case UserType.cbd:
+      case UserType.rpv:
+        return UserRole.collections;
+      case UserType.rcv3:
+        return UserRole.collections;
+      case UserType.rtl:
         return UserRole.collections;
       case UserType.bpl:
       case UserType.b2w:

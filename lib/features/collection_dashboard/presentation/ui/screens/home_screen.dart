@@ -16,13 +16,16 @@ import "package:storage/storage_manager.dart";
 import "../../../../../core/components/custom_loading_indicator.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
+import "../../../../../core/utils/collection_dashboard_data_sync_info.dart";
 import "../../../../../core/utils/common_utils.dart";
+import "../../../../../core/utils/timer_service.dart";
 import "../../../../../core/utils/user_session_info.dart";
 import "../../../../accounts/allocated_accounts/allocated_accounts_constants.dart";
 import "../../../../accounts/allocated_accounts/filter_enum.dart";
 import "../../../../accounts/allocated_accounts/filter_type.dart";
 import "../../../../accounts/allocated_accounts/presentation/ui/allocated_accounts_actions.dart";
 import "../../../../accounts/allocated_accounts/presentation/ui/allocated_accounts_screen.dart";
+import "../../../../common/collection_summary/domain/sync_status.dart";
 import "../../../../common/user/domain/entities/user_info_entity.dart";
 import "../../../../fe_tracking/presentation/ui/fe_tracking_screen.dart";
 import "../../../../my_calendar/presentation/ui/my_calendar_screen.dart";
@@ -43,7 +46,6 @@ import "../widgets/mytasks/home_my_tasks_widget.dart";
 import "../widgets/performance/home_performance_widget.dart";
 import "home_screen_search.dart";
 import "package:flutter_exit_app/flutter_exit_app.dart";
-
 
 class HomeScreen extends StatelessWidget {
   final Function(int) onToggleButtonTapped;
@@ -89,16 +91,19 @@ class _HomeScreenViewState extends State<HomeScreenView> {
     AppColors.primaryLightRed2,
     AppColors.primaryRedBackground1,
   ];
+  TimerService? timerService;
 
   @override
   void initState() {
     super.initState();
     context.read<HomeScreenBloc>().add(GetLandingCollectionsEvent());
     context.read<HomeScreenBloc>().add(UpdateNotificationCountEvent());
-    if (Config.manager.getBoolConfig(key: ConfigKeys.checkDaemonApp) && Platform.isAndroid) {
-    AppCheck.checkAvailability(AllocatedAccountsConstants.kPackage).then(
-          (app) => {}
-    ).onError((error, stackTrace) async => await _openDeamonAppErrorScreen(context));
+    if (Config.manager.getBoolConfig(key: ConfigKeys.checkDaemonApp) &&
+        Platform.isAndroid) {
+      AppCheck.checkAvailability(AllocatedAccountsConstants.kPackage)
+          .then((app) => {})
+          .onError((error, stackTrace) async =>
+              await _openDeamonAppErrorScreen(context));
     }
   }
 
@@ -177,6 +182,21 @@ class _HomeScreenViewState extends State<HomeScreenView> {
     HomeScreenEntity? homeScreenEntity = state.homeScreenEntity;
     if (state.showLoader == true) {
       homeScreenEntity = null;
+    }
+    if (CollectionDashboardDataSyncInfo().syncStatus == SyncStatus.inProgress) {
+      if (timerService == null) {
+        timerService = TimerService();
+      }
+      timerService?.startTimer(() => _timerCallBack(buildContext: context),
+          kDataRefreshTimerInterval);
+    } else if (CollectionDashboardDataSyncInfo().isDataRefreshStarted ==
+            false &&
+        (CollectionDashboardDataSyncInfo().syncStatus == SyncStatus.Success ||
+            CollectionDashboardDataSyncInfo().syncStatus ==
+                SyncStatus.failed)) {
+      if (timerService != null) {
+        _stopTimer();
+      }
     }
     return CustomScrollView(
       physics: NeverScrollableScrollPhysics(),
@@ -348,9 +368,18 @@ class _HomeScreenViewState extends State<HomeScreenView> {
                                     });
                                   },
                                   onRefreshTapped: () {
+                                    CollectionDashboardDataSyncInfo()
+                                        .startDataRefresh();
                                     context
                                         .read<HomeScreenBloc>()
                                         .add(CollectionsRefreshEvent());
+                                    if (timerService == null) {
+                                      timerService = TimerService();
+                                    }
+                                    timerService?.startTimer(
+                                        () => _timerCallBack(
+                                            buildContext: context),
+                                        kDataRefreshTimerInterval);
                                   },
                                   myCollectionSummary:
                                       homeScreenEntity?.myCollectionSummary ??
@@ -428,6 +457,15 @@ class _HomeScreenViewState extends State<HomeScreenView> {
         )
       ],
     );
+  }
+
+  void _stopTimer() {
+    debugPrint("timerService Dashboard  $timerService");
+    timerService?.cancelTimer();
+  }
+
+  void _timerCallBack({required BuildContext buildContext}) {
+    buildContext.read<HomeScreenBloc>().add(CollectionsRefreshStatusEvent());
   }
 
   String _getUserFullName(String? fullName, String? userProfileName) {
@@ -544,34 +582,41 @@ class _HomeScreenViewState extends State<HomeScreenView> {
   }
 
   Future _openDeamonAppErrorScreen(BuildContext buildContext) async {
-      return showDialog(
-        context: buildContext,
-        builder: (BuildContext context) {
-          return WillPopScope(
-            onWillPop: () async {
-              // Prevent back button popup is shown
-              return false;
+    return showDialog(
+      context: buildContext,
+      builder: (BuildContext context) {
+        return WillPopScope(
+          onWillPop: () async {
+            // Prevent back button popup is shown
+            return false;
+          },
+          child: CustomDialogBoxWidget(
+            image: AppAsset.technical_error,
+            title: context.collectionCommonLocalization.deamonAppErrorTitle,
+            subTitle: RichText(
+                textAlign: TextAlign.center,
+                text: TextSpan(children: [
+                  TextSpan(
+                      text: context.collectionCommonLocalization
+                          .deamonAppErrorDescription,
+                      style: AppFonts.georamaRegular14)
+                ])),
+            primaryButtonTitle: context.collectionCommonLocalization.okText,
+            onPrimaryButtonClick: () {
+              FlutterExitApp.exitApp();
             },
-            child: CustomDialogBoxWidget(
-              image: AppAsset.technical_error,
-              title: context.collectionCommonLocalization.deamonAppErrorTitle,
-              subTitle: RichText(
-                  textAlign: TextAlign.center,
-                  text: TextSpan(children: [
-                    TextSpan(
-                        text: context.collectionCommonLocalization
-                            .deamonAppErrorDescription,
-                        style: AppFonts.georamaRegular14)
-                  ])),
-              primaryButtonTitle:
-              context.collectionCommonLocalization.okText,
-              onPrimaryButtonClick: () {
-                  FlutterExitApp.exitApp();
-              },
-            ),
-          );
-        },
-        barrierDismissible: false,
-      );
+          ),
+        );
+      },
+      barrierDismissible: false,
+    );
+  }
+
+  @override
+  void dispose() {
+    if (timerService != null) {
+      _stopTimer();
     }
+    super.dispose();
+  }
 }

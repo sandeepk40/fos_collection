@@ -46,6 +46,12 @@ class CollectionsRefreshEvent extends HomeScreenEvent {
   List<Object?> get props => [];
 }
 
+class CollectionsRefreshStatusEvent extends HomeScreenEvent {
+  const CollectionsRefreshStatusEvent();
+  @override
+  List<Object?> get props => [];
+}
+
 class FetchDashboardDetails extends HomeScreenEvent {
   final UserInfoEntity? userInfoEntity;
 

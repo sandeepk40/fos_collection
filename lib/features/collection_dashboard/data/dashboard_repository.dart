@@ -7,6 +7,7 @@ import "package:realm/realm.dart";
 import "../../../core/constants/app_constants.dart";
 import "../../../core/constants/app_strings.dart";
 import "../../../core/extensions/enum_extensions.dart";
+import "../../../core/utils/collection_dashboard_data_sync_info.dart";
 import "../../../network/network_service.dart";
 import "../../common/collection_summary/domain/sync_status.dart";
 import "../../common/master_config.dart";
@@ -75,6 +76,7 @@ class DashboardRepositoryImpl extends DashboardRepository {
           .fetchLandingPageDetails(isSupervisor: isSuperVisor);
       SyncStatus syncStatus = enumFromString(SyncStatus.values,
           response.data?.dataStatus ?? "", SyncStatus.failed);
+      CollectionDashboardDataSyncInfo().syncStatus = syncStatus;
       DateTime? lastSynced = response.data?.lastSynced;
 
       switch (checkResponseStatus(response.status.toLowerCase())) {

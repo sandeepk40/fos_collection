@@ -77,6 +77,7 @@ class PaymentHistoryWidget extends StatelessWidget {
                               keyValueHash: paymentHistoryEntity!
                                   .paymentHistoryDetails()!,
                               callBacksMap: getCallBacksMap(),
+                              isOffline: isOffline,
                             )
                           ],
                         ),

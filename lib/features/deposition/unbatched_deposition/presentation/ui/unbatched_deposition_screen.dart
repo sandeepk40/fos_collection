@@ -49,7 +49,6 @@ class DepositionScreen extends StatelessWidget {
   }
 
   late final UnbatchedDepositionActions? unbatchedDepositionActions;
-  late final CreatePayInSlipEntity? createPayInSlipEntity;
   late final PISDetailsBloc pisDetailsBloc;
 
   @override
@@ -61,9 +60,8 @@ class DepositionScreen extends StatelessWidget {
             context.collectionCommonLocalization.failureText);
       }
       if (state.depositionState == DepositionStatus.createPayInSlipSuccess) {
-        createPayInSlipEntity = state.createPayInSlipEntity;
-        if (createPayInSlipEntity?.status.toLowerCase() == kSuccess) {
-          if (createPayInSlipEntity?.payInSlipNo?.isNotEmpty ?? false) {
+        if (state.createPayInSlipEntity?.status.toLowerCase() == kSuccess) {
+          if (state.createPayInSlipEntity?.payInSlipNo?.isNotEmpty ?? false) {
             _showCreatePisSuccessDialog(context, state);
           } else {
             _showErrorDialog(context);
@@ -151,7 +149,8 @@ class DepositionScreen extends StatelessWidget {
 
   void _showCreatePisSuccessDialog(
       BuildContext context, DepositionDataState state) {
-    bool isMultiplePis = (createPayInSlipEntity?.payInSlipNo?.length ?? 0) > 1;
+    bool isMultiplePis =
+        (state.createPayInSlipEntity?.payInSlipNo?.length ?? 0) > 1;
     showDialog(
       context: collectionGlobalNavigatorKey.currentContext!,
       builder: (dialogContext) {

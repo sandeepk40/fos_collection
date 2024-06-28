@@ -4,6 +4,7 @@ import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/fonts/app_fonts.dart";
 import "package:flutter/material.dart";
+import "../../../../../../core/collection_enums.dart";
 import "../../../../../../core/constants/app_colors.dart";
 import "../../../../../../core/constants/app_strings.dart";
 import "../../../../../../core/extensions/collection_localization_extension.dart";
@@ -89,7 +90,9 @@ class ViewPayInSlipCardWidget extends StatelessWidget {
                       "${viewPayInSlipEntity.placeOfDeposit == kBank ? context.dispositionAndDepositionLocalization.bankText : context.dispositionAndDepositionLocalization.mmfslBranchText}:",
                       " ${viewPayInSlipEntity.listPayInSlipBankDetailEntity?.isNotEmpty ?? false ? viewPayInSlipEntity.listPayInSlipBankDetailEntity?.first.branchName ?? "" : ""}"),
                 ],
-                if ((viewPayInSlipEntity.reason ?? "").isNotEmpty) ...[
+                if (viewPayInSlipEntity.statusType ==
+                        ViewPayInSlipType.rejected &&
+                    (viewPayInSlipEntity.reason ?? "").isNotEmpty) ...[
                   const SizedBox(height: Constants.kPadding4),
                   KeyValueWidget(
                       "${context.dispositionAndDepositionLocalization.reasonText}: ",

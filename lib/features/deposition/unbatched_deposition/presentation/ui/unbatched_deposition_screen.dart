@@ -45,12 +45,10 @@ class DepositionScreen extends StatelessWidget {
       PISDetailsBloc? pisDetailsBloc})
       : super(key: key) {
     unbatchedDepositionActions = actions ?? UnbatchedDepositionActions();
-    this.pisDetailsBloc = pisDetailsBloc ?? PISDetailsBloc();
   }
 
   late final UnbatchedDepositionActions? unbatchedDepositionActions;
   late final CreatePayInSlipEntity? createPayInSlipEntity;
-  late final PISDetailsBloc pisDetailsBloc;
 
   @override
   Widget build(BuildContext context) {
@@ -92,7 +90,7 @@ class DepositionScreen extends StatelessWidget {
         child: (state.rejectedPisDetailsEntity?.payInSlipNo != null &&
                 state.navigateTo == DepositionNavigatePage.rejectedPisPage)
             ? BlocProvider(
-                create: (context) => pisDetailsBloc
+                create: (context) => PISDetailsBloc()
                   ..add(
                     ShowRejectedPISDetailsEvent(state.rejectedPisDetailsEntity),
                   ),

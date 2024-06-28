@@ -134,13 +134,18 @@ class UnbatchedDepositionActions {
             reasonType: state.rejectedPisDetailsEntity?.reasonType,
             isCashCollectedOffline:
                 state.rejectedPisDetailsEntity?.isCashCollectedOffline ?? false,
-            toBeAdjustedReceipt: state.selectedReceiptsToRectify
+            toBeAdjustedReceipt: state.toBeAdjustedReceipts
                 ?.map(
                   (e) => BankBranchAdjustedReceiptEntity(
                       receiptAmount: e.receiptAmount, receiptNo: e.receiptNo),
                 )
                 .toList()),
       );
-    }));
+    })).then((value) {
+      if (value != null && value as bool) {
+        BlocProvider.of<DepositionBloc>(context)
+            .add(GetDepositionUnBatchedPaymentsEvent());
+      }
+    });
   }
 }

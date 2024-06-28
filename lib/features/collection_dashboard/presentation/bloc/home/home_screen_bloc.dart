@@ -11,6 +11,7 @@ import "package:url_launcher/url_launcher.dart";
 import "package:fos_mobile_common/fos_mobile_common.dart";
 
 import "../../../../../core/constants/app_constants.dart";
+import "../../../../../core/utils/collection_dashboard_data_sync_info.dart";
 import "../../../../../core/utils/user_session_info.dart";
 import "../../../../../network/network_service.dart";
 import "../../../../common/account/data/datasource/local/allocated_accounts_db_datasource.dart";
@@ -31,6 +32,7 @@ import "../../../../notifications/domain/repositories/notifications_repository.d
 import "../../../data/dashboard_repository.dart";
 import "../../../domain/entities/home_screen_entity.dart";
 import "../../../domain/repository/dashboard_repository.dart";
+import "../collection_dashboard_bloc.dart";
 
 part "home_screen_event.dart";
 
@@ -86,6 +88,8 @@ class HomeScreenBloc extends Bloc<HomeScreenEvent, HomeScreenCompletedState> {
     on<XOXOUrlLaunchTapEvent>(_launchXOXOUrl);
     on<CollectionsRefreshEvent>(_eventRefreshCollectionsSummary);
     on<FetchDashboardDetails>(_eventFetchDashboardDetails);
+    on<CollectionInboundSyncStatusEvent>(_collectionInboundSyncStatus);
+    on<CollectionsRefreshStatusEvent>(_collectionRefreshStatus);
   }
 
   FutureOr<void> _onFetchAllocatedAccountsOnSearch(
@@ -108,6 +112,16 @@ class HomeScreenBloc extends Bloc<HomeScreenEvent, HomeScreenCompletedState> {
     emit(state.copyWith(status: HomeScreenStatus.initial));
   }
 
+  // Check data refresh status
+  FutureOr<void> _collectionRefreshStatus(CollectionsRefreshStatusEvent event,
+      Emitter<HomeScreenCompletedState> emit) async {
+    await fetchDashboardDetails(
+      userInfoEntity: UserSessionInfo().userInfoEntity,
+      emit: emit,
+      isRefreshStarted: true,
+    );
+  }
+
   //Search API Calls
   FutureOr<void> _fetchAllocatedAccounts(Emitter<HomeScreenCompletedState> emit,
       AllocatedAccountsReqEntity reqEntity) async {
@@ -124,9 +138,11 @@ class HomeScreenBloc extends Bloc<HomeScreenEvent, HomeScreenCompletedState> {
   FutureOr<void> _getUserInfo(GetLandingCollectionsEvent event,
       Emitter<HomeScreenCompletedState> emit) async {
     late UserInfoEntity userInfoEntity;
+    bool networkStatus = await _getNetworkStatus();
     emit(state.copyWith(
         status: HomeScreenStatus.loading,
-        isNetworkStatus: await _getNetworkStatus()));
+        isNetworkStatus: networkStatus,
+        stateCounter: uniqueStateCounter()));
     UserSessionInfo().userInfoEntity = await userInfoRepository.getUserInfo();
     userInfoEntity = UserSessionInfo().userInfoEntity;
     if (userInfoEntity.branchCode != null &&
@@ -153,6 +169,28 @@ class HomeScreenBloc extends Bloc<HomeScreenEvent, HomeScreenCompletedState> {
     );
   }
 
+  CollectionDashboardStatus? dashboardStatus;
+  FutureOr<void> _collectionInboundSyncStatus(
+      CollectionInboundSyncStatusEvent event,
+      Emitter<HomeScreenCompletedState> emit) async {
+    dashboardStatus = event.status;
+    loadingStatusHandling(emit);
+  }
+
+  void loadingStatusHandling(Emitter<HomeScreenCompletedState> emit) {
+    if (state.showLoader != true &&
+        (state.status != HomeScreenStatus.landingPageDataLoaded ||
+            dashboardStatus == CollectionDashboardStatus.loading)) {
+      emit(
+          state.copyWith(showLoader: true, stateCounter: uniqueStateCounter()));
+    } else if (state.showLoader == true &&
+        (state.status == HomeScreenStatus.landingPageDataLoaded &&
+            dashboardStatus == CollectionDashboardStatus.loaded)) {
+      emit(state.copyWith(
+          showLoader: false, stateCounter: uniqueStateCounter()));
+    }
+  }
+
   Future<void> _eventFetchDashboardDetails(FetchDashboardDetails event,
       Emitter<HomeScreenCompletedState> emit) async {
     await fetchDashboardDetails(
@@ -161,11 +199,14 @@ class HomeScreenBloc extends Bloc<HomeScreenEvent, HomeScreenCompletedState> {
     );
   }
 
-  Future fetchDashboardDetails({
-    required UserInfoEntity? userInfoEntity,
-    required Emitter<HomeScreenCompletedState> emit,
-  }) async {
-    if (userInfoEntity != null) {
+  Future fetchDashboardDetails(
+      {required UserInfoEntity? userInfoEntity,
+      required Emitter<HomeScreenCompletedState> emit,
+      bool isRefreshStarted = false}) async {
+    HomeScreenEntity? homeScreenEntity;
+    if (userInfoEntity != null &&
+        userInfoEntity.userType != null &&
+        userInfoEntity.userAccessType != null) {
       final Result<HomeScreenEntity> resultHomeScreenData =
           await dashboardRepository.fetchDashboardDetails(
         userType: userInfoEntity.userType!,
@@ -174,12 +215,21 @@ class HomeScreenBloc extends Bloc<HomeScreenEvent, HomeScreenCompletedState> {
         isSuperVisor: userInfoEntity.isSupervisor(),
       );
       if (resultHomeScreenData is Success<HomeScreenEntity>) {
-        var homeScreenEntity = resultHomeScreenData.data;
+        homeScreenEntity = resultHomeScreenData.data;
+      }
+    }
+    if (isRefreshStarted) {
+      if (homeScreenEntity?.syncStatus == SyncStatus.Success) {
+        CollectionDashboardDataSyncInfo().resetDataRefresh();
         await _updateHomeScreenData(
             emit, HomeScreenStatus.landingPageDataLoaded,
             homeScreenEntity: homeScreenEntity, userInfoEntity: userInfoEntity);
       }
+    } else {
+      await _updateHomeScreenData(emit, HomeScreenStatus.landingPageDataLoaded,
+          homeScreenEntity: homeScreenEntity, userInfoEntity: userInfoEntity);
     }
+    loadingStatusHandling(emit);
   }
 
   void handleFailure(Emitter<HomeScreenCompletedState> emit, Fail failure) {
@@ -194,7 +244,8 @@ class HomeScreenBloc extends Bloc<HomeScreenEvent, HomeScreenCompletedState> {
       {bool isSearchEnabled = false,
       String searchText = "",
       UserInfoEntity? userInfoEntity,
-      HomeScreenEntity? homeScreenEntity}) async {
+      HomeScreenEntity? homeScreenEntity,
+      bool? showLoader}) async {
     bool isNetworkStatus = await _getNetworkStatus();
     //Check if user info entity is null then call local db
     if (userInfoEntity == null) {
@@ -204,6 +255,7 @@ class HomeScreenBloc extends Bloc<HomeScreenEvent, HomeScreenCompletedState> {
     int? unReadNotificationCount =
         await notificationsRepository.getUnReadNotificationCount();
     emit(state.copyWith(
+        showLoader: showLoader,
         homeScreenEntity: homeScreenEntity,
         listAccounts: listAccounts,
         isSearched: isSearchEnabled,

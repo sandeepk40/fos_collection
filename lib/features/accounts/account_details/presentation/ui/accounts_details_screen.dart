@@ -151,15 +151,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
   @override
   void initState() {
     super.initState();
-    try {
-      if (Platform.isAndroid) {
-        FlutterBluePlus.turnOn();
-        startScanning();
-      }
-    } catch (e) {
-      debugPrint(e.toString());
-    }
-
+    activateBluetooth();
     BlocProvider.of<AccountDetailsBloc>(context).add(GetAccountDetailsEvent(
         listContactNumbers: widget.listContactNumber,
         customerEmail: widget.customerEmail,
@@ -189,6 +181,17 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
       final docsDir = Directory("${dir.path}/$kAccountDetailsDocFolder");
       if (docsDir.existsSync()) {
         await docsDir.delete(recursive: true);
+      }
+    } catch (e) {
+      debugPrint(e.toString());
+    }
+  }
+
+  Future<void> activateBluetooth() async {
+    try {
+      if (Platform.isAndroid) {
+        await FlutterBluePlus.turnOn();
+        startScanning();
       }
     } catch (e) {
       debugPrint(e.toString());

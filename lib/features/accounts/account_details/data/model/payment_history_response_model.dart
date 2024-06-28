@@ -132,6 +132,9 @@ class PaymentsData {
   @JsonKey(name: "hdrKey", defaultValue: "")
   late String? receiptHeaderKey;
 
+  @JsonKey(name: "refundAmount", defaultValue: "0.0")
+  late String? refundAmount;
+
   @JsonKey(name: "amount", defaultValue: 0.00)
   late double? amount;
 
@@ -183,7 +186,8 @@ class PaymentsData {
       this.receiptHeaderKey,
       this.isReceiptPrintable,
       this.status,
-      this.hasError});
+      this.hasError,
+      this.refundAmount});
 
   factory PaymentsData.fromJson(Map<String, dynamic> json) =>
       _$PaymentsDataFromJson(json);

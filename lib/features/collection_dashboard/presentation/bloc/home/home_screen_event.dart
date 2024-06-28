@@ -31,6 +31,7 @@ class UpdateNotificationCountEvent extends HomeScreenEvent {
   @override
   List<Object?> get props => [notificationCount];
 }
+
 class XOXOUrlLaunchTapEvent extends HomeScreenEvent {
   final String? url;
   const XOXOUrlLaunchTapEvent({this.url});
@@ -45,11 +46,25 @@ class CollectionsRefreshEvent extends HomeScreenEvent {
   List<Object?> get props => [];
 }
 
+class CollectionsRefreshStatusEvent extends HomeScreenEvent {
+  const CollectionsRefreshStatusEvent();
+  @override
+  List<Object?> get props => [];
+}
+
 class FetchDashboardDetails extends HomeScreenEvent {
   final UserInfoEntity? userInfoEntity;
 
   const FetchDashboardDetails({required this.userInfoEntity});
 
   @override
-  List<Object?> get props => [this.userInfoEntity];
+  List<Object?> get props => [userInfoEntity];
+}
+
+class CollectionInboundSyncStatusEvent extends HomeScreenEvent {
+  final CollectionDashboardStatus? status;
+  const CollectionInboundSyncStatusEvent({required this.status});
+
+  @override
+  List<Object?> get props => [status];
 }

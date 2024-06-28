@@ -169,8 +169,16 @@ class CollectPaymentBloc
 
   FutureOr<void> _submitCollectPayment(SubmitCollectPaymentEvent event,
       Emitter<CollectPaymentDataState> emit) async {
-    final UserInfoEntity userInfoEntity =
-        UserSessionInfo().userInfoEntity;
+    if (paymentEntity.recordPtpEntity.longitude == null ||
+        paymentEntity.recordPtpEntity.latitude == null) {
+      await CommonUtils.getCurrentPosition().then((position) {
+        if (position != null) {
+          paymentEntity.recordPtpEntity.latitude = position.latitude;
+          paymentEntity.recordPtpEntity.longitude = position.longitude;
+        }
+      });
+    }
+    final UserInfoEntity userInfoEntity = UserSessionInfo().userInfoEntity;
     paymentEntity.branchId = userInfoEntity.branchCode;
     if (paymentEntity.recordPtpEntity.allocatedAccountEntity?.accountType ==
         kAutofin) {

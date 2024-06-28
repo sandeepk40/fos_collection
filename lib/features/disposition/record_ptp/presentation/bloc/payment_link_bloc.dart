@@ -11,6 +11,7 @@ import "../../../../common/account/data/datasource/local/allocated_accounts_db_d
 import "../../../../common/account/data/datasource/remote/allocated_account_api.dart";
 import "../../../../common/account/data/repository_imp/allocated_accounts_repository_impl.dart";
 import "../../../../common/account/domain/repositories/allocated_accounts_repository.dart";
+import "../../../../../core/utils/common_utils.dart";
 import "record_ptp_bloc.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
@@ -121,6 +122,15 @@ class PaymentLinkBloc extends Bloc<PaymentLinkEvent, PaymentLinkDataState> {
   FutureOr<void> _submitButtonClicked(
       PaymentLinkSubmitEvent event, Emitter<PaymentLinkDataState> emit) async {
     emit(state.copyWith(showLoader: true));
+    if (ptpEntity?.selectModeOfContact == kVisit &&
+        (ptpEntity?.longitude == null || ptpEntity?.latitude == null)) {
+      await CommonUtils.getCurrentPosition().then((position) {
+        if (position != null) {
+          ptpEntity?.latitude = position.latitude;
+          ptpEntity?.longitude = position.longitude;
+        }
+      });
+    }
     final Result<RecordPtpResponseModel> result =
         await recordPtpMomRepository.recordPtpMom(recordPtpEntity: ptpEntity);
     if (result is Success<RecordPtpResponseModel>) {

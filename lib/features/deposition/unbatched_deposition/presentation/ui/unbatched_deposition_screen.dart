@@ -40,15 +40,14 @@ import "unbatched_deposition_actions.dart";
 
 class DepositionScreen extends StatelessWidget {
   DepositionScreen(
-      {Key? key,
-      UnbatchedDepositionActions? actions,
-      PISDetailsBloc? pisDetailsBloc})
+      {Key? key, UnbatchedDepositionActions? actions, this.pisDetailsBloc})
       : super(key: key) {
     unbatchedDepositionActions = actions ?? UnbatchedDepositionActions();
   }
 
   late final UnbatchedDepositionActions? unbatchedDepositionActions;
   late final CreatePayInSlipEntity? createPayInSlipEntity;
+  late final PISDetailsBloc? pisDetailsBloc;
 
   @override
   Widget build(BuildContext context) {
@@ -90,7 +89,7 @@ class DepositionScreen extends StatelessWidget {
         child: (state.rejectedPisDetailsEntity?.payInSlipNo != null &&
                 state.navigateTo == DepositionNavigatePage.rejectedPisPage)
             ? BlocProvider(
-                create: (context) => PISDetailsBloc()
+                create: (context) => pisDetailsBloc ?? PISDetailsBloc()
                   ..add(
                     ShowRejectedPISDetailsEvent(state.rejectedPisDetailsEntity),
                   ),

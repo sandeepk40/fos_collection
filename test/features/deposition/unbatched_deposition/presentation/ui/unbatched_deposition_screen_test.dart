@@ -1,5 +1,4 @@
 import "package:dls/widgets/buttons/filled_buttons/filled_button_widget.dart";
-import "package:dls/widgets/chips/applications_chip_widget.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:flutter_test/flutter_test.dart";
@@ -27,7 +26,6 @@ import "package:mocktail/mocktail.dart";
 import "package:network/utils/connectivity_info.dart";
 import "package:visibility_detector/visibility_detector.dart";
 import "../../../../common/testable_widget_wrapper.dart";
-import "../../../bank_branch_deposition/mock_data/mock_bank_branch_deposition_remote_data_source.dart";
 import "../../../pis_details/mock_data/mock_pis_details_screen_api.dart";
 import "../../mock_data/mock_unbatched_deposition_api.dart";
 import "package:dls/widgets/cards/deferred_card/kebab_menu_button.dart";
@@ -82,7 +80,6 @@ void main() {
   late MockUnbatchedDepositionActions mockActions;
   late MockNavigatorObserver mockNavigatorObserver;
   late MockUserLocationDbDataSourceImpl mockUserLocationDbDataSourceImpl;
-  late MockSystemStatusManagerNoData mockSystemStatusManagerNoData;
   late MockDepositionPaymentSuccessApi mockDepositionPaymentSuccessApi;
   late MockDepositionPaymentWithRejectedPisSuccessApi
       mockDepositionPaymentWithRejectedPisSuccessApi;

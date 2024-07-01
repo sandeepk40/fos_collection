@@ -144,6 +144,8 @@ class UnbatchedDepositionActions {
     })).then((value) {
       if (value != null && value as bool) {
         BlocProvider.of<DepositionBloc>(context)
+            .add(DepositionResetDataEvent());
+        BlocProvider.of<DepositionBloc>(context)
             .add(GetDepositionUnBatchedPaymentsEvent());
       }
     });

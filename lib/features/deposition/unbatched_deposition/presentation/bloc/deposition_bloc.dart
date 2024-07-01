@@ -84,6 +84,7 @@ class DepositionBloc extends Bloc<DepositionEvent, DepositionDataState> {
 
     on<GetDepositionUnBatchedPaymentsEvent>(
         _getDepositionUnBatchedPaymentsEvent);
+    on<DepositionResetDataEvent>(_depositionResetDataEvent);
     on<GetBatteryLevelDepositionEvent>(_getGetBatteryLevel);
     on<OnTapDepositionChipFilterTypeEvent>(_onTapDepositionChipFilterTypeEvent);
     on<ConfirmDepositionUnBatchedPaymentsEvent>(_onCheckAllDeniedRestriction);
@@ -366,5 +367,12 @@ class DepositionBloc extends Bloc<DepositionEvent, DepositionDataState> {
   int _uniqueStateCounter() {
     stateCounter = stateCounter + 1;
     return stateCounter;
+  }
+
+  FutureOr<void> _depositionResetDataEvent(
+      DepositionResetDataEvent event, Emitter<DepositionDataState> emit) async {
+    emit(state.copyWith(
+        key: ValueKey(_uniqueStateCounter()),
+        rejectedPisDetailsEntity: PISDetailsEntity()));
   }
 }

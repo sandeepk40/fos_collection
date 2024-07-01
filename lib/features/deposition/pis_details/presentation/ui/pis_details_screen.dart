@@ -569,13 +569,12 @@ class PISDetailsScreen extends StatelessWidget {
               context.dispositionAndDepositionLocalization.okText,
           isCloseButtonVisible: true,
           onCloseButtonClick: () {
-            Navigator.pop(context);
+            pisDetailsActions?.onCloseOrOkayButtonTap(
+                context, pisDetailScreenContext);
           },
           onPrimaryButtonClick: () {
-            Navigator.pop(context);
-            pisDetailScreenContext
-                .read<DepositionBloc>()
-                .add(GetDepositionUnBatchedPaymentsEvent());
+            pisDetailsActions?.onCloseOrOkayButtonTap(
+                context, pisDetailScreenContext);
           },
           title: title,
         );

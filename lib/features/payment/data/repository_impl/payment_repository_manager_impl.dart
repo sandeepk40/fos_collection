@@ -207,7 +207,7 @@ class PaymentRepositoryManagerImpl extends PaymentRepositoryManager {
     data["public_key"] = Config.manager.getStringConfig(key: ConfigKeys.rsaKey);
     data["client_id"] =     await Storage.secureManager.getItem(key: RemoteConfigConstants.kDemonClientId);
     data["client_secret"] = await Storage.secureManager.getItem(key: RemoteConfigConstants.kDemonClientSecret);
-    data["smsNumber"] = await Storage.secureManager.getItem(key: RemoteConfigConstants.kSmsNumber);
+    data["smsNumber"] = (await Storage.secureManager.getItem(key: RemoteConfigConstants.kSmsNumber)).toString();
 
     platform.invokeMethod("sendSMS",data);
 

@@ -4,7 +4,10 @@ import "package:database/user/user_profile_db.dart";
 import "package:network/endpoints/common/error_response.dart";
 import "package:network/utils/connectivity_info.dart";
 import "package:network/repository/models/result.dart";
+import "package:storage/src/secure_storage.dart";
 import "package:realm/realm.dart";
+import "dart:convert";
+import "package:network/assets/constants.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../network/network_service.dart";
@@ -13,8 +16,11 @@ import "../../domain/repository/user_info_repository.dart";
 import "../../domain/user_info_enum_extensions.dart";
 import "../datasource/remote/user_info_api.dart";
 import "../models/user_info_response_model.dart";
+import "package:storage/storage_manager.dart";
+
 
 class UserInfoRepositoryImpl extends UserInfoRepository {
+  late Storage _secureStorage;
   late NetworkConnectivityInfo? networkInfo;
   late UserInfoApi _userInfoApi;
   late UserAccountDatabaseConnector _userAccountDatabaseConnector;
@@ -28,6 +34,16 @@ class UserInfoRepositoryImpl extends UserInfoRepository {
     _userAccountDatabaseConnector = userAccountDatabaseConnector ??
         UserAccountDatabaseConnectorImpl(buildNumber: databaseSchemaVersion);
     _userInfoApi = userInfoApi ?? UserInfoApi(CollectionNetworkClient().dio);
+    _secureStorage = SecureStorage();
+  }
+
+  Future<bool> _setUserInfoInSecureStorage({required String userInfo}) async {
+    try { 
+      await _secureStorage.setItem(key: USER_INFO, value: userInfo);
+      return true;
+    } on Exception catch (_) {
+      return false;
+    }
   }
 
   @override
@@ -46,6 +62,7 @@ class UserInfoRepositoryImpl extends UserInfoRepository {
           String userRole = userType.userStatus.name;
           String verticalCode =
               userData?.verticalCode?.toLowerCase() ?? UserType.blm.name;
+          await _setUserInfoInSecureStorage(userInfo: jsonEncode(userData?.toJson()));
           String userAccessType = response.data?.reporteesList?.isEmpty ?? true
               ? UserAccessType.fieldExecutive.name
               : UserAccessType.abmOrACM.name;

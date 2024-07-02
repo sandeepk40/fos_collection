@@ -147,6 +147,7 @@ AllocatedAccountOfflineModel _$AllocatedAccountOfflineModelFromJson(
       srVisitReqStat: json['srVisitReqStat'] as String? ?? '',
       srVisitStatusDspDate: json['srVisitStatusDspDate'] as String? ?? '',
       srVisitStatusExpDate: json['srVisitStatusExpDate'] as String? ?? '',
+      nachOfflineStatus: json['nachOfflineStatus'] as String? ?? '',
     );
 
 Map<String, dynamic> _$AllocatedAccountOfflineModelToJson(
@@ -227,6 +228,7 @@ Map<String, dynamic> _$AllocatedAccountOfflineModelToJson(
       'srVisitReqStat': instance.srVisitReqStat,
       'srVisitStatusDspDate': instance.srVisitStatusDspDate,
       'srVisitStatusExpDate': instance.srVisitStatusExpDate,
+      'nachOfflineStatus': instance.nachOfflineStatus,
     };
 
 ContactNumberListModel _$ContactNumberListModelFromJson(

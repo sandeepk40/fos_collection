@@ -279,6 +279,9 @@ class AllocatedAccountOfflineModel {
   @JsonKey(name: "srVisitStatusExpDate", defaultValue: "")
   final String? srVisitStatusExpDate;
 
+  @JsonKey(name: "nachOfflineStatus", defaultValue: "")
+  late String? nachOfflineStatus;
+
   AllocatedAccountOfflineModel(
       {required this.firstName,
       this.middleName,
@@ -355,7 +358,8 @@ class AllocatedAccountOfflineModel {
       this.linkedLoanCount,
       this.srVisitReqStat,
       this.srVisitStatusDspDate,
-      this.srVisitStatusExpDate});
+      this.srVisitStatusExpDate,
+      this.nachOfflineStatus});
 
   factory AllocatedAccountOfflineModel.fromJson(Map<String, dynamic> json) =>
       _$AllocatedAccountOfflineModelFromJson(json);

@@ -129,7 +129,8 @@ class AllocatedAccountOfflineEntityMapper {
           linkedLoanCount: e.linkedLoanCount,
           srVisitReqStat: e.srVisitReqStat,
           srVisitStatusDspDate: srVisitStatusDspDate,
-          srVisitStatusExpDate: srVisitStatusExpDate);
+          srVisitStatusExpDate: srVisitStatusExpDate,
+          nachOfflineStatus: e.nachOfflineStatus);
     }).toList();
   }
 

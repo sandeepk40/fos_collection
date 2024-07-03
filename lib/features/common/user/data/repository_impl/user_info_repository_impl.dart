@@ -4,7 +4,6 @@ import "package:database/user/user_profile_db.dart";
 import "package:network/endpoints/common/error_response.dart";
 import "package:network/utils/connectivity_info.dart";
 import "package:network/repository/models/result.dart";
-import "package:storage/src/secure_storage.dart";
 import "package:realm/realm.dart";
 import "dart:convert";
 import "package:network/assets/constants.dart";
@@ -34,11 +33,11 @@ class UserInfoRepositoryImpl extends UserInfoRepository {
     _userAccountDatabaseConnector = userAccountDatabaseConnector ??
         UserAccountDatabaseConnectorImpl(buildNumber: databaseSchemaVersion);
     _userInfoApi = userInfoApi ?? UserInfoApi(CollectionNetworkClient().dio);
-    _secureStorage = SecureStorage();
+    _secureStorage = Storage.secureManager;
   }
 
   Future<bool> _setUserInfoInSecureStorage({required String userInfo}) async {
-    try { 
+    try {  
       await _secureStorage.setItem(key: USER_INFO, value: userInfo);
       return true;
     } on Exception catch (_) {

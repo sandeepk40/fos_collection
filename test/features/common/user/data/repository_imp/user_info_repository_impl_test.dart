@@ -8,8 +8,6 @@ import "package:fos_collection/features/common/user/domain/entities/user_info_en
 import "package:mocktail/mocktail.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
-import "package:storage/storage.dart";
-import "package:storage/src/secure_storage.dart";
 
 class MockUserInfoApi extends Mock implements UserInfoApi {
   MockUserInfoApi(MockDio mockDio);
@@ -28,10 +26,8 @@ void main() {
   late UserInfoRepositoryImpl userInfoRepositoryImpl;
   late MockNetworkConnectivityInfo mockNetworkConnectivityInfo;
   late MockDio mockDio;
-  late Storage secureStorage;
 
   setUp(() => {
-        secureStorage = SecureStorage(),
         mockDio = MockDio(),
         mockUserInfoApi = MockUserInfoApi(mockDio),
         mockNetworkConnectivityInfo = MockNetworkConnectivityInfo(),
@@ -56,23 +52,6 @@ void main() {
     when(() => mockNetworkConnectivityInfo.isInternetAvailable())
         .thenAnswer((_) => Future.value(true));
     final result = await mockNetworkConnectivityInfo.isInternetAvailable();
-    //assert
-    expect(result, equals(true));
-  });
-
-  Future<bool> setUserInfo() async {
-    String userInfo = '{"name": "Rahul Sharma"}';
-    try {
-      await secureStorage.setItem(key: "user_info", value: userInfo);
-      return true;
-    } on Exception catch (_) {
-      return false;
-    }
-  }
-
-  test("set user info locally test", () async {
-    // Stub the `sound` method.
-    final result = await setUserInfo();
     //assert
     expect(result, equals(true));
   });

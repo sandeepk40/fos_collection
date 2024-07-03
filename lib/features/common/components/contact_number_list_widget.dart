@@ -56,7 +56,7 @@ class ContactNumberListWidget extends StatelessWidget {
                         ),
                         SizedBox(height: Constants.kSize5),
                         Text(
-                         context.collectionCommonLocalization.showAllContact,
+                          context.collectionCommonLocalization.showAllContact,
                           style: AppFonts.georamaRegular12,
                         ),
                       ],
@@ -127,7 +127,8 @@ class ContactNumberListWidget extends StatelessWidget {
                       SizedBox(width: Constants.kSize4),
                       Text(context.collectionCommonLocalization.addContact,
                           style: isContactVisible ?? false
-                              ? AppFonts.georamaRegular14.copyWith(color: AppColors.secondaryBlue)
+                              ? AppFonts.georamaRegular14
+                                  .copyWith(color: AppColors.secondaryBlue)
                               : AppFonts.georamaDisabledRegular16),
                     ],
                   ),

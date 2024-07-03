@@ -332,33 +332,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                               break;
                             case 1:
                               {
-                                collectionGlobalNavigatorKey.currentState?.push(
-                                    MaterialPageRoute(builder: (context) {
-                                  return AddContactScreen(
-                                      primaryAddressEntity: CommonUtils
-                                          .getPrimaryAddressAccountDetails(state
-                                              .accountDetailsEntity
-                                              ?.borrowerDetailsEntity
-                                              ?.contactAddress),
-                                      hpaNumber: widget.hpaNumber,
-                                      contactNumberList: state
-                                          .accountDetailsEntity
-                                          ?.borrowerDetailsEntity
-                                          ?.contactNumbers);
-                                })).then((value) {
-                                  if (value != null) {
-                                    context.read<AccountDetailsBloc>().add(
-                                        GetAccountDetailsEvent(
-                                            listContactNumbers:
-                                                widget.listContactNumber,
-                                            customerEmail: widget.customerEmail,
-                                            accountDetailsRequestModel:
-                                                AccountDetailsRequestModel(
-                                                    hpaNumber:
-                                                        widget.hpaNumber ??
-                                                            "")));
-                                  }
-                                });
+                                _navigateToAddNewContactScreen(state: state);
                                 break;
                               }
                             case 2:
@@ -476,7 +450,8 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                                   contactActionItemType: state.actionType));
                         } else if (state.status ==
                             AccountDetailStatus.noMobileNumberFound) {
-                          noContactNumberBottomSheet(context, state.actionType);
+                          noContactNumberBottomSheet(
+                              context, state.actionType, state);
                         } else if (state.status ==
                             AccountDetailStatus.latLongLoading) {
                           _showCallInProgress(
@@ -1058,7 +1033,9 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
   }
 
   void noContactNumberBottomSheet(
-      BuildContext buildContext, ContactActionItemType? contactActionItemType) {
+      BuildContext buildContext,
+      ContactActionItemType? contactActionItemType,
+      AccountDetailsDataState state) {
     showModalBottomSheet<void>(
       isDismissible: false,
       isScrollControlled: true,
@@ -1070,10 +1047,37 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
       context: context,
       builder: (BuildContext context) {
         return NoContactBottomsheet(
-            contactActionItemType:
-                contactActionItemType ?? ContactActionItemType.whatsApp);
+          contactActionItemType:
+              contactActionItemType ?? ContactActionItemType.whatsApp,
+          onTapAddNumber: () {
+            Navigator.of(context).pop();
+            _navigateToAddNewContactScreen(state: state);
+          },
+        );
       },
     );
+  }
+
+  void _navigateToAddNewContactScreen(
+      {required AccountDetailsDataState state}) {
+    collectionGlobalNavigatorKey.currentState
+        ?.push(MaterialPageRoute(builder: (context) {
+      return AddContactScreen(
+          primaryAddressEntity: CommonUtils.getPrimaryAddressAccountDetails(
+              state
+                  .accountDetailsEntity?.borrowerDetailsEntity?.contactAddress),
+          hpaNumber: widget.hpaNumber,
+          contactNumberList: state
+              .accountDetailsEntity?.borrowerDetailsEntity?.contactNumbers);
+    })).then((value) {
+      if (value != null) {
+        context.read<AccountDetailsBloc>().add(GetAccountDetailsEvent(
+            listContactNumbers: widget.listContactNumber,
+            customerEmail: widget.customerEmail,
+            accountDetailsRequestModel:
+                AccountDetailsRequestModel(hpaNumber: widget.hpaNumber ?? "")));
+      }
+    });
   }
 
   void listOfContactNumberBottomSheet(

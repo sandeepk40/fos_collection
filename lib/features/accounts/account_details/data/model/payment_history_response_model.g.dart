@@ -108,7 +108,7 @@ PaymentsData _$PaymentsDataFromJson(Map<String, dynamic> json) => PaymentsData(
               .toList() ??
           [],
       receiptHeaderKey: json['hdrKey'] as String? ?? '',
-      refundAmount: json['refundAmount'] as String? ?? '0.0',
+      refundAmount: (json['refundAmount'] as num?)?.toDouble() ?? 0.0,
     );
 
 Map<String, dynamic> _$PaymentsDataToJson(PaymentsData instance) =>

@@ -71,7 +71,7 @@ class PaymentHistoryRepositoryImpl extends PaymentHistoryRepository {
               paymentDate: e.paymentDate,
               paymentMode: e.paymentMode,
               receiptHeaderKey: e.receiptHeaderKey,
-              refundAmount: e.refundAmount,
+              refundAmount: e.refundAmount.toString(),
               amount: e.amount,
               mobileNo: e.mobileNo,
               denominationList: e.denominationList,

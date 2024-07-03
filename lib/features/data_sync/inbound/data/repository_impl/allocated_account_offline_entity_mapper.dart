@@ -202,7 +202,7 @@ class AllocatedAccountOfflineEntityMapper {
                       paymentDate: e.paymentDate,
                       paymentMode: e.paymentMode,
                       receiptHeaderKey: e.receiptHeaderKey,
-                      refundAmount: e.refundAmount,
+                      refundAmount: e.refundAmount.toString(),
                       mobileNo: e.mobileNo,
                       instrumentNo: e.instrumentNo,
                       instrumentDate: e.instrumentDate,

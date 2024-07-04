@@ -87,7 +87,10 @@ enum UserType {
   cbd,
   bdm,
   bpl,
-  b2w
+  b2w,
+  rpv,
+  rcv3,
+  rtl
 }
 
 enum UserRole { businessAndCollections, collections, noAccess, none }

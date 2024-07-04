@@ -120,8 +120,8 @@ class PaymentsData {
   @JsonKey(name: "hdrKey", defaultValue: "")
   late String? receiptHeaderKey;
 
-  @JsonKey(name: "refundAmount", defaultValue: "0.0")
-  late String? refundAmount;
+  @JsonKey(name: "refundAmount", defaultValue: 0.0)
+  late double? refundAmount;
 
   @JsonKey(name: "amount", defaultValue: 0.00)
   late double? amount;

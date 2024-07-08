@@ -1230,6 +1230,12 @@ abstract class DispositionAndDepositionLocalizations {
   /// In en, this message translates to:
   /// **'Insurance Claim Form Image'**
   String get insuranceClaimFormImage;
+
+  /// No description provided for @rectifyLinkText.
+  ///
+  /// In en, this message translates to:
+  /// **'Click here to rectify now'**
+  String get rectifyLinkText;
 }
 
 class _DispositionAndDepositionLocalizationsDelegate extends LocalizationsDelegate<DispositionAndDepositionLocalizations> {

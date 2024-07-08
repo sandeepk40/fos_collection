@@ -37,12 +37,14 @@ class PISDetailsScreen extends StatelessWidget {
   final ViewPayInSlipEntity? viewPayInSlipEntity;
   bool isRejectedPIS;
   bool showRectifyPage;
+  bool isFromNotification;
   PISDetailsScreen({
     super.key,
     this.viewPayInSlipEntity,
     this.isRejectedPIS = false,
     this.showRectifyPage = false,
     PISDetailsActions? actions,
+    this.isFromNotification = false
   }) : super() {
     pisDetailsActions = actions ?? PISDetailsActions();
   }
@@ -348,7 +350,20 @@ class PISDetailsScreen extends StatelessWidget {
                             break;
                         }
                       },
-                    )
+                    ),
+                  isFromNotification ? InkWell(
+                      child: new Text(context.dispositionAndDepositionLocalization.rectifyLinkText, style: TextStyle(color: Colors.lightBlue)),
+                      onTap: () {
+                        collectionGlobalNavigatorKey.currentState
+                            ?.popUntil((route) => route.isFirst);
+                        if (homeNavigatorKey.currentContext != null) {
+                          homeNavigatorKey.currentContext
+                              ?.read<CollectionDashboardBloc>()
+                              .add(TabChangeEvent(tabIndex: 3));
+                        }
+
+                      }
+                  ) : IgnorePointer()
                 ],
               ),
             );

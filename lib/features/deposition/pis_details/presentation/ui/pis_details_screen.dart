@@ -354,12 +354,12 @@ class PISDetailsScreen extends StatelessWidget {
                   isFromNotification ? InkWell(
                       child: new Text(context.dispositionAndDepositionLocalization.rectifyLinkText, style: TextStyle(color: Colors.lightBlue)),
                       onTap: () {
+                        collectionGlobalNavigatorKey.currentState
+                            ?.popUntil((route) => route.isFirst);
                         if (homeNavigatorKey.currentContext != null) {
                           homeNavigatorKey.currentContext
                               ?.read<CollectionDashboardBloc>()
                               .add(TabChangeEvent(tabIndex: 3));
-                          Navigator.of(context).pop();
-                          Navigator.of(context).pop();
                         }
 
                       }

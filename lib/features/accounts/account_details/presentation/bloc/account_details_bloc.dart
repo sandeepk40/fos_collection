@@ -320,9 +320,12 @@ class AccountDetailsBloc
         contactActionItemModelList: customerDetailsEntity.getContactActionItems(
             isOffline: accountDetailsEntity.isOffline ?? false));
     LegalHistoryEntity? legalHistoryEntity = accEntity.legalHistoryEntity;
-    legalHistoryEntity =
-        legalHistoryEntity?.copyWith(legalInitiated: legalInitiated) ??
-            LegalHistoryEntity(legalInitiated: legalInitiated);
+    legalHistoryEntity = legalHistoryEntity?.copyWith(
+            legalInitiated:
+                accountDetailsEntity.loanDetailsEntity?.legalInitiated) ??
+        LegalHistoryEntity(
+            legalInitiated:
+                accountDetailsEntity.loanDetailsEntity?.legalInitiated);
     accountDetailsEntity = accountDetailsEntity.copyWith(
         legalHistoryEntity: legalHistoryEntity,
         customerDetailsEntity: customerDetailsEntity,

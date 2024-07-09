@@ -36,14 +36,15 @@ class UserInfoRepositoryImpl extends UserInfoRepository {
     _secureStorage = Storage.secureManager;
   }
 
-  Future<bool> _setUserInfoInSecureStorage({required String userInfo}) async {
-    try {  
-      await _secureStorage.setItem(key: USER_INFO, value: userInfo);
+   Future<bool> _setUserVerticalCodeInSecureStorage({required String verticalCode}) async {
+    try {
+      await _secureStorage.setItem(key: USER_VERTICAL_CODE, value: verticalCode);
       return true;
     } on Exception catch (_) {
       return false;
     }
   }
+
 
   @override
   Future<Result<UserInfoEntity>> fetchUserInfoData() async {
@@ -61,7 +62,7 @@ class UserInfoRepositoryImpl extends UserInfoRepository {
           String userRole = userType.userStatus.name;
           String verticalCode =
               userData?.verticalCode?.toLowerCase() ?? UserType.blm.name;
-          await _setUserInfoInSecureStorage(userInfo: jsonEncode(userData?.toJson()));
+          await _setUserVerticalCodeInSecureStorage(verticalCode: verticalCode);
           String userAccessType = response.data?.reporteesList?.isEmpty ?? true
               ? UserAccessType.fieldExecutive.name
               : UserAccessType.abmOrACM.name;

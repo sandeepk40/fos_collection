@@ -1,32 +1,49 @@
 part of "add_claims_bloc.dart";
 
-enum AddClaimsStatus { loading, loaded, intial }
-
-class AddClaimsPageState extends Equatable {
-  @override
-  List<Object?> get props => [];
+enum AddClaimsStateStatus {
+  none,
+  loading,
+  success,
+  claimsUpdated,
+  failure,
+  closeloader
 }
 
+class AddClaimsPageState extends Equatable {
+  final AddClaimsStateStatus status;
+  final List<String>? claimsPurposeList;
+  final List<String>? claimsSubPurposeList;
+  final List<String>? visitPurposeList;
+  final List<String>? modeOfTravelList;
 
-// class AddClaimsInitial extends AddClaimsPageState {}
+  AddClaimsPageState(
+      {this.status = AddClaimsStateStatus.none,
+      this.claimsPurposeList,
+      this.visitPurposeList,
+      this.modeOfTravelList,
+      this.claimsSubPurposeList});
 
+  AddClaimsPageState copyWith(
+      {AddClaimsStateStatus? status,
+      List<String>? claimsPurposeList,
+      List<String>? visitPurposeList,
+      List<String>? claimsSubPurposeList,
+      List<String>? modeOfTravelList}) {
+    return AddClaimsPageState(
+        status: status ?? this.status,
+        claimsPurposeList: claimsPurposeList ?? this.claimsPurposeList,
+        modeOfTravelList: modeOfTravelList ?? this.modeOfTravelList,
+        visitPurposeList: visitPurposeList ?? this.visitPurposeList,
+        claimsSubPurposeList:
+            claimsSubPurposeList ?? this.claimsSubPurposeList);
+  }
 
-// class HpaSearchDataState extends AddClaimsState {
-//   bool? noRecordFound;
-//   String? searchedHpaNumber;
-//   bool? loading;
-//   String? showMessage;
-//   AllocatedAccountEntity? allocatedAccountEntity;
-//   HpaSearchStatus hpaSearchStatus;
-
-//   HpaSearchDataState(
-//       {this.noRecordFound,
-//       this.showMessage,
-//       this.searchedHpaNumber,
-//       this.allocatedAccountEntity,
-//       required this.hpaSearchStatus});
-
-//   @override
-//   List<Object?> get props =>
-//       [allocatedAccountEntity, noRecordFound, showMessage, searchedHpaNumber];
-// }
+  @override
+  List<Object?> get props => [
+        status,
+        claimsPurposeList,
+        claimsSubPurposeList,
+        modeOfTravelList,
+        visitPurposeList
+      ];
+}

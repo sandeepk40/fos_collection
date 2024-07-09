@@ -517,8 +517,7 @@ class AccountDetailsBloc
             status: AccountDetailStatus.printReceiptSuccess,
             stateCounter: uniqueStateCounter(),
             isPrinterConnected: true));
-        // await _flutterBluetoothVt97PrinterPlugin.printEvoluteData("\n", 2);
-        // await _flutterBluetoothVt97PrinterPlugin.printEvoluteImage("kQrCodeUrl+qrCodeQueryStr");
+        await _flutterBluetoothVt97PrinterPlugin.printEvoluteData("\n", 2);
         await PrinterUtils.printEvoluteReceipt(
             _flutterBluetoothVt97PrinterPlugin,
             event.historyEntity,
@@ -557,6 +556,9 @@ class AccountDetailsBloc
                 stateCounter: uniqueStateCounter()));
           }
         }).onError((error, stackTrace) {
+          emit(state.copyWith(
+              status: AccountDetailStatus.printReceiptSuccess,
+              stateCounter: uniqueStateCounter()));
         } );
       }
     }

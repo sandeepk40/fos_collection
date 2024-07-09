@@ -2,9 +2,11 @@ import "package:database/user/user_account_database_connector.dart";
 import "package:database/user/user_account_database_connectorImpl.dart";
 import "package:database/user/user_profile_db.dart";
 import "package:network/endpoints/common/error_response.dart";
+import "package:network/assets/constants.dart";
 import "package:network/utils/connectivity_info.dart";
 import "package:network/repository/models/result.dart";
 import "package:realm/realm.dart";
+import "package:storage/storage.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../network/network_service.dart";
@@ -16,6 +18,7 @@ import "../models/user_info_response_model.dart";
 
 class UserInfoRepositoryImpl extends UserInfoRepository {
   late NetworkConnectivityInfo? networkInfo;
+  late Storage _secureStorage;
   late UserInfoApi _userInfoApi;
   late UserAccountDatabaseConnector _userAccountDatabaseConnector;
 
@@ -28,6 +31,18 @@ class UserInfoRepositoryImpl extends UserInfoRepository {
     _userAccountDatabaseConnector = userAccountDatabaseConnector ??
         UserAccountDatabaseConnectorImpl(buildNumber: databaseSchemaVersion);
     _userInfoApi = userInfoApi ?? UserInfoApi(CollectionNetworkClient().dio);
+    _secureStorage = Storage.secureManager;
+  }
+
+  Future<bool> _setUserVerticalCodeInSecureStorage(
+      {required String verticalCode}) async {
+    try {
+      await _secureStorage.setItem(
+          key: USER_VERTICAL_CODE, value: verticalCode);
+      return true;
+    } on Exception catch (_) {
+      return false;
+    }
   }
 
   @override
@@ -49,6 +64,7 @@ class UserInfoRepositoryImpl extends UserInfoRepository {
           String userAccessType = response.data?.reporteesList?.isEmpty ?? true
               ? UserAccessType.fieldExecutive.name
               : UserAccessType.abmOrACM.name;
+          await _setUserVerticalCodeInSecureStorage(verticalCode: verticalCode);
           final userProfileData =
               await _userAccountDatabaseConnector.updateUserProfileData(
                   sub: userData?.empCode ?? "",

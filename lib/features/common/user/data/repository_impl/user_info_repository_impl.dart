@@ -33,9 +33,9 @@ class UserInfoRepositoryImpl extends UserInfoRepository {
     _secureStorage = Storage.secureManager;
   }
 
-  Future<bool> _setUserInfoInSecureStorage({required String userInfo}) async {
+  Future<bool> _setUserVerticalCodeInSecureStorage({required String verticalCode}) async {
     try {
-      await _secureStorage.setItem(key: USER_INFO, value: userInfo);
+      await _secureStorage.setItem(key: USER_VERTICAL_CODE, value: verticalCode);
       return true;
     } on Exception catch (_) {
       return false;
@@ -54,8 +54,8 @@ class UserInfoRepositoryImpl extends UserInfoRepository {
           String userRole = userType.userStatus.name;
           String verticalCode =
               userData?.verticalCode?.toLowerCase() ?? UserType.blm.name;
-          await _setUserInfoInSecureStorage(
-              userInfo: jsonEncode(userData?.toJson()));
+          await _setUserVerticalCodeInSecureStorage(
+              verticalCode: verticalCode);
           final userProfileData =
               await _userAccountDatabaseConnector.updateUserProfileData(
             sub: userData?.empCode ?? "",

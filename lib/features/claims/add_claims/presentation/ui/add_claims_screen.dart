@@ -1,0 +1,319 @@
+import "package:dls/assets/constants.dart";
+import "package:dls/assets/f_o_s_icons_icons.dart";
+import "package:dls/colors/app_color.dart";
+import "package:dls/colors/app_theme_context_extension.dart";
+import "package:dls/fonts/app_fonts.dart";
+import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
+import "package:dls/widgets/buttons/filled_buttons/filled_button_widget.dart";
+import "package:dls/widgets/buttons/outlined_buttons/outlined_button_widget.dart";
+import "package:dls/widgets/cards/deferred_card/kebab_menu_button.dart";
+import "package:dls/widgets/drop_down/drop_down_widget.dart";
+import "package:dls/widgets/text_field/outlined_text_field_widget_v2.dart";
+import "package:flutter/material.dart";
+import "package:flutter_bloc/flutter_bloc.dart";
+import "package:localization/localization.dart";
+
+import "../../../../../core/components/custom_loading_indicator.dart";
+import "../../../../../core/components/no_data_found_widget.dart";
+import "../../../../../core/constants/app_constants.dart";
+import "../../../../../core/extensions/collection_localization_extension.dart";
+import "../bloc/add_claims_bloc.dart";
+// import "../../../raise_ticket/presentation/ui/raise_a_ticket_screen.dart";
+// import "../../../ticket_detail/presentation/ui/ticket_detail_screen.dart";
+// import "../bloc/helpdesk_ticket_bloc.dart";
+// import "components/helpdesk_ticket_widget.dart";
+// import "helpdesk_ticket_actions.dart";
+
+class AddClaimsScreen extends StatelessWidget {
+  const AddClaimsScreen({super.key});
+  // const AddClaimsScreen({super.key, this.helpdeskActions});
+  // final HelpdeskActions? helpdeskActions;
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocProvider(
+        create: (context) => AddClaimsBloc(), child: AddClaimsView()
+        // HelpDeskView(helpdeskActions: helpdeskActions ?? HelpdeskActions()),
+        );
+  }
+}
+
+class AddClaimsView extends StatefulWidget {
+  // final HelpdeskActions? helpdeskActions;
+
+  // const HelpDeskView({super.key, this.helpdeskActions});
+  const AddClaimsView({super.key});
+
+  @override
+  State<AddClaimsView> createState() => _AddClaimsViewState();
+}
+
+class _AddClaimsViewState extends State<AddClaimsView> {
+  TextEditingController _customerNameController = TextEditingController();
+
+  TextEditingController _applicaitonId = TextEditingController();
+  @override
+  void initState() {
+    // context.read<HelpDeskTicketBloc>().add(GetUserTicketEvent());
+    super.initState();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: context.getColor(AppColor.primary_background_white),
+      appBar: AppBarFullScreenWidget(
+        titleWidget: Text(
+          "Claims", //Add tp const
+          style: Theme.of(context).textTheme.titleMedium,
+        ),
+        centerTitle: false,
+        automaticallyImplyLeading: false,
+        trailingIcons: <Widget>[
+          Visibility(
+            visible: false,
+            child: kebabMenuButton(
+                key: GlobalKey(),
+                popList: [
+                  context.collectionCommonLocalization.raiseATicketText,
+                  context.allocatedAccountLocalization.addContactNumberText,
+                  context.allocatedAccountLocalization.addAddressText
+                ],
+                onItemSelected: (onItemSelected) {
+                  switch (onItemSelected) {
+                    case 0:
+                      {
+                        // widget.helpdeskActions?.onHelpDeskKebabMenuTap();
+                      }
+                  }
+                }),
+          ),
+        ],
+        leadingIcon: IconButton(
+          icon: Icon(
+            FOSIcons.back_icon,
+            size: Constants.kSize16,
+            color: context.getColor(AppColor.primary_dark_grey),
+            semanticLabel: "backButton",
+          ),
+          onPressed: () {
+            Navigator.pop(context);
+          },
+        ),
+      ),
+      body: BlocConsumer<AddClaimsBloc, AddClaimsPageState>(
+        listener: (context, state) {
+          // if (state.depositionState ==
+          //     BankBranchDepositionStateStatus.failure) {
+          //   context.showSnackBarView(
+          //     state.errorMessage ??
+          //         context.collectionCommonLocalization.failureText,
+          //     key: BankBranchDepositionWidgetKeys.snackBar,
+          //   );
+          // } else if (state.depositionState ==
+          //     BankBranchDepositionStateStatus.submitDepositionSuccess) {
+          //   showDialog(
+          //     context: collectionGlobalNavigatorKey.currentContext!,
+          //     builder: (context) {
+          //       return CustomDialogBoxWidget(
+          //         key: BankBranchDepositionWidgetKeys.dialogKey,
+          //         image: AppAsset.document_success,
+          //         primaryButtonTitle:
+          //             context.dispositionAndDepositionLocalization.okText,
+          //         isCloseButtonVisible: true,
+          //         onCloseButtonClick: () {
+          //           widget.bankBranchDepositionActions
+          //               ?.onCloseOrOkButtonTapFromCustomDialog(
+          //                   context: context,
+          //                   isFromRectification:
+          //                       widget.bankBranchDepositionEntity.isRectify);
+          //         },
+          //         onPrimaryButtonClick: () {
+          //           widget.bankBranchDepositionActions
+          //               ?.onCloseOrOkButtonTapFromCustomDialog(
+          //                   context: context,
+          //                   isFromRectification:
+          //                       widget.bankBranchDepositionEntity.isRectify);
+          //         },
+          //         title: _getSuccessMessage(state),
+          //       );
+          //     },
+          //     barrierDismissible: true,
+          //   );
+          // } else if (state.depositionState ==
+          //         BankBranchDepositionStateStatus.permissionCheck &&
+          //     state.restriction != null &&
+          //     state.restriction!.isNotEmpty) {
+          //   List<RestrictionType> restriction = state.restriction!;
+          //   UserRestrictionsDialogHelper.showPopUp(
+          //       buildContext: context, restrictionType: restriction.first);
+          // }
+        },
+        builder: (context, state) {
+          return Padding(
+            padding: const EdgeInsets.only(
+                left: Constants.kPadding20,
+                right: Constants.kPadding20,
+                top: Constants.kPadding20),
+            child: Container(
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(10),
+                  boxShadow: [
+                    BoxShadow(
+                      color: context
+                          .getColor(AppColor.primary_shadow_black)
+                          .withOpacity(0.1),
+                      blurRadius: 10,
+                    ),
+                  ],
+                ),
+                child: Card(
+                  elevation: 0,
+                  color: context.getColor(AppColor.primary_background_white),
+                  child: SingleChildScrollView(
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        DropdownWidget(
+                          jsonKey: "",
+                          labelText: getTranslated(context, "mode_of_travel"),
+                          isMandatory: true,
+                          isEditable: true,
+                          dropdownItems: [],
+                          selectedItem: "",
+                          onDropDownSelection: (documentType) {
+                            // if (documentType != null) {
+                            //   widget._addNewDocumentCubit.updateDocumentType(
+                            //     documentType: documentType,
+                            //   );
+
+                            //   // isEditableDocumentName = true;
+
+                            //   widget._addNewDocumentCubit
+                            //       .apiCallback(NetworkCall.FILTER_SUBCATEGORIES);
+
+                            //   widget._addNewDocumentCubit.validateAllFields();
+                          },
+                        ),
+                        DropdownWidget(
+                          jsonKey: "",
+                          labelText: getTranslated(context, "visit_purpose"),
+                          isMandatory: true,
+                          isEditable: true,
+                          dropdownItems: [],
+                          selectedItem: "",
+                          onDropDownSelection: (documentType) {
+                            // if (documentType != null) {
+                            //   widget._addNewDocumentCubit.updateDocumentType(
+                            //     documentType: documentType,
+                            //   );
+
+                            //   // isEditableDocumentName = true;
+
+                            //   widget._addNewDocumentCubit
+                            //       .apiCallback(NetworkCall.FILTER_SUBCATEGORIES);
+
+                            //   widget._addNewDocumentCubit.validateAllFields();
+                            // }
+                          },
+                        ),
+                        OutlinedTextFieldWidgetV2(
+                          labelText:
+                              getTranslated(context, "loan_application_id"),
+                          hintText:
+                              getTranslated(context, "enter_application_id"),
+                          textEditingController: _applicaitonId,
+                          // maxLines: 3,
+                          // editEnabled: true,
+                          isMandatory: true,
+                          onChanged: (value) async {
+                            // await widget.apiCallback?.call(
+                            //   NetworkCall
+                            //       .DEVIATIONS_AND_CONDITIONS_REMARKS,
+                            //   accordionIndex: accordionIndex,
+                            //   value: value,
+                            // );
+                          },
+                          // maxChars: 200,
+                        ),
+                        OutlinedTextFieldWidgetV2(
+                          labelText: getTranslated(context, "customer_name"),
+                          hintText:
+                              getTranslated(context, "enter_customer_name"),
+                          textEditingController: _customerNameController,
+                          // maxLines: 3,
+                          // editEnabled: true,
+                          isMandatory: true,
+                          onChanged: (value) async {
+                            // await widget.apiCallback?.call(
+                            //   NetworkCall
+                            //       .DEVIATIONS_AND_CONDITIONS_REMARKS,
+                            //   accordionIndex: accordionIndex,
+                            //   value: value,
+                            // );
+                          },
+                          // maxChars: 200,
+                        ),
+                        DropdownWidget(
+                          jsonKey: "",
+                          labelText: getTranslated(context, "purpose"),
+                          isMandatory: true,
+                          isEditable: true,
+                          dropdownItems: [],
+                          selectedItem: "",
+                          onDropDownSelection: (documentType) {
+                            // if (documentType != null) {
+                            //   widget._addNewDocumentCubit.updateDocumentType(
+                            //     documentType: documentType,
+                            //   );
+
+                            //   // isEditableDocumentName = true;
+
+                            //   widget._addNewDocumentCubit
+                            //       .apiCallback(NetworkCall.FILTER_SUBCATEGORIES);
+
+                            //   widget._addNewDocumentCubit.validateAllFields();
+                            // }
+                          },
+                        ),
+                        DropdownWidget(
+                          jsonKey: "",
+                          labelText: getTranslated(context, "sub_purpose"),
+                          isMandatory: true,
+                          isEditable: true,
+                          dropdownItems: [],
+                          selectedItem: "",
+                          onDropDownSelection: (documentName) {
+                            // if (documentName != null) {
+                            //   widget._addNewDocumentCubit.updateDocumentName(
+                            //     documentName: documentName,
+                            //   );
+
+                            //   widget._addNewDocumentCubit.validateAllFields();
+                            // }
+                          },
+                        ),
+                        SizedBox(
+                          height: Constants.kPadding20,
+                        )
+                      ],
+                    ),
+                  ),
+                )),
+          );
+        },
+      ),
+      bottomNavigationBar: BottomAppBar(
+        color: context.getColor(AppColor.primary_background_white),
+        child: Padding(
+          padding: const EdgeInsets.all(Constants.kPadding20),
+          child: FilledButtonWidget(
+              title: getTranslated(context, "submit"),
+              onButtonPress: () {},
+              width: MediaQuery.of(context).size.width),
+        ),
+      ),
+    );
+  }
+}

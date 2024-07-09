@@ -2,6 +2,7 @@ import "package:database/collection/data_sync/tables/allocated_account_db.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/features/accounts/account_details/data/datasource/remote/payment_history_api.dart";
 import "package:fos_collection/features/accounts/account_details/data/model/payment_history_response_model.dart";
+import "package:fos_collection/features/data_sync/inbound/data/datasource/account_last_sync_api.dart";
 import "package:fos_collection/features/data_sync/inbound/data/models/allocated_account_offline_resp.dart";
 import "package:fos_collection/features/data_sync/inbound/data/repository_impl/allocated_accountsync_repository_impl.dart";
 import "package:fos_collection/features/data_sync/inbound/domain/entities/allocated_account_offline_entity.dart";
@@ -20,6 +21,8 @@ class MockPaymentHistoryApi extends Mock implements PaymentHistoryApi {}
 class MockAllocatedAccountSyncDBSource extends Mock
     implements AllocatedAccountSyncDBSource {}
 
+class MockAccountLastSyncApi extends Mock implements AccountLastSyncApi {}
+
 class FakePaymentHistoryDataDB extends Fake implements PaymentHistoryDataDB {}
 
 void main() {
@@ -27,6 +30,7 @@ void main() {
   late MockAllocatedAccountSyncApi mockApi;
   late MockAllocatedAccountSyncDBSource mockDBSource;
   late MockPaymentHistoryApi mockPaymentHistoryApi;
+  late MockAccountLastSyncApi mockAccountLastSyncApi;
 
   setUp(() {
     registerFallbackValue(FakePaymentHistoryDataDB());
@@ -34,10 +38,12 @@ void main() {
     mockApi = MockAllocatedAccountSyncApi();
     mockDBSource = MockAllocatedAccountSyncDBSource();
     mockPaymentHistoryApi = MockPaymentHistoryApi();
+    mockAccountLastSyncApi = MockAccountLastSyncApi();
     repositoryImpl = AllocatedAccountSyncRepositoryImpl(
       accountSyncApi: mockApi,
       paymentHistoryApi: mockPaymentHistoryApi,
       accountSyncDb: mockDBSource,
+      accountLastSyncApi: mockAccountLastSyncApi,
     );
   });
 

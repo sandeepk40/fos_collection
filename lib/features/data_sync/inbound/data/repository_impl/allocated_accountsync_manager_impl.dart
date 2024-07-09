@@ -9,6 +9,7 @@ import "../../../../../core/utils/date_time_helper.dart";
 import "../../../../common/user/data/repository_impl/user_info_repository_impl.dart";
 import "../../../../common/user/domain/entities/user_info_entity.dart";
 import "../../../../common/user/domain/repository/user_info_repository.dart";
+import "../../domain/entities/account_last_sync_details_entity.dart";
 import "../../domain/entities/allocated_account_offline_entity.dart";
 import "../../domain/repository/allocated_accountsync_manager.dart";
 import "../../domain/repository/allocated_accountsync_repository.dart";
@@ -80,16 +81,26 @@ class AllocatedAccountSyncManagerImpl implements AllocatedAccountSyncManager {
     }
     userInfoEntity = await userInfoRepository.getUserInfo();
     isStartAccountSync = true;
-    await _startedAccountSync();
+    final Result<dynamic> response =
+        await accountSyncRepository.fetchAccountLastSync();
+    if (response is Success<AccountLastSyncDetailsEntity>) {
+      DateTime? lastServerSyncDateTime =
+          DateTimeHelper.lastServerSyncDate(response.data.lastSyncTime);
+      if (lastServerSyncDateTime != null) {
+        await _startedAccountSync(lastServerSyncDateTime);
+      } else {
+        fetchHPANumbersAndUserInfo();
+      }
+    }
   }
 
-  Future<void> _startedAccountSync() async {
+  Future<void> _startedAccountSync(DateTime lastSyncServerDateTime) async {
     DateTime? lastSyncDate =
         await storage.getItem(key: LocalStorageKey.lastAllocAccSyncDate);
 
-    DateTime currentDate = clock.now();
     if (lastSyncDate != null &&
-        DateTimeHelper.isSameDay(lastSyncDate, currentDate)) {
+        DateTimeHelper.isGreaterOrEqualToDateTime(
+            lastSyncDate, lastSyncServerDateTime)) {
       // fetch payment history parallel without waiting
       fetchHPANumbersAndUserInfo();
       return;
@@ -99,7 +110,8 @@ class AllocatedAccountSyncManagerImpl implements AllocatedAccountSyncManager {
         await storage.getItem(key: LocalStorageKey.inProgressAllocAccSyncDate);
 
     if (inProgressAllocAccSyncDate != null &&
-        DateTimeHelper.isSameDay(inProgressAllocAccSyncDate, currentDate)) {
+        DateTimeHelper.isGreaterOrEqualToDateTime(
+            inProgressAllocAccSyncDate, lastSyncServerDateTime)) {
       int? currentPageNumberLastTimeStopSaved = await storage.getItem(
           key: LocalStorageKey.inProgressAllocAccCurrentPageNumber);
       if (currentPageNumberLastTimeStopSaved != null &&
@@ -127,23 +139,23 @@ class AllocatedAccountSyncManagerImpl implements AllocatedAccountSyncManager {
       totalCount ??= result.data.totalCount;
 
       if (allocatedAccountsCounts == 0 || totalCount == null) {
-        await _finishedAccountSync(currentDate);
+        await _finishedAccountSync(lastSyncServerDateTime);
         return;
       }
 
       currentPageNumber += 1;
-      await _updateInProgressCurrentSync(currentDate);
+      await _updateInProgressCurrentSync(lastSyncServerDateTime);
       // Current Page Number to fetch from api got accessed from total record on server.
       // Terminal condition: end of synchronization
       if ((currentPageNumber - 1) * pageSize >= totalCount!) {
-        await _finishedAccountSync(currentDate);
+        await _finishedAccountSync(lastSyncServerDateTime);
         return;
       }
       // initiate next pagination api invoke
-      await _startedAccountSync();
+      await _startedAccountSync(lastSyncServerDateTime);
     } else if (result is Fail) {
       // if (result.errorMessage == "Storage Failure") {}
-      await _stoppedAccountSync(currentDate);
+      await _stoppedAccountSync(lastSyncServerDateTime);
     }
   }
 

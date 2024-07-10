@@ -149,17 +149,26 @@ class AddClaimsBloc extends Bloc<AddClaimsEvent, AddClaimsPageState> {
     _checkSubmitButton(emit);
   }
 
+  bool _checkNullEmptyValue(String? value) {
+    if (value == "" || value == null) {
+      return true;
+    }
+    return false;
+  }
+
   void _checkSubmitButton(Emitter<AddClaimsPageState> emit) {
     late bool onSubmitButtonFlag = false;
     if ((submitClaimsRequestModel?.modeOfTravel?.isNotEmpty ?? false) &&
         (submitClaimsRequestModel?.visitPurpose?.isNotEmpty ?? false) &&
         (submitClaimsRequestModel?.purpose?.isNotEmpty ?? false) &&
         (submitClaimsRequestModel?.subPurpose?.isNotEmpty ?? false)) {
-      // if (state.selectedVisitPurpose == "Customer") {
-      //   if ((submitClaimsRequestModel?.applicationId?.isNotEmpty ?? false) &&
-      //       (submitClaimsRequestModel?.customerName?.isNotEmpty ?? false)) {}
-      // }
       onSubmitButtonFlag = true;
+      if (submitClaimsRequestModel?.visitPurpose == "Customer") {
+        if (_checkNullEmptyValue(submitClaimsRequestModel?.applicationId) ||
+            _checkNullEmptyValue(submitClaimsRequestModel?.customerName)) {
+          onSubmitButtonFlag = false;
+        }
+      }
     } else {
       onSubmitButtonFlag = false;
     }

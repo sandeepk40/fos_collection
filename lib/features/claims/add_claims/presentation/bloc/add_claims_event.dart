@@ -55,3 +55,27 @@ class updateSubPurposeEvent extends AddClaimsEvent {
 
   List<Object?> get props => [subPurpose, index];
 }
+
+class updateApplicationIdEvent extends AddClaimsEvent {
+  final String? applicatioinID;
+
+  updateApplicationIdEvent({this.applicatioinID});
+
+  List<Object?> get props => [applicatioinID];
+}
+
+class updateCustomerNameEvent extends AddClaimsEvent {
+  final String customerName;
+
+  updateCustomerNameEvent({required this.customerName});
+
+  List<Object?> get props => [customerName];
+}
+
+class updateSubPurposeEvent extends AddClaimsEvent {
+  final String subPurpose;
+
+  updateSubPurposeEvent({required this.subPurpose});
+
+  List<Object?> get props => [subPurpose];
+}

@@ -10,6 +10,7 @@ import "package:dls/widgets/dialog_box/dialog_box_widget.dart";
 import "package:dls/widgets/drop_down/drop_down_widget.dart";
 import "package:dls/widgets/text_field/outlined_text_field_widget_v2.dart";
 import "package:flutter/material.dart";
+import "package:flutter/services.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:localization/localization.dart";
 
@@ -170,6 +171,10 @@ class _AddClaimsViewState extends State<AddClaimsView> {
                                       hintText: "Enter Application ID",
                                       textEditingController: _applicaitonId,
                                       isMandatory: true,
+                                      inputFormatters: <TextInputFormatter>[
+                                        FilteringTextInputFormatter.allow(
+                                            RegExp("[0-9a-zA-Z ]")),
+                                      ],
                                       onChanged: (value) async {
                                         context.read<AddClaimsBloc>().add(
                                             updateApplicationIdEvent(
@@ -181,6 +186,10 @@ class _AddClaimsViewState extends State<AddClaimsView> {
                                       hintText: "Enter Customer Name",
                                       textEditingController:
                                           _customerNameController,
+                                      inputFormatters: <TextInputFormatter>[
+                                        FilteringTextInputFormatter.allow(
+                                            RegExp("[a-zA-Z ]")),
+                                      ],
                                       isMandatory: true,
                                       onChanged: (value) async {
                                         context.read<AddClaimsBloc>().add(

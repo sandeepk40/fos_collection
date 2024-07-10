@@ -170,6 +170,21 @@ class _AddClaimsViewState extends State<AddClaimsView> {
                                       labelText: "Application ID",
                                       hintText: "Enter Application ID",
                                       textEditingController: _applicaitonId,
+                                      helperText:
+                                          state.addClaimsData?.applicationId ==
+                                                  ""
+                                              ? "This field is required."
+                                              : "",
+                                      helperIconData:
+                                          state.addClaimsData?.applicationId ==
+                                                  ""
+                                              ? FOSIcons.error_icon
+                                              : null,
+                                      isError:
+                                          state.addClaimsData?.applicationId ==
+                                                  ""
+                                              ? true
+                                              : false,
                                       isMandatory: true,
                                       inputFormatters: <TextInputFormatter>[
                                         FilteringTextInputFormatter.allow(
@@ -184,6 +199,21 @@ class _AddClaimsViewState extends State<AddClaimsView> {
                                     OutlinedTextFieldWidgetV2(
                                       labelText: "Customer Name",
                                       hintText: "Enter Customer Name",
+                                      helperIconData:
+                                          state.addClaimsData?.customerName ==
+                                                  ""
+                                              ? FOSIcons.error_icon
+                                              : null,
+                                      helperText:
+                                          state.addClaimsData?.customerName ==
+                                                  ""
+                                              ? "This field is required."
+                                              : "",
+                                      isError:
+                                          state.addClaimsData?.customerName ==
+                                                  ""
+                                              ? true
+                                              : false,
                                       textEditingController:
                                           _customerNameController,
                                       inputFormatters: <TextInputFormatter>[

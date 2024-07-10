@@ -112,8 +112,8 @@ class _AddClaimsViewState extends State<AddClaimsView> {
             _showClaimsSubmittedSuccessfullPopUp();
           } else if (state.status == AddClaimsStateStatus.failure) {
             _showFailurePopup();
-          } else if (state.status == AddClaimsStateStatus.success) {
-            Navigator.of(context, rootNavigator: true).pop('dialog');
+          } else if (state.status == AddClaimsStateStatus.closePopup) {
+            Navigator.of(context, rootNavigator: true).pop("dialog");
             //Remove later
             // Future.delayed(const Duration(seconds: 5)).then((val) {
             //   // Your logic here
@@ -122,158 +122,179 @@ class _AddClaimsViewState extends State<AddClaimsView> {
           }
         },
         builder: (context, state) {
-          return Padding(
-            padding: const EdgeInsets.only(
-                left: Constants.kPadding20,
-                right: Constants.kPadding20,
-                top: Constants.kPadding20),
-            child: Container(
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(10),
-                  boxShadow: [
-                    BoxShadow(
-                      color: context
-                          .getColor(AppColor.primary_shadow_black)
-                          .withOpacity(0.1),
-                      blurRadius: 10,
-                    ),
-                  ],
-                ),
-                child: Card(
-                  elevation: 0,
-                  color: context.getColor(AppColor.primary_background_white),
-                  child: SingleChildScrollView(
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        DropdownWidget(
-                          jsonKey: "",
-                          labelText: getTranslated(context, "mode_of_travel"),
-                          isMandatory: true,
-                          isEditable: true,
-                          dropdownItems: [],
-                          selectedItem: "",
-                          onDropDownSelection: (documentType) {
-                            // if (documentType != null) {
-                            //   widget._addNewDocumentCubit.updateDocumentType(
-                            //     documentType: documentType,
-                            //   );
-
-                            //   // isEditableDocumentName = true;
-
-                            //   widget._addNewDocumentCubit
-                            //       .apiCallback(NetworkCall.FILTER_SUBCATEGORIES);
-
-                            //   widget._addNewDocumentCubit.validateAllFields();
-                          },
-                        ),
-                        DropdownWidget(
-                          jsonKey: "",
-                          labelText: getTranslated(context, "visit_purpose"),
-                          isMandatory: true,
-                          isEditable: true,
-                          dropdownItems: [],
-                          selectedItem: "",
-                          onDropDownSelection: (documentType) {
-                            // if (documentType != null) {
-                            //   widget._addNewDocumentCubit.updateDocumentType(
-                            //     documentType: documentType,
-                            //   );
-
-                            //   // isEditableDocumentName = true;
-
-                            //   widget._addNewDocumentCubit
-                            //       .apiCallback(NetworkCall.FILTER_SUBCATEGORIES);
-
-                            //   widget._addNewDocumentCubit.validateAllFields();
-                            // }
-                          },
-                        ),
-                        OutlinedTextFieldWidgetV2(
-                          labelText:
-                              getTranslated(context, "loan_application_id"),
-                          hintText:
-                              getTranslated(context, "enter_application_id"),
-                          textEditingController: _applicaitonId,
-                          // maxLines: 3,
-                          // editEnabled: true,
-                          isMandatory: true,
-                          onChanged: (value) async {
-                            // await widget.apiCallback?.call(
-                            //   NetworkCall
-                            //       .DEVIATIONS_AND_CONDITIONS_REMARKS,
-                            //   accordionIndex: accordionIndex,
-                            //   value: value,
-                            // );
-                          },
-                          // maxChars: 200,
-                        ),
-                        OutlinedTextFieldWidgetV2(
-                          labelText: getTranslated(context, "customer_name"),
-                          hintText:
-                              getTranslated(context, "enter_customer_name"),
-                          textEditingController: _customerNameController,
-                          // maxLines: 3,
-                          // editEnabled: true,
-                          isMandatory: true,
-                          onChanged: (value) async {
-                            // await widget.apiCallback?.call(
-                            //   NetworkCall
-                            //       .DEVIATIONS_AND_CONDITIONS_REMARKS,
-                            //   accordionIndex: accordionIndex,
-                            //   value: value,
-                            // );
-                          },
-                          // maxChars: 200,
-                        ),
-                        DropdownWidget(
-                          jsonKey: "",
-                          labelText: getTranslated(context, "purpose"),
-                          isMandatory: true,
-                          isEditable: true,
-                          dropdownItems: [],
-                          selectedItem: "",
-                          onDropDownSelection: (documentType) {
-                            // if (documentType != null) {
-                            //   widget._addNewDocumentCubit.updateDocumentType(
-                            //     documentType: documentType,
-                            //   );
-
-                            //   // isEditableDocumentName = true;
-
-                            //   widget._addNewDocumentCubit
-                            //       .apiCallback(NetworkCall.FILTER_SUBCATEGORIES);
-
-                            //   widget._addNewDocumentCubit.validateAllFields();
-                            // }
-                          },
-                        ),
-                        DropdownWidget(
-                          jsonKey: "",
-                          labelText: getTranslated(context, "sub_purpose"),
-                          isMandatory: true,
-                          isEditable: true,
-                          dropdownItems: [],
-                          selectedItem: "",
-                          onDropDownSelection: (documentName) {
-                            // if (documentName != null) {
-                            //   widget._addNewDocumentCubit.updateDocumentName(
-                            //     documentName: documentName,
-                            //   );
-
-                            //   widget._addNewDocumentCubit.validateAllFields();
-                            // }
-                          },
-                        ),
-                        SizedBox(
-                          height: Constants.kPadding20,
-                        )
-                      ],
-                    ),
+          if (state.status == AddClaimsStateStatus.updateData ||
+              state.status == AddClaimsStateStatus.success) {
+            return Padding(
+              padding: const EdgeInsets.only(
+                  left: Constants.kPadding20,
+                  right: Constants.kPadding20,
+                  top: Constants.kPadding20),
+              child: Container(
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(10),
+                    boxShadow: [
+                      BoxShadow(
+                        color: context
+                            .getColor(AppColor.primary_shadow_black)
+                            .withOpacity(0.1),
+                        blurRadius: 10,
+                      ),
+                    ],
                   ),
-                )),
-          );
+                  child: Card(
+                    elevation: 0,
+                    color: context.getColor(AppColor.primary_background_white),
+                    child: SingleChildScrollView(
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          DropdownWidget(
+                            jsonKey: "",
+                            labelText: "Mode of Travel",
+                            isMandatory: true,
+                            isEditable: true,
+                            dropdownItems: state.modeOfTravelList ?? [],
+                            selectedItem:
+                                state.addClaimsData?.modeOfTravel ?? "",
+                            onDropDownSelection: (selectedValue) {
+                              context.read<AddClaimsBloc>().add(
+                                  updateModeOfTravelEvent(
+                                      modeOfTravel: selectedValue ?? ""));
+                              // if (documentType != null) {
+                              //   widget._addNewDocumentCubit.updateDocumentType(
+                              //     documentType: documentType,
+                              //   );
+
+                              //   // isEditableDocumentName = true;
+
+                              //   widget._addNewDocumentCubit
+                              //       .apiCallback(NetworkCall.FILTER_SUBCATEGORIES);
+
+                              //   widget._addNewDocumentCubit.validateAllFields();
+                            },
+                          ),
+                          DropdownWidget(
+                            jsonKey: "",
+                            labelText: "Visit Purpose",
+                            isMandatory: true,
+                            isEditable: true,
+                            dropdownItems: state.visitPurposeList ?? [],
+                            selectedItem:
+                                state.addClaimsData?.visitPurpose ?? "",
+                            onDropDownSelection: (selectedValue) {
+                              context.read<AddClaimsBloc>().add(
+                                  updateVisitPurposeEvent(
+                                      visitPurpose: selectedValue ?? ""));
+                              // if (documentType != null) {
+                              //   widget._addNewDocumentCubit.updateDocumentType(
+                              //     documentType: documentType,
+                              //   );
+
+                              //   // isEditableDocumentName = true;
+
+                              //   widget._addNewDocumentCubit
+                              //       .apiCallback(NetworkCall.FILTER_SUBCATEGORIES);
+
+                              //   widget._addNewDocumentCubit.validateAllFields();
+                              // }
+                            },
+                          ),
+                          (state.selectedVisitPurpose == "Customer"
+                              ? SizedBox(
+                                  child: Column(
+                                  children: [
+                                    OutlinedTextFieldWidgetV2(
+                                      labelText: "Application ID",
+                                      hintText: "Enter Application ID",
+                                      textEditingController: _applicaitonId,
+                                      // maxLines: 3,
+                                      // editEnabled: true,
+                                      isMandatory: true,
+                                      onChanged: (value) async {
+                                        // await widget.apiCallback?.call(
+                                        //   NetworkCall
+                                        //       .DEVIATIONS_AND_CONDITIONS_REMARKS,
+                                        //   accordionIndex: accordionIndex,
+                                        //   value: value,
+                                        // );
+                                      },
+                                      // maxChars: 200,
+                                    ),
+                                    OutlinedTextFieldWidgetV2(
+                                      labelText: "Customer Name",
+                                      hintText: "Enter Customer Name",
+                                      textEditingController:
+                                          _customerNameController,
+                                      // maxLines: 3,
+                                      // editEnabled: true,
+                                      isMandatory: true,
+                                      onChanged: (value) async {
+                                        // await widget.apiCallback?.call(
+                                        //   NetworkCall
+                                        //       .DEVIATIONS_AND_CONDITIONS_REMARKS,
+                                        //   accordionIndex: accordionIndex,
+                                        //   value: value,
+                                        // );
+                                      },
+                                      // maxChars: 200,
+                                    ),
+                                  ],
+                                ))
+                              : IgnorePointer()),
+                          DropdownWidget(
+                            jsonKey: "",
+                            labelText: "Purpose",
+                            isMandatory: true,
+                            isEditable: true,
+                            dropdownItems: state.claimsPurposeList ?? [],
+                            selectedItem: state.addClaimsData?.purpose ?? "",
+                            onDropDownSelection: (selectedValue) {
+                              context.read<AddClaimsBloc>().add(
+                                  updatePurposeEvent(
+                                      purpose: selectedValue ?? ""));
+                              // if (documentType != null) {
+                              //   widget._addNewDocumentCubit.updateDocumentType(
+                              //     documentType: documentType,
+                              //   );
+
+                              //   // isEditableDocumentName = true;
+
+                              //   widget._addNewDocumentCubit
+                              //       .apiCallback(NetworkCall.FILTER_SUBCATEGORIES);
+
+                              //   widget._addNewDocumentCubit.validateAllFields();
+                              // }
+                            },
+                          ),
+                          DropdownWidget(
+                            jsonKey: "",
+                            labelText: "Sub Purpose",
+                            isMandatory: true,
+                            isEditable: true,
+                            dropdownItems: state.claimsSubPurposeList ?? [],
+                            selectedItem: "",
+                            onDropDownSelection: (documentName) {
+                              // if (documentName != null) {
+                              //   widget._addNewDocumentCubit.updateDocumentName(
+                              //     documentName: documentName,
+                              //   );
+
+                              //   widget._addNewDocumentCubit.validateAllFields();
+                              // }
+                            },
+                          ),
+                          SizedBox(
+                            height: Constants.kPadding20,
+                          )
+                        ],
+                      ),
+                    ),
+                  )),
+            );
+          } else {
+            return NoDataFoundWidget();
+          }
         },
       ),
       bottomNavigationBar: BottomAppBar(
@@ -281,7 +302,7 @@ class _AddClaimsViewState extends State<AddClaimsView> {
         child: Padding(
           padding: const EdgeInsets.all(Constants.kPadding20),
           child: FilledButtonWidget(
-              title: getTranslated(context, "submit"),
+              title: "Submit",
               onButtonPress: () {
                 context.read<AddClaimsBloc>().add(SubmitClaimsEvent());
               },

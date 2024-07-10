@@ -19,12 +19,14 @@ class AddClaimsPageState extends Equatable {
   final List<String>? modeOfTravelList;
   final String? selectedVisitPurpose;
   SubmitClaimsRequest? addClaimsData;
+  final bool? onSubmitButton;
 
   AddClaimsPageState(
       {this.status = AddClaimsStateStatus.none,
       this.claimsPurposeList,
       this.addClaimsData,
       this.visitPurposeList,
+      this.onSubmitButton,
       this.selectedVisitPurpose,
       this.modeOfTravelList,
       this.claimsSubPurposeList});
@@ -34,11 +36,13 @@ class AddClaimsPageState extends Equatable {
       String? selectedVisitPurpose,
       SubmitClaimsRequest? addClaimsData,
       List<String>? claimsPurposeList,
+      bool? onSubmitButton,
       List<String>? visitPurposeList,
       List<String>? claimsSubPurposeList,
       List<String>? modeOfTravelList}) {
     return AddClaimsPageState(
         status: status ?? this.status,
+        onSubmitButton: onSubmitButton ?? this.onSubmitButton,
         addClaimsData: addClaimsData ?? this.addClaimsData,
         selectedVisitPurpose: selectedVisitPurpose ?? this.selectedVisitPurpose,
         claimsPurposeList: claimsPurposeList ?? this.claimsPurposeList,
@@ -54,6 +58,7 @@ class AddClaimsPageState extends Equatable {
         claimsPurposeList,
         claimsSubPurposeList,
         modeOfTravelList,
+        onSubmitButton,
         visitPurposeList,
         addClaimsData,
         selectedVisitPurpose

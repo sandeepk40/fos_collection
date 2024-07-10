@@ -125,6 +125,7 @@ class AddClaimsBloc extends Bloc<AddClaimsEvent, AddClaimsPageState> {
   Future<void> _updateApplicationId(
       updateApplicationIdEvent event, Emitter<AddClaimsPageState> emit) async {
     submitClaimsRequestModel?.applicationId = event.applicatioinID;
+    emit(state.copyWith(status: AddClaimsStateStatus.success));
 
     _checkSubmitButton(emit);
   }
@@ -132,6 +133,7 @@ class AddClaimsBloc extends Bloc<AddClaimsEvent, AddClaimsPageState> {
   Future<void> _updateCustomerName(
       updateCustomerNameEvent event, Emitter<AddClaimsPageState> emit) async {
     submitClaimsRequestModel?.customerName = event.customerName;
+    emit(state.copyWith(status: AddClaimsStateStatus.success));
 
     _checkSubmitButton(emit);
   }

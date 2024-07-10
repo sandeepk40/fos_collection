@@ -3,10 +3,8 @@ import "package:dls/assets/constants.dart";
 import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
-import "package:dls/fonts/app_fonts.dart";
 import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
 import "package:dls/widgets/buttons/filled_buttons/filled_button_widget.dart";
-import "package:dls/widgets/buttons/outlined_buttons/outlined_button_widget.dart";
 import "package:dls/widgets/cards/deferred_card/kebab_menu_button.dart";
 import "package:dls/widgets/dialog_box/dialog_box_widget.dart";
 import "package:dls/widgets/drop_down/drop_down_widget.dart";
@@ -15,36 +13,22 @@ import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:localization/localization.dart";
 
-import "../../../../../core/components/custom_loading_indicator.dart";
 import "../../../../../core/components/no_data_found_widget.dart";
-import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../widgets/custom_dialog_box_widget.dart";
 import "../bloc/add_claims_bloc.dart";
-// import "../../../raise_ticket/presentation/ui/raise_a_ticket_screen.dart";
-// import "../../../ticket_detail/presentation/ui/ticket_detail_screen.dart";
-// import "../bloc/helpdesk_ticket_bloc.dart";
-// import "components/helpdesk_ticket_widget.dart";
-// import "helpdesk_ticket_actions.dart";
 
 class AddClaimsScreen extends StatelessWidget {
   const AddClaimsScreen({super.key});
-  // const AddClaimsScreen({super.key, this.helpdeskActions});
-  // final HelpdeskActions? helpdeskActions;
 
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-        create: (context) => AddClaimsBloc(), child: AddClaimsView()
-        // HelpDeskView(helpdeskActions: helpdeskActions ?? HelpdeskActions()),
-        );
+        create: (context) => AddClaimsBloc(), child: AddClaimsView());
   }
 }
 
 class AddClaimsView extends StatefulWidget {
-  // final HelpdeskActions? helpdeskActions;
-
-  // const HelpDeskView({super.key, this.helpdeskActions});
   const AddClaimsView({super.key});
 
   @override
@@ -161,17 +145,6 @@ class _AddClaimsViewState extends State<AddClaimsView> {
                               context.read<AddClaimsBloc>().add(
                                   updateModeOfTravelEvent(
                                       modeOfTravel: selectedValue ?? ""));
-                              // if (documentType != null) {
-                              //   widget._addNewDocumentCubit.updateDocumentType(
-                              //     documentType: documentType,
-                              //   );
-
-                              //   // isEditableDocumentName = true;
-
-                              //   widget._addNewDocumentCubit
-                              //       .apiCallback(NetworkCall.FILTER_SUBCATEGORIES);
-
-                              //   widget._addNewDocumentCubit.validateAllFields();
                             },
                           ),
                           DropdownWidget(
@@ -186,18 +159,6 @@ class _AddClaimsViewState extends State<AddClaimsView> {
                               context.read<AddClaimsBloc>().add(
                                   updateVisitPurposeEvent(
                                       visitPurpose: selectedValue ?? ""));
-                              // if (documentType != null) {
-                              //   widget._addNewDocumentCubit.updateDocumentType(
-                              //     documentType: documentType,
-                              //   );
-
-                              //   // isEditableDocumentName = true;
-
-                              //   widget._addNewDocumentCubit
-                              //       .apiCallback(NetworkCall.FILTER_SUBCATEGORIES);
-
-                              //   widget._addNewDocumentCubit.validateAllFields();
-                              // }
                             },
                           ),
                           (state.selectedVisitPurpose == "Customer"
@@ -208,36 +169,24 @@ class _AddClaimsViewState extends State<AddClaimsView> {
                                       labelText: "Application ID",
                                       hintText: "Enter Application ID",
                                       textEditingController: _applicaitonId,
-                                      // maxLines: 3,
-                                      // editEnabled: true,
                                       isMandatory: true,
                                       onChanged: (value) async {
-                                        // await widget.apiCallback?.call(
-                                        //   NetworkCall
-                                        //       .DEVIATIONS_AND_CONDITIONS_REMARKS,
-                                        //   accordionIndex: accordionIndex,
-                                        //   value: value,
-                                        // );
+                                        context.read<AddClaimsBloc>().add(
+                                            updateApplicationIdEvent(
+                                                applicatioinID: value));
                                       },
-                                      // maxChars: 200,
                                     ),
                                     OutlinedTextFieldWidgetV2(
                                       labelText: "Customer Name",
                                       hintText: "Enter Customer Name",
                                       textEditingController:
                                           _customerNameController,
-                                      // maxLines: 3,
-                                      // editEnabled: true,
                                       isMandatory: true,
                                       onChanged: (value) async {
-                                        // await widget.apiCallback?.call(
-                                        //   NetworkCall
-                                        //       .DEVIATIONS_AND_CONDITIONS_REMARKS,
-                                        //   accordionIndex: accordionIndex,
-                                        //   value: value,
-                                        // );
+                                        context.read<AddClaimsBloc>().add(
+                                            updateCustomerNameEvent(
+                                                customerName: value));
                                       },
-                                      // maxChars: 200,
                                     ),
                                   ],
                                 ))
@@ -253,18 +202,6 @@ class _AddClaimsViewState extends State<AddClaimsView> {
                               context.read<AddClaimsBloc>().add(
                                   updatePurposeEvent(
                                       purpose: selectedValue ?? ""));
-                              // if (documentType != null) {
-                              //   widget._addNewDocumentCubit.updateDocumentType(
-                              //     documentType: documentType,
-                              //   );
-
-                              //   // isEditableDocumentName = true;
-
-                              //   widget._addNewDocumentCubit
-                              //       .apiCallback(NetworkCall.FILTER_SUBCATEGORIES);
-
-                              //   widget._addNewDocumentCubit.validateAllFields();
-                              // }
                             },
                           ),
                           DropdownWidget(
@@ -273,15 +210,11 @@ class _AddClaimsViewState extends State<AddClaimsView> {
                             isMandatory: true,
                             isEditable: true,
                             dropdownItems: state.claimsSubPurposeList ?? [],
-                            selectedItem: "",
-                            onDropDownSelection: (documentName) {
-                              // if (documentName != null) {
-                              //   widget._addNewDocumentCubit.updateDocumentName(
-                              //     documentName: documentName,
-                              //   );
-
-                              //   widget._addNewDocumentCubit.validateAllFields();
-                              // }
+                            selectedItem: state.addClaimsData?.subPurpose ?? "",
+                            onDropDownSelection: (selectedValue) {
+                              context.read<AddClaimsBloc>().add(
+                                  updateSubPurposeEvent(
+                                      subPurpose: selectedValue ?? ""));
                             },
                           ),
                           SizedBox(
@@ -301,12 +234,20 @@ class _AddClaimsViewState extends State<AddClaimsView> {
         color: context.getColor(AppColor.primary_background_white),
         child: Padding(
           padding: const EdgeInsets.all(Constants.kPadding20),
-          child: FilledButtonWidget(
-              title: "Submit",
-              onButtonPress: () {
-                context.read<AddClaimsBloc>().add(SubmitClaimsEvent());
-              },
-              width: MediaQuery.of(context).size.width),
+          child: BlocBuilder<AddClaimsBloc, AddClaimsPageState>(
+            builder: (context, state) {
+              return FilledButtonWidget(
+                  title: "Submit",
+                  onButtonPress: state.onSubmitButton == true
+                      ? () {
+                          context
+                              .read<AddClaimsBloc>()
+                              .add(SubmitClaimsEvent());
+                        }
+                      : null,
+                  width: MediaQuery.of(context).size.width);
+            },
+          ),
         ),
       ),
     );

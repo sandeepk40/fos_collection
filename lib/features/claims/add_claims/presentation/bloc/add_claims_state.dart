@@ -3,8 +3,10 @@ part of "add_claims_bloc.dart";
 enum AddClaimsStateStatus {
   none,
   loading,
+  updateData,
   success,
   claimsUpdated,
+  closePopup,
   failure,
   closeloader
 }
@@ -15,22 +17,30 @@ class AddClaimsPageState extends Equatable {
   final List<String>? claimsSubPurposeList;
   final List<String>? visitPurposeList;
   final List<String>? modeOfTravelList;
+  final String? selectedVisitPurpose;
+  SubmitClaimsRequest? addClaimsData;
 
   AddClaimsPageState(
       {this.status = AddClaimsStateStatus.none,
       this.claimsPurposeList,
+      this.addClaimsData,
       this.visitPurposeList,
+      this.selectedVisitPurpose,
       this.modeOfTravelList,
       this.claimsSubPurposeList});
 
   AddClaimsPageState copyWith(
       {AddClaimsStateStatus? status,
+      String? selectedVisitPurpose,
+      SubmitClaimsRequest? addClaimsData,
       List<String>? claimsPurposeList,
       List<String>? visitPurposeList,
       List<String>? claimsSubPurposeList,
       List<String>? modeOfTravelList}) {
     return AddClaimsPageState(
         status: status ?? this.status,
+        addClaimsData: addClaimsData ?? this.addClaimsData,
+        selectedVisitPurpose: selectedVisitPurpose ?? this.selectedVisitPurpose,
         claimsPurposeList: claimsPurposeList ?? this.claimsPurposeList,
         modeOfTravelList: modeOfTravelList ?? this.modeOfTravelList,
         visitPurposeList: visitPurposeList ?? this.visitPurposeList,
@@ -44,6 +54,8 @@ class AddClaimsPageState extends Equatable {
         claimsPurposeList,
         claimsSubPurposeList,
         modeOfTravelList,
-        visitPurposeList
+        visitPurposeList,
+        addClaimsData,
+        selectedVisitPurpose
       ];
 }

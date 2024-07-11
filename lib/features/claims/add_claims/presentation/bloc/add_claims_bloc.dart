@@ -1,10 +1,13 @@
 import "dart:async";
 
 import "package:bloc/bloc.dart";
+import "package:connectivity_plus/connectivity_plus.dart";
 import "package:equatable/equatable.dart";
-import "package:meta/meta.dart";
+import "package:flutter/cupertino.dart";
+import "package:fos_mobile_common/fos_mobile_common.dart";
 import "package:network/utils/connectivity_info.dart";
 
+import "../../../../../core/utils/common_utils.dart";
 import "../../../../../network/network_service.dart";
 import "../../data/datasource/add_claims_api.dart";
 import "../../data/model/submit_claims_request_model.dart";
@@ -21,14 +24,18 @@ class AddClaimsBloc extends Bloc<AddClaimsEvent, AddClaimsPageState> {
   final List<String> claimsSubPurposeList = [];
   final List<String> modeOfTravelList = [];
   final List<String> visitPurposelList = [];
+  late SystemStatusManager systemStatusManager;
   SubmitClaimsRequest? submitClaimsRequestModel = SubmitClaimsRequest();
 
-  AddClaimsBloc({AddClaimsRepository? addClaimsRepository})
+  AddClaimsBloc(
+      {AddClaimsRepository? addClaimsRepository,
+      SystemStatusManager? systemStatusManager})
       : super(AddClaimsPageState()) {
     repository = addClaimsRepository ??
         AddClaimsRepositoryImpl(
-            networkInfo: NetworkConnectivityInfo(),
-            addClaimsApi: AddClaimsApi(CollectionNetworkClient().dio));
+          networkInfo: NetworkConnectivityInfo(),
+          addClaimsApi: AddClaimsApi(CollectionNetworkClient().dio),
+        );
 
     on<InitAddClaimsPageEvent>(_intiAddClaimsPage);
     on<updateModeOfTravelEvent>(_updateModeOfTravel);
@@ -37,15 +44,32 @@ class AddClaimsBloc extends Bloc<AddClaimsEvent, AddClaimsPageState> {
     on<updatePurposeEvent>(_updatePurpose);
     on<updateApplicationIdEvent>(_updateApplicationId);
     on<updateCustomerNameEvent>(_updateCustomerName);
+    on<SubmitClaimsEvent>(_onCheckAllDeniedRestriction);
 
-    on<SubmitClaimsEvent>(_submitClaims);
-  }
-
-  FutureOr<void> _submitClaims(
-      SubmitClaimsEvent event, Emitter<AddClaimsPageState> emit) async {
-    emit(state.copyWith(
-      status: AddClaimsStateStatus.claimsUpdated,
-    ));
+    this.systemStatusManager = systemStatusManager ??
+        SystemStatusManagerImpl(
+            completeRequestList: [
+              RestrictionType.network,
+              RestrictionType.airplane,
+              RestrictionType.gps,
+              RestrictionType.autoTimeZone
+            ],
+            mandatoryRequestList: [
+              RestrictionType.network,
+              RestrictionType.airplane,
+              RestrictionType.gps,
+              RestrictionType.autoTimeZone
+            ],
+            connectivityHelper: ConnectivityHelperImpl(
+                connectivity: Connectivity(),
+                platformWrapper: SystemPlatformWrapper()),
+            locationHelper: LocationHelperImpl(
+                locationProvider: LocationProviderImpl(
+                    geoLocatorWrapper: GeoLocatorWrapper())),
+            dateTimeHelper: DateTimeHelperImpl(
+                timeZoneProvider: DateTimeZoneProviderImpl(
+                    platformWrapper: SystemPlatformWrapper(),
+                    datetimeSettingWrapper: DatetimeSettingWrapper())));
   }
 
   FutureOr<void> _intiAddClaimsPage(
@@ -81,7 +105,7 @@ class AddClaimsBloc extends Bloc<AddClaimsEvent, AddClaimsPageState> {
     submitClaimsRequestModel?.modeOfTravel = event.modeOfTravel;
 
     _checkSubmitButton(emit);
-    emit(state.copyWith(addClaimsData: submitClaimsRequestModel));
+    // emit(state.copyWith(addClaimsData: submitClaimsRequestModel));
   }
 
   Future<void> _updateVisitPurpose(
@@ -156,6 +180,46 @@ class AddClaimsBloc extends Bloc<AddClaimsEvent, AddClaimsPageState> {
       return true;
     }
     return false;
+  }
+
+  FutureOr<void> _submitUserClaims(Emitter<AddClaimsPageState> emit) async {
+    emit(state.copyWith(
+      status: AddClaimsStateStatus.loading,
+    ));
+    Future.delayed(const Duration(seconds: 5)).then((val) {
+      emit(state.copyWith(
+        status: AddClaimsStateStatus.closePopup,
+      ));
+      //   Navigator.of(context, rootNavigator: true).pop("dialog");
+    });
+    emit(state.copyWith(
+      status: AddClaimsStateStatus.claimsUpdated,
+    ));
+  }
+
+  FutureOr<void> _onCheckAllDeniedRestriction(
+      SubmitClaimsEvent event, Emitter<AddClaimsPageState> emit) async {
+    await systemStatusManager.requestAllRestrictions();
+    final deniedRestrictions =
+        systemStatusManager.permanentlyDeniedMandatoryRestrictions();
+    if (deniedRestrictions.isNotEmpty) {
+      emit(state.copyWith(
+        key: UniqueKey(),
+        restriction: deniedRestrictions,
+      ));
+    } else {
+      await _getUserLatLong();
+      await _submitUserClaims(emit);
+    }
+  }
+
+  FutureOr<void> _getUserLatLong() async {
+    await CommonUtils.getCurrentPosition().then((position) {
+      if (position != null) {
+        submitClaimsRequestModel?.latitude = (position.latitude).toString();
+        submitClaimsRequestModel?.longitude = (position.longitude).toString();
+      }
+    });
   }
 
   void _checkSubmitButton(Emitter<AddClaimsPageState> emit) {

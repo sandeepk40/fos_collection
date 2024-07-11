@@ -12,10 +12,12 @@ import "package:dls/widgets/text_field/outlined_text_field_widget_v2.dart";
 import "package:flutter/material.dart";
 import "package:flutter/services.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
+import "package:fos_mobile_common/fos_mobile_common.dart";
 import "package:localization/localization.dart";
 
 import "../../../../../core/components/no_data_found_widget.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
+import "../../../../../core/utils/user_restrictions_dialog_helper.dart";
 import "../../../../widgets/custom_dialog_box_widget.dart";
 import "../bloc/add_claims_bloc.dart";
 
@@ -101,9 +103,13 @@ class _AddClaimsViewState extends State<AddClaimsView> {
             Navigator.of(context, rootNavigator: true).pop("dialog");
             //Remove later
             // Future.delayed(const Duration(seconds: 5)).then((val) {
-            //   // Your logic here
-            //   Navigator.of(context, rootNavigator: true).pop('dialog');
+            //   Navigator.of(context, rootNavigator: true).pop("dialog");
             // });
+          } else if (state.restriction != null &&
+              state.restriction!.isNotEmpty) {
+            List<RestrictionType> restriction = state.restriction!;
+            UserRestrictionsDialogHelper.showPopUp(
+                buildContext: context, restrictionType: restriction.first);
           }
         },
         builder: (context, state) {

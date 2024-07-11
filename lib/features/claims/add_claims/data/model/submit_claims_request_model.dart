@@ -15,6 +15,12 @@ class SubmitClaimsRequest {
   @JsonKey(name: "customerName", defaultValue: "")
   late String? customerName;
 
+  @JsonKey(name: "latitude", defaultValue: "")
+  late String? latitude;
+
+  @JsonKey(name: "longitude", defaultValue: "")
+  late String? longitude;
+
   @JsonKey(name: "purpose", defaultValue: "")
   late String? purpose;
 
@@ -23,6 +29,8 @@ class SubmitClaimsRequest {
 
   SubmitClaimsRequest(
       {this.modeOfTravel,
+      this.latitude,
+      this.longitude,
       this.visitPurpose,
       this.applicationId,
       this.customerName,

@@ -13,9 +13,9 @@ import "package:flutter/material.dart";
 import "package:flutter/services.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:fos_mobile_common/fos_mobile_common.dart";
-import "package:localization/localization.dart";
 
 import "../../../../../core/components/no_data_found_widget.dart";
+import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../core/utils/user_restrictions_dialog_helper.dart";
 import "../../../../widgets/custom_dialog_box_widget.dart";
@@ -54,7 +54,7 @@ class _AddClaimsViewState extends State<AddClaimsView> {
       backgroundColor: context.getColor(AppColor.primary_background_white),
       appBar: AppBarFullScreenWidget(
         titleWidget: Text(
-          getTranslated(context, "claims"),
+          context.collectionCommonLocalization.claims,
           style: Theme.of(context).textTheme.titleMedium,
         ),
         centerTitle: false,
@@ -69,14 +69,7 @@ class _AddClaimsViewState extends State<AddClaimsView> {
                   context.allocatedAccountLocalization.addContactNumberText,
                   context.allocatedAccountLocalization.addAddressText
                 ],
-                onItemSelected: (onItemSelected) {
-                  switch (onItemSelected) {
-                    case 0:
-                      {
-                        // widget.helpdeskActions?.onHelpDeskKebabMenuTap();
-                      }
-                  }
-                }),
+                onItemSelected: (onItemSelected) {}),
           ),
         ],
         leadingIcon: IconButton(
@@ -84,7 +77,7 @@ class _AddClaimsViewState extends State<AddClaimsView> {
             FOSIcons.back_icon,
             size: Constants.kSize16,
             color: context.getColor(AppColor.primary_dark_grey),
-            semanticLabel: "backButton",
+            semanticLabel: ClaimsConstants.kBackButton,
           ),
           onPressed: () {
             Navigator.pop(context);
@@ -100,11 +93,8 @@ class _AddClaimsViewState extends State<AddClaimsView> {
           } else if (state.status == AddClaimsStateStatus.failure) {
             _showFailurePopup();
           } else if (state.status == AddClaimsStateStatus.closePopup) {
-            Navigator.of(context, rootNavigator: true).pop("dialog");
-            //Remove later
-            // Future.delayed(const Duration(seconds: 5)).then((val) {
-            //   Navigator.of(context, rootNavigator: true).pop("dialog");
-            // });
+            Navigator.of(context, rootNavigator: true)
+                .pop(ClaimsConstants.kBackButton);
           } else if (state.restriction != null &&
               state.restriction!.isNotEmpty) {
             List<RestrictionType> restriction = state.restriction!;
@@ -141,8 +131,9 @@ class _AddClaimsViewState extends State<AddClaimsView> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           DropdownWidget(
-                            jsonKey: "",
-                            labelText: "Mode of Travel",
+                            jsonKey: ClaimsConstants.kModeOfTravel, 
+                            labelText: context
+                                .collectionCommonLocalization.modeOfTravel,
                             isMandatory: true,
                             isEditable: true,
                             dropdownItems: state.modeOfTravelList ?? [],
@@ -155,8 +146,9 @@ class _AddClaimsViewState extends State<AddClaimsView> {
                             },
                           ),
                           DropdownWidget(
-                            jsonKey: "",
-                            labelText: "Visit Purpose",
+                            jsonKey: ClaimsConstants.kVisitPurpose, 
+                            labelText: context
+                                .collectionCommonLocalization.visitPurpose,
                             isMandatory: true,
                             isEditable: true,
                             dropdownItems: state.visitPurposeList ?? [],
@@ -168,18 +160,24 @@ class _AddClaimsViewState extends State<AddClaimsView> {
                                       visitPurpose: selectedValue ?? ""));
                             },
                           ),
-                          (state.selectedVisitPurpose == "Customer"
+                          (state.selectedVisitPurpose == ClaimsConstants.kCustomer //constant
                               ? SizedBox(
                                   child: Column(
                                   children: [
                                     OutlinedTextFieldWidgetV2(
-                                      labelText: "Application ID",
-                                      hintText: "Enter Application ID",
+                                      labelText: context
+                                          .collectionCommonLocalization
+                                          .applicationId,
+                                      hintText: context
+                                          .collectionCommonLocalization
+                                          .enterApplicationId,
                                       textEditingController: _applicaitonId,
                                       helperText:
                                           state.addClaimsData?.applicationId ==
                                                   ""
-                                              ? "This field is required."
+                                              ? context
+                                                  .collectionCommonLocalization
+                                                  .thisFieldIsRequired
                                               : "",
                                       helperIconData:
                                           state.addClaimsData?.applicationId ==
@@ -194,7 +192,7 @@ class _AddClaimsViewState extends State<AddClaimsView> {
                                       isMandatory: true,
                                       inputFormatters: <TextInputFormatter>[
                                         FilteringTextInputFormatter.allow(
-                                            RegExp("[0-9a-zA-Z ]")),
+                                            RegExp(ClaimsConstants.kAlphaNumericRegx)),
                                       ],
                                       onChanged: (value) async {
                                         context.read<AddClaimsBloc>().add(
@@ -203,8 +201,12 @@ class _AddClaimsViewState extends State<AddClaimsView> {
                                       },
                                     ),
                                     OutlinedTextFieldWidgetV2(
-                                      labelText: "Customer Name",
-                                      hintText: "Enter Customer Name",
+                                      labelText: context
+                                          .collectionCommonLocalization
+                                          .customerName,
+                                      hintText: context
+                                          .collectionCommonLocalization
+                                          .enterCustomerName,
                                       helperIconData:
                                           state.addClaimsData?.customerName ==
                                                   ""
@@ -213,7 +215,9 @@ class _AddClaimsViewState extends State<AddClaimsView> {
                                       helperText:
                                           state.addClaimsData?.customerName ==
                                                   ""
-                                              ? "This field is required."
+                                              ? context
+                                                  .collectionCommonLocalization
+                                                  .thisFieldIsRequired
                                               : "",
                                       isError:
                                           state.addClaimsData?.customerName ==
@@ -224,7 +228,7 @@ class _AddClaimsViewState extends State<AddClaimsView> {
                                           _customerNameController,
                                       inputFormatters: <TextInputFormatter>[
                                         FilteringTextInputFormatter.allow(
-                                            RegExp("[a-zA-Z ]")),
+                                            RegExp(ClaimsConstants.kAlphaRegx)),
                                       ],
                                       isMandatory: true,
                                       onChanged: (value) async {
@@ -237,8 +241,9 @@ class _AddClaimsViewState extends State<AddClaimsView> {
                                 ))
                               : IgnorePointer()),
                           DropdownWidget(
-                            jsonKey: "",
-                            labelText: "Purpose",
+                            jsonKey: "", //constant
+                            labelText:
+                                context.collectionCommonLocalization.purpose,
                             isMandatory: true,
                             isEditable: true,
                             dropdownItems: state.claimsPurposeList ?? [],
@@ -250,8 +255,9 @@ class _AddClaimsViewState extends State<AddClaimsView> {
                             },
                           ),
                           DropdownWidget(
-                            jsonKey: "",
-                            labelText: "Sub Purpose",
+                            jsonKey: "", //constant
+                            labelText:
+                                context.collectionCommonLocalization.subPurpose,
                             isMandatory: true,
                             isEditable: true,
                             dropdownItems: state.claimsSubPurposeList ?? [],
@@ -282,7 +288,7 @@ class _AddClaimsViewState extends State<AddClaimsView> {
           child: BlocBuilder<AddClaimsBloc, AddClaimsPageState>(
             builder: (context, state) {
               return FilledButtonWidget(
-                  title: "Submit",
+                  title: context.collectionCommonLocalization.submitText,
                   onButtonPress: state.onSubmitButton == true
                       ? () {
                           context
@@ -310,7 +316,7 @@ class _AddClaimsViewState extends State<AddClaimsView> {
               text: TextSpan(
                 children: [
                   TextSpan(
-                    text: getTranslated(context, "please_wait"),
+                    text: context.collectionCommonLocalization.pleaseWait,
                     style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                         fontSize: Constants.kSize16,
                         color: context.getColor(AppColor.primary_black)),
@@ -329,8 +335,8 @@ class _AddClaimsViewState extends State<AddClaimsView> {
       builder: (BuildContext context) {
         return CustomDialogBoxWidget(
           image: AppAsset.document_success,
-          title: "Submitted Successfully",
-          primaryButtonTitle: "OK", //Add to localization
+          title: context.collectionCommonLocalization.submittedSuccessfully,
+          primaryButtonTitle: context.collectionCommonLocalization.ok,
           onPrimaryButtonClick: () {
             Navigator.of(context).pop();
           },
@@ -350,8 +356,8 @@ class _AddClaimsViewState extends State<AddClaimsView> {
       builder: (BuildContext context) {
         return DialogBoxWidget(
           image: AppAsset.technical_error,
-          title: getTranslated(context, "technical_error"),
-          primaryButtonTitle: getTranslated(context, "close"),
+          title: context.collectionCommonLocalization.technicalError,
+          primaryButtonTitle: context.collectionCommonLocalization.close,
           onPrimaryButtonClick: () {
             Navigator.of(context).pop();
           },

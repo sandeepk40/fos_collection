@@ -93,3 +93,12 @@ class DateFormater {
   static const String yyyyMMddHHmmss = "yyyy-MM-dd HH:mm:ss";
   static const String ddMMyyyyHHmmss = "dd-MM-yyyy HH:mm:ss";
 }
+
+class ClaimsConstants {
+  static const String kBackButton = "backButton";
+  static const String kModeOfTravel = "modeOfTravel";
+  static const String kVisitPurpose = "visitPurpose";
+  static const String kCustomer = "Customer";
+  static const String kAlphaNumericRegx = "[0-9a-zA-Z ]";
+  static const String kAlphaRegx = "[a-zA-Z ]";
+}

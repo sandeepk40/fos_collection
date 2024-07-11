@@ -55,5 +55,20 @@
  "debugSuccessTitle" : "Log information uploaded successfully",
  "debugSuccessSubTitle" : "Issue will be resolved shortly",
  "noLogFound" : "No debug log is found !",
- "uploading" : "Uploading..."
+ "uploading" : "Uploading...",
+ "modeOfTravel":"Mode of Travel",
+ "visitPurpose":"Visit Purpose",
+ "applicationId":"Application ID",
+ "enterApplicationId":"Enter Application ID",
+ "thisFieldIsRequired":"This field is required.",
+ "customerName":"Customer Name",
+ "enterCustomerName":"Enter Customer Name",
+ "purpose":"Purpose",
+ "subPurpose":"Sub Purpose",
+ "pleaseWait":"Please Wait",
+ "submittedSuccessfully":"Submitted Successfully",
+ "technicalError":"Technical Error",
+ "close":"Close",
+ "claims":"Claims",
+ "ok":"OK"
 }

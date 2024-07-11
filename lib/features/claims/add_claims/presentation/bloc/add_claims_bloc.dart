@@ -5,12 +5,15 @@ import "package:connectivity_plus/connectivity_plus.dart";
 import "package:equatable/equatable.dart";
 import "package:flutter/cupertino.dart";
 import "package:fos_mobile_common/fos_mobile_common.dart";
+import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
 
+import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/utils/common_utils.dart";
 import "../../../../../network/network_service.dart";
 import "../../data/datasource/add_claims_api.dart";
 import "../../data/model/submit_claims_request_model.dart";
+import "../../data/model/submit_claims_response_model.dart";
 import "../../data/repository_impl/add_claims_repository_impl.dart";
 import "../../domain/repositories/add_claims_repository.dart";
 
@@ -187,12 +190,20 @@ class AddClaimsBloc extends Bloc<AddClaimsEvent, AddClaimsPageState> {
       status: AddClaimsStateStatus.loading,
     ));
     //API CALL
-    emit(state.copyWith(
-        status: AddClaimsStateStatus.closePopup,
-        addClaimsData: submitClaimsRequestModel));
-    emit(state.copyWith(
-      status: AddClaimsStateStatus.claimsUpdated,
-    ));
+    final Result<SubmitClaimsResponseModel> result =
+        await repository.addUserClaimsData(
+            submitClaimsRequestModel:
+                submitClaimsRequestModel ?? SubmitClaimsRequest());
+    if (result is Success<SubmitClaimsResponseModel>) {
+      emit(state.copyWith(status: AddClaimsStateStatus.claimsUpdated));
+      emit(state.copyWith(
+          addClaimsData: submitClaimsRequestModel,
+          status: AddClaimsStateStatus.success));
+    } else {
+      emit(state.copyWith(
+          status: AddClaimsStateStatus.failure,
+          addClaimsData: submitClaimsRequestModel));
+    }
   }
 
   FutureOr<void> _onCheckAllDeniedRestriction(
@@ -227,7 +238,7 @@ class AddClaimsBloc extends Bloc<AddClaimsEvent, AddClaimsPageState> {
         (submitClaimsRequestModel?.purpose?.isNotEmpty ?? false) &&
         (submitClaimsRequestModel?.subPurpose?.isNotEmpty ?? false)) {
       onSubmitButtonFlag = true;
-      if (submitClaimsRequestModel?.visitPurpose == "Customer") {
+      if (submitClaimsRequestModel?.visitPurpose == ClaimsConstants.kCustomer) {
         if (_checkNullEmptyValue(submitClaimsRequestModel?.applicationId) ||
             _checkNullEmptyValue(submitClaimsRequestModel?.customerName)) {
           onSubmitButtonFlag = false;

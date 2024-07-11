@@ -186,12 +186,10 @@ class AddClaimsBloc extends Bloc<AddClaimsEvent, AddClaimsPageState> {
     emit(state.copyWith(
       status: AddClaimsStateStatus.loading,
     ));
-    Future.delayed(const Duration(seconds: 5)).then((val) {
-      emit(state.copyWith(
+    //API CALL
+    emit(state.copyWith(
         status: AddClaimsStateStatus.closePopup,
-      ));
-      //   Navigator.of(context, rootNavigator: true).pop("dialog");
-    });
+        addClaimsData: submitClaimsRequestModel));
     emit(state.copyWith(
       status: AddClaimsStateStatus.claimsUpdated,
     ));

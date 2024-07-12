@@ -155,7 +155,8 @@ class MockBankBranchDepositionActions extends Mock
 
   @override
   Future<void> onCloseOrOkButtonTapFromCustomDialog(
-      BuildContext context) async {
+      {required BuildContext context,
+      required bool? isFromRectification}) async {
     collectionGlobalNavigatorKey.currentState?.pop();
     collectionGlobalNavigatorKey.currentState
         ?.pushAndRemoveUntil(viewPayInSlipScreen, (route) => true);

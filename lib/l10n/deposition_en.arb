@@ -202,5 +202,6 @@
   "currentReceipts":"Current receipts",
   "unatchedReceipts":"Unbatched receipts",
   "rejectedReceiptsTitlePrefix":"Rejected PIS#",
-  "insuranceClaimFormImage": "Insurance Claim Form Image";
+  "insuranceClaimFormImage": "Insurance Claim Form Image",
+  "rectifyLinkText": "Click here to rectify now"
 }

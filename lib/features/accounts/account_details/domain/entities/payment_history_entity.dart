@@ -28,26 +28,29 @@ class PaymentHistoryEntity extends Equatable {
   String? accountHolderName;
   String? accountNumber;
   String? ifscCode;
+  String? refundAmount;
+  String? receiptHeaderKey;
 
-  PaymentHistoryEntity({
-    this.payments,
-    this.lastReceiptIssuedMobileNo,
-    this.currentNACHMandateStatus,
-    this.isLoading = false,
-    this.status,
-    this.state,
-    this.hpaNo,
-    this.contactNo,
-    this.principalPlaceForBusiness,
-    this.mahindraFinanceBranchAddress,
-    this.branch,
-    this.gstinnumber,
-    this.userId,
-    this.nachCurrentStatusTypes,
-    this.accountNumber,
-    this.accountHolderName,
-    this.ifscCode,
-  });
+  PaymentHistoryEntity(
+      {this.payments,
+      this.lastReceiptIssuedMobileNo,
+      this.currentNACHMandateStatus,
+      this.isLoading = false,
+      this.status,
+      this.state,
+      this.hpaNo,
+      this.contactNo,
+      this.principalPlaceForBusiness,
+      this.mahindraFinanceBranchAddress,
+      this.branch,
+      this.gstinnumber,
+      this.userId,
+      this.nachCurrentStatusTypes,
+      this.accountNumber,
+      this.accountHolderName,
+      this.ifscCode,
+      this.refundAmount,
+      this.receiptHeaderKey});
 
   PaymentHistoryEntity copyWith({
     List<PaymentHistoryItemEntity>? payments,
@@ -63,6 +66,8 @@ class PaymentHistoryEntity extends Equatable {
     String? branch,
     String? userId,
     NachCurrentStatusTypes? nachCurrentStatusTypes,
+    String? refundAmount,
+    String? receiptHeaderKey,
     String? gstinnumber,
     String? accountNumber,
     String? accountHolderName,
@@ -82,6 +87,8 @@ class PaymentHistoryEntity extends Equatable {
       branch: branch ?? this.branch,
       userId: userId ?? this.userId,
       gstinnumber: gstinnumber ?? this.gstinnumber,
+      refundAmount: refundAmount ?? this.refundAmount,
+      receiptHeaderKey: receiptHeaderKey ?? this.receiptHeaderKey,
       mahindraFinanceBranchAddress:
           mahindraFinanceBranchAddress ?? this.mahindraFinanceBranchAddress,
       nachCurrentStatusTypes:
@@ -154,6 +161,7 @@ class PaymentHistoryItemEntity extends Equatable {
   late String? instrumentDate;
   late String? ifscCode;
   late bool? isReceiptPrintable;
+  late String? refundAmount;
   late List<TransactionType>? transactionDetails;
   late String? status;
   late bool? hasError;
@@ -169,6 +177,7 @@ class PaymentHistoryItemEntity extends Equatable {
       this.instrumentNo,
       this.receiptHeaderKey,
       this.instrumentDate,
+      this.refundAmount,
       this.ifscCode,
       this.isReceiptPrintable,
       this.transactionDetails,
@@ -183,6 +192,7 @@ class PaymentHistoryItemEntity extends Equatable {
         paymentDate: paymentDate,
         paymentMode: paymentMode,
         receiptHeaderKey: receiptHeaderKey,
+        refundAmount: refundAmount,
         denominationList: denominationList,
         mobileNo: mobileNo,
         instrumentNo: instrumentNo,
@@ -210,7 +220,8 @@ class PaymentHistoryItemEntity extends Equatable {
         transactionDetails,
         receiptHeaderKey,
         status,
-        hasError
+        hasError,
+        refundAmount
       ];
 }
 
@@ -237,11 +248,14 @@ class PaymentReceiptEntity {
   String? gstinNo;
   String? branchAddr;
   String? qrCodeData;
+  String? accountType;
+  String? refundAmount;
 
   PaymentReceiptEntity({
     this.branch,
     this.state,
     this.hdrKey,
+    this.refundAmount,
     this.macNo,
     this.contractNo,
     this.dateTime,
@@ -261,6 +275,7 @@ class PaymentReceiptEntity {
     this.gstinNo,
     this.branchAddr,
     this.qrCodeData,
+    this.accountType,
   });
 
   PaymentReceiptEntity copy(
@@ -275,6 +290,7 @@ class PaymentReceiptEntity {
       state: paymentHistoryEntity.state,
       hdrKey: itemEntity.receiptHeaderKey,
       macNo: "",
+      refundAmount: itemEntity.refundAmount,
       contractNo: paymentHistoryEntity.hpaNo,
       dateTime: itemEntity.paymentDate,
       receiptNo: itemEntity.receiptNo,
@@ -297,6 +313,7 @@ class PaymentReceiptEntity {
       asOnDate: DateFormat(DateFormater.ddMMyyyyHHmmss).format(DateTime.now()),
       gstinNo: paymentHistoryEntity.gstinnumber,
       branchAddr: paymentHistoryEntity.mahindraFinanceBranchAddress,
+      accountType: accountEntity.accountType,
     );
   }
 }

@@ -7,8 +7,13 @@ import "package:flutter/material.dart";
 class TableWidget extends StatefulWidget {
   final LinkedHashMap<String, List<TableCell>> keyValueHash;
   final Map<String, Map<int, void Function(BuildContext)>?>? callBacksMap;
+  final bool isOffline;
 
-  const TableWidget({super.key, required this.keyValueHash, this.callBacksMap});
+  const TableWidget(
+      {super.key,
+      required this.keyValueHash,
+      this.callBacksMap,
+      this.isOffline = false});
 
   @override
   State<TableWidget> createState() => _TableWidgetState();
@@ -42,7 +47,7 @@ class _TableWidgetState extends State<TableWidget> {
   Widget build(BuildContext context) {
     late List<TableRow> tableRows = [];
     dataRows.forEach((key, value) {
-      tableRows.add(_buildTableRow(context, key, value));
+      tableRows.add(_buildTableRow(context, key, value, widget.isOffline));
       List<Widget> dividers = [];
       dividers.add(verticalDivider());
       for (var _ in value) {
@@ -64,7 +69,7 @@ class _TableWidgetState extends State<TableWidget> {
 }
 
 TableRow _buildTableRow(
-    BuildContext context, String key, List<TableCell> values) {
+    BuildContext context, String key, List<TableCell> values, bool isOffline) {
   List<Widget> tableCells = [];
   bool isHeader = false;
   for (var value in values) {
@@ -72,7 +77,7 @@ TableRow _buildTableRow(
     tableCells.add(Padding(
       padding: const EdgeInsets.all(Constants.kPadding12),
       child: InkWell(
-        onTap: value.cellText.isNotEmpty
+        onTap: value.cellText.isNotEmpty && value.onTap != null
             ? () {
                 value.onTap!(context);
               }
@@ -90,7 +95,9 @@ TableRow _buildTableRow(
                   //     : TextDecoration.none,
                   color: value.textColor ??
                       context.getColor(value.isHyperLink ?? false
-                          ? AppColor.secondary_blue
+                          ? isOffline
+                              ? AppColor.primary_dark_grey
+                              : AppColor.secondary_blue
                           : (value.isHeader ?? false
                               ? AppColor.primary_black
                               : AppColor.primary_dark_grey)),

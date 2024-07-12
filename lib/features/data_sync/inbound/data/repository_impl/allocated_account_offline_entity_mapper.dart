@@ -129,7 +129,8 @@ class AllocatedAccountOfflineEntityMapper {
           linkedLoanCount: e.linkedLoanCount,
           srVisitReqStat: e.srVisitReqStat,
           srVisitStatusDspDate: srVisitStatusDspDate,
-          srVisitStatusExpDate: srVisitStatusExpDate);
+          srVisitStatusExpDate: srVisitStatusExpDate,
+          nachOfflineStatus: e.nachOfflineStatus);
     }).toList();
   }
 
@@ -200,6 +201,8 @@ class AllocatedAccountOfflineEntityMapper {
                       amount: e.amount,
                       paymentDate: e.paymentDate,
                       paymentMode: e.paymentMode,
+                      receiptHeaderKey: e.receiptHeaderKey,
+                      refundAmount: e.refundAmount.toString(),
                       mobileNo: e.mobileNo,
                       instrumentNo: e.instrumentNo,
                       instrumentDate: e.instrumentDate,

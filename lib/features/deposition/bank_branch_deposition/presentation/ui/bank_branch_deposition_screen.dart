@@ -153,11 +153,17 @@ class _BankBranchDepositionViewState extends State<BankBranchDepositionView> {
                     isCloseButtonVisible: true,
                     onCloseButtonClick: () {
                       widget.bankBranchDepositionActions
-                          ?.onCloseOrOkButtonTapFromCustomDialog(context);
+                          ?.onCloseOrOkButtonTapFromCustomDialog(
+                              context: context,
+                              isFromRectification:
+                                  widget.bankBranchDepositionEntity.isRectify);
                     },
                     onPrimaryButtonClick: () {
                       widget.bankBranchDepositionActions
-                          ?.onCloseOrOkButtonTapFromCustomDialog(context);
+                          ?.onCloseOrOkButtonTapFromCustomDialog(
+                              context: context,
+                              isFromRectification:
+                                  widget.bankBranchDepositionEntity.isRectify);
                     },
                     title: _getSuccessMessage(state),
                   );

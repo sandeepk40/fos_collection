@@ -50,6 +50,7 @@ class LoanDetailsEntity {
   bool? preApprovedSettlementOffer;
   bool? approvedSettlement;
   bool? showLinkedLoanUpdates;
+  bool? legalInitiated;
 
   LoanDetailsEntity(
       {this.hpa,
@@ -92,7 +93,9 @@ class LoanDetailsEntity {
       this.tenure,
       this.repoStatus,
       this.approvedSettlement,
-      this.preApprovedSettlementOffer,this.showLinkedLoanUpdates});
+      this.preApprovedSettlementOffer,
+      this.showLinkedLoanUpdates,
+      this.legalInitiated});
 
   LinkedHashMap<String, List<TableCell>> loanDetails() {
     LinkedHashMap<String, List<TableCell>> data = LinkedHashMap();

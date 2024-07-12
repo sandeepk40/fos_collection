@@ -531,6 +531,7 @@ const String kDdActionCode = "COLLPAY_DD";
 
 const String kInstallment = "INSTALLMENT";
 const String kTxtTotal = "TXN TOT";
+const String kRefundAmt = "REFUND AMT";
 const String kPymtType = "PYMT TYP";
 const String kCustName = "CUST NAME";
 const String kMobile = "MOBILE";
@@ -603,3 +604,6 @@ const String kUnclearAck = "UNCLEAR_ACKNOWLEDGEMENT";
 
 const String kInterceptorError = "interceptor error";
 const String kStatusCode408 = "408";
+const String kHDR = "HDR";
+const String kMahindraFinanceWebsiteInformation =
+    "*** Kindly login to www.mahindrafinance.com for detailed Bill of Supply/Tax Invoice";

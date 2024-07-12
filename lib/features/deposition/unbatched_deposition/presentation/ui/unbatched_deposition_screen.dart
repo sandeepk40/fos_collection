@@ -40,17 +40,14 @@ import "unbatched_deposition_actions.dart";
 
 class DepositionScreen extends StatelessWidget {
   DepositionScreen(
-      {Key? key,
-      UnbatchedDepositionActions? actions,
-      PISDetailsBloc? pisDetailsBloc})
+      {Key? key, UnbatchedDepositionActions? actions, this.pisDetailsBloc})
       : super(key: key) {
     unbatchedDepositionActions = actions ?? UnbatchedDepositionActions();
-    this.pisDetailsBloc = pisDetailsBloc ?? PISDetailsBloc();
   }
 
   late final UnbatchedDepositionActions? unbatchedDepositionActions;
   late final CreatePayInSlipEntity? createPayInSlipEntity;
-  late final PISDetailsBloc pisDetailsBloc;
+  late final PISDetailsBloc? pisDetailsBloc;
 
   @override
   Widget build(BuildContext context) {
@@ -61,9 +58,8 @@ class DepositionScreen extends StatelessWidget {
             context.collectionCommonLocalization.failureText);
       }
       if (state.depositionState == DepositionStatus.createPayInSlipSuccess) {
-        createPayInSlipEntity = state.createPayInSlipEntity;
-        if (createPayInSlipEntity?.status.toLowerCase() == kSuccess) {
-          if (createPayInSlipEntity?.payInSlipNo?.isNotEmpty ?? false) {
+        if (state.createPayInSlipEntity?.status.toLowerCase() == kSuccess) {
+          if (state.createPayInSlipEntity?.payInSlipNo?.isNotEmpty ?? false) {
             _showCreatePisSuccessDialog(context, state);
           } else {
             _showErrorDialog(context);
@@ -92,7 +88,7 @@ class DepositionScreen extends StatelessWidget {
         child: (state.rejectedPisDetailsEntity?.payInSlipNo != null &&
                 state.navigateTo == DepositionNavigatePage.rejectedPisPage)
             ? BlocProvider(
-                create: (context) => pisDetailsBloc
+                create: (context) => pisDetailsBloc ?? PISDetailsBloc()
                   ..add(
                     ShowRejectedPISDetailsEvent(state.rejectedPisDetailsEntity),
                   ),
@@ -151,7 +147,8 @@ class DepositionScreen extends StatelessWidget {
 
   void _showCreatePisSuccessDialog(
       BuildContext context, DepositionDataState state) {
-    bool isMultiplePis = (createPayInSlipEntity?.payInSlipNo?.length ?? 0) > 1;
+    bool isMultiplePis =
+        (state.createPayInSlipEntity?.payInSlipNo?.length ?? 0) > 1;
     showDialog(
       context: collectionGlobalNavigatorKey.currentContext!,
       builder: (dialogContext) {

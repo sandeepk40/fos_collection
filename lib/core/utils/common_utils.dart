@@ -409,6 +409,81 @@ class CommonUtils {
     return base64Decode(base64String);
   }
 
+  static String getNumberToIndianWords(int value) {
+    int number = value;
+    final List<String> units = [
+      "",
+      "one",
+      "two",
+      "three",
+      "four",
+      "five",
+      "six",
+      "seven",
+      "eight",
+      "nine"
+    ];
+    final List<String> teens = [
+      "ten",
+      "eleven",
+      "twelve",
+      "thirteen",
+      "fourteen",
+      "fifteen",
+      "sixteen",
+      "seventeen",
+      "eighteen",
+      "nineteen"
+    ];
+    final List<String> tens = [
+      "",
+      "",
+      "twenty",
+      "thirty",
+      "forty",
+      "fifty",
+      "sixty",
+      "seventy",
+      "eighty",
+      "ninety"
+    ];
+    if (number == 0) return "zero";
+    String result = "";
+    // Handle numbers in crores
+    if ((number / 10000000).floor() > 0) {
+      result += "${getNumberToIndianWords((number / 10000000).floor())} crore ";
+      number %= 10000000;
+    }
+    // Handle numbers in lakhs
+    if ((number / 100000).floor() > 0) {
+      result += "${getNumberToIndianWords((number / 100000).floor())} lakh ";
+      number %= 100000;
+    }
+    // Handle numbers in thousands
+    if ((number / 1000).floor() > 0) {
+      result += "${getNumberToIndianWords((number / 1000).floor())} thousand ";
+      number %= 1000;
+    }
+    // Handle numbers in hundreds
+    if ((number / 100).floor() > 0) {
+      result += "${getNumberToIndianWords((number / 100).floor())} hundred ";
+      number %= 100;
+    }
+    // Handle numbers less than 100
+    if (number > 0) {
+      if (result.isNotEmpty) result += "and ";
+      if (number < 10) {
+        result += units[number];
+      } else if (number < 20) {
+        result += teens[number - 10];
+      } else {
+        result += tens[(number / 10).floor()];
+        if ((number % 10) > 0) result += " ${units[number % 10]}";
+      }
+    }
+    return result.trim();
+  }
+
   static double getAmount(
       {required String transactionType,
       required RecordPtpEntity recordPtpEntity}) {

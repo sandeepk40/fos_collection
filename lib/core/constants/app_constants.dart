@@ -31,6 +31,7 @@ int kFontBold = 2;
 int kFontNormal = 1;
 int kFontSize1 = 1;
 int kFontSize2 = 2;
+int kFontSize5 = 5;
 int kFontAlignLeft = 0;
 int kFontAlignCenter = 1;
 int kMaxTransactionsToShowPrintReceipt = 3;
@@ -46,6 +47,7 @@ int kDangerLowBatteryLevel = 10;
 int kOTPExpiryDuration = 0; // in seconds,configurable
 int kOTPResendOptionTime = 30; // in seconds, configurable
 int kOTPResendMaxLimit = 3;
+int kDataRefreshTimerInterval = 10;
 
 List<String> kShowPrintReceiptModes = ["cash", "dd", "cheque"];
 String kRequiredFieldMsg = "This field is required.";

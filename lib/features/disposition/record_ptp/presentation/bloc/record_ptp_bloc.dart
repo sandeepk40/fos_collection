@@ -827,6 +827,11 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     UserInfoEntity userInfoEntity = UserSessionInfo().userInfoEntity;
     recordPtpMomEntity.isSupervisor = userInfoEntity.isSupervisor();
     recordPtpMomEntity.allowLinkedLoanDisposition = allowLinkedLoanDisposition;
+    if (recordPtpMomEntity.selectModeOfContact == kVisit &&
+        (recordPtpMomEntity.longitude == null ||
+            recordPtpMomEntity.latitude == null)) {
+      await _getLocationDetails(emit);
+    }
     userLocationDbDataSourceImpl.storeUserLocationData(
         latitude: recordPtpMomEntity.latitude ?? 0,
         longitude: recordPtpMomEntity.longitude ?? 0,

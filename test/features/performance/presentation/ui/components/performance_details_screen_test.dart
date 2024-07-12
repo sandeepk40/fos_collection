@@ -67,7 +67,9 @@ void main() {
       childWidget: BlocProvider<PerformanceDetailsScreenBloc>(
         create: (_) =>
             performanceDetailsScreenBloc..add(PerformanceDetailsInitialEvent()),
-        child: PerformanceDetailsScreenView(),
+        child: PerformanceDetailsScreenView(
+          performanceMetricList: [],
+        ),
       ),
     );
     await tester.pumpWidget(widget);
@@ -97,7 +99,9 @@ void main() {
       childWidget: BlocProvider<PerformanceDetailsScreenBloc>(
         create: (_) =>
             performanceDetailsScreenBloc..add(PerformanceDetailsInitialEvent()),
-        child: PerformanceDetailsScreenView(),
+        child: PerformanceDetailsScreenView(
+          performanceMetricList: [],
+        ),
       ),
     );
     await tester.pumpWidget(widget);
@@ -127,7 +131,9 @@ void main() {
       childWidget: BlocProvider<PerformanceDetailsScreenBloc>(
         create: (_) =>
             performanceDetailsScreenBloc..add(PerformanceDetailsInitialEvent()),
-        child: PerformanceDetailsScreenView(),
+        child: PerformanceDetailsScreenView(
+          performanceMetricList: [],
+        ),
       ),
     );
     await tester.pumpWidget(widget);

@@ -11,6 +11,7 @@ import "package:url_launcher/url_launcher.dart";
 import "package:fos_mobile_common/fos_mobile_common.dart";
 
 import "../../../../../core/constants/app_constants.dart";
+import "../../../../../core/utils/collection_dashboard_data_sync_info.dart";
 import "../../../../../core/utils/user_session_info.dart";
 import "../../../../../network/network_service.dart";
 import "../../../../common/account/data/datasource/local/allocated_accounts_db_datasource.dart";
@@ -88,6 +89,7 @@ class HomeScreenBloc extends Bloc<HomeScreenEvent, HomeScreenCompletedState> {
     on<CollectionsRefreshEvent>(_eventRefreshCollectionsSummary);
     on<FetchDashboardDetails>(_eventFetchDashboardDetails);
     on<CollectionInboundSyncStatusEvent>(_collectionInboundSyncStatus);
+    on<CollectionsRefreshStatusEvent>(_collectionRefreshStatus);
   }
 
   FutureOr<void> _onFetchAllocatedAccountsOnSearch(
@@ -108,6 +110,16 @@ class HomeScreenBloc extends Bloc<HomeScreenEvent, HomeScreenCompletedState> {
   FutureOr<void> _homeScreenSearchIconTap(HomeSearchIconTapEvent event,
       Emitter<HomeScreenCompletedState> emit) async {
     emit(state.copyWith(status: HomeScreenStatus.initial));
+  }
+
+  // Check data refresh status
+  FutureOr<void> _collectionRefreshStatus(CollectionsRefreshStatusEvent event,
+      Emitter<HomeScreenCompletedState> emit) async {
+    await fetchDashboardDetails(
+      userInfoEntity: UserSessionInfo().userInfoEntity,
+      emit: emit,
+      isRefreshStarted: true,
+    );
   }
 
   //Search API Calls
@@ -187,10 +199,10 @@ class HomeScreenBloc extends Bloc<HomeScreenEvent, HomeScreenCompletedState> {
     );
   }
 
-  Future fetchDashboardDetails({
-    required UserInfoEntity? userInfoEntity,
-    required Emitter<HomeScreenCompletedState> emit,
-  }) async {
+  Future fetchDashboardDetails(
+      {required UserInfoEntity? userInfoEntity,
+      required Emitter<HomeScreenCompletedState> emit,
+      bool isRefreshStarted = false}) async {
     HomeScreenEntity? homeScreenEntity;
     if (userInfoEntity != null &&
         userInfoEntity.userType != null &&
@@ -206,8 +218,17 @@ class HomeScreenBloc extends Bloc<HomeScreenEvent, HomeScreenCompletedState> {
         homeScreenEntity = resultHomeScreenData.data;
       }
     }
-    await _updateHomeScreenData(emit, HomeScreenStatus.landingPageDataLoaded,
-        homeScreenEntity: homeScreenEntity, userInfoEntity: userInfoEntity);
+    if (isRefreshStarted) {
+      if (homeScreenEntity?.syncStatus == SyncStatus.Success) {
+        CollectionDashboardDataSyncInfo().resetDataRefresh();
+        await _updateHomeScreenData(
+            emit, HomeScreenStatus.landingPageDataLoaded,
+            homeScreenEntity: homeScreenEntity, userInfoEntity: userInfoEntity);
+      }
+    } else {
+      await _updateHomeScreenData(emit, HomeScreenStatus.landingPageDataLoaded,
+          homeScreenEntity: homeScreenEntity, userInfoEntity: userInfoEntity);
+    }
     loadingStatusHandling(emit);
   }
 

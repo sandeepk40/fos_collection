@@ -139,4 +139,15 @@ class PISDetailsActions {
       }
     });
   }
+
+  Future<void> onCloseOrOkayButtonTap(
+      BuildContext mainContext, BuildContext pisDetailScreenContext) async {
+    Navigator.pop(mainContext);
+    pisDetailScreenContext
+        .read<DepositionBloc>()
+        .add(DepositionResetDataEvent());
+    pisDetailScreenContext
+        .read<DepositionBloc>()
+        .add(GetDepositionUnBatchedPaymentsEvent());
+  }
 }

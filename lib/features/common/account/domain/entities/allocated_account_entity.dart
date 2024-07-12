@@ -67,7 +67,8 @@ class AllocatedAccountEntity with EquatableMixin {
       this.preApprovedSettlementOffer,
       this.srVisitReqStat,
       this.srVisitStatusDspDate,
-      this.srVisitStatusExpDate});
+      this.srVisitStatusExpDate,
+      this.nachOfflineStatus});
 
   final String accountName;
   final String loanAccountNumber;
@@ -121,6 +122,7 @@ class AllocatedAccountEntity with EquatableMixin {
   final String? srVisitReqStat;
   final DateTime? srVisitStatusDspDate;
   final DateTime? srVisitStatusExpDate;
+  final String? nachOfflineStatus;
 
   AllocatedAccountEntity copyWith({
     String? accountName,
@@ -176,6 +178,7 @@ class AllocatedAccountEntity with EquatableMixin {
     String? srVisitReqStat,
     DateTime? srVisitStatusDspDate,
     DateTime? srVisitStatusExpDate,
+    String? nachOfflineStatus,
   }) {
     return AllocatedAccountEntity(
         accountName: accountName ?? this.accountName,
@@ -236,8 +239,8 @@ class AllocatedAccountEntity with EquatableMixin {
             preApprovedSettlementOffer ?? this.preApprovedSettlementOffer,
         srVisitReqStat: srVisitReqStat ?? this.srVisitReqStat,
         srVisitStatusDspDate: srVisitStatusDspDate ?? this.srVisitStatusDspDate,
-        srVisitStatusExpDate:
-            srVisitStatusExpDate ?? this.srVisitStatusExpDate);
+        srVisitStatusExpDate: srVisitStatusExpDate ?? this.srVisitStatusExpDate,
+        nachOfflineStatus: nachOfflineStatus ?? this.nachOfflineStatus);
   }
 
   @override
@@ -283,6 +286,7 @@ class AllocatedAccountEntity with EquatableMixin {
         approvedSettlement,
         srVisitReqStat,
         srVisitStatusDspDate,
-        srVisitStatusExpDate
+        srVisitStatusExpDate,
+        nachOfflineStatus
       ];
 }

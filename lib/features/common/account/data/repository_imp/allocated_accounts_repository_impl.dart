@@ -304,7 +304,7 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
                   vehicleColor: account.vehicleDetails?.vehicleColor),
               srVisitReqStat: account.srVisitReqStat,
               srVisitStatusDspDate: account.srVisitStatusDspDate,
-              srVisitStatusExpDate: account.srVisitStatusExpDate),
+              srVisitStatusExpDate: account.srVisitStatusExpDate, nachOfflineStatus: account.nachOfflineStatus),
         )
         .toList();
   }

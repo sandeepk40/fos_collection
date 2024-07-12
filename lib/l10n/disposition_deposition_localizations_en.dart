@@ -577,4 +577,7 @@ class DispositionAndDepositionLocalizationsEn extends DispositionAndDepositionLo
 
   @override
   String get insuranceClaimFormImage => 'Insurance Claim Form Image';
+
+  @override
+  String get rectifyLinkText => 'Click here to rectify now';
 }

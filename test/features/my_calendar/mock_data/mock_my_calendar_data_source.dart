@@ -400,8 +400,71 @@ class MockOnlineCallApi extends Mock implements OnlineCallApi {
   }
 }
 
-final allocatedAccountsResponse = json.decode(
-    '''{"status":"success","data":{"totalCount":24,"allocatedAccounts":[{"loanAccountNumber":"96457","isPTP": true,"overdueDemand":40004000,"currentDemand":8590,"riskRating":"medium","dueDate":"02 Dec 2018","openingDPD":"65","currentDPD":"23","lastEMIDate":"15 Jul 2023","isCCReferred":false,"accountStatus":"PD","allocatedUser":true,"firstName":"ANWAR   ALAM","middleName":"SHEKH MULTAN"},{"loanAccountNumber":"96457001","isPtp": true,"overdueDemand":40004000,"currentDemand":8590,"riskRating":"medium","dueDate":"02 Dec 2018","openingDPD":"65","currentDPD":"23","lastEMIDate":"15 Jul 2023","isCCReferred":false,"accountStatus":"BD","allocatedUser":true,"firstName":"ANWAR ALAM","middleName":"","lastName":""}]}}''');
+final allocatedAccountsResponse = json.decode('''{
+  "status": "success",
+  "data": {
+    "totalCount": 24,
+    "allocatedAccounts": [
+      {
+        "loanAccountNumber": "96457",
+        "isPTP": true,
+        "overdueDemand": 40004000,
+        "currentDemand": 8590,
+        "riskRating": "medium",
+        "dueDate": "02 Dec 2018",
+        "openingDPD": "65",
+        "currentDPD": "23",
+        "lastEMIDate": "15 Jul 2023",
+        "isCCReferred": false,
+        "accountStatus": "PD",
+        "allocatedUser": true,
+        "firstName": "ANWAR   ALAM",
+        "middleName": "SHEKH MULTAN",
+        "contactNumber": [
+          {
+            "primaryBorrowerContactNumberId": 33,
+            "primaryBorrowerContactNumberType": "ALTERNATEMOBILENO",
+            "contactNumber": "7025940353",
+            "isMobileNo": true,
+            "isMainContact": null,
+            "createdDt": null,
+            "updatedDt": null,
+            "invalidContactNumber": false
+          }
+        ]
+      },
+      {
+        "loanAccountNumber": "96457001",
+        "isPtp": true,
+        "overdueDemand": 40004000,
+        "currentDemand": 8590,
+        "riskRating": "medium",
+        "dueDate": "02 Dec 2018",
+        "openingDPD": "65",
+        "currentDPD": "23",
+        "lastEMIDate": "15 Jul 2023",
+        "isCCReferred": false,
+        "accountStatus": "BD",
+        "allocatedUser": true,
+        "firstName": "ANWAR ALAM",
+        "middleName": "",
+        "lastName": "",
+        "contactNumber": [
+          {
+            "primaryBorrowerContactNumberId": 33,
+            "primaryBorrowerContactNumberType": "ALTERNATEMOBILENO",
+            "contactNumber": "7025940353",
+            "isMobileNo": true,
+            "isMainContact": null,
+            "createdDt": null,
+            "updatedDt": null,
+            "invalidContactNumber": false
+          }
+        ]
+      }
+    ]
+  }
+}''');
 
 class MockAllocatedAccountsRepository extends Mock
     implements AllocatedAccountsRepository {}

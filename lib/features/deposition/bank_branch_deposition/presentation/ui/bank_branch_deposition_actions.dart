@@ -22,22 +22,22 @@ class BankBranchDepositionActions {
   }
 
   Future<void> onCloseOrOkButtonTapFromCustomDialog(
-      BuildContext context) async {
+      {required BuildContext context,
+      required bool? isFromRectification}) async {
     Navigator.pop(context);
-    collectionGlobalNavigatorKey.currentState?.pushAndRemoveUntil(
-      MaterialPageRoute(
-        settings: RouteSettings(
-          name: AppRouteNames.viewPayInSlip,
-        ),
-        builder: (context) {
-          return BlocProvider(
-            create: (context) =>
-                ViewPayInSlipBloc()..add(GetViewPaySlipEvent()),
-            child: ViewPayInSlipScreen(),
-          );
-        },
-      ),
-      (route) => route.isFirst,
-    );
+    if (isFromRectification ?? false) {
+      collectionGlobalNavigatorKey.currentState?.pop(true);
+    } else {
+      collectionGlobalNavigatorKey.currentState?.pushAndRemoveUntil(
+          MaterialPageRoute(
+              settings: RouteSettings(name: AppRouteNames.viewPayInSlip),
+              builder: (context) {
+                return BlocProvider(
+                    create: (context) =>
+                        ViewPayInSlipBloc()..add(GetViewPaySlipEvent()),
+                    child: ViewPayInSlipScreen());
+              }),
+          (route) => route.isFirst);
+    }
   }
 }

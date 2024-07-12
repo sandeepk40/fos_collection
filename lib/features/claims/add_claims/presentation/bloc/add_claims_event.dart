@@ -25,10 +25,10 @@ class updateVisitPurposeEvent extends AddClaimsEvent {
 
 class updatePurposeEvent extends AddClaimsEvent {
   final String purpose;
+  final int index;
+  updatePurposeEvent({required this.purpose, required this.index});
 
-  updatePurposeEvent({required this.purpose});
-
-  List<Object?> get props => [purpose];
+  List<Object?> get props => [purpose, index];
 }
 
 class updateApplicationIdEvent extends AddClaimsEvent {

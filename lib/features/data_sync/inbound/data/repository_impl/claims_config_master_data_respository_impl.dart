@@ -50,8 +50,7 @@ class ClaimsConfigMasterDataRepositoryImpl
     }
 
     try {
-      if (MasterConfig.isClaimsConfigUpdated &&
-          responseData?.syncDate?.toLocal() == DateTimeHelper.dayOfToday()) {
+      if (MasterConfig.isClaimsConfigUpdated) {
         return true;
       }
       if (!await _connectivityInfo.isConnected()) {
@@ -105,14 +104,10 @@ class ClaimsConfigMasterDataRepositoryImpl
           MasterConfig.masterClaimsDropdown.visitPurpose
               .add(claimsDropdownValue);
           break;
-
         default:
           break;
       }
     }
-    developer.log(MasterConfig.masterClaimsDropdown.purpose.toString());
-    developer.log(MasterConfig.masterClaimsDropdown.modeOfTravel.toString());
-    developer.log(MasterConfig.masterClaimsDropdown.visitPurpose.toString());
 
     return true;
   }

@@ -11,9 +11,11 @@ import "package:network/utils/connectivity_info.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/utils/common_utils.dart";
 import "../../../../../network/network_service.dart";
+import "../../../../common/master_config.dart";
 import "../../../../data_sync/inbound/data/repository_impl/claims_config_master_data_respository_impl.dart";
 import "../../../../data_sync/inbound/domain/repository/claims_config_master_data_repository.dart";
 import "../../data/datasource/add_claims_api.dart";
+import "../../data/model/claims_purpose_subpurpose_model.dart";
 import "../../data/model/submit_claims_request_model.dart";
 import "../../data/model/submit_claims_response_model.dart";
 import "../../data/repository_impl/add_claims_repository_impl.dart";
@@ -82,15 +84,22 @@ class AddClaimsBloc extends Bloc<AddClaimsEvent, AddClaimsPageState> {
 
   FutureOr<void> _intiAddClaimsPage(
       InitAddClaimsPageEvent event, Emitter<AddClaimsPageState> emit) async {
-    emit(state.copyWith(
-      status: AddClaimsStateStatus.loading,
-    ));
+    // emit(state.copyWith(
+    //   status: AddClaimsStateStatus.loading,
+    // ));
 
     _getAllRequiredDropDownList(emit);
   }
 
   Future<void> _getAllRequiredDropDownList(
       Emitter<AddClaimsPageState> emit) async {
+    bool configurationDataResult =
+        await claimsConfigMasterDataRepository.fetchClaimsConfigMasterData();
+    if (configurationDataResult) {
+      _getClaimsPurposeSubPurposeList();
+    }
+    // emit(state.copyWith(status: AddClaimsStateStatus.closePopup));
+
     for (var element in ["2 Wheels", "3 Wheels", "4 Wheels"]) {
       modeOfTravelList.add(element);
     }
@@ -103,9 +112,11 @@ class AddClaimsBloc extends Bloc<AddClaimsEvent, AddClaimsPageState> {
     emit(state.copyWith(status: AddClaimsStateStatus.closePopup));
     emit(state.copyWith(
         status: AddClaimsStateStatus.updateData,
-        claimsPurposeList: claimsPurposeList,
+        claimsPurposeList: [],
         modeOfTravelList: modeOfTravelList,
-        visitPurposeList: visitPurposelList));
+        claimsPurpoeSubpurposeList: _getClaimsPurposeSubPurposeList(),
+        // visitPurposeList: widget.list.map((e) => e.name).toList()));
+        visitPurposeList: []));
   }
 
   Future<void> _updateModeOfTravel(
@@ -133,29 +144,30 @@ class AddClaimsBloc extends Bloc<AddClaimsEvent, AddClaimsPageState> {
     submitClaimsRequestModel?.purpose = event.purpose;
     submitClaimsRequestModel?.subPurpose = null;
 
-    _updateSubPurposeList(emit);
+    _updateSubPurposeList(emit, event.index);
   }
 
-  Future<void> _updateSubPurposeList(emit) async {
-    emit(state.copyWith(
-      status: AddClaimsStateStatus.loading,
-    ));
+  Future<void> _updateSubPurposeList(emit, int? selectedPurposePosition) async {
+    // emit(state.copyWith(
+    //   status: AddClaimsStateStatus.loading,
+    // ));
 
-    claimsSubPurposeList.clear();
+    // claimsSubPurposeList.clear();
 
-    if (submitClaimsRequestModel?.purpose == "PDD") {
-      for (var element in ["subPurpose1", "subPurpose2", "subPurpose3"]) {
-        claimsSubPurposeList.add(element);
-      }
-    } else {
-      for (var element in ["subPurpose5", "subPurpose6", "subPurpose7"]) {
-        claimsSubPurposeList.add(element);
-      }
-    }
+    // if (submitClaimsRequestModel?.purpose == "PDD") {
+    //   for (var element in ["subPurpose1", "subPurpose2", "subPurpose3"]) {
+    //     claimsSubPurposeList.add(element);
+    //   }
+    // } else {
+    //   for (var element in ["subPurpose5", "subPurpose6", "subPurpose7"]) {
+    //     claimsSubPurposeList.add(element);
+    //   }
+    // }
     _checkSubmitButton(emit);
     emit(state.copyWith(status: AddClaimsStateStatus.closePopup));
     emit(state.copyWith(
       status: AddClaimsStateStatus.updateData,
+      selectedIssuePosition: selectedPurposePosition,
       claimsSubPurposeList: claimsSubPurposeList,
     ));
   }
@@ -190,9 +202,34 @@ class AddClaimsBloc extends Bloc<AddClaimsEvent, AddClaimsPageState> {
     return false;
   }
 
+  List<ClaimsPurposeSubPurposeMasterDataModel>
+      _getClaimsPurposeSubPurposeList() {
+    return MasterConfig.masterClaimsDropdown.purpose
+        .map((e) => ClaimsPurposeSubPurposeMasterDataModel(
+            code: 0,
+            name: e.value.trim(),
+            children: e.children
+                ?.map((e) => ClaimsPurposeSubPurposeMasterDataModel(
+                    name: e.value.trim(), code: 0, children: [], value: 0))
+                .toList(),
+            value: 0))
+        .toList();
+  }
+
+  // List<ClaimsTypeData> _getClaimsPurposeSubPurposeList() {
+  //   return MasterConfig.masterClaimsDropdown.purpose
+  //       .map((e) => ClaimsTypeData(
+  //           code: 0,
+  //           name: e.value.trim(),
+  //           children: e.children
+  //               ?.map((e) => ClaimsTypeData(
+  //                   name: e.value.trim(), code: 0, children: [], value: 0))
+  //               .toList(),
+  //           value: 0))
+  //       .toList();
+  // }
+
   FutureOr<void> _submitUserClaims(Emitter<AddClaimsPageState> emit) async {
-    bool configurationDataResult =
-        await claimsConfigMasterDataRepository.fetchClaimsConfigMasterData();
     // emit(state.copyWith(
     //   status: AddClaimsStateStatus.loading,
     // ));

@@ -93,8 +93,9 @@ class _AddClaimsViewState extends State<AddClaimsView> {
           } else if (state.status == AddClaimsStateStatus.failure) {
             _showFailurePopup();
           } else if (state.status == AddClaimsStateStatus.closePopup) {
-            Navigator.of(context, rootNavigator: true)
-                .pop(ClaimsConstants.kBackButton);
+            // Navigator.of(context, rootNavigator: true)
+            //     .pop(ClaimsConstants.kBackButton);
+            // Navigator.of(context, rootNavigator: true).pop("dialog");
           } else if (state.restriction != null &&
               state.restriction!.isNotEmpty) {
             List<RestrictionType> restriction = state.restriction!;
@@ -131,7 +132,7 @@ class _AddClaimsViewState extends State<AddClaimsView> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           DropdownWidget(
-                            jsonKey: ClaimsConstants.kModeOfTravel, 
+                            jsonKey: ClaimsConstants.kModeOfTravel,
                             labelText: context
                                 .collectionCommonLocalization.modeOfTravel,
                             isMandatory: true,
@@ -146,7 +147,7 @@ class _AddClaimsViewState extends State<AddClaimsView> {
                             },
                           ),
                           DropdownWidget(
-                            jsonKey: ClaimsConstants.kVisitPurpose, 
+                            jsonKey: ClaimsConstants.kVisitPurpose,
                             labelText: context
                                 .collectionCommonLocalization.visitPurpose,
                             isMandatory: true,
@@ -160,7 +161,8 @@ class _AddClaimsViewState extends State<AddClaimsView> {
                                       visitPurpose: selectedValue ?? ""));
                             },
                           ),
-                          (state.selectedVisitPurpose == ClaimsConstants.kCustomer //constant
+                          (state.selectedVisitPurpose ==
+                                  ClaimsConstants.kCustomer //constant
                               ? SizedBox(
                                   child: Column(
                                   children: [
@@ -192,7 +194,8 @@ class _AddClaimsViewState extends State<AddClaimsView> {
                                       isMandatory: true,
                                       inputFormatters: <TextInputFormatter>[
                                         FilteringTextInputFormatter.allow(
-                                            RegExp(ClaimsConstants.kAlphaNumericRegx)),
+                                            RegExp(ClaimsConstants
+                                                .kAlphaNumericRegx)),
                                       ],
                                       onChanged: (value) async {
                                         context.read<AddClaimsBloc>().add(
@@ -246,12 +249,20 @@ class _AddClaimsViewState extends State<AddClaimsView> {
                                 context.collectionCommonLocalization.purpose,
                             isMandatory: true,
                             isEditable: true,
-                            dropdownItems: state.claimsPurposeList ?? [],
+                            dropdownItems: state.claimsPurpoeSubpurposeList
+                                    ?.map((e) => e.name)
+                                    .toList() ??
+                                [],
                             selectedItem: state.addClaimsData?.purpose ?? "",
                             onDropDownSelection: (selectedValue) {
                               context.read<AddClaimsBloc>().add(
                                   updatePurposeEvent(
-                                      purpose: selectedValue ?? ""));
+                                      purpose: selectedValue ?? "",
+                                      index: state.claimsPurpoeSubpurposeList
+                                              ?.map((e) => e.name)
+                                              .toList()
+                                              .indexOf(selectedValue ?? "") ??
+                                          -1));
                             },
                           ),
                           DropdownWidget(
@@ -260,7 +271,14 @@ class _AddClaimsViewState extends State<AddClaimsView> {
                                 context.collectionCommonLocalization.subPurpose,
                             isMandatory: true,
                             isEditable: true,
-                            dropdownItems: state.claimsSubPurposeList ?? [],
+                            dropdownItems: state
+                                    .claimsPurpoeSubpurposeList?[
+                                        state.selectedIssuePosition ?? 0]
+                                    .children
+                                    ?.map((e) => e.name)
+                                    .toList() ??
+                                [],
+
                             selectedItem: state.addClaimsData?.subPurpose ?? "",
                             onDropDownSelection: (selectedValue) {
                               context.read<AddClaimsBloc>().add(

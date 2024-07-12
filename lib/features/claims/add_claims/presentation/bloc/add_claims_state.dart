@@ -14,13 +14,14 @@ enum AddClaimsStateStatus {
 class AddClaimsPageState extends Equatable {
   Key? key;
   final AddClaimsStateStatus status;
-  final List<String>? claimsPurposeList;
-  final List<String>? claimsSubPurposeList;
+  final List<String>? claimsPurposeList; //remove
+  final List<String>? claimsSubPurposeList; //remove
+  List<ClaimsPurposeSubPurposeMasterDataModel>? claimsPurpoeSubpurposeList = [];
   final List<String>? visitPurposeList;
   final List<String>? modeOfTravelList;
   final String? selectedVisitPurpose;
-  final String? latitude;
-  final String? longitude;
+  final int? selectedIssuePosition;
+  // final String? longitude;
   SubmitClaimsRequest? addClaimsData;
   final bool? onSubmitButton;
   final List<RestrictionType>? restriction;
@@ -28,9 +29,10 @@ class AddClaimsPageState extends Equatable {
   AddClaimsPageState(
       {this.status = AddClaimsStateStatus.none,
       this.key,
+      this.claimsPurpoeSubpurposeList,
       this.restriction,
-      this.latitude,
-      this.longitude,
+      this.selectedIssuePosition,
+      // this.longitude,
       this.claimsPurposeList,
       this.addClaimsData,
       this.visitPurposeList,
@@ -42,8 +44,9 @@ class AddClaimsPageState extends Equatable {
   AddClaimsPageState copyWith(
       {AddClaimsStateStatus? status,
       Key? key,
-      String? latitude,
-      String? longitude,
+      List<ClaimsPurposeSubPurposeMasterDataModel>? claimsPurpoeSubpurposeList,
+      int? selectedIssuePosition,
+      // String? longitude,
       String? selectedVisitPurpose,
       SubmitClaimsRequest? addClaimsData,
       List<String>? claimsPurposeList,
@@ -54,8 +57,11 @@ class AddClaimsPageState extends Equatable {
       List<String>? modeOfTravelList}) {
     return AddClaimsPageState(
         status: status ?? this.status,
-        latitude: latitude ?? this.latitude,
-        longitude: longitude ?? this.longitude,
+        claimsPurpoeSubpurposeList:
+            claimsPurpoeSubpurposeList ?? this.claimsPurpoeSubpurposeList,
+        selectedIssuePosition:
+            selectedIssuePosition ?? this.selectedIssuePosition,
+        // longitude: longitude ?? this.longitude,
         key: key ?? this.key,
         onSubmitButton: onSubmitButton ?? this.onSubmitButton,
         addClaimsData: addClaimsData ?? this.addClaimsData,
@@ -72,12 +78,13 @@ class AddClaimsPageState extends Equatable {
   List<Object?> get props => [
         key,
         status,
+        claimsPurpoeSubpurposeList,
         claimsPurposeList,
         claimsSubPurposeList,
         modeOfTravelList,
         onSubmitButton,
-        latitude,
-        longitude,
+        selectedIssuePosition,
+        // longitude,
         visitPurposeList,
         restriction,
         addClaimsData,

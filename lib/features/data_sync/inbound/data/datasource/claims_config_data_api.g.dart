@@ -19,7 +19,7 @@ class _ClaimsConfigDataApi implements ClaimsConfigDataApi {
   String? baseUrl;
 
   @override
-  Future<ClaimsConfigDataResp> fetchConfigData() async {
+  Future<ClaimsConfigDataResp> fetchClaimsConfigData() async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
@@ -32,7 +32,7 @@ class _ClaimsConfigDataApi implements ClaimsConfigDataApi {
     )
             .compose(
               _dio.options,
-              'master/api/v1/config',
+              'master/api/v1/config/claims-config',
               queryParameters: queryParameters,
               data: _data,
             )

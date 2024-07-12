@@ -11,6 +11,8 @@ import "package:network/utils/connectivity_info.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/utils/common_utils.dart";
 import "../../../../../network/network_service.dart";
+import "../../../../data_sync/inbound/data/repository_impl/claims_config_master_data_respository_impl.dart";
+import "../../../../data_sync/inbound/domain/repository/claims_config_master_data_repository.dart";
 import "../../data/datasource/add_claims_api.dart";
 import "../../data/model/submit_claims_request_model.dart";
 import "../../data/model/submit_claims_response_model.dart";
@@ -22,24 +24,27 @@ part "add_claims_event.dart";
 part "add_claims_state.dart";
 
 class AddClaimsBloc extends Bloc<AddClaimsEvent, AddClaimsPageState> {
-  late AddClaimsRepository repository;
+  late AddClaimsRepository addClaimsRepository;
   final List<String> claimsPurposeList = [];
   final List<String> claimsSubPurposeList = [];
   final List<String> modeOfTravelList = [];
   final List<String> visitPurposelList = [];
+  late ClaimsConfigMasterDataRepository claimsConfigMasterDataRepository;
   late SystemStatusManager systemStatusManager;
   SubmitClaimsRequest? submitClaimsRequestModel = SubmitClaimsRequest();
 
   AddClaimsBloc(
       {AddClaimsRepository? addClaimsRepository,
+      ClaimsConfigMasterDataRepository? claimsConfigMasterDataRepository,
       SystemStatusManager? systemStatusManager})
       : super(AddClaimsPageState()) {
-    repository = addClaimsRepository ??
+    this.addClaimsRepository = addClaimsRepository ??
         AddClaimsRepositoryImpl(
           networkInfo: NetworkConnectivityInfo(),
           addClaimsApi: AddClaimsApi(CollectionNetworkClient().dio),
         );
-
+    this.claimsConfigMasterDataRepository = claimsConfigMasterDataRepository ??
+        ClaimsConfigMasterDataRepositoryImpl();
     on<InitAddClaimsPageEvent>(_intiAddClaimsPage);
     on<updateModeOfTravelEvent>(_updateModeOfTravel);
     on<updateVisitPurposeEvent>(_updateVisitPurpose);
@@ -186,24 +191,26 @@ class AddClaimsBloc extends Bloc<AddClaimsEvent, AddClaimsPageState> {
   }
 
   FutureOr<void> _submitUserClaims(Emitter<AddClaimsPageState> emit) async {
-    emit(state.copyWith(
-      status: AddClaimsStateStatus.loading,
-    ));
+    bool configurationDataResult =
+        await claimsConfigMasterDataRepository.fetchClaimsConfigMasterData();
+    // emit(state.copyWith(
+    //   status: AddClaimsStateStatus.loading,
+    // ));
     //API CALL
-    final Result<SubmitClaimsResponseModel> result =
-        await repository.addUserClaimsData(
-            submitClaimsRequestModel:
-                submitClaimsRequestModel ?? SubmitClaimsRequest());
-    if (result is Success<SubmitClaimsResponseModel>) {
-      emit(state.copyWith(status: AddClaimsStateStatus.claimsUpdated));
-      emit(state.copyWith(
-          addClaimsData: submitClaimsRequestModel,
-          status: AddClaimsStateStatus.success));
-    } else {
-      emit(state.copyWith(
-          status: AddClaimsStateStatus.failure,
-          addClaimsData: submitClaimsRequestModel));
-    }
+    // final Result<SubmitClaimsResponseModel> result =
+    //     await addClaimsRepository.addUserClaimsData(
+    //         submitClaimsRequestModel:
+    //             submitClaimsRequestModel ?? SubmitClaimsRequest());
+    // if (result is Success<SubmitClaimsResponseModel>) {
+    //   emit(state.copyWith(status: AddClaimsStateStatus.claimsUpdated));
+    //   emit(state.copyWith(
+    //       addClaimsData: submitClaimsRequestModel,
+    //       status: AddClaimsStateStatus.success));
+    // } else {
+    //   emit(state.copyWith(
+    //       status: AddClaimsStateStatus.failure,
+    //       addClaimsData: submitClaimsRequestModel));
+    // }
   }
 
   FutureOr<void> _onCheckAllDeniedRestriction(

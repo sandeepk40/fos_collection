@@ -219,4 +219,7 @@ class CollectionCommonLocalizationsEn extends CollectionCommonLocalizations {
 
   @override
   String get ok => 'OK';
+
+  @override
+  String get facingSomeTechnicalIssue => 'Facing Some Technical Issue';
 }

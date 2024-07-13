@@ -522,6 +522,12 @@ abstract class CollectionCommonLocalizations {
   /// In en, this message translates to:
   /// **'OK'**
   String get ok;
+
+  /// No description provided for @facingSomeTechnicalIssue.
+  ///
+  /// In en, this message translates to:
+  /// **'Facing Some Technical Issue'**
+  String get facingSomeTechnicalIssue;
 }
 
 class _CollectionCommonLocalizationsDelegate extends LocalizationsDelegate<CollectionCommonLocalizations> {

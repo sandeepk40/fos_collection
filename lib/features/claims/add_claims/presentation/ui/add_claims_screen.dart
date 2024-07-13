@@ -93,9 +93,7 @@ class _AddClaimsViewState extends State<AddClaimsView> {
           } else if (state.status == AddClaimsStateStatus.failure) {
             _showFailurePopup();
           } else if (state.status == AddClaimsStateStatus.closePopup) {
-            // Navigator.of(context, rootNavigator: true)
-            //     .pop(ClaimsConstants.kBackButton);
-            // Navigator.of(context, rootNavigator: true).pop("dialog");
+            Navigator.of(context, rootNavigator: true).pop("dialog");
           } else if (state.restriction != null &&
               state.restriction!.isNotEmpty) {
             List<RestrictionType> restriction = state.restriction!;
@@ -161,7 +159,7 @@ class _AddClaimsViewState extends State<AddClaimsView> {
                             },
                           ),
                           (state.selectedVisitPurpose ==
-                                  ClaimsConstants.kCustomer //constant
+                                  ClaimsConstants.kCustomer
                               ? SizedBox(
                                   child: Column(
                                   children: [
@@ -243,7 +241,7 @@ class _AddClaimsViewState extends State<AddClaimsView> {
                                 ))
                               : IgnorePointer()),
                           DropdownWidget(
-                            jsonKey: "", //constant
+                            jsonKey: ClaimsConstants.kPurpose, 
                             labelText:
                                 context.collectionCommonLocalization.purpose,
                             isMandatory: true,
@@ -265,7 +263,7 @@ class _AddClaimsViewState extends State<AddClaimsView> {
                             },
                           ),
                           DropdownWidget(
-                            jsonKey: "", //constant
+                            jsonKey: ClaimsConstants.kSubPurpose, 
                             labelText:
                                 context.collectionCommonLocalization.subPurpose,
                             isMandatory: true,
@@ -305,7 +303,9 @@ class _AddClaimsViewState extends State<AddClaimsView> {
                   )),
             );
           } else {
-            return NoDataFoundWidget();
+            return NoDataFoundWidget(
+                title: context
+                    .collectionCommonLocalization.facingSomeTechnicalIssue);
           }
         },
       ),
@@ -336,21 +336,26 @@ class _AddClaimsViewState extends State<AddClaimsView> {
     showDialog(
       context: context,
       builder: (BuildContext context) {
-        return DialogBoxWidget(
-          image: AppAsset.circular_loader,
-          title: "",
-          subTitle: RichText(
-              textAlign: TextAlign.center,
-              text: TextSpan(
-                children: [
-                  TextSpan(
-                    text: context.collectionCommonLocalization.pleaseWait,
-                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                        fontSize: Constants.kSize16,
-                        color: context.getColor(AppColor.primary_black)),
-                  ),
-                ],
-              )),
+        return WillPopScope(
+          onWillPop: () async {
+            return false;
+          },
+          child: DialogBoxWidget(
+            image: AppAsset.circular_loader,
+            title: "",
+            subTitle: RichText(
+                textAlign: TextAlign.center,
+                text: TextSpan(
+                  children: [
+                    TextSpan(
+                      text: context.collectionCommonLocalization.pleaseWait,
+                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                          fontSize: Constants.kSize16,
+                          color: context.getColor(AppColor.primary_black)),
+                    ),
+                  ],
+                )),
+          ),
         );
       },
       barrierDismissible: false,

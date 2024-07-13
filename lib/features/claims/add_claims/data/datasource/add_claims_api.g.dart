@@ -28,13 +28,13 @@ class _AddClaimsApi implements AddClaimsApi {
     _data.addAll(submitClaimsRequestModel.toJson());
     final _result = await _dio.fetch<Map<String, dynamic>>(
         _setStreamType<SubmitClaimsResponseModel>(Options(
-      method: 'PUT',
+      method: 'POST',
       headers: _headers,
       extra: _extra,
     )
             .compose(
               _dio.options,
-              'addClaims',
+              'submitclaims',
               queryParameters: queryParameters,
               data: _data,
             )

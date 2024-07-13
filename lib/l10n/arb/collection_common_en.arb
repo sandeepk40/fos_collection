@@ -70,5 +70,6 @@
  "technicalError":"Technical Error",
  "close":"Close",
  "claims":"Claims",
- "ok":"OK"
+ "ok":"OK",
+ "facingSomeTechnicalIssue":"Facing Some Technical Issue"
 }

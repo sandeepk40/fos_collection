@@ -9,8 +9,9 @@ import "../extensions/collection_localization_extension.dart";
 
 class NoDataFoundWidget extends StatelessWidget {
   final String? searchText;
+  final String? title;
   final Key? noDataWidgetKey;
-  const NoDataFoundWidget({this.searchText, this.noDataWidgetKey});
+  const NoDataFoundWidget({this.searchText, this.title, this.noDataWidgetKey});
 
   @override
   Widget build(BuildContext context) {
@@ -30,9 +31,13 @@ class NoDataFoundWidget extends StatelessWidget {
                 right: Constants.kPadding8),
             child: Text.rich(
               TextSpan(
-                text: (searchText?.isNotEmpty ?? false)
-                    ? context.collectionCommonLocalization.noMatchingRecordFoundText
-                    : context.collectionCommonLocalization.noRecordFoundText,
+                text: title != ""
+                    ? title
+                    : (searchText?.isNotEmpty ?? false)
+                        ? context.collectionCommonLocalization
+                            .noMatchingRecordFoundText
+                        : context
+                            .collectionCommonLocalization.noRecordFoundText,
                 style: AppFonts.georamaRegular16,
                 children: <InlineSpan>[
                   if (searchText?.isNotEmpty ?? false) ...[

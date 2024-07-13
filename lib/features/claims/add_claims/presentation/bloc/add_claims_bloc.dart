@@ -84,7 +84,7 @@ class AddClaimsBloc extends Bloc<AddClaimsEvent, AddClaimsPageState> {
     emit(state.copyWith(
       status: AddClaimsStateStatus.loading,
     ));
-    _getAllRequiredDropDownListAndData(emit);
+    await _getAllRequiredDropDownListAndData(emit);
   }
 
   Future<void> _getAllRequiredDropDownListAndData(

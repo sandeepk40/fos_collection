@@ -14,6 +14,7 @@ import "../../../../../core/components/custom_loading_indicator.dart";
 import "../../../../../core/components/section_container.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
+import "../../../../claims/add_claims/presentation/ui/add_claims_screen.dart";
 import "../../../../deposition/unbatched_deposition/presentation/bloc/deposition_bloc.dart";
 import "../../../../deposition/unbatched_deposition/presentation/ui/unbatched_deposition_screen.dart";
 import "../../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
@@ -282,10 +283,12 @@ class _CollectionBottomNavigationViewState
                     gridFirstTitle: [
                       context.collectionCommonLocalization.raiseATicketText,
                       context.collectionCommonLocalization.uploadDebugText,
+                      context.collectionCommonLocalization.claims
                     ],
                     gridOneIconList: [
                       Icons.support_agent,
                       Icons.file_upload_outlined,
+                      FOSIcons.vector,
                       // Icons.power_settings_new
                     ],
                     onTap: (index) {
@@ -305,6 +308,16 @@ class _CollectionBottomNavigationViewState
                             context
                                 .read<CollectionDashboardBloc>()
                                 .add(UploadDebugEvent());
+                          }
+                          break;
+                        case 2:
+                          {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                  builder: (context) =>
+                                      const AddClaimsScreen()),
+                            );
                           }
                           break;
                       }

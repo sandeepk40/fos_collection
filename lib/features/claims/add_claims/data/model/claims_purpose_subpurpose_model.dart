@@ -1,6 +1,6 @@
 class ClaimsPurposeSubPurposeMasterDataModel {
   String name;
-  int code;
+  String code;
   List<ClaimsPurposeSubPurposeMasterDataModel>? children = [];
   double value;
 

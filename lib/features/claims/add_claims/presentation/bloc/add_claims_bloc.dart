@@ -27,10 +27,10 @@ part "add_claims_state.dart";
 
 class AddClaimsBloc extends Bloc<AddClaimsEvent, AddClaimsPageState> {
   late AddClaimsRepository addClaimsRepository;
-  final List<String> claimsPurposeList = [];
-  final List<String> claimsSubPurposeList = [];
-  final List<String> modeOfTravelList = [];
-  final List<String> visitPurposelList = [];
+  // final List<String> claimsPurposeList = [];
+  // final List<String> claimsSubPurposeList = [];
+  // final List<String> modeOfTravelList = [];
+  // final List<String> visitPurposelList = [];
   late ClaimsConfigMasterDataRepository claimsConfigMasterDataRepository;
   late SystemStatusManager systemStatusManager;
   SubmitClaimsRequest? submitClaimsRequestModel = SubmitClaimsRequest();
@@ -47,14 +47,6 @@ class AddClaimsBloc extends Bloc<AddClaimsEvent, AddClaimsPageState> {
         );
     this.claimsConfigMasterDataRepository = claimsConfigMasterDataRepository ??
         ClaimsConfigMasterDataRepositoryImpl();
-    on<InitAddClaimsPageEvent>(_intiAddClaimsPage);
-    on<updateModeOfTravelEvent>(_updateModeOfTravel);
-    on<updateVisitPurposeEvent>(_updateVisitPurpose);
-    on<updateSubPurposeEvent>(_updateSubPurpose);
-    on<updatePurposeEvent>(_updatePurpose);
-    on<updateApplicationIdEvent>(_updateApplicationId);
-    on<updateCustomerNameEvent>(_updateCustomerName);
-    on<SubmitClaimsEvent>(_onCheckAllDeniedRestriction);
 
     this.systemStatusManager = systemStatusManager ??
         SystemStatusManagerImpl(
@@ -80,6 +72,15 @@ class AddClaimsBloc extends Bloc<AddClaimsEvent, AddClaimsPageState> {
                 timeZoneProvider: DateTimeZoneProviderImpl(
                     platformWrapper: SystemPlatformWrapper(),
                     datetimeSettingWrapper: DatetimeSettingWrapper())));
+
+    on<InitAddClaimsPageEvent>(_intiAddClaimsPage);
+    on<updateModeOfTravelEvent>(_updateModeOfTravel);
+    on<updateVisitPurposeEvent>(_updateVisitPurpose);
+    on<updateSubPurposeEvent>(_updateSubPurpose);
+    on<updatePurposeEvent>(_updatePurpose);
+    on<updateApplicationIdEvent>(_updateApplicationId);
+    on<updateCustomerNameEvent>(_updateCustomerName);
+    on<SubmitClaimsEvent>(_onCheckAllDeniedRestriction);
   }
 
   FutureOr<void> _intiAddClaimsPage(
@@ -88,35 +89,24 @@ class AddClaimsBloc extends Bloc<AddClaimsEvent, AddClaimsPageState> {
     //   status: AddClaimsStateStatus.loading,
     // ));
 
-    _getAllRequiredDropDownList(emit);
+    _getAllRequiredDropDownListAndData(emit);
   }
 
-  Future<void> _getAllRequiredDropDownList(
+  Future<void> _getAllRequiredDropDownListAndData(
       Emitter<AddClaimsPageState> emit) async {
     bool configurationDataResult =
         await claimsConfigMasterDataRepository.fetchClaimsConfigMasterData();
     if (configurationDataResult) {
-      _getClaimsPurposeSubPurposeList();
+      emit(state.copyWith(
+          status: AddClaimsStateStatus.closePopup)); //check the placing
+      emit(state.copyWith(
+          status: AddClaimsStateStatus.success,
+          modeOfTravelList: MasterConfig.masterClaimsDropdown.modeOfTravel,
+          visitPurposeList: MasterConfig.masterClaimsDropdown.visitPurpose,
+          claimsPurpoeSubpurposeList: _getClaimsPurposeSubPurposeList()));
+    } else {
+      //facing some technical isseu mesge;
     }
-    // emit(state.copyWith(status: AddClaimsStateStatus.closePopup));
-
-    for (var element in ["2 Wheels", "3 Wheels", "4 Wheels"]) {
-      modeOfTravelList.add(element);
-    }
-    for (var element in ["Customer", "Other", "Primary"]) {
-      visitPurposelList.add(element);
-    }
-    for (var element in ["PDD", "Field Investigation", "Enquiry"]) {
-      claimsPurposeList.add(element);
-    }
-    emit(state.copyWith(status: AddClaimsStateStatus.closePopup));
-    emit(state.copyWith(
-        status: AddClaimsStateStatus.updateData,
-        claimsPurposeList: [],
-        modeOfTravelList: modeOfTravelList,
-        claimsPurpoeSubpurposeList: _getClaimsPurposeSubPurposeList(),
-        // visitPurposeList: widget.list.map((e) => e.name).toList()));
-        visitPurposeList: []));
   }
 
   Future<void> _updateModeOfTravel(
@@ -124,7 +114,6 @@ class AddClaimsBloc extends Bloc<AddClaimsEvent, AddClaimsPageState> {
     submitClaimsRequestModel?.modeOfTravel = event.modeOfTravel;
 
     _checkSubmitButton(emit);
-    // emit(state.copyWith(addClaimsData: submitClaimsRequestModel));
   }
 
   Future<void> _updateVisitPurpose(
@@ -133,56 +122,14 @@ class AddClaimsBloc extends Bloc<AddClaimsEvent, AddClaimsPageState> {
 
     _checkSubmitButton(emit);
     emit(state.copyWith(
-      status: AddClaimsStateStatus.updateData,
-      selectedVisitPurpose:
-          event.visitPurpose, //to perfoem oprtional field on UI
+      status: AddClaimsStateStatus.success,
+      selectedVisitPurpose: event.visitPurpose,
     ));
-  }
-
-  Future<void> _updatePurpose(
-      updatePurposeEvent event, Emitter<AddClaimsPageState> emit) async {
-    submitClaimsRequestModel?.purpose = event.purpose;
-    submitClaimsRequestModel?.subPurpose = null;
-
-    _updateSubPurposeList(emit, event.index);
-  }
-
-  Future<void> _updateSubPurposeList(emit, int? selectedPurposePosition) async {
-    // emit(state.copyWith(
-    //   status: AddClaimsStateStatus.loading,
-    // ));
-
-    // claimsSubPurposeList.clear();
-
-    // if (submitClaimsRequestModel?.purpose == "PDD") {
-    //   for (var element in ["subPurpose1", "subPurpose2", "subPurpose3"]) {
-    //     claimsSubPurposeList.add(element);
-    //   }
-    // } else {
-    //   for (var element in ["subPurpose5", "subPurpose6", "subPurpose7"]) {
-    //     claimsSubPurposeList.add(element);
-    //   }
-    // }
-    _checkSubmitButton(emit);
-    emit(state.copyWith(status: AddClaimsStateStatus.closePopup));
-    emit(state.copyWith(
-      status: AddClaimsStateStatus.updateData,
-      selectedIssuePosition: selectedPurposePosition,
-      claimsSubPurposeList: claimsSubPurposeList,
-    ));
-  }
-
-  Future<void> _updateSubPurpose(
-      updateSubPurposeEvent event, Emitter<AddClaimsPageState> emit) async {
-    submitClaimsRequestModel?.subPurpose = event.subPurpose;
-
-    _checkSubmitButton(emit);
   }
 
   Future<void> _updateApplicationId(
       updateApplicationIdEvent event, Emitter<AddClaimsPageState> emit) async {
     submitClaimsRequestModel?.applicationId = event.applicatioinID;
-    emit(state.copyWith(status: AddClaimsStateStatus.success));
 
     _checkSubmitButton(emit);
   }
@@ -190,8 +137,37 @@ class AddClaimsBloc extends Bloc<AddClaimsEvent, AddClaimsPageState> {
   Future<void> _updateCustomerName(
       updateCustomerNameEvent event, Emitter<AddClaimsPageState> emit) async {
     submitClaimsRequestModel?.customerName = event.customerName;
-    emit(state.copyWith(status: AddClaimsStateStatus.success));
 
+    _checkSubmitButton(emit);
+  }
+
+  Future<void> _updatePurpose(
+      updatePurposeEvent event, Emitter<AddClaimsPageState> emit) async {
+    submitClaimsRequestModel?.purpose = event.purpose;
+    submitClaimsRequestModel?.purposeCode =
+        state.claimsPurpoeSubpurposeList?[event.index].code;
+    submitClaimsRequestModel?.subPurpose = null;
+
+    _updateSubPurposeList(emit, event.index);
+  }
+
+  Future<void> _updateSubPurposeList(emit, int? selectedPurposePosition) async {
+    _checkSubmitButton(emit);
+
+    emit(state.copyWith(status: AddClaimsStateStatus.closePopup));
+    emit(state.copyWith(
+      status: AddClaimsStateStatus.success,
+      selectedIssuePosition: selectedPurposePosition,
+    ));
+  }
+
+  Future<void> _updateSubPurpose(
+      updateSubPurposeEvent event, Emitter<AddClaimsPageState> emit) async {
+    submitClaimsRequestModel?.subPurpose = event.subPurpose;
+    submitClaimsRequestModel?.subPurposeCode = state
+        .claimsPurpoeSubpurposeList?[state.selectedIssuePosition ?? 0]
+        .children?[event.index]
+        .code;
     _checkSubmitButton(emit);
   }
 
@@ -206,30 +182,24 @@ class AddClaimsBloc extends Bloc<AddClaimsEvent, AddClaimsPageState> {
       _getClaimsPurposeSubPurposeList() {
     return MasterConfig.masterClaimsDropdown.purpose
         .map((e) => ClaimsPurposeSubPurposeMasterDataModel(
-            code: 0,
+            code: e.code ?? "0",
             name: e.value.trim(),
             children: e.children
                 ?.map((e) => ClaimsPurposeSubPurposeMasterDataModel(
-                    name: e.value.trim(), code: 0, children: [], value: 0))
+                    name: e.value.trim(),
+                    code: e.code ?? "",
+                    children: [],
+                    value: 0))
                 .toList(),
             value: 0))
         .toList();
   }
 
-  // List<ClaimsTypeData> _getClaimsPurposeSubPurposeList() {
-  //   return MasterConfig.masterClaimsDropdown.purpose
-  //       .map((e) => ClaimsTypeData(
-  //           code: 0,
-  //           name: e.value.trim(),
-  //           children: e.children
-  //               ?.map((e) => ClaimsTypeData(
-  //                   name: e.value.trim(), code: 0, children: [], value: 0))
-  //               .toList(),
-  //           value: 0))
-  //       .toList();
-  // }
-
+//check if visit purpose is other then clear the name and applicantID
   FutureOr<void> _submitUserClaims(Emitter<AddClaimsPageState> emit) async {
+    emit(state.copyWith(
+        status: AddClaimsStateStatus.success,
+        addClaimsData: submitClaimsRequestModel));
     // emit(state.copyWith(
     //   status: AddClaimsStateStatus.loading,
     // ));
@@ -266,6 +236,25 @@ class AddClaimsBloc extends Bloc<AddClaimsEvent, AddClaimsPageState> {
     }
   }
 
+  // FutureOr<void> _getPurposeAndSubPurposeSelectedCode() async {
+  //   submitClaimsRequestModel?.purposeCode = state
+  //       .claimsPurpoeSubpurposeList?[state.selectedIssuePosition ?? 0].code;
+
+  //   submitClaimsRequestModel?.purposeCode = state
+  //       .claimsPurpoeSubpurposeList?[state.selectedIssuePosition ?? 0]
+  //       .children?[0]
+  //       .code;
+
+  //   // var subPurposeCode = state.claimsPurpoeSubpurposeList?.map((e) {
+  //   //   return e.children?.map((e) {
+  //   //     if (e.name == state.addClaimsData?.subPurpose) {
+  //   //       return e.code;
+  //   //     }
+  //   //   });
+  //   // }).first;
+  //   // submitClaimsRequestModel?.subPurposeCode = (subPurposeCode).toString();
+  // }
+
   FutureOr<void> _getUserLatLong() async {
     await CommonUtils.getCurrentPosition().then((position) {
       if (position != null) {
@@ -293,7 +282,7 @@ class AddClaimsBloc extends Bloc<AddClaimsEvent, AddClaimsPageState> {
     }
 
     emit(state.copyWith(
-        status: AddClaimsStateStatus.updateData,
+        status: AddClaimsStateStatus.success,
         onSubmitButton: onSubmitButtonFlag,
         addClaimsData: submitClaimsRequestModel));
   }

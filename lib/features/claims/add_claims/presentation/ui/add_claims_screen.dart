@@ -104,8 +104,7 @@ class _AddClaimsViewState extends State<AddClaimsView> {
           }
         },
         builder: (context, state) {
-          if (state.status == AddClaimsStateStatus.updateData ||
-              state.status == AddClaimsStateStatus.success) {
+          if (state.status == AddClaimsStateStatus.success) {
             return Padding(
               padding: const EdgeInsets.only(
                   left: Constants.kPadding20,
@@ -271,19 +270,30 @@ class _AddClaimsViewState extends State<AddClaimsView> {
                                 context.collectionCommonLocalization.subPurpose,
                             isMandatory: true,
                             isEditable: true,
-                            dropdownItems: state
-                                    .claimsPurpoeSubpurposeList?[
-                                        state.selectedIssuePosition ?? 0]
-                                    .children
-                                    ?.map((e) => e.name)
-                                    .toList() ??
-                                [],
+                            dropdownItems: state.selectedIssuePosition == -1
+                                ? []
+                                : state
+                                        .claimsPurpoeSubpurposeList?[
+                                            state.selectedIssuePosition ?? 0]
+                                        .children
+                                        ?.map((e) => e.name)
+                                        .toList() ??
+                                    [],
 
                             selectedItem: state.addClaimsData?.subPurpose ?? "",
                             onDropDownSelection: (selectedValue) {
                               context.read<AddClaimsBloc>().add(
                                   updateSubPurposeEvent(
-                                      subPurpose: selectedValue ?? ""));
+                                      subPurpose: selectedValue ?? "",
+                                      index: state
+                                              .claimsPurpoeSubpurposeList?[
+                                                  state.selectedIssuePosition ??
+                                                      0]
+                                              .children
+                                              ?.map((e) => e.name)
+                                              .toList()
+                                              .indexOf(selectedValue ?? "") ??
+                                          -1));
                             },
                           ),
                           SizedBox(

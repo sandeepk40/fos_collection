@@ -16,7 +16,9 @@ SubmitClaimsRequest _$SubmitClaimsRequestFromJson(Map<String, dynamic> json) =>
       customerName: json['customerName'] as String? ?? '',
       purpose: json['purpose'] as String? ?? '',
       subPurpose: json['subPurpose'] as String? ?? '',
-    );
+    )
+      ..purposeCode = json['purposeCode'] as String? ?? '0'
+      ..subPurposeCode = json['subPurposeCode'] as String? ?? '0';
 
 Map<String, dynamic> _$SubmitClaimsRequestToJson(
         SubmitClaimsRequest instance) =>
@@ -25,6 +27,8 @@ Map<String, dynamic> _$SubmitClaimsRequestToJson(
       'visitPurpose': instance.visitPurpose,
       'applicationId': instance.applicationId,
       'customerName': instance.customerName,
+      'purposeCode': instance.purposeCode,
+      'subPurposeCode': instance.subPurposeCode,
       'latitude': instance.latitude,
       'longitude': instance.longitude,
       'purpose': instance.purpose,

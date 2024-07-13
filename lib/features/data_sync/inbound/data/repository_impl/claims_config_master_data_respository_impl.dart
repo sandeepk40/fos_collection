@@ -73,7 +73,7 @@ class ClaimsConfigMasterDataRepositoryImpl
           break;
       }
     } catch (_) {
-      developer.log("Master config api error");
+      developer.log("Master claims config api error");
     }
     return false;
   }
@@ -108,13 +108,12 @@ class ClaimsConfigMasterDataRepositoryImpl
           break;
       }
     }
-
     return true;
   }
 
   NestedConfigDropdown getNestDropdownValue(var item) {
     List<String> values = item.value?.split("~") ?? [];
-    NestedConfigDropdown test1 = NestedConfigDropdown(
+    return NestedConfigDropdown(
       value: values.safe(1)?.trim() ?? (item.value?.trim() ?? ""),
       code: values.safe(2)?.trim(),
       children: item.children?.map<NestedConfigDropdown>(
@@ -128,13 +127,10 @@ class ClaimsConfigMasterDataRepositoryImpl
         },
       ).toList(),
     );
-    return test1;
   }
 
   String getClaimsDropdownValue(var item) {
     List<String> values = item.value?.split("~") ?? [];
-    // return values.safe(1)?.trim() ?? (item.value?.trim() ?? "");
-    var test1 = values.safe(1)?.trim() ?? (item.value?.trim() ?? "");
-    return test1;
+    return values.safe(1)?.trim() ?? (item.value?.trim() ?? "");
   }
 }

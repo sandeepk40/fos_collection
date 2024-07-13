@@ -15,6 +15,12 @@ class SubmitClaimsRequest {
   @JsonKey(name: "customerName", defaultValue: "")
   late String? customerName;
 
+  @JsonKey(name: "purposeCode", defaultValue: "0")
+  late String? purposeCode;
+
+  @JsonKey(name: "subPurposeCode", defaultValue: "0")
+  late String? subPurposeCode;
+
   @JsonKey(name: "latitude", defaultValue: "")
   late String? latitude;
 

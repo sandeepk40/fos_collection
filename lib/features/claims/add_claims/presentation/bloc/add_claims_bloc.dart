@@ -15,7 +15,6 @@ import "../../../../common/master_config.dart";
 import "../../../../data_sync/inbound/data/repository_impl/claims_config_master_data_respository_impl.dart";
 import "../../../../data_sync/inbound/domain/repository/claims_config_master_data_repository.dart";
 import "../../data/datasource/add_claims_api.dart";
-import "../../data/model/claims_purpose_subpurpose_model.dart";
 import "../../data/model/submit_claims_request_model.dart";
 import "../../data/model/submit_claims_response_model.dart";
 import "../../data/repository_impl/add_claims_repository_impl.dart";
@@ -97,7 +96,8 @@ class AddClaimsBloc extends Bloc<AddClaimsEvent, AddClaimsPageState> {
           status: AddClaimsStateStatus.success,
           modeOfTravelList: MasterConfig.masterClaimsDropdown.modeOfTravel,
           visitPurposeList: MasterConfig.masterClaimsDropdown.visitPurpose,
-          claimsPurpoeSubpurposeList: _getClaimsPurposeSubPurposeList()));
+          claimsPurpoeSubpurposeList:
+              MasterConfig.masterClaimsDropdown.purpose));
     } else {
       emit(state.copyWith(status: AddClaimsStateStatus.closePopup));
       emit(state.copyWith(status: AddClaimsStateStatus.failure));
@@ -170,23 +170,6 @@ class AddClaimsBloc extends Bloc<AddClaimsEvent, AddClaimsPageState> {
       return true;
     }
     return false;
-  }
-
-  List<ClaimsPurposeSubPurposeMasterDataModel>
-      _getClaimsPurposeSubPurposeList() {
-    return MasterConfig.masterClaimsDropdown.purpose
-        .map((e) => ClaimsPurposeSubPurposeMasterDataModel(
-            code: e.code ?? "0",
-            name: e.value.trim(),
-            children: e.children
-                ?.map((e) => ClaimsPurposeSubPurposeMasterDataModel(
-                    name: e.value.trim(),
-                    code: e.code ?? "",
-                    children: [],
-                    value: 0))
-                .toList(),
-            value: 0))
-        .toList();
   }
 
   void _checkVisitPurposeValue() {

@@ -244,13 +244,13 @@ class _AddClaimsViewState extends State<AddClaimsView> {
                                 ))
                               : IgnorePointer()),
                           DropdownWidget(
-                            jsonKey: ClaimsConstants.kPurpose, 
+                            jsonKey: ClaimsConstants.kPurpose,
                             labelText:
                                 context.collectionCommonLocalization.purpose,
                             isMandatory: true,
                             isEditable: true,
                             dropdownItems: state.claimsPurpoeSubpurposeList
-                                    ?.map((e) => e.name)
+                                    ?.map((e) => e.value)
                                     .toList() ??
                                 [],
                             selectedItem: state.addClaimsData?.purpose ?? "",
@@ -259,14 +259,14 @@ class _AddClaimsViewState extends State<AddClaimsView> {
                                   updatePurposeEvent(
                                       purpose: selectedValue ?? "",
                                       index: state.claimsPurpoeSubpurposeList
-                                              ?.map((e) => e.name)
+                                              ?.map((e) => e.value)
                                               .toList()
                                               .indexOf(selectedValue ?? "") ??
                                           -1));
                             },
                           ),
                           DropdownWidget(
-                            jsonKey: ClaimsConstants.kSubPurpose, 
+                            jsonKey: ClaimsConstants.kSubPurpose,
                             labelText:
                                 context.collectionCommonLocalization.subPurpose,
                             isMandatory: true,
@@ -277,10 +277,9 @@ class _AddClaimsViewState extends State<AddClaimsView> {
                                         .claimsPurpoeSubpurposeList?[
                                             state.selectedIssuePosition ?? 0]
                                         .children
-                                        ?.map((e) => e.name)
+                                        ?.map((e) => e.value)
                                         .toList() ??
                                     [],
-
                             selectedItem: state.addClaimsData?.subPurpose ?? "",
                             onDropDownSelection: (selectedValue) {
                               context.read<AddClaimsBloc>().add(
@@ -291,7 +290,7 @@ class _AddClaimsViewState extends State<AddClaimsView> {
                                                   state.selectedIssuePosition ??
                                                       0]
                                               .children
-                                              ?.map((e) => e.name)
+                                              ?.map((e) => e.value)
                                               .toList()
                                               .indexOf(selectedValue ?? "") ??
                                           -1));

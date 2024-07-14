@@ -12,7 +12,7 @@ enum AddClaimsStateStatus {
 class AddClaimsPageState extends Equatable {
   Key? key;
   final AddClaimsStateStatus status;
-  List<ClaimsPurposeSubPurposeMasterDataModel>? claimsPurpoeSubpurposeList = [];
+  List<NestedConfigDropdown>? claimsPurpoeSubpurposeList = [];
   final List<String>? visitPurposeList;
   final List<String>? modeOfTravelList;
   final String? selectedVisitPurpose;
@@ -37,7 +37,7 @@ class AddClaimsPageState extends Equatable {
   AddClaimsPageState copyWith(
       {AddClaimsStateStatus? status,
       Key? key,
-      List<ClaimsPurposeSubPurposeMasterDataModel>? claimsPurpoeSubpurposeList,
+      List<NestedConfigDropdown>? claimsPurpoeSubpurposeList,
       int? selectedIssuePosition,
       String? selectedVisitPurpose,
       SubmitClaimsRequest? addClaimsData,

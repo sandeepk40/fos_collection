@@ -196,6 +196,15 @@ class AddClaimsBloc extends Bloc<AddClaimsEvent, AddClaimsPageState> {
     }
   }
 
+  void _clearFields() {
+    submitClaimsRequestModel?.modeOfTravel = null;
+    submitClaimsRequestModel?.visitPurpose = null;
+    submitClaimsRequestModel?.applicationId = null;
+    submitClaimsRequestModel?.customerName = null;
+    submitClaimsRequestModel?.purpose = null;
+    submitClaimsRequestModel?.subPurpose = null;
+  }
+
   FutureOr<void> _submitUserClaims(Emitter<AddClaimsPageState> emit) async {
     _checkVisitPurposeValue();
 
@@ -206,9 +215,11 @@ class AddClaimsBloc extends Bloc<AddClaimsEvent, AddClaimsPageState> {
     emit(state.copyWith(status: AddClaimsStateStatus.closePopup));
 
     if (result is Success<SubmitClaimsResponseModel>) {
-      state.addClaimsData = null;
+      _clearFields();
       emit(state.copyWith(
-          status: AddClaimsStateStatus.claimsUpdated, onSubmitButton: true));
+          status: AddClaimsStateStatus.claimsUpdated,
+          onSubmitButton: false,
+          selectedVisitPurpose: ""));
     } else {
       emit(state.copyWith(
           status: AddClaimsStateStatus.failure, onSubmitButton: true));

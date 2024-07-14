@@ -41,7 +41,7 @@ class AddClaimsView extends StatefulWidget {
 class _AddClaimsViewState extends State<AddClaimsView> {
   TextEditingController _customerNameController = TextEditingController();
 
-  TextEditingController _applicaitonId = TextEditingController();
+  TextEditingController _applicaitonIdController = TextEditingController();
   @override
   void initState() {
     context.read<AddClaimsBloc>().add(InitAddClaimsPageEvent());
@@ -90,6 +90,8 @@ class _AddClaimsViewState extends State<AddClaimsView> {
             _showLoadingPopUp();
           } else if (state.status == AddClaimsStateStatus.claimsUpdated) {
             _showClaimsSubmittedSuccessfullPopUp();
+            _applicaitonIdController.clear();
+            _customerNameController.clear();
           } else if (state.status == AddClaimsStateStatus.failure) {
             _showFailurePopup();
           } else if (state.status == AddClaimsStateStatus.closePopup) {
@@ -170,7 +172,8 @@ class _AddClaimsViewState extends State<AddClaimsView> {
                                       hintText: context
                                           .collectionCommonLocalization
                                           .enterApplicationId,
-                                      textEditingController: _applicaitonId,
+                                      textEditingController:
+                                          _applicaitonIdController,
                                       helperText:
                                           state.addClaimsData?.applicationId ==
                                                   ""

@@ -34,7 +34,7 @@ class _AddClaimsApi implements AddClaimsApi {
     )
             .compose(
               _dio.options,
-              'submitclaims',
+              'users/submitclaims',
               queryParameters: queryParameters,
               data: _data,
             )

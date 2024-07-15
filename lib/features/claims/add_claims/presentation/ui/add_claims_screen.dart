@@ -166,6 +166,7 @@ class _AddClaimsViewState extends State<AddClaimsView> {
                                   child: Column(
                                   children: [
                                     OutlinedTextFieldWidgetV2(
+                                      maxChars: 200,
                                       labelText: context
                                           .collectionCommonLocalization
                                           .applicationId,
@@ -204,6 +205,7 @@ class _AddClaimsViewState extends State<AddClaimsView> {
                                       },
                                     ),
                                     OutlinedTextFieldWidgetV2(
+                                      maxChars: 200,
                                       labelText: context
                                           .collectionCommonLocalization
                                           .customerName,

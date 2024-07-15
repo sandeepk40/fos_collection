@@ -166,7 +166,7 @@ class AddClaimsBloc extends Bloc<AddClaimsEvent, AddClaimsPageState> {
   }
 
   bool _checkNullEmptyValue(String? value) {
-    if (value == "" || value == null) {
+    if ((value?.isEmpty ?? false) || value == null) {
       return true;
     }
     return false;

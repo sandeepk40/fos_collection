@@ -98,9 +98,10 @@ class PrinterUtils{
     fetchDetails(receiptEntity,paymentHistoryItemEntity);
     try {
 
-      // String title = "    \n      \n";
-      // flutterBluetoothVt97PrinterPlugin.printEvoluteData(title, kFontSize2);
+      String title = "    \n";
+      flutterBluetoothVt97PrinterPlugin.printEvoluteData(title, kFontSize2);
       flutterBluetoothVt97PrinterPlugin.printEvoluteImage("strUrl");
+      flutterBluetoothVt97PrinterPlugin.printEvoluteData("\n", kFontSize2);
       flutterBluetoothVt97PrinterPlugin.printEvoluteData(
           "$kMahindraFINANCE : $kMahindraNumber ", kFontSize1);
       flutterBluetoothVt97PrinterPlugin.printEvoluteData(kSubHead, kFontSize1);
@@ -131,8 +132,9 @@ class PrinterUtils{
 
 
       //second print
-      // flutterBluetoothVt97PrinterPlugin.printEvoluteData(title, kFontSize2);
-      flutterBluetoothVt97PrinterPlugin.printEvoluteImage("kQrCodeUrl+qrCodeQueryStr");
+      flutterBluetoothVt97PrinterPlugin.printEvoluteData(title, kFontSize2);
+      flutterBluetoothVt97PrinterPlugin.printEvoluteImage("strUrl");
+      flutterBluetoothVt97PrinterPlugin.printEvoluteData("\n", kFontSize2);
       flutterBluetoothVt97PrinterPlugin.printEvoluteData(
           kDuplicateAccount, kFontSize1);
       flutterBluetoothVt97PrinterPlugin.printEvoluteData(

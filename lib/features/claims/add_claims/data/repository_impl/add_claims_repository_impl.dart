@@ -1,6 +1,7 @@
 import "package:network/endpoints/common/error_response.dart";
 import "package:network/utils/connectivity_info.dart";
 import "package:network/repository/models/result.dart";
+import "../../../../../core/constants/app_strings.dart";
 import "../../../../../network/network_service.dart";
 import "../../domain/repositories/add_claims_repository.dart";
 import "../datasource/add_claims_api.dart";
@@ -22,6 +23,9 @@ class AddClaimsRepositoryImpl extends AddClaimsRepository {
   Future<Result<SubmitClaimsResponseModel>> addUserClaimsData(
       {required SubmitClaimsRequest submitClaimsRequestModel}) async {
     try {
+      if (!await networkInfo.isInternetAvailable()) {
+        return Result.failure(ErrorResponse(kFail, []));
+      }
       SubmitClaimsResponseModel response = await _addClaimsApi.addClaimsDetials(
           submitClaimsRequestModel: submitClaimsRequestModel);
       switch (checkResponseStatus(response.status?.toLowerCase() ?? "")) {

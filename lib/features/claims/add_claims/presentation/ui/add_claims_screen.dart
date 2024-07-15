@@ -112,13 +112,13 @@ class _AddClaimsViewState extends State<AddClaimsView> {
                   top: Constants.kPadding20),
               child: Container(
                   decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(10),
+                    borderRadius: BorderRadius.circular(Constants.kSize10),
                     boxShadow: [
                       BoxShadow(
                         color: context
                             .getColor(AppColor.primary_shadow_black)
                             .withOpacity(0.1),
-                        blurRadius: 10,
+                        blurRadius: Constants.kSize10,
                       ),
                     ],
                   ),
@@ -166,7 +166,7 @@ class _AddClaimsViewState extends State<AddClaimsView> {
                                   child: Column(
                                   children: [
                                     OutlinedTextFieldWidgetV2(
-                                      maxChars: 200,
+                                      maxChars: kAddClaimsTextFieldMaxLength,
                                       labelText: context
                                           .collectionCommonLocalization
                                           .applicationId,
@@ -205,7 +205,7 @@ class _AddClaimsViewState extends State<AddClaimsView> {
                                       },
                                     ),
                                     OutlinedTextFieldWidgetV2(
-                                      maxChars: 200,
+                                      maxChars: kAddClaimsTextFieldMaxLength,
                                       labelText: context
                                           .collectionCommonLocalization
                                           .customerName,

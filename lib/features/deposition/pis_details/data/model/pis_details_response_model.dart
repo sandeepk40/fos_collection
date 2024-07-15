@@ -73,6 +73,9 @@ class PISData {
   @JsonKey(name: "isCashCollectedOffline", defaultValue: false)
   bool? isCashCollectedOffline;
 
+  @JsonKey(name: "noOfRejectedPIS", defaultValue: 0)
+  int? noOfRejectedPIS;
+
   PISData(
       {required this.payInSlipNo,
       this.status,
@@ -87,7 +90,8 @@ class PISData {
       this.branchName,
       this.branchCode,
       this.isCashCollectedOffline,
-      this.tcCode});
+      this.tcCode,
+      this.noOfRejectedPIS});
 
   factory PISData.fromJson(Map<String, dynamic> json) =>
       _$PISDataFromJson(json);

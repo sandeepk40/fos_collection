@@ -59,9 +59,11 @@ class PISDetailsActions {
     }
   }
 
-  Future<void> navigateToDepositionScreen(
-      BuildContext context, PISDetailsState state,
-      {bool isFromNotification = false}) async {
+  Future<void> navigateToDepositionScreen({
+    bool isFromNotification = false,
+    required BuildContext context,
+    required PISDetailsState state,
+  }) async {
     if (state.rectifyPisEntity != null) {
       if (isFromNotification) {
         collectionGlobalNavigatorKey.currentState?.push(

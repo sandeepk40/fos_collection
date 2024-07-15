@@ -127,7 +127,9 @@ class PISDetailsScreen extends StatelessWidget {
                 context.collectionCommonLocalization.failureText);
           }
           if (state.pisDetailsState == PISDetailsStatus.rectifyPis) {
-            pisDetailsActions?.navigateToDepositionScreen(context, state,
+            pisDetailsActions?.navigateToDepositionScreen(
+                context: context,
+                state: state,
                 isFromNotification: isFromNotification);
           }
         },

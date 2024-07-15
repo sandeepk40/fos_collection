@@ -214,6 +214,10 @@ class DepositionScreen extends StatelessWidget {
                   .toList() ??
               [],
           isRectify: false,
+          isCashCollectedOffline:
+              selectedFilterType == DepositionChipFilterType.cashOffline
+                  ? true
+                  : false,
         ),
       );
     }));

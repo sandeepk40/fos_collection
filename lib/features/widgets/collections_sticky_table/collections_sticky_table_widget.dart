@@ -1,7 +1,6 @@
 import "package:dls/assets/constants.dart";
 import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
-import "package:dls/widgets/sticky_table/data_table_cell_widget.dart";
 import "package:dls/widgets/sticky_table/header_row.dart";
 import "package:dls/widgets/sticky_table/sticky_column.dart";
 import "package:dls/widgets/sticky_table/sticky_row.dart";
@@ -17,16 +16,21 @@ import "collections_sticky_table_sticky_column_widget.dart";
 import "fraction.dart";
 import "format_type_extensions.dart";
 
+typedef customFooterCalculus<T> = T? Function(
+    HeaderRow column, List<StickyRow<T?>> columnDataItems);
+
 class CollectionsStickyTableWidget extends StatelessWidget {
   final List<HeaderRow> headers;
   final Map<StickyColumn, List<StickyRow<CollectionsMetricEntity>>> bodyData;
   final int totalContract;
+  final customFooterCalculus<CollectionsMetricEntity>? footerCalculation;
 
   CollectionsStickyTableWidget({
     super.key,
     required this.bodyData,
     required this.headers,
     required this.totalContract,
+    this.footerCalculation,
   });
 
   @override
@@ -54,7 +58,10 @@ class CollectionsStickyTableWidget extends StatelessWidget {
                   "${context.collectionCommonLocalization.collectionTableTotal} ($totalContract)");
         },
         footerCalculation: (column, columnDataItems) =>
-            _calculateFooterValues(column, columnDataItems),
+            footerCalculation != null &&
+                    footerCalculation!.call(column, columnDataItems) != null
+                ? footerCalculation!.call(column, columnDataItems)!
+                : _calculateFooterValues(column, columnDataItems),
         firstHeaderCellBuilder: () {
           return Container(
             decoration: BoxDecoration(

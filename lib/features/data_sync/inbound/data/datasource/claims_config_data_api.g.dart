@@ -32,7 +32,7 @@ class _ClaimsConfigDataApi implements ClaimsConfigDataApi {
     )
             .compose(
               _dio.options,
-              'master/api/v1/config/claims-config',
+              'master/api/v1/config/claim-config',
               queryParameters: queryParameters,
               data: _data,
             )

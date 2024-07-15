@@ -7,6 +7,6 @@ part "claims_config_data_api.g.dart";
 abstract class ClaimsConfigDataApi {
   factory ClaimsConfigDataApi(Dio dio) = _ClaimsConfigDataApi;
 
-  @GET("master/api/v1/config/claims-config")
+  @GET("master/api/v1/config/claim-config")
   Future<ClaimsConfigDataResp> fetchClaimsConfigData();
 }

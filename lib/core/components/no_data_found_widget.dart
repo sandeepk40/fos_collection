@@ -31,7 +31,7 @@ class NoDataFoundWidget extends StatelessWidget {
                 right: Constants.kPadding8),
             child: Text.rich(
               TextSpan(
-                text: (title?.isNotEmpty ?? false) || (title != null)
+                text: (title?.isNotEmpty ?? false)
                     ? title
                     : (searchText?.isNotEmpty ?? false)
                         ? context.collectionCommonLocalization

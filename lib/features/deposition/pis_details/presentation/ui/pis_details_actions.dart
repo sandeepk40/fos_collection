@@ -14,6 +14,7 @@ import "../../../remove_receipt_error/presentation/ui/remove_error_receipts_scre
 import "../../../report_error_on_receipt/presentation/bloc/report_error_on_receipt_bloc.dart";
 import "../../../report_error_on_receipt/presentation/ui/report_error_on_receipt_screen.dart";
 import "../../../unbatched_deposition/presentation/bloc/deposition_bloc.dart";
+import "../../../unbatched_deposition/presentation/ui/unbatched_deposition_screen.dart";
 import "../../../view_pay_in_slip/presentation/bloc/view_pay_in_slip_bloc.dart";
 import "../../../view_pay_in_slip/presentation/ui/view_pay_in_slip_screen.dart";
 import "../bloc/pis_details_state.dart";
@@ -58,12 +59,30 @@ class PISDetailsActions {
     }
   }
 
-  Future<void> navigateToDepositionScreen(
-      BuildContext context, PISDetailsState state) async {
+  Future<void> navigateToDepositionScreen({
+    bool isFromNotification = false,
+    required BuildContext context,
+    required PISDetailsState state,
+  }) async {
     if (state.rectifyPisEntity != null) {
-      context
-          .read<DepositionBloc>()
-          .add(FromRectifyClickEvent(rectifyPisEntity: state.rectifyPisEntity));
+      if (isFromNotification) {
+        collectionGlobalNavigatorKey.currentState?.push(
+          MaterialPageRoute(
+            settings: RouteSettings(name: AppRouteNames.viewPayInSlip),
+            builder: (context) {
+              return BlocProvider(
+                create: (context) => DepositionBloc()
+                  ..add(FromRectifyClickEvent(
+                      rectifyPisEntity: state.rectifyPisEntity)),
+                child: DepositionScreen(isFromNotification: true),
+              );
+            },
+          ),
+        );
+      } else {
+        context.read<DepositionBloc>().add(
+            FromRectifyClickEvent(rectifyPisEntity: state.rectifyPisEntity));
+      }
     }
   }
 

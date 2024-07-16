@@ -203,5 +203,7 @@
   "unatchedReceipts":"Unbatched receipts",
   "rejectedReceiptsTitlePrefix":"Rejected PIS#",
   "insuranceClaimFormImage": "Insurance Claim Form Image",
-  "rectifyLinkText": "Click here to rectify now"
+  "rectifyLinkText": "Rectify now",
+  "multiplePisExist":"Multiple rejected PIS exists:",
+  "pisAlreadyRectifiedText":"PIS already rectified"
 }

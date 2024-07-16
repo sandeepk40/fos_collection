@@ -5,6 +5,7 @@ import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_colors.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
+import "package:dls/fonts/app_fonts.dart";
 import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
 import "package:dls/widgets/buttons/filled_buttons/filled_button_widget.dart";
 import "package:dls/widgets/cards/deferred_card/kebab_menu_button.dart";
@@ -27,7 +28,6 @@ import "../../../bank_branch_deposition/domain/entities/bank_branch_deposition_e
 import "../../../bank_branch_deposition/domain/entities/mapped_bank_detail_entity.dart";
 import "../../../common/components/deposition_card_widget.dart";
 import "../../../rectify_pis/update_bank_unclear_ack/presentation/ui/components/update_bank_unclear_ack_widget.dart";
-import "../../../unbatched_deposition/presentation/bloc/deposition_bloc.dart";
 import "../../../view_pay_in_slip/domain/entities/view_pay_in_slip_entity.dart";
 import "../bloc/pis_details_bloc.dart";
 import "../bloc/pis_details_state.dart";
@@ -38,14 +38,14 @@ class PISDetailsScreen extends StatelessWidget {
   bool isRejectedPIS;
   bool showRectifyPage;
   bool isFromNotification;
-  PISDetailsScreen({
-    super.key,
-    this.viewPayInSlipEntity,
-    this.isRejectedPIS = false,
-    this.showRectifyPage = false,
-    PISDetailsActions? actions,
-    this.isFromNotification = false
-  }) : super() {
+  PISDetailsScreen(
+      {super.key,
+      this.viewPayInSlipEntity,
+      this.isRejectedPIS = false,
+      this.showRectifyPage = false,
+      PISDetailsActions? actions,
+      this.isFromNotification = false})
+      : super() {
     pisDetailsActions = actions ?? PISDetailsActions();
   }
   PISDetailsActions? pisDetailsActions;
@@ -88,6 +88,7 @@ class PISDetailsScreen extends StatelessWidget {
                         case 0:
                           pisDetailsActions?.onReportErrorKebabMenuTap(context);
                           break;
+
                         case 1:
                           pisDetailsActions
                               ?.onRemoveErrReceiptsKebabMenuTap(context);
@@ -126,11 +127,33 @@ class PISDetailsScreen extends StatelessWidget {
                 context.collectionCommonLocalization.failureText);
           }
           if (state.pisDetailsState == PISDetailsStatus.rectifyPis) {
-            pisDetailsActions?.navigateToDepositionScreen(context, state);
+            pisDetailsActions?.navigateToDepositionScreen(
+                context: context,
+                state: state,
+                isFromNotification: isFromNotification);
           }
         },
         builder: (context, state) {
-          if (state.pisDetailsState == PISDetailsStatus.success ||
+          if (state.pisDetailsState == PISDetailsStatus.success &&
+              isFromNotification &&
+              state.pisDetailsEntity?.status?.toLowerCase() !=
+                  kRejected.toLowerCase()) {
+            return Center(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Image.asset(
+                    context.getAsset(AppAsset.no_data_found_img),
+                    package: "dls",
+                  ),
+                  Text(
+                    "${context.dispositionAndDepositionLocalization.pisAlreadyRectifiedText}",
+                    style: AppFonts.georamaRegular16,
+                  ),
+                ],
+              ),
+            );
+          } else if (state.pisDetailsState == PISDetailsStatus.success ||
               state.pisDetailsState == PISDetailsStatus.rectifyPis) {
             return SingleChildScrollView(
               padding: const EdgeInsets.all(Constants.kSize16),
@@ -327,7 +350,9 @@ class PISDetailsScreen extends StatelessWidget {
                         }
                       },
                     )
-                  else if ((showRectifyPage) &&
+                  else if ((showRectifyPage ||
+                          (isFromNotification &&
+                              state.pisDetailsEntity?.noOfRejectedPIS == 1)) &&
                       state.pisDetailsEntity?.status?.toLowerCase() ==
                           ViewPayInSlipType.rejected.name.toLowerCase())
                     FilledButtonWidget(
@@ -351,19 +376,33 @@ class PISDetailsScreen extends StatelessWidget {
                         }
                       },
                     ),
-                  isFromNotification ? InkWell(
-                      child: new Text(context.dispositionAndDepositionLocalization.rectifyLinkText, style: TextStyle(color: Colors.lightBlue)),
-                      onTap: () {
-                        collectionGlobalNavigatorKey.currentState
-                            ?.popUntil((route) => route.isFirst);
-                        if (homeNavigatorKey.currentContext != null) {
-                          homeNavigatorKey.currentContext
-                              ?.read<CollectionDashboardBloc>()
-                              .add(TabChangeEvent(tabIndex: 3));
-                        }
-
-                      }
-                  ) : IgnorePointer()
+                  isFromNotification &&
+                          (state.pisDetailsEntity?.noOfRejectedPIS ?? 0) > 1
+                      ? InkWell(
+                          child: RichText(
+                            textAlign: TextAlign.center,
+                            text: TextSpan(
+                                text:
+                                    "${context.dispositionAndDepositionLocalization.multiplePisExist} ",
+                                style: AppFonts.georamaMedium14,
+                                children: [
+                                  TextSpan(
+                                      text: context
+                                          .dispositionAndDepositionLocalization
+                                          .rectifyLinkText,
+                                      style: TextStyle(color: Colors.lightBlue))
+                                ]),
+                          ),
+                          onTap: () {
+                            collectionGlobalNavigatorKey.currentState
+                                ?.popUntil((route) => route.isFirst);
+                            if (homeNavigatorKey.currentContext != null) {
+                              homeNavigatorKey.currentContext
+                                  ?.read<CollectionDashboardBloc>()
+                                  .add(TabChangeEvent(tabIndex: 3));
+                            }
+                          })
+                      : IgnorePointer()
                 ],
               ),
             );

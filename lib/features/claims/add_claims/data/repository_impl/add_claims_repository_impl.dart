@@ -22,10 +22,10 @@ class AddClaimsRepositoryImpl extends AddClaimsRepository {
   @override
   Future<Result<SubmitClaimsResponseModel>> addUserClaimsData(
       {required SubmitClaimsRequest submitClaimsRequestModel}) async {
+    if (!await networkInfo.isInternetAvailable()) {
+      return Result.failure(ErrorResponse(kFail, []));
+    }
     try {
-      if (!await networkInfo.isInternetAvailable()) {
-        return Result.failure(ErrorResponse(kFail, []));
-      }
       SubmitClaimsResponseModel response = await _addClaimsApi.addClaimsDetials(
           submitClaimsRequestModel: submitClaimsRequestModel);
       switch (checkResponseStatus(response.status?.toLowerCase() ?? "")) {

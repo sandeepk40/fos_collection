@@ -39,8 +39,12 @@ class AllocatedAccountSyncRepositoryImpl
 
   @override
   Future<Result<AllocatedAccountOfflineDataEntity>>
-      fetchAllocatedAccountsForOffline(DateTime? lastSyncDate, int pageNumber,
-          int pageSize, String userIds) async {
+      fetchAllocatedAccountsForOffline(
+          {DateTime? lastSyncDate,
+          required int pageNumber,
+          required int pageSize,
+          required String userIds,
+          required DateTime lastServerSyncDateTime}) async {
     try {
       String? dateString = lastSyncDate != null
           ? DateFormat(DateTimeHelper.dateFormatDdMMyyyy).format(lastSyncDate)
@@ -57,7 +61,8 @@ class AllocatedAccountSyncRepositoryImpl
           // Save into database
           final accountsForDb =
               AllocatedAccountOfflineEntityMapper.mapToDbModel(
-                  response.offlineData?.allocatedAccounts ?? []);
+                  models: response.offlineData?.allocatedAccounts ?? [],
+                  lastServerSyncDateTime: lastServerSyncDateTime);
           final result =
               await _accountSyncDb.storeAllocatedAccounts(accountsForDb);
           if (!result) {

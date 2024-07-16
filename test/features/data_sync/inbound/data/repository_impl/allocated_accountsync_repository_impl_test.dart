@@ -68,8 +68,12 @@ void main() {
         .thenAnswer((_) => Future.value(true));
 
     // Act
-    Result<AllocatedAccountOfflineDataEntity> result = await repositoryImpl
-        .fetchAllocatedAccountsForOffline(null, 0, 50, "100005761");
+    Result<AllocatedAccountOfflineDataEntity> result =
+        await repositoryImpl.fetchAllocatedAccountsForOffline(
+            pageNumber: 0,
+            pageSize: 50,
+            userIds: "100005761",
+            lastServerSyncDateTime: DateTime(2024, 08, 05, 14, 08, 50));
     // Expect
     verify(() => mockDBSource.storeAllocatedAccounts(any()));
     expect(result.status, Status.Success);
@@ -101,8 +105,12 @@ void main() {
             mockDBSource.getLinkedLoanCountFromAllocatedAccountDB(any(), any()))
         .thenAnswer((_) => 2);
     // Act
-    Result<AllocatedAccountOfflineDataEntity> result = await repositoryImpl
-        .fetchAllocatedAccountsForOffline(null, 0, 50, "userId");
+    Result<AllocatedAccountOfflineDataEntity> result =
+        await repositoryImpl.fetchAllocatedAccountsForOffline(
+            pageNumber: 0,
+            pageSize: 50,
+            userIds: "userId",
+            lastServerSyncDateTime: DateTime.now());
 
     // Expect
     verify(() => mockDBSource.storeAllocatedAccounts(any()));
@@ -124,8 +132,12 @@ void main() {
             mockDBSource.getLinkedLoanCountFromAllocatedAccountDB(any(), any()))
         .thenAnswer((_) => 2);
     // Act
-    Result<AllocatedAccountOfflineDataEntity> result = await repositoryImpl
-        .fetchAllocatedAccountsForOffline(null, 0, 50, "userId");
+    Result<AllocatedAccountOfflineDataEntity> result =
+        await repositoryImpl.fetchAllocatedAccountsForOffline(
+            pageNumber: 0,
+            pageSize: 50,
+            userIds: "userId",
+            lastServerSyncDateTime: DateTime(2024, 08, 05, 14, 08, 50));
     // Expect
     verifyNever(() => mockDBSource.storeAllocatedAccounts(any()));
     expect(result.status, Status.Failure);
@@ -142,8 +154,12 @@ void main() {
         userIds: "userId")).thenAnswer((_) => throw Exception("Api Error"));
 
     // Act
-    Result<AllocatedAccountOfflineDataEntity> result = await repositoryImpl
-        .fetchAllocatedAccountsForOffline(null, 0, 50, "userId");
+    Result<AllocatedAccountOfflineDataEntity> result =
+        await repositoryImpl.fetchAllocatedAccountsForOffline(
+            pageNumber: 0,
+            pageSize: 50,
+            userIds: "userId",
+            lastServerSyncDateTime: DateTime(2024, 08, 05, 14, 08, 50));
     // Expect
     verifyNever(() => mockDBSource.storeAllocatedAccounts(any()));
     expect((result as Fail<AllocatedAccountOfflineDataEntity>).errorMessage,
@@ -159,8 +175,12 @@ void main() {
         userIds: "userId")).thenAnswer((_) => throw Error());
 
     // Act
-    Result<AllocatedAccountOfflineDataEntity> result = await repositoryImpl
-        .fetchAllocatedAccountsForOffline(null, 0, 50, "userId");
+    Result<AllocatedAccountOfflineDataEntity> result =
+        await repositoryImpl.fetchAllocatedAccountsForOffline(
+            pageNumber: 0,
+            pageSize: 50,
+            userIds: "userId",
+            lastServerSyncDateTime: DateTime(2024, 08, 05, 14, 08, 50));
     // Expect
     verifyNever(() => mockDBSource.storeAllocatedAccounts(any()));
     expect((result as Fail<AllocatedAccountOfflineDataEntity>).errorMessage,

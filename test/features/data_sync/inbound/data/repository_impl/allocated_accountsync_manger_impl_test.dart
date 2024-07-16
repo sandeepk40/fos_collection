@@ -1,3 +1,5 @@
+import "dart:typed_data";
+
 import "package:database/collection/data_sync/allocated_accountsync_db_source_impl.dart";
 import "package:fos_collection/core/constants/app_constants.dart";
 import "package:fos_collection/core/utils/date_time_helper.dart";
@@ -73,7 +75,6 @@ void main() {
     var lastSyncServerDateString = "2024-08-05T14:08:50";
     var lastSyncServerDate = DateTime(2024, 08, 05, 14, 08, 50);
     var lastSyncDate = DateTime(2024, 08, 05, 12, 08, 50);
-    var lastSyncServerDay = DateTimeHelper.dayOfDate(lastSyncServerDate);
 
     when(() => mockStorage.getItem(key: LocalStorageKey.lastAllocAccSyncDate))
         .thenAnswer((_) => Future.value(lastSyncDate));
@@ -91,12 +92,15 @@ void main() {
 
     when(() =>
         mockAllocatedAccountSyncRepository.fetchAllocatedAccountsForOffline(
-            null, 1, repositoryImpl.pageSize, "userId")).thenAnswer((_) =>
+            pageNumber: 1,
+            pageSize: repositoryImpl.pageSize,
+            userIds: "userId",
+            lastServerSyncDateTime: lastSyncServerDate)).thenAnswer((_) =>
         Future.value(Result.success(AllocatedAccountOfflineDataEntity(
             allocatedAccountsCounts: 0, totalCount: repositoryImpl.pageSize))));
 
     when(() => mockAllocatedAccountSyncRepository.clearOutDatedAccountsFromDB(
-        lastSyncServerDay)).thenAnswer((_) => Future.value(true));
+        lastSyncServerDate)).thenAnswer((_) => Future.value(true));
 
     when(() => mockStorage.setItem(
         key: LocalStorageKey.lastAllocAccSyncDate,
@@ -118,7 +122,7 @@ void main() {
 
     //assert
     verify(() => mockAllocatedAccountSyncRepository
-        .clearOutDatedAccountsFromDB(lastSyncServerDay));
+        .clearOutDatedAccountsFromDB(lastSyncServerDate));
   });
 
   test(
@@ -128,7 +132,6 @@ void main() {
     var lastSyncServerDateString = "2024-08-05T14:08:50";
     var lastSyncServerDate = DateTime(2024, 08, 05, 14, 08, 50);
     var lastSyncDate = DateTime(2024, 08, 05, 12, 08, 50);
-    var lastSyncServerDay = DateTimeHelper.dayOfDate(lastSyncServerDate);
 
     when(() => mockStorage.getItem(key: LocalStorageKey.lastAllocAccSyncDate))
         .thenAnswer((_) => Future.value(lastSyncDate));
@@ -144,12 +147,15 @@ void main() {
                 lastSyncTime: lastSyncServerDateString))));
     when(() =>
         mockAllocatedAccountSyncRepository.fetchAllocatedAccountsForOffline(
-            null, 1, repositoryImpl.pageSize, "userId")).thenAnswer((_) =>
+            pageNumber: 1,
+            pageSize: repositoryImpl.pageSize,
+            userIds: "userId",
+            lastServerSyncDateTime: lastSyncServerDate)).thenAnswer((_) =>
         Future.value(Result.success(
             AllocatedAccountOfflineDataEntity(allocatedAccountsCounts: 1))));
 
     when(() => mockAllocatedAccountSyncRepository.clearOutDatedAccountsFromDB(
-        lastSyncServerDay)).thenAnswer((_) => Future.value(true));
+        lastSyncServerDate)).thenAnswer((_) => Future.value(true));
     when(() => mockStorage.setItem(
         key: LocalStorageKey.lastAllocAccSyncDate,
         value: lastSyncServerDate)).thenAnswer((_) => Future.value());
@@ -167,7 +173,7 @@ void main() {
     await repositoryImpl.startAccountSync();
     //assert
     verify(() => mockAllocatedAccountSyncRepository
-        .clearOutDatedAccountsFromDB(lastSyncServerDay));
+        .clearOutDatedAccountsFromDB(lastSyncServerDate));
   });
 
   test(
@@ -177,7 +183,6 @@ void main() {
     var lastSyncServerDateString = "2024-08-05T14:08:50";
     var lastSyncServerDate = DateTime(2024, 08, 05, 14, 08, 50);
     var lastSyncDate = DateTime(2024, 08, 05, 12, 08, 50);
-    var lastSyncServerDay = DateTimeHelper.dayOfDate(lastSyncServerDate);
 
     when(() => mockStorage.getItem(key: LocalStorageKey.lastAllocAccSyncDate))
         .thenAnswer((_) => Future.value(lastSyncDate));
@@ -196,18 +201,24 @@ void main() {
                 lastSyncTime: lastSyncServerDateString))));
     when(() =>
         mockAllocatedAccountSyncRepository.fetchAllocatedAccountsForOffline(
-            null, 1, repositoryImpl.pageSize, "userId")).thenAnswer((_) =>
+            pageNumber: 1,
+            pageSize: repositoryImpl.pageSize,
+            userIds: "userId",
+            lastServerSyncDateTime: lastSyncServerDate)).thenAnswer((_) =>
         Future.value(Result.success(AllocatedAccountOfflineDataEntity(
             allocatedAccountsCounts: 50, totalCount: 100))));
 
     when(() =>
         mockAllocatedAccountSyncRepository.fetchAllocatedAccountsForOffline(
-            null, 2, repositoryImpl.pageSize, "userId")).thenAnswer((_) =>
+            pageNumber: 2,
+            pageSize: repositoryImpl.pageSize,
+            userIds: "userId",
+            lastServerSyncDateTime: lastSyncServerDate)).thenAnswer((_) =>
         Future.value(Result.success(AllocatedAccountOfflineDataEntity(
             allocatedAccountsCounts: 50, totalCount: 100))));
 
     when(() => mockAllocatedAccountSyncRepository.clearOutDatedAccountsFromDB(
-        lastSyncServerDay)).thenAnswer((_) => Future.value(true));
+        lastSyncServerDate)).thenAnswer((_) => Future.value(true));
 
     when(() => mockStorage.setItem(
         key: LocalStorageKey.inProgressAllocAccSyncDate,
@@ -236,7 +247,7 @@ void main() {
     await repositoryImpl.startAccountSync();
     //assert
     verify(() => mockAllocatedAccountSyncRepository
-        .clearOutDatedAccountsFromDB(lastSyncServerDay));
+        .clearOutDatedAccountsFromDB(lastSyncServerDate));
   });
 
   test(
@@ -246,7 +257,6 @@ void main() {
     var lastSyncServerDateString = "2024-08-05T14:08:50";
     var lastSyncServerDate = DateTime(2024, 08, 05, 14, 08, 50);
     var lastSyncDate = DateTime(2024, 08, 05, 12, 08, 50);
-    var lastSyncServerDay = DateTimeHelper.dayOfDate(lastSyncServerDate);
 
     when(() => mockStorage.getItem(key: LocalStorageKey.lastAllocAccSyncDate))
         .thenAnswer((_) => Future.value(lastSyncDate));
@@ -265,12 +275,15 @@ void main() {
                 lastSyncTime: lastSyncServerDateString))));
     when(() =>
         mockAllocatedAccountSyncRepository.fetchAllocatedAccountsForOffline(
-            null, 2, repositoryImpl.pageSize, "userId")).thenAnswer((_) =>
+            pageNumber: 2,
+            pageSize: repositoryImpl.pageSize,
+            userIds: "userId",
+            lastServerSyncDateTime: lastSyncServerDate)).thenAnswer((_) =>
         Future.value(Result.success(AllocatedAccountOfflineDataEntity(
             allocatedAccountsCounts: 50, totalCount: 100))));
 
     when(() => mockAllocatedAccountSyncRepository.clearOutDatedAccountsFromDB(
-        lastSyncServerDay)).thenAnswer((_) => Future.value(true));
+        lastSyncServerDate)).thenAnswer((_) => Future.value(true));
 
     when(() => mockStorage.setItem(
         key: LocalStorageKey.inProgressAllocAccSyncDate,
@@ -296,7 +309,7 @@ void main() {
     await repositoryImpl.startAccountSync();
     //assert
     verify(() => mockAllocatedAccountSyncRepository
-        .clearOutDatedAccountsFromDB(lastSyncServerDay));
+        .clearOutDatedAccountsFromDB(lastSyncServerDate));
   });
 
   test(
@@ -316,7 +329,10 @@ void main() {
                 lastSyncTime: "2024-08-05T14:08:50"))));
     when(() =>
             mockAllocatedAccountSyncRepository.fetchAllocatedAccountsForOffline(
-                null, 1, repositoryImpl.pageSize, "userId"))
+                pageNumber: 1,
+                pageSize: repositoryImpl.pageSize,
+                userIds: "userId",
+                lastServerSyncDateTime: DateTime(2024, 08, 05, 14, 08, 50)))
         .thenAnswer((_) => Future.value(Result.apiFailure("Bad Request")));
     when(() => mockUserInfoRepository.getUserInfo()).thenAnswer((_) =>
         Future.value(

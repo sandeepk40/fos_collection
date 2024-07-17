@@ -40,11 +40,13 @@ class AddClaimsView extends StatefulWidget {
 }
 
 class _AddClaimsViewState extends State<AddClaimsView> {
-  TextEditingController _customerNameController = TextEditingController();
-
-  TextEditingController _applicationIdController = TextEditingController();
+  late TextEditingController _customerNameController;
+  late TextEditingController _applicationIdController;
   @override
   void initState() {
+    _customerNameController = TextEditingController();
+    _applicationIdController = TextEditingController();
+
     context.read<AddClaimsBloc>().add(InitAddClaimsPageEvent());
     super.initState();
   }

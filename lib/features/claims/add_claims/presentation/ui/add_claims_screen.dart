@@ -15,8 +15,8 @@ import "package:flutter_bloc/flutter_bloc.dart";
 import "package:fos_mobile_common/fos_mobile_common.dart";
 
 import "../../../../../core/components/no_data_found_widget.dart";
-import "../../../../../core/constants/allocated_accounts_widget_keys.dart";
 import "../../../../../core/constants/app_constants.dart";
+import "../../../../../core/constants/claims_widget_keys.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../core/utils/user_restrictions_dialog_helper.dart";
 import "../../../../widgets/custom_dialog_box_widget.dart";

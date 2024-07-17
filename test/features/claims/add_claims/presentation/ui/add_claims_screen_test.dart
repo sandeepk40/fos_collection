@@ -1,18 +1,12 @@
-import "package:database/collection/data_sync/tables/api_response_db.dart";
 import "package:flutter/material.dart";
 import "package:flutter/services.dart";
-import "package:flutter_bloc/flutter_bloc.dart";
 import "package:flutter_test/flutter_test.dart";
-import "package:fos_collection/core/constants/allocated_accounts_widget_keys.dart";
 import "package:fos_collection/features/claims/add_claims/presentation/bloc/add_claims_bloc.dart";
-import "package:fos_collection/features/claims/add_claims/presentation/ui/add_claims_screen.dart";
 import "package:fos_collection/features/data_sync/inbound/data/repository_impl/claims_config_master_data_respository_impl.dart";
 import "package:fos_collection/features/data_sync/inbound/domain/repository/claims_config_master_data_repository.dart";
 import "package:bloc_test/bloc_test.dart" as bloc_test;
 import "package:mocktail/mocktail.dart";
 
-import "../../../../common/testable_widget_wrapper.dart";
-import "../../../../data_sync/inbound/mock_data/claims_config_response.dart";
 import "../bloc/add_claims_bloc_test.dart";
 
 class AddClaimsBlocMock extends bloc_test

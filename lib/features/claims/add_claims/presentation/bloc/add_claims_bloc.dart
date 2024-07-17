@@ -96,7 +96,7 @@ class AddClaimsBloc extends Bloc<AddClaimsEvent, AddClaimsPageState> {
           status: AddClaimsStateStatus.success,
           modeOfTravelList: MasterConfig.masterClaimsDropdown.modeOfTravel,
           visitPurposeList: MasterConfig.masterClaimsDropdown.visitPurpose,
-          claimsPurpoeSubpurposeList:
+          claimsPurposeSubpurposeList:
               MasterConfig.masterClaimsDropdown.purpose));
     } else {
       emit(state.copyWith(status: AddClaimsStateStatus.closePopup));
@@ -124,7 +124,7 @@ class AddClaimsBloc extends Bloc<AddClaimsEvent, AddClaimsPageState> {
 
   Future<void> _updateApplicationId(
       updateApplicationIdEvent event, Emitter<AddClaimsPageState> emit) async {
-    submitClaimsRequestModel?.applicationId = event.applicatioinID;
+    submitClaimsRequestModel?.applicationId = event.applicationID;
 
     _checkSubmitButton(emit);
   }
@@ -140,7 +140,7 @@ class AddClaimsBloc extends Bloc<AddClaimsEvent, AddClaimsPageState> {
       updatePurposeEvent event, Emitter<AddClaimsPageState> emit) async {
     submitClaimsRequestModel?.purpose = event.purpose;
     submitClaimsRequestModel?.purposeCode =
-        state.claimsPurpoeSubpurposeList?[event.index].code;
+        state.claimsPurposeSubpurposeList?[event.index].code;
     submitClaimsRequestModel?.subPurpose = null;
 
     _updateSubPurposeList(emit, event.index);
@@ -159,7 +159,7 @@ class AddClaimsBloc extends Bloc<AddClaimsEvent, AddClaimsPageState> {
       updateSubPurposeEvent event, Emitter<AddClaimsPageState> emit) async {
     submitClaimsRequestModel?.subPurpose = event.subPurpose;
     submitClaimsRequestModel?.subPurposeCode = state
-        .claimsPurpoeSubpurposeList?[state.selectedIssuePosition ?? 0]
+        .claimsPurposeSubpurposeList?[state.selectedIssuePosition ?? 0]
         .children?[event.index]
         .code;
     _checkSubmitButton(emit);

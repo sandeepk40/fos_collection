@@ -68,7 +68,7 @@ void main() {
 
       // Act
       when(() => mockClaimsConfigApi.fetchClaimsConfigData())
-          .thenAnswer((_) => Future.value(mockClaimsConfgModel));
+          .thenAnswer((_) => Future.value(mockClaimsConfigModel));
       when(() => mockClaimsConfigMasterDataDBSource.updateClaimsConfigData(
               jsonString: any(named: "jsonString"),
               syncDate: any(named: "syncDate")))
@@ -97,7 +97,7 @@ void main() {
               syncDate: any(named: "syncDate")))
           .thenAnswer((_) => Future.value(true));
       when(() => mockClaimsConfigApi.fetchClaimsConfigData())
-          .thenAnswer((_) => Future.value(mockClaimsConfgModel));
+          .thenAnswer((_) => Future.value(mockClaimsConfigModel));
 
       // Act
       final result =

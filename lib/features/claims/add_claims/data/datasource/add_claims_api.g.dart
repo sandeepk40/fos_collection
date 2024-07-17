@@ -19,7 +19,7 @@ class _AddClaimsApi implements AddClaimsApi {
   String? baseUrl;
 
   @override
-  Future<SubmitClaimsResponseModel> addClaimsDetials(
+  Future<SubmitClaimsResponseModel> addClaimsDetails(
       {required SubmitClaimsRequest submitClaimsRequestModel}) async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};

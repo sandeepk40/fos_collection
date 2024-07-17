@@ -15,6 +15,7 @@ import "package:flutter_bloc/flutter_bloc.dart";
 import "package:fos_mobile_common/fos_mobile_common.dart";
 
 import "../../../../../core/components/no_data_found_widget.dart";
+import "../../../../../core/constants/allocated_accounts_widget_keys.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../core/utils/user_restrictions_dialog_helper.dart";
@@ -41,7 +42,7 @@ class AddClaimsView extends StatefulWidget {
 class _AddClaimsViewState extends State<AddClaimsView> {
   TextEditingController _customerNameController = TextEditingController();
 
-  TextEditingController _applicaitonIdController = TextEditingController();
+  TextEditingController _applicationIdController = TextEditingController();
   @override
   void initState() {
     context.read<AddClaimsBloc>().add(InitAddClaimsPageEvent());
@@ -51,6 +52,7 @@ class _AddClaimsViewState extends State<AddClaimsView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      key: AddClaimsWidgetKeys.scaffold,
       backgroundColor: context.getColor(AppColor.primary_background_white),
       appBar: AppBarFullScreenWidget(
         titleWidget: Text(
@@ -89,8 +91,8 @@ class _AddClaimsViewState extends State<AddClaimsView> {
           if (state.status == AddClaimsStateStatus.loading) {
             _showLoadingPopUp();
           } else if (state.status == AddClaimsStateStatus.claimsUpdated) {
-            _showClaimsSubmittedSuccessfullPopUp();
-            _applicaitonIdController.clear();
+            _showClaimsSubmittedSuccessfulPopUp();
+            _applicationIdController.clear();
             _customerNameController.clear();
           } else if (state.status == AddClaimsStateStatus.failure) {
             _showFailurePopup();
@@ -174,7 +176,7 @@ class _AddClaimsViewState extends State<AddClaimsView> {
                                           .collectionCommonLocalization
                                           .enterApplicationId,
                                       textEditingController:
-                                          _applicaitonIdController,
+                                          _applicationIdController,
                                       helperText:
                                           state.addClaimsData?.applicationId ==
                                                   ""
@@ -196,12 +198,12 @@ class _AddClaimsViewState extends State<AddClaimsView> {
                                       inputFormatters: <TextInputFormatter>[
                                         FilteringTextInputFormatter.allow(
                                             RegExp(ClaimsConstants
-                                                .kAlphaNumericRegx)),
+                                                .kAlphaNumericRegex)),
                                       ],
                                       onChanged: (value) async {
                                         context.read<AddClaimsBloc>().add(
                                             updateApplicationIdEvent(
-                                                applicatioinID: value));
+                                                applicationID: value));
                                       },
                                     ),
                                     OutlinedTextFieldWidgetV2(
@@ -233,7 +235,8 @@ class _AddClaimsViewState extends State<AddClaimsView> {
                                           _customerNameController,
                                       inputFormatters: <TextInputFormatter>[
                                         FilteringTextInputFormatter.allow(
-                                            RegExp(ClaimsConstants.kAlphaRegx)),
+                                            RegExp(
+                                                ClaimsConstants.kAlphaRegex)),
                                       ],
                                       isMandatory: true,
                                       onChanged: (value) async {
@@ -251,7 +254,7 @@ class _AddClaimsViewState extends State<AddClaimsView> {
                                 context.collectionCommonLocalization.purpose,
                             isMandatory: true,
                             isEditable: true,
-                            dropdownItems: state.claimsPurpoeSubpurposeList
+                            dropdownItems: state.claimsPurposeSubpurposeList
                                     ?.map((e) => e.value)
                                     .toList() ??
                                 [],
@@ -260,7 +263,7 @@ class _AddClaimsViewState extends State<AddClaimsView> {
                               context.read<AddClaimsBloc>().add(
                                   updatePurposeEvent(
                                       purpose: selectedValue ?? "",
-                                      index: state.claimsPurpoeSubpurposeList
+                                      index: state.claimsPurposeSubpurposeList
                                               ?.map((e) => e.value)
                                               .toList()
                                               .indexOf(selectedValue ?? "") ??
@@ -276,7 +279,7 @@ class _AddClaimsViewState extends State<AddClaimsView> {
                             dropdownItems: state.selectedIssuePosition == -1
                                 ? []
                                 : state
-                                        .claimsPurpoeSubpurposeList?[
+                                        .claimsPurposeSubpurposeList?[
                                             state.selectedIssuePosition ?? 0]
                                         .children
                                         ?.map((e) => e.value)
@@ -288,7 +291,7 @@ class _AddClaimsViewState extends State<AddClaimsView> {
                                   updateSubPurposeEvent(
                                       subPurpose: selectedValue ?? "",
                                       index: state
-                                              .claimsPurpoeSubpurposeList?[
+                                              .claimsPurposeSubpurposeList?[
                                                   state.selectedIssuePosition ??
                                                       0]
                                               .children
@@ -366,7 +369,7 @@ class _AddClaimsViewState extends State<AddClaimsView> {
     );
   }
 
-  void _showClaimsSubmittedSuccessfullPopUp() {
+  void _showClaimsSubmittedSuccessfulPopUp() {
     showDialog(
       context: context,
       builder: (BuildContext context) {

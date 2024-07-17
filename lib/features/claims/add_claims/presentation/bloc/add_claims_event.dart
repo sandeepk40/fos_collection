@@ -32,11 +32,11 @@ class updatePurposeEvent extends AddClaimsEvent {
 }
 
 class updateApplicationIdEvent extends AddClaimsEvent {
-  final String? applicatioinID;
+  final String? applicationID;
 
-  updateApplicationIdEvent({this.applicatioinID});
+  updateApplicationIdEvent({this.applicationID});
 
-  List<Object?> get props => [applicatioinID];
+  List<Object?> get props => [applicationID];
 }
 
 class updateCustomerNameEvent extends AddClaimsEvent {

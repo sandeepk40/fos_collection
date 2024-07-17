@@ -40,3 +40,7 @@ class PaymentScreenWidgetKeys {
   static final sendPaymentButton = Key("send_payment_button");
   static final collectPaymentButton = Key("collect_payment_button");
 }
+
+class AddClaimsWidgetKeys {
+  static final scaffold = Key("scaffold");
+}

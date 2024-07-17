@@ -12,7 +12,7 @@ enum AddClaimsStateStatus {
 class AddClaimsPageState extends Equatable {
   Key? key;
   final AddClaimsStateStatus status;
-  List<NestedConfigDropdown>? claimsPurpoeSubpurposeList = [];
+  List<NestedConfigDropdown>? claimsPurposeSubpurposeList = [];
   final List<String>? visitPurposeList;
   final List<String>? modeOfTravelList;
   final String? selectedVisitPurpose;
@@ -24,7 +24,7 @@ class AddClaimsPageState extends Equatable {
   AddClaimsPageState({
     this.status = AddClaimsStateStatus.none,
     this.key,
-    this.claimsPurpoeSubpurposeList,
+    this.claimsPurposeSubpurposeList,
     this.restriction,
     this.selectedIssuePosition = -1,
     this.addClaimsData,
@@ -37,7 +37,7 @@ class AddClaimsPageState extends Equatable {
   AddClaimsPageState copyWith(
       {AddClaimsStateStatus? status,
       Key? key,
-      List<NestedConfigDropdown>? claimsPurpoeSubpurposeList,
+      List<NestedConfigDropdown>? claimsPurposeSubpurposeList,
       int? selectedIssuePosition,
       String? selectedVisitPurpose,
       SubmitClaimsRequest? addClaimsData,
@@ -47,8 +47,8 @@ class AddClaimsPageState extends Equatable {
       List<String>? modeOfTravelList}) {
     return AddClaimsPageState(
       status: status ?? this.status,
-      claimsPurpoeSubpurposeList:
-          claimsPurpoeSubpurposeList ?? this.claimsPurpoeSubpurposeList,
+      claimsPurposeSubpurposeList:
+          claimsPurposeSubpurposeList ?? this.claimsPurposeSubpurposeList,
       selectedIssuePosition:
           selectedIssuePosition ?? this.selectedIssuePosition,
       key: key ?? this.key,
@@ -65,7 +65,7 @@ class AddClaimsPageState extends Equatable {
   List<Object?> get props => [
         key,
         status,
-        claimsPurpoeSubpurposeList,
+        claimsPurposeSubpurposeList,
         modeOfTravelList,
         onSubmitButton,
         selectedIssuePosition,

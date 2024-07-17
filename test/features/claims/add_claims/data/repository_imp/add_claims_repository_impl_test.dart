@@ -23,6 +23,7 @@ void main() {
   late MockNetworkConnectivityInfo mockNetworkConnectivityInfo;
   late MockDio mockDio;
   late MockAddClaimsApi mockAddClaimsApi;
+
   setUp(() => {
         mockDio = MockDio(),
         mockNetworkConnectivityInfo = MockNetworkConnectivityInfo(),
@@ -39,9 +40,11 @@ void main() {
           purpose: "purpose",
           subPurpose: "subPurpose");
       when(() =>
-          mockAddClaimsApi.addClaimsDetials(
+          mockAddClaimsApi.addClaimsDetails(
               submitClaimsRequestModel: submitClaimsRequest)).thenAnswer((_) =>
           Future.value(SubmitClaimsResponseModel(status: "success", data: "")));
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
+          .thenAnswer((_) => Future.value(true));
       final result = await addClaimsRepositoryImpl.addUserClaimsData(
           submitClaimsRequestModel: submitClaimsRequest);
       expect(result.status, Status.Success);
@@ -53,12 +56,14 @@ void main() {
           visitPurpose: "visitPurpose",
           purpose: "purpose",
           subPurpose: "subPurpose");
-      when(() => mockAddClaimsApi.addClaimsDetials(
+      when(() => mockAddClaimsApi.addClaimsDetails(
               submitClaimsRequestModel: submitClaimsRequest))
           .thenAnswer((_) => Future.value(SubmitClaimsResponseModel(
                 status: "failure",
                 errorResponse: ErrorResponse("", []),
               )));
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
+          .thenAnswer((_) => Future.value(true));
       final result = await addClaimsRepositoryImpl.addUserClaimsData(
           submitClaimsRequestModel: submitClaimsRequest);
       expect(result.status, Status.Failure);

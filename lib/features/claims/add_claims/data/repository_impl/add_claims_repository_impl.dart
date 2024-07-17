@@ -26,7 +26,7 @@ class AddClaimsRepositoryImpl extends AddClaimsRepository {
       return Result.failure(ErrorResponse(kFail, []));
     }
     try {
-      SubmitClaimsResponseModel response = await _addClaimsApi.addClaimsDetials(
+      SubmitClaimsResponseModel response = await _addClaimsApi.addClaimsDetails(
           submitClaimsRequestModel: submitClaimsRequestModel);
       switch (checkResponseStatus(response.status?.toLowerCase() ?? "")) {
         case APIStatus.success:

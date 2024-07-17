@@ -102,6 +102,6 @@ class ClaimsConstants {
   static const String kSubPurpose = "subPurpose";
   static const String kVisitPurpose = "visitPurpose";
   static const String kCustomer = "Customer";
-  static const String kAlphaNumericRegx = "[0-9a-zA-Z ]";
-  static const String kAlphaRegx = "[a-zA-Z ]";
+  static const String kAlphaNumericRegex = "[0-9a-zA-Z ]";
+  static const String kAlphaRegex = "[a-zA-Z ]";
 }

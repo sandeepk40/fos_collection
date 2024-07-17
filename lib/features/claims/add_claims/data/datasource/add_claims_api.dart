@@ -11,6 +11,6 @@ part "add_claims_api.g.dart";
 abstract class AddClaimsApi {
   factory AddClaimsApi(Dio dio) = _AddClaimsApi;
   @POST("users/submitClaims")
-  Future<SubmitClaimsResponseModel> addClaimsDetials(
+  Future<SubmitClaimsResponseModel> addClaimsDetails(
       {@Body() required SubmitClaimsRequest submitClaimsRequestModel});
 }

@@ -33,6 +33,7 @@ class DepositionEntityMapper {
           branchName: depositionData?.rejectedPis?.branchName,
           branchCode: depositionData?.rejectedPis?.branchCode,
           tcCode: depositionData?.rejectedPis?.tcCode,
+          noOfRejectedPIS: depositionData?.rejectedPis?.noOfRejectedPIS,
           bankDetailEntity: MappedBankDetailEntity(
               branchKey: depositionData?.rejectedPis?.branchCode,
               branchName: depositionData?.rejectedPis?.branchName,
@@ -63,6 +64,7 @@ class DepositionEntityMapper {
       branchName: pisDetailsData?.branchName,
       branchCode: pisDetailsData?.branchCode,
       tcCode: pisDetailsData?.tcCode,
+      noOfRejectedPIS: pisDetailsData?.noOfRejectedPIS,
       bankDetailEntity: MappedBankDetailEntity(
           branchKey: pisDetailsData?.branchCode,
           branchName: pisDetailsData?.branchName,

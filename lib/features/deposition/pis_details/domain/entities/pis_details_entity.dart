@@ -22,26 +22,27 @@ class PISDetailsEntity extends Equatable {
     String? tcCode,
     MappedBankDetailEntity? bankDetailEntity,
     bool? isCashCollectedOffline,
+    int? noOfRejectedPIS,
   }) {
     return PISDetailsEntity(
-      status: status ?? this.status,
-      paymentMode: paymentMode ?? this.paymentMode,
-      totalAmount: totalAmount ?? this.totalAmount,
-      payInSlipNo: payInSlipNo ?? this.payInSlipNo,
-      pisCreationDate: pisCreationDate ?? this.pisCreationDate,
-      placeOfDeposit: placeOfDeposit ?? this.placeOfDeposit,
-      branchOfDeposit: branchOfDeposit ?? this.branchOfDeposit,
-      reasonType: reasonType ?? this.reasonType,
-      reason: reason ?? this.reason,
-      receiptDataEntity: receiptDataEntity ?? this.receiptDataEntity,
-      listAckPisEntity: listAckPisEntity ?? this.listAckPisEntity,
-      branchName: branchName ?? this.branchName,
-      branchCode: branchCode ?? this.branchCode,
-      bankDetailEntity: bankDetailEntity ?? this.bankDetailEntity,
-      isCashCollectedOffline:
-          isCashCollectedOffline ?? this.isCashCollectedOffline,
-      tcCode: tcCode ?? this.tcCode,
-    );
+        status: status ?? this.status,
+        paymentMode: paymentMode ?? this.paymentMode,
+        totalAmount: totalAmount ?? this.totalAmount,
+        payInSlipNo: payInSlipNo ?? this.payInSlipNo,
+        pisCreationDate: pisCreationDate ?? this.pisCreationDate,
+        placeOfDeposit: placeOfDeposit ?? this.placeOfDeposit,
+        branchOfDeposit: branchOfDeposit ?? this.branchOfDeposit,
+        reasonType: reasonType ?? this.reasonType,
+        reason: reason ?? this.reason,
+        receiptDataEntity: receiptDataEntity ?? this.receiptDataEntity,
+        listAckPisEntity: listAckPisEntity ?? this.listAckPisEntity,
+        branchName: branchName ?? this.branchName,
+        branchCode: branchCode ?? this.branchCode,
+        bankDetailEntity: bankDetailEntity ?? this.bankDetailEntity,
+        isCashCollectedOffline:
+            isCashCollectedOffline ?? this.isCashCollectedOffline,
+        tcCode: tcCode ?? this.tcCode,
+        noOfRejectedPIS: noOfRejectedPIS ?? this.noOfRejectedPIS);
   }
 
   final String? payInSlipNo;
@@ -61,6 +62,7 @@ class PISDetailsEntity extends Equatable {
   final List<ReceiptDataEntity>? receiptDataEntity;
   List<AckPisEntity>? listAckPisEntity;
   MappedBankDetailEntity? bankDetailEntity;
+  int? noOfRejectedPIS;
 
   PISDetailsEntity(
       {this.payInSlipNo,
@@ -78,7 +80,8 @@ class PISDetailsEntity extends Equatable {
       this.branchCode,
       this.bankDetailEntity,
       this.isCashCollectedOffline,
-      this.tcCode});
+      this.tcCode,
+      this.noOfRejectedPIS});
 
   @override
   List<Object?> get props => [
@@ -97,6 +100,7 @@ class PISDetailsEntity extends Equatable {
         branchCode,
         bankDetailEntity,
         isCashCollectedOffline,
-        tcCode
+        tcCode,
+        noOfRejectedPIS
       ];
 }

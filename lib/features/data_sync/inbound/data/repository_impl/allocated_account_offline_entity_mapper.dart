@@ -10,10 +10,10 @@ import "../models/allocated_account_offline_resp.dart";
 
 class AllocatedAccountOfflineEntityMapper {
   static List<AllocatedAccountDB> mapToDbModel(
-      List<AllocatedAccountOfflineModel?>? models) {
+      {List<AllocatedAccountOfflineModel?>? models,
+      required DateTime lastServerSyncDateTime}) {
     var tempModels =
         (models ?? []).whereType<AllocatedAccountOfflineModel>().toList();
-    DateTime currentDate = DateTimeHelper.dayOfToday();
     return tempModels.map((e) {
       CaseType? caseType = getAccountStatus(e.accountStatus);
       DateTime? dlDate = parseDateFromString(e.disposalLossDate ?? "");
@@ -28,7 +28,7 @@ class AllocatedAccountOfflineEntityMapper {
       // DateTime? lastRecieptDate = parseDateFromString(e.lastRecieptDate);
       // DateTime? ccReferredDate = parseDateFromString(e.ccReferredDate);
 
-      return AllocatedAccountDB(e.loanAccountNumber, currentDate,
+      return AllocatedAccountDB(e.loanAccountNumber, lastServerSyncDateTime,
           firstName: e.firstName,
           lastName: e.lastName,
           amount: (caseType == CaseType.dl)

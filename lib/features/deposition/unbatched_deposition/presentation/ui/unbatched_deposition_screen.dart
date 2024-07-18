@@ -1,5 +1,6 @@
 import "package:dls/assets/app_asset.dart";
 import "package:dls/assets/constants.dart";
+import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
@@ -40,7 +41,10 @@ import "unbatched_deposition_actions.dart";
 
 class DepositionScreen extends StatelessWidget {
   DepositionScreen(
-      {Key? key, UnbatchedDepositionActions? actions, this.pisDetailsBloc})
+      {Key? key,
+      UnbatchedDepositionActions? actions,
+      this.pisDetailsBloc,
+      this.isFromNotification = false})
       : super(key: key) {
     unbatchedDepositionActions = actions ?? UnbatchedDepositionActions();
   }
@@ -48,6 +52,7 @@ class DepositionScreen extends StatelessWidget {
   late final UnbatchedDepositionActions? unbatchedDepositionActions;
   late final CreatePayInSlipEntity? createPayInSlipEntity;
   late final PISDetailsBloc? pisDetailsBloc;
+  final bool isFromNotification;
 
   @override
   Widget build(BuildContext context) {
@@ -103,6 +108,7 @@ class DepositionScreen extends StatelessWidget {
               )
             : UnBatchedDepositionScreen(
                 unbatchedDepositionActions: unbatchedDepositionActions,
+                isFromNotification: isFromNotification,
               ),
       );
     });
@@ -225,11 +231,15 @@ class DepositionScreen extends StatelessWidget {
 }
 
 class UnBatchedDepositionScreen extends StatelessWidget {
-  UnBatchedDepositionScreen({Key? key, this.unbatchedDepositionActions});
+  UnBatchedDepositionScreen(
+      {Key? key,
+      this.unbatchedDepositionActions,
+      this.isFromNotification = false});
 
   UnBatchedPaymentTypeEntity? unBatchedPaymentListEntity;
   CreatePayInSlipEntity? createPayInSlipEntity;
   final UnbatchedDepositionActions? unbatchedDepositionActions;
+  final bool isFromNotification;
   @override
   Widget build(BuildContext context) {
     return VisibilityDetector(
@@ -289,6 +299,19 @@ class UnBatchedDepositionScreen extends StatelessWidget {
                   }
                 })
           ],
+          leadingIcon: (isFromNotification)
+              ? IconButton(
+                  icon: Icon(
+                    FOSIcons.back_icon,
+                    size: Constants.kSize16,
+                    color: context.getColor(AppColor.primary_dark_grey),
+                    semanticLabel: "backButton",
+                  ),
+                  onPressed: () {
+                    collectionGlobalNavigatorKey.currentState?.pop();
+                  },
+                )
+              : null,
         ),
         body: BlocBuilder<DepositionBloc, DepositionDataState>(
           builder: (context, state) {

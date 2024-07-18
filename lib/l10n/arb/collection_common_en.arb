@@ -332,7 +332,23 @@
   "supervisorReviewCompletedBodySuffix": ". Please review the disposition posted by Supervisor.",
   "timeoutErrorSRP": "SRP generation in progress. Please try after sometime. In case issue persists, please contact helpdesk.",
   "deamonAppErrorTitle": "Access Denied",
-  "deamonAppErrorDescription": "Please contact helpdesk for resolution."
+  "deamonAppErrorDescription": "Please contact helpdesk for resolution.",
+ "modeOfTravel":"Mode of Travel",
+ "visitPurpose":"Visit Purpose",
+ "applicationId":"Application ID",
+ "enterApplicationId":"Enter Application ID",
+ "thisFieldIsRequired":"This field is required.",
+ "customerName":"Customer Name",
+ "enterCustomerName":"Enter Customer Name",
+ "purpose":"Purpose",
+ "subPurpose":"Sub Purpose",
+ "pleaseWait":"Please Wait",
+ "submittedSuccessfully":"Submitted Successfully",
+ "technicalError":"Technical Error",
+ "close":"Close",
+ "claims":"Claims",
+ "ok":"OK",
+ "facingSomeTechnicalIssue":"Facing Some Technical Issue"
 }
 
 

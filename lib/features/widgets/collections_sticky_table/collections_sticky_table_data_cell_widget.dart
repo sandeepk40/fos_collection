@@ -132,7 +132,7 @@ class CollectionsStickyTableDataCellWidget extends StatelessWidget {
       case DashboardItemFormat.yesOrNo:
       case DashboardItemFormat.none:
         return metricEntity.format
-            .applyTo(value: metricEntity.value.toStringAsFixed(2));
+            .applyTo(value: metricEntity.value.toStringAsFixed(0));
     }
   }
 
@@ -164,7 +164,7 @@ class CollectionsStickyTableDataCellWidget extends StatelessWidget {
         return metricEntity.format.applyTo(value: metricEntity.value);
       case DashboardItemFormat.none:
         return metricEntity.format
-            .applyTo(value: metricEntity.value.toStringAsFixed(2));
+            .applyTo(value: metricEntity.value.toStringAsFixed(0));
     }
   }
 }

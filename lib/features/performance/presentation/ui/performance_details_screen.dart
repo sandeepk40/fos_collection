@@ -1,3 +1,4 @@
+import "package:collection/collection.dart";
 import "package:dls/assets/constants.dart";
 import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:dls/colors/app_color.dart";
@@ -14,6 +15,7 @@ import "../../../../core/constants/allocated_accounts_widget_keys.dart";
 import "../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../core/utils/common_utils.dart";
 import "../../../collection_dashboard/domain/entities/performance/performance_metric_entity.dart";
+import "../../../common/master_config.dart";
 import "../../../widgets/collections_sticky_table/collection_metric_entity.dart";
 import "../../../widgets/collections_sticky_table/collections_sticky_table_widget.dart";
 import "../../../widgets/collections_sticky_table/format_type_extensions.dart";
@@ -22,19 +24,26 @@ import "../bloc/performance_details_event.dart";
 import "../bloc/performance_details_state.dart";
 
 class PerformanceDetailsScreen extends StatelessWidget {
-  PerformanceDetailsScreen({super.key});
+  List<PerformanceMetricEntity> performanceMetricList;
+  PerformanceDetailsScreen({super.key, required this.performanceMetricList});
 
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (context) =>
           PerformanceDetailsScreenBloc()..add(PerformanceDetailsInitialEvent()),
-      child: PerformanceDetailsScreenView(),
+      child: PerformanceDetailsScreenView(
+        performanceMetricList: performanceMetricList,
+      ),
     );
   }
 }
 
 class PerformanceDetailsScreenView extends StatelessWidget {
+  List<PerformanceMetricEntity> performanceMetricList;
+  PerformanceDetailsScreenView(
+      {super.key, required this.performanceMetricList});
+
   @override
   Widget build(BuildContext context) {
     return BlocConsumer<PerformanceDetailsScreenBloc, PerformanceDetailsState>(
@@ -86,6 +95,18 @@ class PerformanceDetailsScreenView extends StatelessWidget {
                             );
                           }).toList() ??
                           [],
+                      footerCalculation: (column, metricsData) {
+                        var value = performanceMetricList.firstWhereOrNull(
+                            (element) => element.title == column.title);
+                        return value != null
+                            ? CollectionsMetricEntity(
+                                value: value.value,
+                                type: value.type,
+                                title: value.title,
+                                order: value.order,
+                                format: value.format)
+                            : null;
+                      },
                       bodyData: state.bodyData
                           .map((key, List<PerformanceMetricEntity> value) {
                         return MapEntry(

@@ -184,6 +184,26 @@ class DateTimeHelper {
         date1.day == date2.day;
   }
 
+  static DateTime? lastServerSyncDate(String? severLastSyncTimeString) {
+    if (severLastSyncTimeString?.isNotEmpty ?? false) {
+      DateFormat serverFormat = DateFormat(DateFormater.yyyyMMddTHHmmss);
+      DateTime? serverLastSyncDateTime =
+          tryFunction(() => serverFormat.parse(severLastSyncTimeString!));
+      return serverLastSyncDateTime;
+    }
+    return null;
+  }
+
+  static bool isGreaterOrEqualToDateTime(
+      DateTime dateTimeOne, DateTime dateTimeTwo) {
+    if (dateTimeOne.isAfter(dateTimeTwo) ||
+        (dateTimeOne.isAtSameMomentAs(dateTimeTwo))) {
+      return true;
+    } else {
+      return false;
+    }
+  }
+
   static DateTime dayOfDate(DateTime dateTime) {
     return DateTime(dateTime.year, dateTime.month, dateTime.day);
   }

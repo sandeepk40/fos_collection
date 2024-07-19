@@ -270,7 +270,7 @@
   "rectify": "Rectify",
   "mandateRectification": "Mandate Rectification",
   "rejected": "Rejected",
-  "linkSentToRegisteredMobile": "Link is sent to the selected/registered mobile number and Email.",
+  "linkSentToRegisteredMobile": "Link is sent to the selected/registered mobile number",
   "okText": "Ok",
   "download":"Download",
   "technicalError": "Technical error",

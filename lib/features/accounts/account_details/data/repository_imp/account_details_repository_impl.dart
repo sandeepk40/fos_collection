@@ -349,7 +349,8 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
               preApprovedSettlementOffer:
                   accountDetailsData.isPresettlementApproved,
               showLinkedLoanUpdates: accountDetailsData.showLinkedLoanUpdate,
-              approvedSettlement: accountDetailsData.isSettlementApproved)
+              approvedSettlement: accountDetailsData.isSettlementApproved,
+              legalInitiated: accountDetailsData.loanDetails?.legalInitiated)
           : null,
       linkedLoanEntity: accountDetailsData.linkedLoanDetails
           ?.map((e) => LinkedLoanEntity(

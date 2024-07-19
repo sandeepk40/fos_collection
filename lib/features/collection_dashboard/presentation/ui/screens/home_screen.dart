@@ -37,6 +37,7 @@ import "../../../../widgets/offline_widget.dart";
 import "../../../data/models/quick_utilities_model.dart";
 import "../../../domain/entities/home_screen_entity.dart";
 import "../../../domain/entities/my_task/my_task_type.dart";
+import "../../../domain/entities/performance/performance_metric_entity.dart";
 import "../../bloc/collection_dashboard_bloc.dart";
 import "../../bloc/home/home_screen_bloc.dart";
 import "../widgets/collection_summary/home_collection_summary_widget.dart";
@@ -100,7 +101,8 @@ class _HomeScreenViewState extends State<HomeScreenView> {
     context.read<HomeScreenBloc>().add(UpdateNotificationCountEvent());
     if (Config.manager.getBoolConfig(key: ConfigKeys.checkDaemonApp) &&
         Platform.isAndroid) {
-      AppCheck.checkAvailability(AllocatedAccountsConstants.kPackage)
+      AppCheck()
+          .checkAvailability(AllocatedAccountsConstants.kPackage)
           .then((app) => {})
           .onError((error, stackTrace) async =>
               await _openDeamonAppErrorScreen(context));
@@ -300,7 +302,10 @@ class _HomeScreenViewState extends State<HomeScreenView> {
                                         [],
                                     isOnline: state.isNetworkStatus,
                                     onGoActionTapped: () =>
-                                        _openPerformanceDetailScreen())),
+                                        _openPerformanceDetailScreen(state
+                                                .homeScreenEntity
+                                                ?.performanceMetricList ??
+                                            []))),
                             Visibility(
                               visible:
                                   homeScreenEntity?.myTasksList.isNotEmpty ??
@@ -567,10 +572,13 @@ class _HomeScreenViewState extends State<HomeScreenView> {
         .add(TabChangeEvent(tabIndex: 3));
   }
 
-  Future<void> _openPerformanceDetailScreen() async {
+  Future<void> _openPerformanceDetailScreen(
+      List<PerformanceMetricEntity> performanceMetricList) async {
     collectionGlobalNavigatorKey.currentState
         ?.push(MaterialPageRoute(builder: (context) {
-      return PerformanceDetailsScreen();
+      return PerformanceDetailsScreen(
+        performanceMetricList: performanceMetricList,
+      );
     }));
   }
 

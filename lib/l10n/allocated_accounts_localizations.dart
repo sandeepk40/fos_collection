@@ -1720,7 +1720,7 @@ abstract class AllocatedAccountLocalizations {
   /// No description provided for @linkSentToRegisteredMobile.
   ///
   /// In en, this message translates to:
-  /// **'Link is sent to the selected/registered mobile number and Email.'**
+  /// **'Link is sent to the selected/registered mobile number'**
   String get linkSentToRegisteredMobile;
 
   /// No description provided for @okText.

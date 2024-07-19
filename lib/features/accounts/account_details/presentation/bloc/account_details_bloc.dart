@@ -320,9 +320,12 @@ class AccountDetailsBloc
         contactActionItemModelList: customerDetailsEntity.getContactActionItems(
             isOffline: accountDetailsEntity.isOffline ?? false));
     LegalHistoryEntity? legalHistoryEntity = accEntity.legalHistoryEntity;
-    legalHistoryEntity =
-        legalHistoryEntity?.copyWith(legalInitiated: legalInitiated) ??
-            LegalHistoryEntity(legalInitiated: legalInitiated);
+    legalHistoryEntity = legalHistoryEntity?.copyWith(
+            legalInitiated:
+                accountDetailsEntity.loanDetailsEntity?.legalInitiated) ??
+        LegalHistoryEntity(
+            legalInitiated:
+                accountDetailsEntity.loanDetailsEntity?.legalInitiated);
     accountDetailsEntity = accountDetailsEntity.copyWith(
         legalHistoryEntity: legalHistoryEntity,
         customerDetailsEntity: customerDetailsEntity,
@@ -383,6 +386,8 @@ class AccountDetailsBloc
     }
 
     if (result is Success<PaymentHistoryEntity>) {
+      AllocatedAccountEntity? allocatedAccountEntity =
+          allocatedAccountsRepository.fetchAccountForSelectedHPA(hpaNumber);
       emit(state.copyWith(
           status: AccountDetailStatus.accountDetailsSuccess,
           accountDetailsEntity: accountDetailsEntity.copyWith(
@@ -396,8 +401,10 @@ class AccountDetailsBloc
                   principalPlaceForBusiness:
                       result.data.principalPlaceForBusiness,
                   branch: result.data.branch,
-                  currentNACHMandateStatus:
-                      accountDetailsEntity.loanBankAccountEntity?.nachStatus,
+                  currentNACHMandateStatus: accountDetailsEntity.isOffline ??
+                          false
+                      ? allocatedAccountEntity?.nachOfflineStatus
+                      : accountDetailsEntity.loanBankAccountEntity?.nachStatus,
                   payments: result.data.payments,
                   userId: userInfoEntity?.empCode,
                   accountHolderName: accountDetailsEntity
@@ -407,8 +414,11 @@ class AccountDetailsBloc
                   accountNumber: accountDetailsEntity
                       .loanBankAccountEntity?.bankAccountNumber,
                   nachCurrentStatusTypes: getNachType(
-                      accountDetailsEntity.loanBankAccountEntity?.nachStatus ??
-                          "")))));
+                      accountDetailsEntity.isOffline ?? false
+                          ? allocatedAccountEntity?.nachOfflineStatus ?? ""
+                          : accountDetailsEntity
+                                  .loanBankAccountEntity?.nachStatus ??
+                              "")))));
     } else if (result is Fail) {
       emit(state.copyWith(
           status: AccountDetailStatus.accountDetailsSuccess,

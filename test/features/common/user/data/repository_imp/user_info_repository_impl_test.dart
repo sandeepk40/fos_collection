@@ -58,9 +58,10 @@ void main() {
 
   test("Network Status when not connected", () async {
     // Stub the `sound` method.
-    when(() => mockNetworkConnectivityInfo.isInternetAvailable())
-        .thenAnswer((_) => Future.value(false));
-    final result = await mockNetworkConnectivityInfo.isInternetAvailable();
+    Result<UserInfoEntity> result =
+        await userInfoRepositoryImpl.fetchUserInfoData();
+    //Assert
+    expect(result.status, Status.Success);
     //Assert
     expect(result, equals(false));
   });

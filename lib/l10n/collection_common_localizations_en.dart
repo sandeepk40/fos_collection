@@ -986,4 +986,49 @@ class CollectionCommonLocalizationsEn extends CollectionCommonLocalizations {
 
   @override
   String get deamonAppErrorDescription => 'Please contact helpdesk for resolution.';
+
+  @override
+  String get modeOfTravel => 'Mode of Travel';
+
+  @override
+  String get visitPurpose => 'Visit Purpose';
+
+  @override
+  String get applicationId => 'Application ID';
+
+  @override
+  String get enterApplicationId => 'Enter Application ID';
+
+  @override
+  String get thisFieldIsRequired => 'This field is required.';
+
+  @override
+  String get customerName => 'Customer Name';
+
+  @override
+  String get enterCustomerName => 'Enter Customer Name';
+
+  @override
+  String get purpose => 'Purpose';
+
+  @override
+  String get subPurpose => 'Sub Purpose';
+
+  @override
+  String get pleaseWait => 'Please Wait';
+
+  @override
+  String get submittedSuccessfully => 'Submitted Successfully';
+
+  @override
+  String get close => 'Close';
+
+  @override
+  String get claims => 'Claims';
+
+  @override
+  String get ok => 'OK';
+
+  @override
+  String get facingSomeTechnicalIssue => 'Facing Some Technical Issue';
 }

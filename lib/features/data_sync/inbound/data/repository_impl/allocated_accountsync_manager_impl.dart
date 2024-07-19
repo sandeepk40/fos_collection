@@ -9,6 +9,7 @@ import "../../../../../core/utils/date_time_helper.dart";
 import "../../../../common/user/data/repository_impl/user_info_repository_impl.dart";
 import "../../../../common/user/domain/entities/user_info_entity.dart";
 import "../../../../common/user/domain/repository/user_info_repository.dart";
+import "../../domain/entities/account_last_sync_details_entity.dart";
 import "../../domain/entities/allocated_account_offline_entity.dart";
 import "../../domain/repository/allocated_accountsync_manager.dart";
 import "../../domain/repository/allocated_accountsync_repository.dart";
@@ -78,18 +79,28 @@ class AllocatedAccountSyncManagerImpl implements AllocatedAccountSyncManager {
     if (isStartAccountSync) {
       return;
     }
-    userInfoEntity = await userInfoRepository.getUserInfo();
     isStartAccountSync = true;
-    await _startedAccountSync();
+    userInfoEntity = await userInfoRepository.getUserInfo();
+    final Result<dynamic> response =
+        await accountSyncRepository.fetchAccountLastSync();
+    if (response is Success<AccountLastSyncDetailsEntity>) {
+      DateTime? lastServerSyncDateTime =
+          DateTimeHelper.lastServerSyncDate(response.data.lastSyncTime);
+      if (lastServerSyncDateTime != null) {
+        await _startedAccountSync(lastServerSyncDateTime);
+      } else {
+        fetchHPANumbersAndUserInfo();
+      }
+    }
   }
 
-  Future<void> _startedAccountSync() async {
+  Future<void> _startedAccountSync(DateTime lastSyncServerDateTime) async {
     DateTime? lastSyncDate =
         await storage.getItem(key: LocalStorageKey.lastAllocAccSyncDate);
 
-    DateTime currentDate = clock.now();
     if (lastSyncDate != null &&
-        DateTimeHelper.isSameDay(lastSyncDate, currentDate)) {
+        DateTimeHelper.isGreaterOrEqualToDateTime(
+            lastSyncDate, lastSyncServerDateTime)) {
       // fetch payment history parallel without waiting
       fetchHPANumbersAndUserInfo();
       return;
@@ -99,7 +110,8 @@ class AllocatedAccountSyncManagerImpl implements AllocatedAccountSyncManager {
         await storage.getItem(key: LocalStorageKey.inProgressAllocAccSyncDate);
 
     if (inProgressAllocAccSyncDate != null &&
-        DateTimeHelper.isSameDay(inProgressAllocAccSyncDate, currentDate)) {
+        DateTimeHelper.isGreaterOrEqualToDateTime(
+            inProgressAllocAccSyncDate, lastSyncServerDateTime)) {
       int? currentPageNumberLastTimeStopSaved = await storage.getItem(
           key: LocalStorageKey.inProgressAllocAccCurrentPageNumber);
       if (currentPageNumberLastTimeStopSaved != null &&
@@ -117,9 +129,13 @@ class AllocatedAccountSyncManagerImpl implements AllocatedAccountSyncManager {
       userIds +=
           userInfoEntity.reporteesList?.map((e) => e.sapCode).join(",") ?? "";
     }
+
     final Result<dynamic> result =
         await accountSyncRepository.fetchAllocatedAccountsForOffline(
-            null, currentPageNumber, pageSize, userIds);
+            pageNumber: currentPageNumber,
+            pageSize: pageSize,
+            userIds: userIds,
+            lastServerSyncDateTime: lastSyncServerDateTime);
     if (result is Success<AllocatedAccountOfflineDataEntity>) {
       var allocatedAccountsCounts = result.data.allocatedAccountsCounts;
 
@@ -127,45 +143,48 @@ class AllocatedAccountSyncManagerImpl implements AllocatedAccountSyncManager {
       totalCount ??= result.data.totalCount;
 
       if (allocatedAccountsCounts == 0 || totalCount == null) {
-        await _finishedAccountSync(currentDate);
+        await _finishedAccountSync(lastSyncServerDateTime);
         return;
       }
 
       currentPageNumber += 1;
-      await _updateInProgressCurrentSync(currentDate);
+      await _updateInProgressCurrentSync(lastSyncServerDateTime);
       // Current Page Number to fetch from api got accessed from total record on server.
       // Terminal condition: end of synchronization
       if ((currentPageNumber - 1) * pageSize >= totalCount!) {
-        await _finishedAccountSync(currentDate);
+        await _finishedAccountSync(lastSyncServerDateTime);
         return;
       }
       // initiate next pagination api invoke
-      await _startedAccountSync();
+      await _startedAccountSync(lastSyncServerDateTime);
     } else if (result is Fail) {
       // if (result.errorMessage == "Storage Failure") {}
-      await _stoppedAccountSync(currentDate);
+      await _stoppedAccountSync(lastSyncServerDateTime);
     }
   }
 
-  Future<void> _updateInProgressCurrentSync(DateTime currentDate) async {
+  Future<void> _updateInProgressCurrentSync(
+      DateTime lastSyncServerDateTime) async {
     await storage.setItem(
-        key: LocalStorageKey.inProgressAllocAccSyncDate, value: currentDate);
+        key: LocalStorageKey.inProgressAllocAccSyncDate,
+        value: lastSyncServerDateTime);
     await storage.setItem(
         key: LocalStorageKey.inProgressAllocAccCurrentPageNumber,
         value: currentPageNumber);
   }
 
-  Future<void> _stoppedAccountSync(DateTime currentDate) async {
+  Future<void> _stoppedAccountSync(DateTime lastSyncServerDateTime) async {
     // fetch payment history parallel without waiting
     fetchHPANumbersAndUserInfo();
   }
 
-  Future<void> _finishedAccountSync(DateTime currentDate) async {
+  Future<void> _finishedAccountSync(DateTime lastSyncServerDateTime) async {
     currentPageNumber = 0;
-    // Save lastSyncDate to currentDate
-    await _clearOutDatedAccountsFromDB(currentDate);
+    // Save lastSyncDate to lastSyncServerDateTime
+    await _clearOutDatedAccountsFromDB(lastSyncServerDateTime);
     await storage.setItem(
-        key: LocalStorageKey.lastAllocAccSyncDate, value: currentDate);
+        key: LocalStorageKey.lastAllocAccSyncDate,
+        value: lastSyncServerDateTime);
     await storage.setItem(
         key: LocalStorageKey.inProgressAllocAccSyncDate, value: null);
     await storage.setItem(
@@ -174,10 +193,11 @@ class AllocatedAccountSyncManagerImpl implements AllocatedAccountSyncManager {
     fetchHPANumbersAndUserInfo();
   }
 
-  Future<void> _clearOutDatedAccountsFromDB(DateTime currentDate) async {
+  Future<void> _clearOutDatedAccountsFromDB(
+      DateTime lastSyncServerDateTime) async {
     // Clear the database
     await accountSyncRepository
-        .clearOutDatedAccountsFromDB(DateTimeHelper.dayOfDate(currentDate));
+        .clearOutDatedAccountsFromDB(lastSyncServerDateTime);
   }
 
   Future<void> fetchHPANumbersAndUserInfo() async {

@@ -8,6 +8,10 @@ abstract class DepositionEvent extends Equatable {
   List<Object> get props => [];
 }
 
+class DepositionResetDataEvent extends DepositionEvent {
+  const DepositionResetDataEvent();
+}
+
 class GetDepositionUnBatchedPaymentsEvent extends DepositionEvent {
   final DepositionChipFilterType? depositionChipFilterType;
   final DepositionNavigatePage? navigateTo;

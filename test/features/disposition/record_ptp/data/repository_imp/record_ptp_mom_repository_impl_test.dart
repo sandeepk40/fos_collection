@@ -5,6 +5,7 @@ import "package:database/collection/data_sync/tables/record_ptp_db.dart";
 import "package:dio/dio.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/core/utils/file_handler/file_handler.dart";
+import "package:fos_collection/features/common/account/domain/entities/allocated_account_entity.dart";
 import "package:fos_collection/features/data_sync/outbound/domain/repository/isolate_outbound_sync_manager.dart";
 import "package:fos_collection/features/disposition/record_ptp/data/datasource/remote/record_ptp_api.dart";
 import "package:fos_collection/features/disposition/record_ptp/data/model/consumed_limit_response_model.dart";
@@ -41,9 +42,7 @@ class MockFileHandler extends Mock implements FileHandler {}
 class MockCloudUploadRepository extends Mock implements CloudUploadRepository {}
 
 class MockAllocatedAccountSyncDBSource extends Mock
-    implements AllocatedAccountSyncDBSourceImpl {
-
-}
+    implements AllocatedAccountSyncDBSourceImpl {}
 
 class FakeRecordPtpDB extends Fake implements RecordPtpDB {}
 
@@ -80,6 +79,9 @@ void main() {
       uploadRepository: mockCloudUploadRepository,
       isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
     );
+    recordPtpEntity.allocatedAccountEntity =
+        AllocatedAccountEntity(loanAccountNumber: "1235566");
+    recordPtpEntity.selectModeOfContact = "CALL";
   });
 
   group("Record PTP MOM", () {

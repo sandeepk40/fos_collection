@@ -72,7 +72,7 @@ class RemoteConfigRepositoryImpl extends RemoteConfigRepository {
       Storage.secureManager.setItem(key: RemoteConfigConstants.kDemonClientSecret, value: remoteConfigValues[
       RemoteConfigConstants.kDemonClientSecret]);
       Storage.secureManager.setItem(key: RemoteConfigConstants.kSmsNumber, value: remoteConfigValues[
-      RemoteConfigConstants.kSmsNumber]);
+      RemoteConfigConstants.kSmsNumber].toString());
       return Result.success(true);
     } catch (e) {
       return Result.apiFailure(e);

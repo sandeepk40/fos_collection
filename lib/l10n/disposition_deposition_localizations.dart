@@ -1230,6 +1230,24 @@ abstract class DispositionAndDepositionLocalizations {
   /// In en, this message translates to:
   /// **'Insurance Claim Form Image'**
   String get insuranceClaimFormImage;
+
+  /// No description provided for @rectifyLinkText.
+  ///
+  /// In en, this message translates to:
+  /// **'Rectify now'**
+  String get rectifyLinkText;
+
+  /// No description provided for @multiplePisExist.
+  ///
+  /// In en, this message translates to:
+  /// **'Multiple rejected PIS exists:'**
+  String get multiplePisExist;
+
+  /// No description provided for @pisAlreadyRectifiedText.
+  ///
+  /// In en, this message translates to:
+  /// **'PIS already rectified'**
+  String get pisAlreadyRectifiedText;
 }
 
 class _DispositionAndDepositionLocalizationsDelegate extends LocalizationsDelegate<DispositionAndDepositionLocalizations> {

@@ -101,7 +101,8 @@ class _HomeScreenViewState extends State<HomeScreenView> {
     context.read<HomeScreenBloc>().add(UpdateNotificationCountEvent());
     if (Config.manager.getBoolConfig(key: ConfigKeys.checkDaemonApp) &&
         Platform.isAndroid) {
-      AppCheck.checkAvailability(AllocatedAccountsConstants.kPackage)
+      final appCheck = AppCheck();
+      appCheck.checkAvailability(AllocatedAccountsConstants.kPackage)
           .then((app) => {})
           .onError((error, stackTrace) async =>
               await _openDeamonAppErrorScreen(context));

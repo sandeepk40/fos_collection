@@ -446,6 +446,45 @@ class ConfigMasterDataRepositoryImpl implements ConfigMasterDataRepository {
               screenType: ScreenType.dashboard,
               values: getValues<DashboardDataValueEntity>(item.configValues)));
           break;
+        case "Performance-field-RPV":
+          MasterConfig.dataConfig.dashboardDataEntities.add(DashboardDataEntity(
+              item: DashboardItem.performance,
+              usertype: UserType.rpv,
+              values: getValues<DashboardDataValueEntity>(item.configValues)));
+          break;
+        case "Performance-field-RCV3":
+          MasterConfig.dataConfig.dashboardDataEntities.add(DashboardDataEntity(
+              item: DashboardItem.performance,
+              usertype: UserType.rcv3,
+              values: getValues<DashboardDataValueEntity>(item.configValues)));
+          break;
+        case "Performance-field-RTL":
+          MasterConfig.dataConfig.dashboardDataEntities.add(DashboardDataEntity(
+              item: DashboardItem.performance,
+              usertype: UserType.rtl,
+              values: getValues<DashboardDataValueEntity>(item.configValues)));
+          break;
+        case "Performance-field-RPV-ABM":
+          MasterConfig.dataConfig.dashboardDataEntities.add(DashboardDataEntity(
+              item: DashboardItem.performance,
+              userMode: UserAccessType.abmOrACM,
+              usertype: UserType.rpv,
+              values: getValues<DashboardDataValueEntity>(item.configValues)));
+          break;
+        case "Performance-field-RCV3-ABM":
+          MasterConfig.dataConfig.dashboardDataEntities.add(DashboardDataEntity(
+              item: DashboardItem.performance,
+              usertype: UserType.rcv3,
+              userMode: UserAccessType.abmOrACM,
+              values: getValues<DashboardDataValueEntity>(item.configValues)));
+          break;
+        case "Performance-field-RTL-ABM":
+          MasterConfig.dataConfig.dashboardDataEntities.add(DashboardDataEntity(
+              item: DashboardItem.performance,
+              usertype: UserType.rtl,
+              userMode: UserAccessType.abmOrACM,
+              values: getValues<DashboardDataValueEntity>(item.configValues)));
+          break;
         case "MyTasks-field-BSO":
           MasterConfig.dataConfig.dashboardDataEntities.add(DashboardDataEntity(
               item: DashboardItem.myTask,
@@ -577,6 +616,45 @@ class ConfigMasterDataRepositoryImpl implements ConfigMasterDataRepository {
               userMode: UserAccessType.abmOrACM,
               item: DashboardItem.myTask,
               usertype: UserType.csb,
+              values: getValues<DashboardDataValueEntity>(item.configValues)));
+          break;
+        case "MyTasks-field-RPV":
+          MasterConfig.dataConfig.dashboardDataEntities.add(DashboardDataEntity(
+              item: DashboardItem.myTask,
+              usertype: UserType.rpv,
+              values: getValues<DashboardDataValueEntity>(item.configValues)));
+          break;
+        case "MyTasks-field-RCV3":
+          MasterConfig.dataConfig.dashboardDataEntities.add(DashboardDataEntity(
+              item: DashboardItem.myTask,
+              usertype: UserType.rcv3,
+              values: getValues<DashboardDataValueEntity>(item.configValues)));
+          break;
+        case "MyTasks-field-RTL":
+          MasterConfig.dataConfig.dashboardDataEntities.add(DashboardDataEntity(
+              item: DashboardItem.myTask,
+              usertype: UserType.rtl,
+              values: getValues<DashboardDataValueEntity>(item.configValues)));
+          break;
+        case "MyTasks-field-RPV-ABM":
+          MasterConfig.dataConfig.dashboardDataEntities.add(DashboardDataEntity(
+              item: DashboardItem.myTask,
+              userMode: UserAccessType.abmOrACM,
+              usertype: UserType.rpv,
+              values: getValues<DashboardDataValueEntity>(item.configValues)));
+          break;
+        case "MyTasks-field-RCV3-ABM":
+          MasterConfig.dataConfig.dashboardDataEntities.add(DashboardDataEntity(
+              item: DashboardItem.myTask,
+              usertype: UserType.rcv3,
+              userMode: UserAccessType.abmOrACM,
+              values: getValues<DashboardDataValueEntity>(item.configValues)));
+          break;
+        case "MyTasks-field-RTL-ABM":
+          MasterConfig.dataConfig.dashboardDataEntities.add(DashboardDataEntity(
+              item: DashboardItem.myTask,
+              usertype: UserType.rtl,
+              userMode: UserAccessType.abmOrACM,
               values: getValues<DashboardDataValueEntity>(item.configValues)));
           break;
         case "Penny Drop Name Percentage":

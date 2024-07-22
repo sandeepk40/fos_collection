@@ -116,12 +116,15 @@ class CollectPaymentBloc
 
   FutureOr<void> _onCheckAllDeniedRestriction(SubmitCollectPaymentEvent event,
       Emitter<CollectPaymentDataState> emit) async {
+    emit(state.copyWith(key: UniqueKey(), showLoader: true, showMessage: ""));
     await systemStatusManager.requestAllRestrictions();
     final deniedRestrictions =
         systemStatusManager.permanentlyDeniedMandatoryRestrictions();
     if (deniedRestrictions.isNotEmpty) {
       emit(state.copyWith(
         key: UniqueKey(),
+        showLoader: false,
+        showMessage: "",
         restriction: deniedRestrictions,
       ));
     } else {
@@ -196,7 +199,11 @@ class CollectPaymentBloc
       if (event.callRecordMomApi) {
         await callRecordMom(emit);
       } else {
-        emit(state.copyWith(key: UniqueKey(), showDynamicQrCode: true));
+        emit(state.copyWith(
+            key: UniqueKey(),
+            showLoader: false,
+            showMessage: "",
+            showDynamicQrCode: true));
       }
     } else {
       double currentDayTotalCollectedPayment =
@@ -222,7 +229,6 @@ class CollectPaymentBloc
   }
 
   FutureOr<void> callRecordMom(Emitter<CollectPaymentDataState> emit) async {
-    emit(state.copyWith(key: UniqueKey(), showLoader: true, showMessage: ""));
     paymentEntity.recordPtpEntity.transactionType =
         paymentEntity.transactionList;
     final Result result = await recordPtpMomRepository.recordPtpMom(
@@ -265,7 +271,6 @@ class CollectPaymentBloc
   }
 
   FutureOr<void> callSubmitApi(Emitter<CollectPaymentDataState> emit) async {
-    emit(state.copyWith(key: UniqueKey(), showLoader: true, showMessage: ""));
     CommonUtils.getCurrentPosition().then((position) {
       if (position != null) {
         userLocationDbDataSourceImpl.storeUserLocationData(
@@ -286,7 +291,11 @@ class CollectPaymentBloc
 
   FutureOr<void> handleCollectPaymentFailure(
       Emitter<CollectPaymentDataState> emit, String errorMessage) async {
-    emit(state.copyWith(key: UniqueKey(), succesAlert: false, showMessage: ""));
+    emit(state.copyWith(
+        key: UniqueKey(),
+        showLoader: false,
+        succesAlert: false,
+        showMessage: ""));
   }
 
   FutureOr<void> handleCollectPaymentSuccess(

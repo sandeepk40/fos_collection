@@ -186,7 +186,7 @@ class ImageTextWithColumnWidget extends StatelessWidget {
             color: isOnline
                 ? AppColors.primaryDarkBlack
                 : AppColors.primaryDisabledGrey,
-            FOSIcons.ep_location);
+            FOSIcons.roll_rate);
       case QuickUtilMenu.calendar:
         return Icon(color: AppColors.primaryDarkBlack, FOSIcons.calendar);
     }

@@ -14,7 +14,7 @@ import "home_performance_item.dart";
 class HomePerformanceWidget extends StatelessWidget {
   final List<PerformanceMetricEntity> performanceMetricList;
   final bool isSuperVisor;
-  final bool isOnline ;
+  final bool isOnline;
   final void Function()? onGoActionTapped;
 
   const HomePerformanceWidget({
@@ -24,7 +24,6 @@ class HomePerformanceWidget extends StatelessWidget {
     required this.isOnline,
     this.onGoActionTapped,
   }) : isSuperVisor = isSuperVisor ?? false;
-
 
   @override
   Widget build(BuildContext context) {
@@ -45,7 +44,8 @@ class HomePerformanceWidget extends StatelessWidget {
             children: [
               HeaderTitleWidget(
                 iconData: FOSIcons.performance_icon,
-                trailingIconData:( isSuperVisor && isOnline)? FOSIcons.arrow_icon : null,
+                trailingIconData:
+                    (isSuperVisor && isOnline) ? FOSIcons.arrow_icon : null,
                 title: context.collectionCommonLocalization.performance,
                 onGoActionTapped: onGoActionTapped,
               ),
@@ -58,7 +58,7 @@ class HomePerformanceWidget extends StatelessWidget {
                   primary: false,
                   gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                     childAspectRatio:
-                        performanceMetricList.length == 6 ? 2.3 : 4,
+                        performanceMetricList.length == 6 ? 1.7 : 4,
                     crossAxisCount: performanceMetricList.length == 6 ? 3 : 2,
                     mainAxisSpacing: Constants.kSize6,
                     crossAxisSpacing: Constants.kSize6,

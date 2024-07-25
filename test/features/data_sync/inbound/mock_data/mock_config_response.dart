@@ -1476,6 +1476,105 @@ final configRespJsonStringSuccess = '''
             ]
         },
         {
+      "configName": "Performance-field-RPV-ABM-Dashboard",
+      "configValues": [
+        {
+          "value": "incentive~Incentive~amount",
+          "isChildPresent": false
+        },
+        {
+          "value": "collectionEfficiencyPercent~Collection efficiency~percent",
+          "isChildPresent": false
+        },
+        {
+          "value": "pnpaCount~PNPA count resolution~percent",
+          "isChildPresent": false
+        },
+        {
+          "value": "cdEfficiencyPercent~CD efficiency~percent",
+          "isChildPresent": false
+        },
+         {
+          "value": "ageing1FFPercent~Ageing 1 FF~percent",
+          "isChildPresent": false
+        },
+        {
+          "value": "ageing2FFPercent~Ageing 2 FF~percent",
+          "isChildPresent": false
+        },
+        {
+          "value": "ageing3FFPercent~Ageing 3 FF~percent",
+          "isChildPresent": false
+        }
+      ]
+    },
+    {
+      "configName": "Performance-field-RCV3-ABM-Dashboard",
+      "configValues": [
+        {
+          "value": "incentive~Incentive~amount",
+          "isChildPresent": false
+        },
+        {
+          "value": "collectionEfficiencyPercent~Collection efficiency~percent",
+          "isChildPresent": false
+        },
+        {
+          "value": "pnpaCount~PNPA count resolution~percent",
+          "isChildPresent": false
+        },
+        {
+          "value": "cdEfficiencyPercent~CD efficiency~percent",
+          "isChildPresent": false
+        },
+         {
+          "value": "ageing1FFPercent~Ageing 1 FF~percent",
+          "isChildPresent": false
+        },
+        {
+          "value": "ageing2FFPercent~Ageing 2 FF~percent",
+          "isChildPresent": false
+        },
+        {
+          "value": "ageing3FFPercent~Ageing 3 FF~percent",
+          "isChildPresent": false
+        }
+      ]
+    },
+    {
+      "configName": "Performance-field-RTL-ABM-Dashboard",
+      "configValues": [
+        {
+          "value": "incentive~Incentive~amount",
+          "isChildPresent": false
+        },
+        {
+          "value": "collectionEfficiencyPercent~Collection efficiency~percent",
+          "isChildPresent": false
+        },
+        {
+          "value": "pnpaCount~PNPA count resolution~percent",
+          "isChildPresent": false
+        },
+        {
+          "value": "cdEfficiencyPercent~CD efficiency~percent",
+          "isChildPresent": false
+        },
+         {
+          "value": "ageing1FFPercent~Ageing 1 FF~percent",
+          "isChildPresent": false
+        },
+        {
+          "value": "ageing2FFPercent~Ageing 2 FF~percent",
+          "isChildPresent": false
+        },
+        {
+          "value": "ageing3FFPercent~Ageing 3 FF~percent",
+          "isChildPresent": false
+        }
+      ]
+    },
+        {
             "configName": "MyTasks-field-RTL-ABM",
             "configValues": [
                 {

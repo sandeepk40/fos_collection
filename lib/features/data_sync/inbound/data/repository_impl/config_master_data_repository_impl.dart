@@ -471,6 +471,14 @@ class ConfigMasterDataRepositoryImpl implements ConfigMasterDataRepository {
               usertype: UserType.rpv,
               values: getValues<DashboardDataValueEntity>(item.configValues)));
           break;
+        case "Performance-field-RPV-ABM-Dashboard":
+          MasterConfig.dataConfig.dashboardDataEntities.add(DashboardDataEntity(
+              userMode: UserAccessType.abmOrACM,
+              item: DashboardItem.performance,
+              usertype: UserType.rpv,
+              screenType: ScreenType.dashboard,
+              values: getValues<DashboardDataValueEntity>(item.configValues)));
+          break;
         case "Performance-field-RCV3-ABM":
           MasterConfig.dataConfig.dashboardDataEntities.add(DashboardDataEntity(
               item: DashboardItem.performance,
@@ -478,11 +486,27 @@ class ConfigMasterDataRepositoryImpl implements ConfigMasterDataRepository {
               userMode: UserAccessType.abmOrACM,
               values: getValues<DashboardDataValueEntity>(item.configValues)));
           break;
+        case "Performance-field-RCV3-ABM-Dashboard":
+          MasterConfig.dataConfig.dashboardDataEntities.add(DashboardDataEntity(
+              userMode: UserAccessType.abmOrACM,
+              item: DashboardItem.performance,
+              usertype: UserType.rcv3,
+              screenType: ScreenType.dashboard,
+              values: getValues<DashboardDataValueEntity>(item.configValues)));
+          break;
         case "Performance-field-RTL-ABM":
           MasterConfig.dataConfig.dashboardDataEntities.add(DashboardDataEntity(
               item: DashboardItem.performance,
               usertype: UserType.rtl,
               userMode: UserAccessType.abmOrACM,
+              values: getValues<DashboardDataValueEntity>(item.configValues)));
+          break;
+        case "Performance-field-RTL-ABM-Dashboard":
+          MasterConfig.dataConfig.dashboardDataEntities.add(DashboardDataEntity(
+              userMode: UserAccessType.abmOrACM,
+              item: DashboardItem.performance,
+              usertype: UserType.rtl,
+              screenType: ScreenType.dashboard,
               values: getValues<DashboardDataValueEntity>(item.configValues)));
           break;
         case "MyTasks-field-BSO":

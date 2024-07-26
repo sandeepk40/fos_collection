@@ -36,7 +36,8 @@ class GetBatteryLevelDepositionEvent extends DepositionEvent {}
 
 class FromRectifyClickEvent extends DepositionEvent {
   final RectifyPisEntity? rectifyPisEntity;
-  FromRectifyClickEvent({this.rectifyPisEntity});
+  final PISDetailsEntity? pisDetailsEntity;
+  FromRectifyClickEvent({this.rectifyPisEntity,this.pisDetailsEntity});
 }
 
 class SelectManuallyReceiptsEvent extends DepositionEvent {

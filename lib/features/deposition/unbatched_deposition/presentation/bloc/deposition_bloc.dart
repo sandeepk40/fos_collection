@@ -213,6 +213,7 @@ class DepositionBloc extends Bloc<DepositionEvent, DepositionDataState> {
     RectifyPisEntity? rectifyPisEntity = event.rectifyPisEntity;
     emit(state.copyWith(
       depositionState: DepositionStatus.initial,
+      rejectedPisDetailsEntity: event.pisDetailsEntity
     ));
     int totalRejectedReceipts = 0;
     for (PISDetailsEntity item

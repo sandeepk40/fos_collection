@@ -349,8 +349,14 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
       AllocatedAccountEntity? allocatedAccountEntity =
           allocatedAccountsRepository
               .fetchAccountForSelectedHPA(event.hpaNumber);
-      recordPtpMomEntity.allocatedAccountEntity = allocatedAccountEntity;
-      _updateUIBasedOnFields(emit, isShowLoader: true);
+      if (allocatedAccountEntity?.loanAccountNumber.isEmpty == true ||
+          allocatedAccountEntity?.contactNumberList?.isEmpty == true ||
+          allocatedAccountEntity?.clusterId?.isEmpty == true) {
+        await getAccountDetailsApi(event.hpaNumber ?? "", emit);
+      } else {
+        recordPtpMomEntity.allocatedAccountEntity = allocatedAccountEntity;
+        _updateUIBasedOnFields(emit, isShowLoader: true);
+      }
     } else {
       await getAccountDetailsApi(event.hpaNumber ?? "", emit);
     }

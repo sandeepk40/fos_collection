@@ -222,7 +222,7 @@ class _CollectionBottomNavigationViewState
                     );
                   }),
             ),
-            if (state.status == CollectionDashboardStatus.loading ||
+            if (state.status != CollectionDashboardStatus.loaded ||
                 state.isShowLoader == true) ...[
               Container(
                 color: Colors.transparent,

@@ -283,36 +283,40 @@ class _HomeScreenViewState extends State<HomeScreenView> {
                           }
                         },
                       ),
-                      Padding(
+                      if(state.showWidgetLoader == true)
+                        SizedBox(height: Constants.kSize50),
+                      state.showWidgetLoader == true
+                          ? Center(child: CustomLoadingIndicator())
+                          : Padding(
                         padding: const EdgeInsets.symmetric(
                             horizontal: Constants.kPadding20,
                             vertical: Constants.kPadding10),
-                        child: Column(
-                          children: [
+                            child: Column(
+                        children: [
                             Visibility(
                                 visible: homeScreenEntity
-                                        ?.performanceMetricList.isNotEmpty ??
+                                    ?.performanceMetricList.isNotEmpty ??
                                     false,
                                 child: HomePerformanceWidget(
                                     isSuperVisor:
-                                        homeScreenEntity?.isSuperVisor,
+                                    homeScreenEntity?.isSuperVisor,
                                     performanceMetricList: state
-                                            .homeScreenEntity
-                                            ?.performanceMetricList ??
+                                        .homeScreenEntity
+                                        ?.performanceMetricList ??
                                         [],
                                     isOnline: state.isNetworkStatus,
                                     onGoActionTapped: () =>
                                         _openPerformanceDetailScreen(state
-                                                .homeScreenEntity
-                                                ?.performanceMetricList ??
+                                            .homeScreenEntity
+                                            ?.performanceMetricList ??
                                             []))),
                             Visibility(
                               visible:
-                                  homeScreenEntity?.myTasksList.isNotEmpty ??
-                                      false,
+                              homeScreenEntity?.myTasksList.isNotEmpty ??
+                                  false,
                               child: HomeMyTasksWidget(
                                   myTasksEntityList:
-                                      homeScreenEntity?.myTasksList ?? [],
+                                  homeScreenEntity?.myTasksList ?? [],
                                   onItemSelected: (type) {
                                     switch (type) {
                                       case MyTaskType.casesToday:
@@ -320,9 +324,9 @@ class _HomeScreenViewState extends State<HomeScreenView> {
                                           collectionGlobalNavigatorKey
                                               .currentState
                                               ?.push(MaterialPageRoute(
-                                                  builder: (context) {
-                                            return MyCalendarScreen();
-                                          }));
+                                              builder: (context) {
+                                                return MyCalendarScreen();
+                                              }));
                                           break;
                                         }
                                       case MyTaskType.cashTobeDepositied:
@@ -357,7 +361,7 @@ class _HomeScreenViewState extends State<HomeScreenView> {
                             ),
                             Visibility(
                               visible: homeScreenEntity
-                                      ?.myCollectionSummary.isNotEmpty ??
+                                  ?.myCollectionSummary.isNotEmpty ??
                                   false,
                               child: HomeCollectionSummaryWidget(
                                   status: homeScreenEntity?.syncStatus,
@@ -369,7 +373,7 @@ class _HomeScreenViewState extends State<HomeScreenView> {
                                       context.read<HomeScreenBloc>().add(
                                           FetchDashboardDetails(
                                               userInfoEntity:
-                                                  state.userInfoEntity));
+                                              state.userInfoEntity));
                                     });
                                   },
                                   onRefreshTapped: () {
@@ -382,77 +386,81 @@ class _HomeScreenViewState extends State<HomeScreenView> {
                                       timerService = TimerService();
                                     }
                                     timerService?.startTimer(
-                                        () => _timerCallBack(
+                                            () => _timerCallBack(
                                             buildContext: context),
                                         kDataRefreshTimerInterval);
                                   },
                                   myCollectionSummary:
-                                      homeScreenEntity?.myCollectionSummary ??
-                                          []),
+                                  homeScreenEntity?.myCollectionSummary ??
+                                      []),
                             ),
-                            Visibility(
-                              visible: homeScreenEntity != null,
-                              child: Column(
-                                children: [
-                                  const SizedBox(height: Constants.kSize16),
-                                  QuickUtilitiesHeader(),
-                                  const SizedBox(height: Constants.kSize16),
-                                  QuickUtilitiesDetails(
-                                    isSuperVisor:
-                                        homeScreenEntity?.isSuperVisor,
-                                    isOnline: state.isNetworkStatus,
-                                    onPressedTile: (menu) {
-                                      switch (menu) {
-                                        case QuickUtilMenu.account:
-                                          collectionGlobalNavigatorKey
-                                              .currentState
-                                              ?.push(MaterialPageRoute(
-                                                  builder: (context) {
-                                            return AllocatedAccountsPage(
-                                                allocatedAccountsActions:
-                                                    AllocatedAccountsActions());
-                                          })).then((value) => context
-                                                  .read<HomeScreenBloc>()
-                                                  .add(
-                                                      GetLandingCollectionsEvent()));
-                                          break;
-                                        case QuickUtilMenu.rollRate:
-                                          collectionGlobalNavigatorKey
-                                              .currentState
-                                              ?.push(MaterialPageRoute(
-                                                  builder: (context) {
-                                            return RollRateScreen();
-                                          })).then((value) => context
-                                                  .read<HomeScreenBloc>()
-                                                  .add(
-                                                      GetLandingCollectionsEvent()));
-                                          break;
-                                        case QuickUtilMenu.calendar:
-                                          collectionGlobalNavigatorKey
-                                              .currentState
-                                              ?.push(MaterialPageRoute(
-                                                  builder: (context) {
-                                            return MyCalendarScreen();
-                                          }));
-                                          break;
+                        ],
+                      ),
+                          ),
+                      if(state.showWidgetLoader == true)
+                        SizedBox(height: Constants.kSize50),
+                      Padding(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: Constants.kPadding20,
+                            vertical: Constants.kPadding10),
+                        child: Column(
+                          children: [
+                            const SizedBox(height: Constants.kSize16),
+                            QuickUtilitiesHeader(),
+                            const SizedBox(height: Constants.kSize16),
+                            QuickUtilitiesDetails(
+                              isSuperVisor:
+                                  homeScreenEntity?.isSuperVisor,
+                              isOnline: state.isNetworkStatus,
+                              onPressedTile: (menu) {
+                                switch (menu) {
+                                  case QuickUtilMenu.account:
+                                    collectionGlobalNavigatorKey
+                                        .currentState
+                                        ?.push(MaterialPageRoute(
+                                            builder: (context) {
+                                      return AllocatedAccountsPage(
+                                          allocatedAccountsActions:
+                                              AllocatedAccountsActions());
+                                    })).then((value) => context
+                                            .read<HomeScreenBloc>()
+                                            .add(
+                                                GetLandingCollectionsEvent()));
+                                    break;
+                                  case QuickUtilMenu.rollRate:
+                                    collectionGlobalNavigatorKey
+                                        .currentState
+                                        ?.push(MaterialPageRoute(
+                                            builder: (context) {
+                                      return RollRateScreen();
+                                    })).then((value) => context
+                                            .read<HomeScreenBloc>()
+                                            .add(
+                                                GetLandingCollectionsEvent()));
+                                    break;
+                                  case QuickUtilMenu.calendar:
+                                    collectionGlobalNavigatorKey
+                                        .currentState
+                                        ?.push(MaterialPageRoute(
+                                            builder: (context) {
+                                      return MyCalendarScreen();
+                                    }));
+                                    break;
 
-                                        case QuickUtilMenu.feTracking:
-                                          collectionGlobalNavigatorKey
-                                              .currentState
-                                              ?.push(MaterialPageRoute(
-                                                  builder: (context) {
-                                            return FETrackingScreen();
-                                          }));
-                                          break;
-                                        default:
-                                          break;
-                                      }
-                                    },
-                                  ),
-                                  const SizedBox(height: Constants.kSize16),
-                                ],
-                              ),
+                                  case QuickUtilMenu.feTracking:
+                                    collectionGlobalNavigatorKey
+                                        .currentState
+                                        ?.push(MaterialPageRoute(
+                                            builder: (context) {
+                                      return FETrackingScreen();
+                                    }));
+                                    break;
+                                  default:
+                                    break;
+                                }
+                              },
                             ),
+                            const SizedBox(height: Constants.kSize16),
                           ],
                         ),
                       ),

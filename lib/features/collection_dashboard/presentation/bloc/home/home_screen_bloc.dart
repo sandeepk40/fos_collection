@@ -178,16 +178,25 @@ class HomeScreenBloc extends Bloc<HomeScreenEvent, HomeScreenCompletedState> {
   }
 
   void loadingStatusHandling(Emitter<HomeScreenCompletedState> emit) {
-    if (state.showLoader != true &&
-        (state.status != HomeScreenStatus.landingPageDataLoaded ||
-            dashboardStatus == CollectionDashboardStatus.loading)) {
-      emit(
-          state.copyWith(showLoader: true, stateCounter: uniqueStateCounter()));
-    } else if (state.showLoader == true &&
-        (state.status == HomeScreenStatus.landingPageDataLoaded &&
-            dashboardStatus == CollectionDashboardStatus.loaded)) {
+    if (dashboardStatus != CollectionDashboardStatus.loaded) {
+      if (state.showLoader != true) {
+        emit(state.copyWith(
+            showLoader: true,
+            showWidgetLoader: false,
+            stateCounter: uniqueStateCounter()));
+      }
+    } else if (state.status != HomeScreenStatus.landingPageDataLoaded) {
+      if (state.showWidgetLoader != true) {
+        emit(state.copyWith(
+            showWidgetLoader: true,
+            showLoader: false,
+            stateCounter: uniqueStateCounter()));
+      }
+    } else {
       emit(state.copyWith(
-          showLoader: false, stateCounter: uniqueStateCounter()));
+          showWidgetLoader: false,
+          showLoader: false,
+          stateCounter: uniqueStateCounter()));
     }
   }
 

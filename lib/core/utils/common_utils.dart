@@ -662,6 +662,12 @@ class CommonUtils {
     return pattern.hasMatch(inputString);
   }
 
+  static bool isAlphaNumeric(String inputString) {
+    // Regular expression pattern to match only characters (no numbers)
+    RegExp pattern = RegExp(kAlphaNumericRegXText); // This pattern allows only letters, numbers(upper and lower case) and spaces
+    return pattern.hasMatch(inputString);
+  }
+
   static String getInitials(String value) {
     return value.isNotEmpty
         ? value.trim().split(" ").map((l) => l[0]).take(2).join()

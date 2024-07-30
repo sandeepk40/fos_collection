@@ -349,15 +349,18 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
       AllocatedAccountEntity? allocatedAccountEntity =
           allocatedAccountsRepository
               .fetchAccountForSelectedHPA(event.hpaNumber);
-      if (allocatedAccountEntity?.loanAccountNumber.isEmpty == true ||
-          allocatedAccountEntity?.contactNumberList?.isEmpty == true ||
-          allocatedAccountEntity?.clusterId?.isEmpty == true) {
+      if (allocatedAccountEntity == null ||
+          allocatedAccountEntity.loanAccountNumber.isEmpty == true ||
+          allocatedAccountEntity.contactNumberList?.isEmpty == true ||
+          allocatedAccountEntity.clusterId?.isEmpty == true) {
+        emit(state.copyWith(showLoader: true));
         await getAccountDetailsApi(event.hpaNumber ?? "", emit);
       } else {
         recordPtpMomEntity.allocatedAccountEntity = allocatedAccountEntity;
         _updateUIBasedOnFields(emit, isShowLoader: true);
       }
     } else {
+      emit(state.copyWith(showLoader: true));
       await getAccountDetailsApi(event.hpaNumber ?? "", emit);
     }
     UserInfoEntity userInfoEntity = UserSessionInfo().userInfoEntity;

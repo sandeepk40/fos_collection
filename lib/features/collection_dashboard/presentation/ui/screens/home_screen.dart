@@ -379,6 +379,8 @@ class _HomeScreenViewState extends State<HomeScreenView> {
                                   onRefreshTapped: () {
                                     CollectionDashboardDataSyncInfo()
                                         .startDataRefresh();
+                                    CollectionDashboardDataSyncInfo()
+                                        .syncStatus = SyncStatus.inProgress;
                                     context
                                         .read<HomeScreenBloc>()
                                         .add(CollectionsRefreshEvent());
@@ -474,11 +476,17 @@ class _HomeScreenViewState extends State<HomeScreenView> {
 
   void _stopTimer() {
     debugPrint("timerService Dashboard  $timerService");
-    timerService?.cancelTimer();
+    if (timerService != null) {
+      timerService?.cancelTimer();
+    }
   }
 
   void _timerCallBack({required BuildContext buildContext}) {
-    buildContext.read<HomeScreenBloc>().add(CollectionsRefreshStatusEvent());
+    if (CollectionDashboardDataSyncInfo().syncStatus == SyncStatus.inProgress) {
+      buildContext.read<HomeScreenBloc>().add(CollectionsRefreshStatusEvent());
+    } else {
+      _stopTimer();
+    }
   }
 
   String _getUserFullName(String? fullName, String? userProfileName) {

@@ -15,9 +15,11 @@ import "package:dls/widgets/drop_down/drop_down_searchable_widget.dart";
 import "package:dls/widgets/image_view/image_view_widget.dart";
 import "package:dls/widgets/text_field/outlined_text_field_widget_v2.dart";
 import "package:flutter/material.dart";
+import "package:flutter/services.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "../../../../../core/components/search_widget_component.dart";
 import "../../../../../core/constants/app_constants.dart";
+import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../core/extensions/context_extensions.dart";
 import "../../../../../core/utils/common_utils.dart";
@@ -304,6 +306,9 @@ class _AddAdressViewState extends State<AddAdressView> {
                                     textEditingControllerAddressLine1 ??
                                         TextEditingController(),
                                 isMandatory: true,
+                                inputFormatters: [
+                                  FilteringTextInputFormatter.allow(RegExp(kAlphaNumericRegXText))
+                                ],
                               ),
                               OutlinedTextFieldWidgetV2(
                                 hintText: "",
@@ -316,6 +321,9 @@ class _AddAdressViewState extends State<AddAdressView> {
                                     textEditingControllerAddressLine2 ??
                                         TextEditingController(),
                                 isMandatory: true,
+                                inputFormatters: [
+                                  FilteringTextInputFormatter.allow(RegExp(kAlphaNumericRegXText))
+                                ],
                               ),
                               OutlinedTextFieldWidgetV2(
                                 hintText: "",
@@ -327,6 +335,9 @@ class _AddAdressViewState extends State<AddAdressView> {
                                 textEditingController:
                                     textEditingControllerAddressLine3 ??
                                         TextEditingController(),
+                                inputFormatters: [
+                                  FilteringTextInputFormatter.allow(RegExp(kAlphaNumericRegXText))
+                                ],
                               ),
                               DropDownSearchableWidget(
                                 isError:

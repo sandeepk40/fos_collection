@@ -100,6 +100,9 @@ class UserInfoRepositoryImpl extends UserInfoRepository {
   Future<UserInfoEntity> getUserInfo() async {
     try {
       UserProfileDB userInfo = _userAccountDatabaseConnector.queryUserInfo();
+      String verticalCode =
+          userInfo.verticalCode?.toLowerCase() ?? UserType.blm.name;
+      await _setUserVerticalCodeInSecureStorage(verticalCode: verticalCode);
       return _fetchUserInfo(userInfo);
     } catch (e) {
       return UserInfoEntity();

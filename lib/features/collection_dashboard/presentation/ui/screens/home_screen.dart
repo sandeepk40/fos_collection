@@ -100,14 +100,6 @@ class _HomeScreenViewState extends State<HomeScreenView> {
     super.initState();
     context.read<HomeScreenBloc>().add(GetLandingCollectionsEvent());
     context.read<HomeScreenBloc>().add(UpdateNotificationCountEvent());
-    if (Config.manager.getBoolConfig(key: ConfigKeys.checkDaemonApp) &&
-        Platform.isAndroid) {
-      AppCheck()
-          .checkAvailability(AllocatedAccountsConstants.kPackage)
-          .then((app) => {})
-          .onError((error, stackTrace) async =>
-              await _openDeamonAppErrorScreen(context));
-    }
   }
 
   @override
@@ -129,6 +121,15 @@ class _HomeScreenViewState extends State<HomeScreenView> {
           case HomeScreenStatus.urlRedirectFailure:
             CommonUtils.showSnackBar(
                 context.collectionCommonLocalization.couldNotLaunch, context);
+            break;
+          case HomeScreenStatus.enabledDaemonApp:
+            if (state.enableDaemonApp && Platform.isAndroid) {
+              AppCheck()
+                  .checkAvailability(AllocatedAccountsConstants.kPackage)
+                  .then((app) => {})
+                  .onError((error, stackTrace) async =>
+                      await _openDeamonAppErrorScreen(context));
+            }
             break;
           default:
             break;
@@ -284,123 +285,129 @@ class _HomeScreenViewState extends State<HomeScreenView> {
                           }
                         },
                       ),
-                      if(state.showWidgetLoader == true)
+                      if (state.showWidgetLoader == true)
                         SizedBox(height: Constants.kSize50),
                       state.showWidgetLoader == true
                           ? Center(child: CustomLoadingIndicator())
                           : Padding(
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: Constants.kPadding20,
-                            vertical: Constants.kPadding10),
-                            child: Column(
-                        children: [
-                            Visibility(
-                                visible: homeScreenEntity
-                                    ?.performanceMetricList.isNotEmpty ??
-                                    false,
-                                child: HomePerformanceWidget(
-                                    isSuperVisor:
-                                    homeScreenEntity?.isSuperVisor,
-                                    performanceMetricList: state
-                                        .homeScreenEntity
-                                        ?.performanceMetricList ??
-                                        [],
-                                    isOnline: state.isNetworkStatus,
-                                    onGoActionTapped: () =>
-                                        _openPerformanceDetailScreen(state
-                                            .homeScreenEntity
-                                            ?.performanceMetricList ??
-                                            []))),
-                            Visibility(
-                              visible:
-                              homeScreenEntity?.myTasksList.isNotEmpty ??
-                                  false,
-                              child: HomeMyTasksWidget(
-                                  myTasksEntityList:
-                                  homeScreenEntity?.myTasksList ?? [],
-                                  onItemSelected: (type) {
-                                    switch (type) {
-                                      case MyTaskType.casesToday:
-                                        {
-                                          collectionGlobalNavigatorKey
-                                              .currentState
-                                              ?.push(MaterialPageRoute(
-                                              builder: (context) {
-                                                return MyCalendarScreen();
-                                              }));
-                                          break;
-                                        }
-                                      case MyTaskType.cashTobeDepositied:
-                                        {
-                                          _navigateToDeposition();
-                                          break;
-                                        }
-                                      case MyTaskType.is3PlusBrokenPTP:
-                                      case MyTaskType.ffContracts:
-                                      case MyTaskType.is30Plus6MOBContracts:
-                                      case MyTaskType
-                                          .lastPlusCurrentMonthUnpaid:
-                                      case MyTaskType.ageing1FF:
-                                      case MyTaskType.ageing3FF:
-                                      case MyTaskType.stage3Contracts:
-                                      case MyTaskType.ageing2FF:
-                                      case MyTaskType.ageing4to12FF:
-                                      case MyTaskType.unpaidCCcases:
-                                      case MyTaskType.repoStockCount:
-                                      case MyTaskType.settlementRequest:
-                                      case MyTaskType.visitRequests:
-                                      case MyTaskType.repoSuggested:
-                                      case MyTaskType.legalSuggested:
-                                        navigateToAllocatedAccounts(type);
-                                        break;
-                                      case MyTaskType.fiAssigned:
-                                      case MyTaskType.undefined:
-                                      default:
-                                        break;
-                                    }
-                                  }),
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal: Constants.kPadding20,
+                                  vertical: Constants.kPadding10),
+                              child: Column(
+                                children: [
+                                  Visibility(
+                                      visible: homeScreenEntity
+                                              ?.performanceMetricList
+                                              .isNotEmpty ??
+                                          false,
+                                      child: HomePerformanceWidget(
+                                          isSuperVisor:
+                                              homeScreenEntity?.isSuperVisor,
+                                          performanceMetricList: state
+                                                  .homeScreenEntity
+                                                  ?.performanceMetricList ??
+                                              [],
+                                          isOnline: state.isNetworkStatus,
+                                          onGoActionTapped: () =>
+                                              _openPerformanceDetailScreen(state
+                                                      .homeScreenEntity
+                                                      ?.performanceMetricList ??
+                                                  []))),
+                                  Visibility(
+                                    visible: homeScreenEntity
+                                            ?.myTasksList.isNotEmpty ??
+                                        false,
+                                    child: HomeMyTasksWidget(
+                                        myTasksEntityList:
+                                            homeScreenEntity?.myTasksList ?? [],
+                                        onItemSelected: (type) {
+                                          switch (type) {
+                                            case MyTaskType.casesToday:
+                                              {
+                                                collectionGlobalNavigatorKey
+                                                    .currentState
+                                                    ?.push(MaterialPageRoute(
+                                                        builder: (context) {
+                                                  return MyCalendarScreen();
+                                                }));
+                                                break;
+                                              }
+                                            case MyTaskType.cashTobeDepositied:
+                                              {
+                                                _navigateToDeposition();
+                                                break;
+                                              }
+                                            case MyTaskType.is3PlusBrokenPTP:
+                                            case MyTaskType.ffContracts:
+                                            case MyTaskType
+                                                .is30Plus6MOBContracts:
+                                            case MyTaskType
+                                                .lastPlusCurrentMonthUnpaid:
+                                            case MyTaskType.ageing1FF:
+                                            case MyTaskType.ageing3FF:
+                                            case MyTaskType.stage3Contracts:
+                                            case MyTaskType.ageing2FF:
+                                            case MyTaskType.ageing4to12FF:
+                                            case MyTaskType.unpaidCCcases:
+                                            case MyTaskType.repoStockCount:
+                                            case MyTaskType.settlementRequest:
+                                            case MyTaskType.visitRequests:
+                                            case MyTaskType.repoSuggested:
+                                            case MyTaskType.legalSuggested:
+                                              navigateToAllocatedAccounts(type);
+                                              break;
+                                            case MyTaskType.fiAssigned:
+                                            case MyTaskType.undefined:
+                                            default:
+                                              break;
+                                          }
+                                        }),
+                                  ),
+                                  Visibility(
+                                    visible: homeScreenEntity
+                                            ?.myCollectionSummary.isNotEmpty ??
+                                        false,
+                                    child: HomeCollectionSummaryWidget(
+                                        status: homeScreenEntity?.syncStatus,
+                                        lastSynced:
+                                            homeScreenEntity?.lastSynced,
+                                        isSuperVisor:
+                                            homeScreenEntity?.isSuperVisor,
+                                        isOnline: state.isNetworkStatus,
+                                        onGoActionTapped: () async {
+                                          _openMyTeamsDetailScreen()
+                                              .then((value) {
+                                            context.read<HomeScreenBloc>().add(
+                                                FetchDashboardDetails(
+                                                    userInfoEntity:
+                                                        state.userInfoEntity));
+                                          });
+                                        },
+                                        onRefreshTapped: () {
+                                          CollectionDashboardDataSyncInfo()
+                                              .startDataRefresh();
+                                          CollectionDashboardDataSyncInfo()
+                                                  .syncStatus =
+                                              SyncStatus.inProgress;
+                                          context
+                                              .read<HomeScreenBloc>()
+                                              .add(CollectionsRefreshEvent());
+                                          if (timerService == null) {
+                                            timerService = TimerService();
+                                          }
+                                          timerService?.startTimer(
+                                              () => _timerCallBack(
+                                                  buildContext: context),
+                                              kDataRefreshTimerInterval);
+                                        },
+                                        myCollectionSummary: homeScreenEntity
+                                                ?.myCollectionSummary ??
+                                            []),
+                                  ),
+                                ],
+                              ),
                             ),
-                            Visibility(
-                              visible: homeScreenEntity
-                                  ?.myCollectionSummary.isNotEmpty ??
-                                  false,
-                              child: HomeCollectionSummaryWidget(
-                                  status: homeScreenEntity?.syncStatus,
-                                  lastSynced: homeScreenEntity?.lastSynced,
-                                  isSuperVisor: homeScreenEntity?.isSuperVisor,
-                                  isOnline: state.isNetworkStatus,
-                                  onGoActionTapped: () async {
-                                    _openMyTeamsDetailScreen().then((value) {
-                                      context.read<HomeScreenBloc>().add(
-                                          FetchDashboardDetails(
-                                              userInfoEntity:
-                                              state.userInfoEntity));
-                                    });
-                                  },
-                                  onRefreshTapped: () {
-                                    CollectionDashboardDataSyncInfo()
-                                        .startDataRefresh();
-                                    CollectionDashboardDataSyncInfo()
-                                        .syncStatus = SyncStatus.inProgress;
-                                    context
-                                        .read<HomeScreenBloc>()
-                                        .add(CollectionsRefreshEvent());
-                                    if (timerService == null) {
-                                      timerService = TimerService();
-                                    }
-                                    timerService?.startTimer(
-                                            () => _timerCallBack(
-                                            buildContext: context),
-                                        kDataRefreshTimerInterval);
-                                  },
-                                  myCollectionSummary:
-                                  homeScreenEntity?.myCollectionSummary ??
-                                      []),
-                            ),
-                        ],
-                      ),
-                          ),
-                      if(state.showWidgetLoader == true)
+                      if (state.showWidgetLoader == true)
                         SizedBox(height: Constants.kSize50),
                       Padding(
                         padding: const EdgeInsets.symmetric(
@@ -412,14 +419,12 @@ class _HomeScreenViewState extends State<HomeScreenView> {
                             QuickUtilitiesHeader(),
                             const SizedBox(height: Constants.kSize16),
                             QuickUtilitiesDetails(
-                              isSuperVisor:
-                                  homeScreenEntity?.isSuperVisor,
+                              isSuperVisor: homeScreenEntity?.isSuperVisor,
                               isOnline: state.isNetworkStatus,
                               onPressedTile: (menu) {
                                 switch (menu) {
                                   case QuickUtilMenu.account:
-                                    collectionGlobalNavigatorKey
-                                        .currentState
+                                    collectionGlobalNavigatorKey.currentState
                                         ?.push(MaterialPageRoute(
                                             builder: (context) {
                                       return AllocatedAccountsPage(
@@ -427,23 +432,19 @@ class _HomeScreenViewState extends State<HomeScreenView> {
                                               AllocatedAccountsActions());
                                     })).then((value) => context
                                             .read<HomeScreenBloc>()
-                                            .add(
-                                                GetLandingCollectionsEvent()));
+                                            .add(GetLandingCollectionsEvent()));
                                     break;
                                   case QuickUtilMenu.rollRate:
-                                    collectionGlobalNavigatorKey
-                                        .currentState
+                                    collectionGlobalNavigatorKey.currentState
                                         ?.push(MaterialPageRoute(
                                             builder: (context) {
                                       return RollRateScreen();
                                     })).then((value) => context
                                             .read<HomeScreenBloc>()
-                                            .add(
-                                                GetLandingCollectionsEvent()));
+                                            .add(GetLandingCollectionsEvent()));
                                     break;
                                   case QuickUtilMenu.calendar:
-                                    collectionGlobalNavigatorKey
-                                        .currentState
+                                    collectionGlobalNavigatorKey.currentState
                                         ?.push(MaterialPageRoute(
                                             builder: (context) {
                                       return MyCalendarScreen();
@@ -451,8 +452,7 @@ class _HomeScreenViewState extends State<HomeScreenView> {
                                     break;
 
                                   case QuickUtilMenu.feTracking:
-                                    collectionGlobalNavigatorKey
-                                        .currentState
+                                    collectionGlobalNavigatorKey.currentState
                                         ?.push(MaterialPageRoute(
                                             builder: (context) {
                                       return FETrackingScreen();

@@ -11,6 +11,8 @@ import "package:fos_collection/features/common/account/domain/repositories/alloc
 import "package:fos_collection/features/common/account/utils/allocated_accounts_utils.dart";
 import "package:fos_collection/features/common/collection_summary/domain/repo/collection_summary_repo.dart";
 import "package:fos_collection/features/common/collection_summary/domain/sync_status.dart";
+import "package:fos_collection/features/common/services/domain/entity/remote_config_entity.dart";
+import "package:fos_collection/features/common/services/domain/repository/remote_config_repository.dart";
 import "package:fos_collection/features/common/user/domain/entities/user_info_entity.dart";
 import "package:fos_collection/features/common/user/domain/repository/user_info_repository.dart";
 import "package:fos_collection/features/notifications/domain/repositories/notifications_repository.dart";
@@ -35,6 +37,9 @@ class MockDashboardRepository extends Mock implements DashboardRepository {}
 
 class MockCollectionSummaryRepo extends Mock implements CollectionSummaryRepo {}
 
+class MockRemoteConfigRepository extends Mock
+    implements RemoteConfigRepository {}
+
 late MockAllocatedAccountsRepository mockAllocatedAccountsRepository;
 late MockUserInfoRepository mockUserInfoRepository;
 late HomeScreenBloc homeScreenBloc;
@@ -43,6 +48,7 @@ late MockNotificationRepository mockNotificationRepository;
 late MockDashboardRepository mockDashboardRepository;
 late URLLauncherHelper urlLauncherHelper;
 late MockCollectionSummaryRepo mockCollectionSummaryRepo;
+late MockRemoteConfigRepository mockRemoteConfigRepository;
 
 void init() {
   mockNetworkConnectivityInfo = MockNetworkConnectivityInfo();
@@ -52,6 +58,7 @@ void init() {
   mockDashboardRepository = MockDashboardRepository();
   mockCollectionSummaryRepo = MockCollectionSummaryRepo();
   urlLauncherHelper = URLLauncherHelper();
+  mockRemoteConfigRepository = MockRemoteConfigRepository();
   homeScreenBloc = HomeScreenBloc(
       networkConnectivityInfo: mockNetworkConnectivityInfo,
       accountListingRepo: mockAllocatedAccountsRepository,
@@ -59,7 +66,8 @@ void init() {
       notificationsRepo: mockNotificationRepository,
       dashboardRepository: mockDashboardRepository,
       urlLauncherHelper: urlLauncherHelper,
-      collectionSummaryRepo: mockCollectionSummaryRepo);
+      collectionSummaryRepo: mockCollectionSummaryRepo,
+      remoteConfigRepository: mockRemoteConfigRepository);
 }
 
 void main() {
@@ -132,6 +140,8 @@ void main() {
         "emits AllocatedAccountsLoadedState when GetLandingCollectionsEvent is added",
         () async {
       // Arrange
+      when(() => mockRemoteConfigRepository.getRemoteConfigData()).thenAnswer(
+          (_) => Future.value(RemoteConfigEntity(enableDaemonApp: false)));
       when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(true));
       when(() => mockNotificationRepository.getUnReadNotificationCount())
@@ -164,6 +174,7 @@ void main() {
       );
       // Act
       homeScreenBloc.add(GetLandingCollectionsEvent());
+
       await untilCalled(() => mockUserInfoRepository.getUserInfo());
       await untilCalled(() => mockDashboardRepository.fetchDashboardDetails(
           userType: UserType.blm,
@@ -183,6 +194,8 @@ void main() {
   test("emits FetchUserData when GetLandingCollectionsEvent is added",
       () async {
     // Arrange
+    when(() => mockRemoteConfigRepository.getRemoteConfigData()).thenAnswer(
+        (_) => Future.value(RemoteConfigEntity(enableDaemonApp: false)));
     when(() => mockNetworkConnectivityInfo.isInternetAvailable())
         .thenAnswer((_) => Future.value(true));
     when(() => mockNotificationRepository.getUnReadNotificationCount())
@@ -246,6 +259,8 @@ void main() {
   });
 
   test("Emit Error States User Data", () async {
+    when(() => mockRemoteConfigRepository.getRemoteConfigData()).thenAnswer(
+        (_) => Future.value(RemoteConfigEntity(enableDaemonApp: false)));
     when(() => mockNetworkConnectivityInfo.isInternetAvailable())
         .thenAnswer((_) => Future.value(true));
 

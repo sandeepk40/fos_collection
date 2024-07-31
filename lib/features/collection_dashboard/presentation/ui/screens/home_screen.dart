@@ -8,6 +8,7 @@ import "package:dls/colors/app_colors.dart";
 import "package:dls/fonts/app_fonts.dart";
 import "package:dls/widgets/appbar/new_dashboard_appbar_widget.dart";
 import "package:dls/widgets/dialog_box/custom_dialog_box_widget.dart";
+import "package:firebase_crashlytics/firebase_crashlytics.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:network/utils/connectivity_info.dart";
@@ -606,6 +607,11 @@ class _HomeScreenViewState extends State<HomeScreenView> {
   }
 
   Future _openDeamonAppErrorScreen(BuildContext buildContext) async {
+    FirebaseCrashlytics.instance.recordError(
+        Exception(
+            "Demon App not installed for ${UserSessionInfo().userInfoEntity.name}: ${CommonUtils.getEmpCodeLastFourCharacters()}"),
+        null,
+        fatal: true);
     return showDialog(
       context: buildContext,
       builder: (BuildContext context) {

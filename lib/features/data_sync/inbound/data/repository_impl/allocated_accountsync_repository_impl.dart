@@ -1,7 +1,10 @@
+import "package:firebase_crashlytics/firebase_crashlytics.dart";
 import "package:intl/intl.dart";
 import "package:network/repository/models/result.dart";
 import "../../../../../core/constants/app_constants.dart";
+import "../../../../../core/utils/common_utils.dart";
 import "../../../../../core/utils/date_time_helper.dart";
+import "../../../../../core/utils/user_session_info.dart";
 import "../../../../../network/network_service.dart";
 import "../../../../accounts/account_details/data/datasource/remote/payment_history_api.dart";
 import "../../../../accounts/account_details/data/model/payment_history_response_model.dart";
@@ -73,6 +76,11 @@ class AllocatedAccountSyncRepositoryImpl
                   response.offlineData?.allocatedAccounts?.length ?? 0,
               totalCount: response.offlineData?.totalCount));
         case APIStatus.failure:
+          FirebaseCrashlytics.instance.recordError(
+              Exception(
+                  "Allocated Accounts Offline Failed for ${UserSessionInfo().userInfoEntity.name}: ${CommonUtils.getEmpCodeLastFourCharacters()}"),
+              null,
+              fatal: true);
           return Result.failure(response.errorResponse);
       }
     } catch (e) {

@@ -3,6 +3,7 @@ import "dart:convert";
 import "dart:io";
 import "dart:typed_data";
 import "package:flutter/material.dart";
+import "package:fos_collection/core/utils/user_session_info.dart";
 import "package:geolocator/geolocator.dart";
 import "package:network/utils/connectivity_info.dart";
 import "../../features/accounts/account_details/domain/entities/contact_address_entity.dart";
@@ -664,7 +665,8 @@ class CommonUtils {
 
   static bool isAlphaNumeric(String inputString) {
     // Regular expression pattern to match only characters (no numbers)
-    RegExp pattern = RegExp(kAlphaNumericRegXText); // This pattern allows only letters, numbers(upper and lower case) and spaces
+    RegExp pattern = RegExp(
+        kAlphaNumericRegXText); // This pattern allows only letters, numbers(upper and lower case) and spaces
     return pattern.hasMatch(inputString);
   }
 
@@ -684,5 +686,15 @@ class CommonUtils {
         .split(" ")
         .map((word) => capitalizeFirstLetter(word))
         .join(" ");
+  }
+
+  static String getEmpCodeLastFourCharacters() {
+    String lastFourCharacterEmpCode = "";
+    final empCode = UserSessionInfo().userInfoEntity.empCode;
+    if (empCode != null) {
+      lastFourCharacterEmpCode =
+          empCode.length >= 4 ? empCode.substring(empCode.length - 4) : "";
+    }
+    return lastFourCharacterEmpCode;
   }
 }

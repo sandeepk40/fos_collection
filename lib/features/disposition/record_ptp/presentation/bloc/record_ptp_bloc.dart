@@ -472,7 +472,12 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     if (result is Success<ConsumedLimitEntity>) {
       recordPtpMomEntity.totalConsumedLimit =
           int.tryParse(result.data.totalConsumedLimit ?? "");
+      if ((recordPtpMomEntity.totalConsumedLimit ?? 0) >=
+          MasterConfig.dataConfig.kDailyCashCollectionLimit) {
+        recordPtpMomEntity.consumedLimitType = ConsumedLimitType.exceedLimit;
+      }
     } else if (result is Fail) {
+      recordPtpMomEntity.consumedLimitType = ConsumedLimitType.apiFailed;
       emit(state.copyWith(showLoader: false));
     }
   }
@@ -1107,8 +1112,8 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
 
   bool validateCollectPaymentWithCash() {
     return (recordPtpMomEntity.selectSubDispositionEntity?.name == kCash &&
-            ((recordPtpMomEntity.totalConsumedLimit ?? 0) >=
-                MasterConfig.dataConfig.kDailyCashCollectionLimit))
+            recordPtpMomEntity.consumedLimitType !=
+                ConsumedLimitType.withInLimit)
         ? false
         : true;
   }

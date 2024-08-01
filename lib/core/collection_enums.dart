@@ -169,3 +169,5 @@ enum NachCurrentStatusTypes {
 }
 
 enum RectifyReceiptType { currentReceipt, rejectedReceipt, unBatchedReceipt }
+
+enum ConsumedLimitType { apiFailed, withInLimit, exceedLimit }

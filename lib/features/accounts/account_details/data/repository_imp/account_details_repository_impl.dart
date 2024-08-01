@@ -13,7 +13,6 @@ import "../../domain/entities/contact_address_entity.dart";
 import "../../domain/entities/collateral_details_entity.dart";
 import "../../domain/entities/loan_bank_account_entity.dart";
 import "../../domain/entities/location_history_entity.dart";
-import "../../domain/entities/repayment_schedule_entity.dart";
 import "../../domain/entities/bureau_history_entity.dart";
 import "../../domain/entities/guarantor_entity.dart";
 import "../../domain/entities/linked_loan_entity.dart";
@@ -122,8 +121,10 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
       return AccountDetailsEntity(
         isOffline: true,
         srVisitReqStat: accountDetailsData.srVisitReqStat,
-        srVisitStatusDspDate: DateTimeHelper.parseDate(accountDetailsData.srVisitStatusDspDate ?? ""),
-        srVisitStatusExpDate: DateTimeHelper.parseDate(accountDetailsData.srVisitStatusExpDate ?? ""),
+        srVisitStatusDspDate: DateTimeHelper.parseDate(
+            accountDetailsData.srVisitStatusDspDate ?? ""),
+        srVisitStatusExpDate: DateTimeHelper.parseDate(
+            accountDetailsData.srVisitStatusExpDate ?? ""),
         customerDetailsEntity: CustomerDetailsEntity(),
         collateralDetailsEntity: CollateralDetailsEntity(
             vehicleColor: accountDetailsData.vehicleDetails?.vehicleColour,
@@ -189,8 +190,10 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
       alerts: alerts,
       hpaNumber: accountDetailsData.loanAccountNumber,
       srVisitReqStat: accountDetailsData.srVisitReqStat,
-      srVisitStatusDspDate: DateTimeHelper.parseDate(accountDetailsData.srVisitStatusDspDate ?? ""),
-      srVisitStatusExpDate: DateTimeHelper.parseDate(accountDetailsData.srVisitStatusExpDate ?? ""),
+      srVisitStatusDspDate: DateTimeHelper.parseDate(
+          accountDetailsData.srVisitStatusDspDate ?? ""),
+      srVisitStatusExpDate: DateTimeHelper.parseDate(
+          accountDetailsData.srVisitStatusExpDate ?? ""),
       loanAccountBranchCode: accountDetailsData.loanAccountBranchCode,
       allocatedUser: accountDetailsData.allocatedUser,
       allocatedToCurrentUser: accountDetailsData.allocatedToCurrentUser,
@@ -288,13 +291,6 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
           .toList(),
       loanDetailsEntity: accountDetailsData.loanDetails != null
           ? LoanDetailsEntity(
-              repaymentScheduleEntity: accountDetailsData
-                  .loanDetails?.repaymentSchedule
-                  ?.map((e) => RepaymentScheduleEntity(
-                      installmentNo: e.installmentNo,
-                      installmentDate: e.installmentDate,
-                      installmentAmount: e.installmentAmount))
-                  .toList(),
               amountCollectedTillDate:
                   accountDetailsData.loanDetails?.amountCollectedTillDate,
               amountFinanced: accountDetailsData.loanDetails?.amountFinanced,

@@ -3,24 +3,28 @@ import "package:flutter/material.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/features/accounts/account_details/domain/entities/loan_details_entity.dart";
 import "package:fos_collection/features/accounts/account_details/presentation/ui/components/repayment_schedule_details_widget.dart";
-import "package:fos_collection/features/accounts/account_details/presentation/ui/repayment_schedule_view.dart";
 
 import "../../../../common/testable_widget_wrapper.dart";
 
 void main() {
   LoanDetailsEntity loanDetailsEntity = LoanDetailsEntity();
   testWidgets("Repayment Schedule Screen", (WidgetTester tester) async {
-    final TestableWidgetWrapper widget =
-        TestableWidgetWrapper(childWidget: RepaymentScheduleView(loanDetailsEntity: loanDetailsEntity,));
+    final TestableWidgetWrapper widget = TestableWidgetWrapper(
+        childWidget: RepaymentScheduleView(
+      loanDetailsEntity: loanDetailsEntity,
+    ));
     await tester.pumpWidget(widget);
     await tester.binding.setSurfaceSize(Size(1064, 768));
     await tester.pumpAndSettle();
     expect(find.byType(RepaymentScheduleDetailsWidget), findsOneWidget);
   });
 
-  testWidgets("Repayment Schedule Screen on back pressed", (WidgetTester tester) async {
-    final TestableWidgetWrapper widget =
-    TestableWidgetWrapper(childWidget: RepaymentScheduleView(loanDetailsEntity: loanDetailsEntity,));
+  testWidgets("Repayment Schedule Screen on back pressed",
+      (WidgetTester tester) async {
+    final TestableWidgetWrapper widget = TestableWidgetWrapper(
+        childWidget: RepaymentScheduleView(
+      loanDetailsEntity: loanDetailsEntity,
+    ));
     await tester.pumpWidget(widget);
     await tester.binding.setSurfaceSize(Size(1064, 768));
     await tester.pumpAndSettle();

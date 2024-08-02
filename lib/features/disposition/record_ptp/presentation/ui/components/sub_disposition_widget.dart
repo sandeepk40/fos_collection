@@ -50,7 +50,7 @@ class SubDispositionWidget extends StatelessWidget {
                   ? context.dispositionAndDepositionLocalization
                       .consumedLimitErrorText
                   : context.dispositionAndDepositionLocalization
-                      .consumedLimitErrorText
+                      .consumedLimitAPIFailureText
               : kRequiredFieldMsg,
           dropdownItems: _getSubDispositionList(),
           width: CommonUtils.getDropDownWidth(context),

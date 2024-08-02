@@ -263,7 +263,8 @@ void main() {
           .thenAnswer((_) => Future.value());
       when(() =>
               mockSystemStatusManager.permanentlyDeniedMandatoryRestrictions())
-          .thenAnswer((_) => [RestrictionType.autoTimeZone]);
+          .thenAnswer(
+              (_) => [RestrictionType.autoTimeZone, RestrictionType.gps]);
 
       // Act
       depositionBloc.add(ConfirmDepositionUnBatchedPaymentsEvent(
@@ -273,7 +274,7 @@ void main() {
           mockSystemStatusManager.permanentlyDeniedMandatoryRestrictions());
       var capturedState = depositionBloc.state.copyWith(
           depositionState: DepositionStatus.permissionCheck,
-          restriction: [RestrictionType.autoTimeZone],
+          restriction: [RestrictionType.autoTimeZone, RestrictionType.gps],
           key: UniqueKey());
       // Assert
       verifyInOrder([

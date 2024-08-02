@@ -66,8 +66,14 @@ class DepositionBloc extends Bloc<DepositionEvent, DepositionDataState> {
         );
     systemStatusManager = systemStatusManagerImp ??
         SystemStatusManagerImpl(
-            completeRequestList: [RestrictionType.autoTimeZone],
-            mandatoryRequestList: [RestrictionType.autoTimeZone],
+            completeRequestList: [
+              RestrictionType.autoTimeZone,
+              RestrictionType.gps
+            ],
+            mandatoryRequestList: [
+              RestrictionType.autoTimeZone,
+              RestrictionType.gps
+            ],
             carrierInfo: CarrierInfo(),
             connectivityHelper: ConnectivityHelperImpl(
                 connectivity: Connectivity(),

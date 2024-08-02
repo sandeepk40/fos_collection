@@ -5,6 +5,7 @@ import "package:database/collection/data_sync/ptp_mom_master_data_db_source_impl
 import "package:database/collection/undeposited_payments/undeposited_payments_db_source_impl.dart";
 import "package:dls/assets/app_asset.dart";
 import "package:equatable/equatable.dart";
+import "package:firebase_crashlytics/firebase_crashlytics.dart";
 import "package:flutter/cupertino.dart";
 import "package:network/assets/constants.dart";
 import "package:storage/storage_manager.dart";
@@ -477,6 +478,11 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
         recordPtpMomEntity.consumedLimitType = ConsumedLimitType.exceedLimit;
       }
     } else if (result is Fail) {
+      FirebaseCrashlytics.instance.recordError(
+          Exception(
+              "Consumed Limit API Failed for ${UserSessionInfo().userInfoEntity.name}: ${CommonUtils.getEmpCodeLastFourCharacters()}"),
+          null,
+          fatal: true);
       recordPtpMomEntity.consumedLimitType = ConsumedLimitType.apiFailed;
       emit(state.copyWith(showLoader: false));
     }

@@ -367,7 +367,6 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     UserInfoEntity userInfoEntity = UserSessionInfo().userInfoEntity;
     await Future.wait([
       _getMasterData(emit),
-      _getConsumedLimit(emit),
       _checkLinkedLoan(event, emit),
       if (!userInfoEntity.isSupervisor())
         _getSuperVisorVisitDetails(event.hpaNumber ?? "", emit),
@@ -462,6 +461,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
   }
 
   Future<void> _getConsumedLimit(Emitter<RecordPtpDataState> emit) async {
+    emit(state.copyWith(showLoader: true));
     final Result<ConsumedLimitEntity> result =
         await recordPtpMomRepository.getConsumedLimit(
             clusterId:
@@ -484,8 +484,8 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
           null,
           fatal: true);
       recordPtpMomEntity.consumedLimitType = ConsumedLimitType.apiFailed;
-      emit(state.copyWith(showLoader: false));
     }
+    emit(state.copyWith(showLoader: false));
   }
 
   Future<void> _getUnDepositedPayments(Emitter<RecordPtpDataState> emit) async {
@@ -671,6 +671,11 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
             kCollectPayment) {
           switch (recordPtpMomEntity.selectSubDispositionEntity?.actionCode) {
             case kCashActionCode:
+              if (recordPtpMomEntity.totalConsumedLimit == null) {
+                await _getConsumedLimit(emit);
+              }
+              await _restrictNonDigitalPayment(emit);
+              break;
             case kChequeActionCode:
             case kDdActionCode:
               await _restrictNonDigitalPayment(emit);

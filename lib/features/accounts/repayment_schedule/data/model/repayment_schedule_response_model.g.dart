@@ -33,14 +33,14 @@ Map<String, dynamic> _$RepaymentScheduleResponseModelToJson(
 
 RepaymentSchedule _$RepaymentScheduleFromJson(Map<String, dynamic> json) =>
     RepaymentSchedule(
-      installmentNo: json['installmentNo'] as int? ?? 0,
-      installmentDate: json['installmentDate'] as String? ?? '',
+      installmentNo: json['installmentNumber'] as int? ?? 0,
+      installmentDate: json['dueDate'] as String? ?? '',
       installmentAmount: (json['installmentAmount'] as num?)?.toDouble() ?? 0.0,
     );
 
 Map<String, dynamic> _$RepaymentScheduleToJson(RepaymentSchedule instance) =>
     <String, dynamic>{
-      'installmentNo': instance.installmentNo,
-      'installmentDate': instance.installmentDate,
+      'installmentNumber': instance.installmentNo,
+      'dueDate': instance.installmentDate,
       'installmentAmount': instance.installmentAmount,
     };

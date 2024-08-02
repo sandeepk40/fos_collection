@@ -31,10 +31,10 @@ class RepaymentScheduleResponseModel {
 
 @JsonSerializable()
 class RepaymentSchedule {
-  @JsonKey(name: "installmentNo", defaultValue: 0)
+  @JsonKey(name: "installmentNumber", defaultValue: 0)
   late int? installmentNo;
 
-  @JsonKey(name: "installmentDate", defaultValue: "")
+  @JsonKey(name: "dueDate", defaultValue: "")
   late String? installmentDate;
 
   @JsonKey(name: "installmentAmount", defaultValue: 0.00)

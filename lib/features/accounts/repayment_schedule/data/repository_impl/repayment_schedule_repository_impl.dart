@@ -34,7 +34,7 @@ class RepaymentScheduleRepositoryImpl extends RepaymentScheduleRepository {
       switch (checkResponseStatus(response.status.toLowerCase())) {
         case APIStatus.success:
           return Result.success(
-              mapAccountDetailsEntity(response.repaymentSchedule ?? []));
+              mapRepaymentScheduleListEntity(response.repaymentSchedule ?? []));
         case APIStatus.failure:
           return Result.failure(response.errorResponse);
       }
@@ -43,7 +43,7 @@ class RepaymentScheduleRepositoryImpl extends RepaymentScheduleRepository {
     }
   }
 
-  RepaymentScheduleListEntity mapAccountDetailsEntity(
+  RepaymentScheduleListEntity mapRepaymentScheduleListEntity(
       List<RepaymentSchedule> repaymentScheduleData) {
     return RepaymentScheduleListEntity(
       repaymentScheduleEntity: repaymentScheduleData

@@ -74,6 +74,7 @@ class RepaymentScheduleBloc
       required repaymentScheduleEntity}) {
     emit(state.copyWith(
       status: RepaymentScheduleStatus.repaymentScheduleAPISuccess,
+      repaymentScheduleEntityList: repaymentScheduleEntity,
     ));
   }
 }

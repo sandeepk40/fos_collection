@@ -8,7 +8,6 @@ import "package:dls/widgets/image_view/image_view_widget.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
-import "../../../../../core/utils/secure_screen_helper.dart";
 import "../../../account_details/presentation/ui/components/repayment_schedule_details_widget.dart";
 import "../../../account_details/presentation/ui/components/table_widget.dart"
     as table_widget;
@@ -46,7 +45,7 @@ class RepaymentScheduleScreen extends StatelessWidget {
   }
 }
 
-class RepaymentScheduleView extends StatefulWidget {
+class RepaymentScheduleView extends StatelessWidget {
   final String? hpaNumber;
   String? instalmentType;
   double? amountFinanced;
@@ -63,22 +62,12 @@ class RepaymentScheduleView extends StatefulWidget {
   });
 
   @override
-  State<StatefulWidget> createState() => RepaymentScheduleViewState();
-}
-
-class RepaymentScheduleViewState extends State<RepaymentScheduleView> {
-  @override
-  void initState() {
-    super.initState();
+  Widget build(BuildContext context) {
     BlocProvider.of<RepaymentScheduleBloc>(context)
         .add(GetRepaymentScheduleEvent(
       repaymentScheduleRequestModel:
-          RepaymentScheduleRequestModel(hpaNumber: widget.hpaNumber ?? ""),
+          RepaymentScheduleRequestModel(hpaNumber: hpaNumber ?? ""),
     ));
-  }
-
-  @override
-  Widget build(BuildContext context) {
     return Scaffold(
         backgroundColor: context.getColor(AppColor.primary_background_white),
         appBar: AppBarFullScreenWidget(
@@ -102,29 +91,24 @@ class RepaymentScheduleViewState extends State<RepaymentScheduleView> {
             },
           ),
         ),
-        body: Column(
-          children: [
-            BlocListener<RepaymentScheduleBloc, RepaymentScheduleDataState>(
-              listener: (context, state) {},
-              child: BlocBuilder<RepaymentScheduleBloc,
-                  RepaymentScheduleDataState>(
-                buildWhen: (preState, currentState) {
-                  return (currentState.status != null &&
-                      (currentState.status ==
-                              RepaymentScheduleStatus
-                                  .repaymentScheduleAPISuccess ||
-                          currentState.status ==
-                              RepaymentScheduleStatus.loading ||
-                          currentState.status ==
-                              RepaymentScheduleStatus.initial ||
-                          currentState.status ==
-                              RepaymentScheduleStatus
-                                  .repaymentScheduleAPIFailure));
-                },
-                builder: (context, state) {
-                  if (state.status == RepaymentScheduleStatus.loading ||
-                      state.status == RepaymentScheduleStatus.initial) {
-                    return Expanded(
+        body: BlocListener<RepaymentScheduleBloc, RepaymentScheduleDataState>(
+          listener: (context, state) {},
+          child: BlocBuilder<RepaymentScheduleBloc, RepaymentScheduleDataState>(
+            buildWhen: (preState, currentState) {
+              return (currentState.status != null &&
+                  (currentState.status ==
+                          RepaymentScheduleStatus.repaymentScheduleAPISuccess ||
+                      currentState.status == RepaymentScheduleStatus.loading ||
+                      currentState.status == RepaymentScheduleStatus.initial ||
+                      currentState.status ==
+                          RepaymentScheduleStatus.repaymentScheduleAPIFailure));
+            },
+            builder: (context, state) {
+              if (state.status == RepaymentScheduleStatus.loading ||
+                  state.status == RepaymentScheduleStatus.initial) {
+                return Column(
+                  children: [
+                    Expanded(
                       child: Container(
                         padding: const EdgeInsets.all(Constants.kSize24),
                         child: Center(
@@ -135,10 +119,14 @@ class RepaymentScheduleViewState extends State<RepaymentScheduleView> {
                           ),
                         ),
                       ),
-                    );
-                  } else if (state.status ==
-                      RepaymentScheduleStatus.repaymentScheduleAPIFailure) {
-                    return Expanded(
+                    ),
+                  ],
+                );
+              } else if (state.status ==
+                  RepaymentScheduleStatus.repaymentScheduleAPIFailure) {
+                return Column(
+                  children: [
+                    Expanded(
                       child: Center(
                         child: Text(
                           context.collectionCommonLocalization.failureText,
@@ -149,50 +137,41 @@ class RepaymentScheduleViewState extends State<RepaymentScheduleView> {
                               fontSize: Constants.kSize16),
                         ),
                       ),
-                    );
-                  } else if (state.status ==
-                      RepaymentScheduleStatus.repaymentScheduleAPISuccess) {
-                    return Container(
-                      child: SingleChildScrollView(
-                        child: Column(
-                          children: [
-                            Padding(
-                              padding:
-                                  const EdgeInsets.all(Constants.kPadding16),
-                              child: RepaymentScheduleDetailsWidget(
-                                  keyValueHash: state
-                                      .repaymentScheduleEntityList!
-                                      .getRepaymentScheduleBasicDetails(
-                                instalmentType: widget.instalmentType,
-                                amountFinanced: widget.amountFinanced,
-                                tenure: widget.tenure,
-                                rate: widget.rate,
-                              )),
-                            ),
-                            Padding(
-                              padding:
-                                  const EdgeInsets.all(Constants.kPadding16),
-                              child: table_widget.TableWidget(
-                                keyValueHash: state.repaymentScheduleEntityList!
-                                    .getRepaymentScheduleDetails(),
-                              ),
-                            )
-                          ],
+                    ),
+                  ],
+                );
+              } else if (state.status ==
+                  RepaymentScheduleStatus.repaymentScheduleAPISuccess) {
+                return Container(
+                  child: SingleChildScrollView(
+                    child: Column(
+                      children: [
+                        Padding(
+                          padding: const EdgeInsets.all(Constants.kPadding16),
+                          child: RepaymentScheduleDetailsWidget(
+                              keyValueHash: state.repaymentScheduleEntityList!
+                                  .getRepaymentScheduleBasicDetails(
+                            instalmentType: instalmentType,
+                            amountFinanced: amountFinanced,
+                            tenure: tenure,
+                            rate: rate,
+                          )),
                         ),
-                      ),
-                    );
-                  }
-                  return SizedBox();
-                },
-              ),
-            ),
-          ],
+                        Padding(
+                          padding: const EdgeInsets.all(Constants.kPadding16),
+                          child: table_widget.TableWidget(
+                            keyValueHash: state.repaymentScheduleEntityList!
+                                .getRepaymentScheduleDetails(),
+                          ),
+                        )
+                      ],
+                    ),
+                  ),
+                );
+              }
+              return SizedBox();
+            },
+          ),
         ));
-  }
-
-  @override
-  void dispose() {
-    SecureScreenHelper.instance.disable();
-    super.dispose();
   }
 }

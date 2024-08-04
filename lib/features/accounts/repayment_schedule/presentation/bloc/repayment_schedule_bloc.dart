@@ -20,7 +20,6 @@ part "repayment_schedule_event.dart";
 class RepaymentScheduleBloc
     extends Bloc<RepaymentScheduleEvent, RepaymentScheduleDataState> {
   late RepaymentScheduleRepository repaymentScheduleRepository;
-  late String hpaNumber;
 
   RepaymentScheduleBloc({
     RepaymentScheduleRepository? repaymentScheduleRepo,
@@ -41,7 +40,6 @@ class RepaymentScheduleBloc
     emit(state.copyWith(
       status: RepaymentScheduleStatus.loading,
     ));
-    hpaNumber = event.repaymentScheduleRequestModel.hpaNumber;
     final Result<RepaymentScheduleListEntity> result =
         await repaymentScheduleRepository.fetchRepaymentSchedule(
             repaymentScheduleRequestModel: event.repaymentScheduleRequestModel);

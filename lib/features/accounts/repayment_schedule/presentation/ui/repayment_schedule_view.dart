@@ -1,3 +1,5 @@
+import "dart:collection";
+
 import "package:dls/assets/app_asset.dart";
 import "package:dls/assets/constants.dart";
 import "package:dls/assets/f_o_s_icons_icons.dart";
@@ -149,19 +151,21 @@ class RepaymentScheduleView extends StatelessWidget {
                         Padding(
                           padding: const EdgeInsets.all(Constants.kPadding16),
                           child: RepaymentScheduleDetailsWidget(
-                              keyValueHash: state.repaymentScheduleEntityList!
-                                  .getRepaymentScheduleBasicDetails(
-                            instalmentType: instalmentType,
-                            amountFinanced: amountFinanced,
-                            tenure: tenure,
-                            rate: rate,
-                          )),
+                              keyValueHash: state.repaymentScheduleEntityList
+                                      ?.getRepaymentScheduleBasicDetails(
+                                    instalmentType: instalmentType,
+                                    amountFinanced: amountFinanced,
+                                    tenure: tenure,
+                                    rate: rate,
+                                  ) ??
+                                  LinkedHashMap.of({})),
                         ),
                         Padding(
                           padding: const EdgeInsets.all(Constants.kPadding16),
                           child: table_widget.TableWidget(
-                            keyValueHash: state.repaymentScheduleEntityList!
-                                .getRepaymentScheduleDetails(),
+                            keyValueHash: state.repaymentScheduleEntityList
+                                    ?.getRepaymentScheduleDetails() ??
+                                LinkedHashMap.of({}),
                           ),
                         )
                       ],

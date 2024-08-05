@@ -11,7 +11,7 @@ import "../model/repayment_schedule_response_model.dart";
 
 class RepaymentScheduleRepositoryImpl extends RepaymentScheduleRepository {
   final NetworkConnectivityInfo networkInfo;
-  late final RepaymentScheduleApi _repaymentScheduleApi;
+  late RepaymentScheduleApi _repaymentScheduleApi;
 
   RepaymentScheduleRepositoryImpl({
     required this.networkInfo,

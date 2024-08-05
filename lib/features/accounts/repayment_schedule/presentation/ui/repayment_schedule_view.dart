@@ -47,7 +47,7 @@ class RepaymentScheduleScreen extends StatelessWidget {
   }
 }
 
-class RepaymentScheduleView extends StatelessWidget {
+class RepaymentScheduleView extends StatefulWidget {
   final String? hpaNumber;
   String? instalmentType;
   double? amountFinanced;
@@ -64,12 +64,26 @@ class RepaymentScheduleView extends StatelessWidget {
   });
 
   @override
+  State<RepaymentScheduleView> createState() => _RepaymentScheduleViewState();
+}
+
+class _RepaymentScheduleViewState extends State<RepaymentScheduleView> {
+  @override
+  void initState() {
+    context.read<RepaymentScheduleBloc>().add(GetRepaymentScheduleEvent(
+          repaymentScheduleRequestModel:
+              RepaymentScheduleRequestModel(hpaNumber: widget.hpaNumber ?? ""),
+        ));
+    super.initState();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    BlocProvider.of<RepaymentScheduleBloc>(context)
-        .add(GetRepaymentScheduleEvent(
-      repaymentScheduleRequestModel:
-          RepaymentScheduleRequestModel(hpaNumber: hpaNumber ?? ""),
-    ));
+    // BlocProvider.of<RepaymentScheduleBloc>(context)
+    //     .add(GetRepaymentScheduleEvent(
+    //   repaymentScheduleRequestModel:
+    //       RepaymentScheduleRequestModel(hpaNumber: widget.hpaNumber ?? ""),
+    // ));
     return Scaffold(
         backgroundColor: context.getColor(AppColor.primary_background_white),
         appBar: AppBarFullScreenWidget(
@@ -153,10 +167,10 @@ class RepaymentScheduleView extends StatelessWidget {
                           child: RepaymentScheduleDetailsWidget(
                               keyValueHash: state.repaymentScheduleEntityList
                                       ?.getRepaymentScheduleBasicDetails(
-                                    instalmentType: instalmentType,
-                                    amountFinanced: amountFinanced,
-                                    tenure: tenure,
-                                    rate: rate,
+                                    instalmentType: widget.instalmentType,
+                                    amountFinanced: widget.amountFinanced,
+                                    tenure: widget.tenure,
+                                    rate: widget.rate,
                                   ) ??
                                   LinkedHashMap.of({})),
                         ),

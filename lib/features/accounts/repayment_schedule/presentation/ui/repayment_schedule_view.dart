@@ -10,6 +10,7 @@ import "package:dls/widgets/image_view/image_view_widget.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
+import "../../../../../core/utils/secure_screen_helper.dart";
 import "../../../account_details/presentation/ui/components/repayment_schedule_details_widget.dart";
 import "../../../account_details/presentation/ui/components/table_widget.dart"
     as table_widget;
@@ -70,6 +71,7 @@ class RepaymentScheduleView extends StatefulWidget {
 class _RepaymentScheduleViewState extends State<RepaymentScheduleView> {
   @override
   void initState() {
+    SecureScreenHelper.instance.enable();
     context.read<RepaymentScheduleBloc>().add(GetRepaymentScheduleEvent(
           repaymentScheduleRequestModel:
               RepaymentScheduleRequestModel(hpaNumber: widget.hpaNumber ?? ""),
@@ -79,11 +81,6 @@ class _RepaymentScheduleViewState extends State<RepaymentScheduleView> {
 
   @override
   Widget build(BuildContext context) {
-    // BlocProvider.of<RepaymentScheduleBloc>(context)
-    //     .add(GetRepaymentScheduleEvent(
-    //   repaymentScheduleRequestModel:
-    //       RepaymentScheduleRequestModel(hpaNumber: widget.hpaNumber ?? ""),
-    // ));
     return Scaffold(
         backgroundColor: context.getColor(AppColor.primary_background_white),
         appBar: AppBarFullScreenWidget(
@@ -191,5 +188,11 @@ class _RepaymentScheduleViewState extends State<RepaymentScheduleView> {
             },
           ),
         ));
+  }
+
+  @override
+  void dispose() {
+    SecureScreenHelper.instance.disable();
+    super.dispose();
   }
 }

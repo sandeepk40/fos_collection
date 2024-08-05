@@ -58,8 +58,8 @@ class RemoteConfigRepositoryImpl extends RemoteConfigRepository {
         offlineMode: remoteConfigValues[RemoteConfigConstants.kOfflineMode],
         refreshCollectionData:
             remoteConfigValues[RemoteConfigConstants.kRefreshCollectionData],
-        //enableDaemonApp:
-          //  remoteConfigValues[RemoteConfigConstants.kEnableDaemonApp],
+        enableDaemonApp:
+            remoteConfigValues[RemoteConfigConstants.kEnableDaemonApp],
       ));
       kOTPExpiryDuration =
           remoteConfigValues[RemoteConfigConstants.kOtpTimeOut];
@@ -92,9 +92,7 @@ class RemoteConfigRepositoryImpl extends RemoteConfigRepository {
         enableRootDetection: remoteConfigData?.enableRootDetection,
         forceUpdate: remoteConfigData?.forceUpdate,
         maintanceTitle: remoteConfigData?.maintanceTitle,
-        offlineMode: remoteConfigData?.offlineMode
-       // ,
-        // enableDaemonApp: remoteConfigData?.enableDaemonApp
-        );
+        offlineMode: remoteConfigData?.offlineMode,
+        enableDaemonApp: remoteConfigData?.enableDaemonApp);
   }
 }

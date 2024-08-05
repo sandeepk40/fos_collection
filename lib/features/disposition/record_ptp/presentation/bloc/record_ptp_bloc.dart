@@ -671,7 +671,8 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
             kCollectPayment) {
           switch (recordPtpMomEntity.selectSubDispositionEntity?.actionCode) {
             case kCashActionCode:
-              if (recordPtpMomEntity.totalConsumedLimit == null) {
+              if (recordPtpMomEntity.totalConsumedLimit == null &&
+                  !(recordPtpMomEntity.isOffline ?? false)) {
                 await _getConsumedLimit(emit);
               }
               await _restrictNonDigitalPayment(emit);

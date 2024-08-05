@@ -52,6 +52,7 @@ class HomeScreenBloc extends Bloc<HomeScreenEvent, HomeScreenCompletedState> {
   int stateCounter = 0;
   late CollectionSummaryRepo collectionSummaryRepo;
   late RemoteConfigRepository remoteConfigRepository;
+  CollectionDashboardStatus? dashboardStatus;
 
   HomeScreenBloc({
     UserInfoRepository? userInfoRepository,
@@ -150,6 +151,8 @@ class HomeScreenBloc extends Bloc<HomeScreenEvent, HomeScreenCompletedState> {
             false;
     if (enableDaemonApp && Platform.isAndroid) {
       emit(state.copyWith(
+          showLoader: false,
+          showWidgetLoader: false,
           enableDaemonApp: enableDaemonApp,
           status: HomeScreenStatus.enabledDaemonApp,
           stateCounter: uniqueStateCounter()));
@@ -187,7 +190,6 @@ class HomeScreenBloc extends Bloc<HomeScreenEvent, HomeScreenCompletedState> {
     }
   }
 
-  CollectionDashboardStatus? dashboardStatus;
   FutureOr<void> _collectionInboundSyncStatus(
       CollectionInboundSyncStatusEvent event,
       Emitter<HomeScreenCompletedState> emit) async {
@@ -196,6 +198,7 @@ class HomeScreenBloc extends Bloc<HomeScreenEvent, HomeScreenCompletedState> {
   }
 
   void loadingStatusHandling(Emitter<HomeScreenCompletedState> emit) {
+    dashboardStatus = dashboardStatus ?? CollectionDashboardStatus.loaded;
     if (dashboardStatus != CollectionDashboardStatus.loaded) {
       if (state.showLoader != true) {
         emit(state.copyWith(

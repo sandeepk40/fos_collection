@@ -228,16 +228,16 @@ void main() {
     mockUserLocationDbDataSourceImpl = MockUserLocationDbDataSourceImpl();
 
     RecordPtpBloc recordPtpMomBloc = RecordPtpBloc(
-        recordPtpMomRepository: recordPtpRepositoryManagerImpl,
-        masterDataRepositoryObj: ptpmomMasterDataRepositoryImpl,
-        accountDetailsRepository: accountDetailsRepositoryImpl,
-        allocatedAccountsRepository: accountsRepositoryImpl,
-        unDepositedPaymentsRepository: unDepositedPaymentsRepositoryImpl,
-        userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
-        systemStatusManager: MockSystemStatusManagerData(),
-        storage: mockStorage,
-        configMasterDataRepository: mockConfigMasterDataRepository,
-        );
+      recordPtpMomRepository: recordPtpRepositoryManagerImpl,
+      masterDataRepositoryObj: ptpmomMasterDataRepositoryImpl,
+      accountDetailsRepository: accountDetailsRepositoryImpl,
+      allocatedAccountsRepository: accountsRepositoryImpl,
+      unDepositedPaymentsRepository: unDepositedPaymentsRepositoryImpl,
+      userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
+      systemStatusManager: MockSystemStatusManagerData(),
+      storage: mockStorage,
+      configMasterDataRepository: mockConfigMasterDataRepository,
+    );
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<RecordPtpBloc>(
@@ -299,16 +299,16 @@ void main() {
     mockUserLocationDbDataSourceImpl = MockUserLocationDbDataSourceImpl();
 
     RecordPtpBloc recordPtpMomBloc = RecordPtpBloc(
-        recordPtpMomRepository: recordPtpRepositoryManagerImpl,
-        masterDataRepositoryObj: ptpmomMasterDataRepositoryImpl,
-        accountDetailsRepository: accountDetailsRepositoryImpl,
-        allocatedAccountsRepository: accountsRepositoryImpl,
-        unDepositedPaymentsRepository: unDepositedPaymentsRepositoryImpl,
-        userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
-        systemStatusManager: MockSystemStatusManagerData(),
-        storage: mockStorage,
-        configMasterDataRepository: mockConfigMasterDataRepository,
-        );
+      recordPtpMomRepository: recordPtpRepositoryManagerImpl,
+      masterDataRepositoryObj: ptpmomMasterDataRepositoryImpl,
+      accountDetailsRepository: accountDetailsRepositoryImpl,
+      allocatedAccountsRepository: accountsRepositoryImpl,
+      unDepositedPaymentsRepository: unDepositedPaymentsRepositoryImpl,
+      userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
+      systemStatusManager: MockSystemStatusManagerData(),
+      storage: mockStorage,
+      configMasterDataRepository: mockConfigMasterDataRepository,
+    );
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<RecordPtpBloc>(
@@ -394,16 +394,16 @@ void main() {
     mockUserLocationDbDataSourceImpl = MockUserLocationDbDataSourceImpl();
 
     RecordPtpBloc recordPtpMomBloc = RecordPtpBloc(
-        recordPtpMomRepository: recordPtpRepositoryManagerImpl,
-        masterDataRepositoryObj: ptpmomMasterDataRepositoryImpl,
-        accountDetailsRepository: accountDetailsRepositoryImpl,
-        allocatedAccountsRepository: accountsRepositoryImpl,
-        unDepositedPaymentsRepository: unDepositedPaymentsRepositoryImpl,
-        userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
-        systemStatusManager: MockSystemStatusManagerData(),
-        storage: mockStorage,
-        configMasterDataRepository: mockConfigMasterDataRepository,
-        );
+      recordPtpMomRepository: recordPtpRepositoryManagerImpl,
+      masterDataRepositoryObj: ptpmomMasterDataRepositoryImpl,
+      accountDetailsRepository: accountDetailsRepositoryImpl,
+      allocatedAccountsRepository: accountsRepositoryImpl,
+      unDepositedPaymentsRepository: unDepositedPaymentsRepositoryImpl,
+      userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
+      systemStatusManager: MockSystemStatusManagerData(),
+      storage: mockStorage,
+      configMasterDataRepository: mockConfigMasterDataRepository,
+    );
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<RecordPtpBloc>(
@@ -488,16 +488,16 @@ void main() {
     mockUserLocationDbDataSourceImpl = MockUserLocationDbDataSourceImpl();
 
     RecordPtpBloc recordPtpMomBloc = RecordPtpBloc(
-        recordPtpMomRepository: recordPtpRepositoryManagerImpl,
-        masterDataRepositoryObj: ptpmomMasterDataRepositoryImpl,
-        accountDetailsRepository: accountDetailsRepositoryImpl,
-        allocatedAccountsRepository: accountsRepositoryImpl,
-        unDepositedPaymentsRepository: unDepositedPaymentsRepositoryImpl,
-        userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
-        systemStatusManager: MockSystemStatusManagerData(),
-        storage: mockStorage,
-        configMasterDataRepository: mockConfigMasterDataRepository,
-        );
+      recordPtpMomRepository: recordPtpRepositoryManagerImpl,
+      masterDataRepositoryObj: ptpmomMasterDataRepositoryImpl,
+      accountDetailsRepository: accountDetailsRepositoryImpl,
+      allocatedAccountsRepository: accountsRepositoryImpl,
+      unDepositedPaymentsRepository: unDepositedPaymentsRepositoryImpl,
+      userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
+      systemStatusManager: MockSystemStatusManagerData(),
+      storage: mockStorage,
+      configMasterDataRepository: mockConfigMasterDataRepository,
+    );
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<RecordPtpBloc>(
@@ -561,16 +561,16 @@ void main() {
     mockUserLocationDbDataSourceImpl = MockUserLocationDbDataSourceImpl();
 
     RecordPtpBloc recordPtpMomBloc = RecordPtpBloc(
-        recordPtpMomRepository: recordPtpRepositoryManagerImpl,
-        masterDataRepositoryObj: ptpmomMasterDataRepositoryImpl,
-        accountDetailsRepository: accountDetailsRepositoryImpl,
-        allocatedAccountsRepository: accountsRepositoryImpl,
-        unDepositedPaymentsRepository: unDepositedPaymentsRepositoryImpl,
-        userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
-        systemStatusManager: MockSystemStatusManagerData(),
-        storage: mockStorage,
-        configMasterDataRepository: mockConfigMasterDataRepository,
-        );
+      recordPtpMomRepository: recordPtpRepositoryManagerImpl,
+      masterDataRepositoryObj: ptpmomMasterDataRepositoryImpl,
+      accountDetailsRepository: accountDetailsRepositoryImpl,
+      allocatedAccountsRepository: accountsRepositoryImpl,
+      unDepositedPaymentsRepository: unDepositedPaymentsRepositoryImpl,
+      userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
+      systemStatusManager: MockSystemStatusManagerData(),
+      storage: mockStorage,
+      configMasterDataRepository: mockConfigMasterDataRepository,
+    );
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<RecordPtpBloc>(
@@ -690,16 +690,16 @@ void main() {
     mockUserLocationDbDataSourceImpl = MockUserLocationDbDataSourceImpl();
 
     RecordPtpBloc recordPtpMomBloc = RecordPtpBloc(
-        recordPtpMomRepository: recordPtpRepositoryManagerImpl,
-        masterDataRepositoryObj: ptpmomMasterDataRepositoryImpl,
-        accountDetailsRepository: accountDetailsRepositoryImpl,
-        allocatedAccountsRepository: accountsRepositoryImpl,
-        unDepositedPaymentsRepository: unDepositedPaymentsRepositoryImpl,
-        userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
-        systemStatusManager: MockSystemStatusManagerData(),
-        storage: mockStorage,
-        configMasterDataRepository: mockConfigMasterDataRepository,
-        );
+      recordPtpMomRepository: recordPtpRepositoryManagerImpl,
+      masterDataRepositoryObj: ptpmomMasterDataRepositoryImpl,
+      accountDetailsRepository: accountDetailsRepositoryImpl,
+      allocatedAccountsRepository: accountsRepositoryImpl,
+      unDepositedPaymentsRepository: unDepositedPaymentsRepositoryImpl,
+      userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
+      systemStatusManager: MockSystemStatusManagerData(),
+      storage: mockStorage,
+      configMasterDataRepository: mockConfigMasterDataRepository,
+    );
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<RecordPtpBloc>(
@@ -813,16 +813,16 @@ void main() {
     mockUserLocationDbDataSourceImpl = MockUserLocationDbDataSourceImpl();
 
     RecordPtpBloc recordPtpMomBloc = RecordPtpBloc(
-        recordPtpMomRepository: recordPtpRepositoryManagerImpl,
-        masterDataRepositoryObj: ptpmomMasterDataRepositoryImpl,
-        accountDetailsRepository: accountDetailsRepositoryImpl,
-        allocatedAccountsRepository: accountsRepositoryImpl,
-        unDepositedPaymentsRepository: unDepositedPaymentsRepositoryImpl,
-        userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
-        systemStatusManager: MockSystemStatusManagerData(),
-        storage: mockStorage,
-        configMasterDataRepository: mockConfigMasterDataRepository,
-        );
+      recordPtpMomRepository: recordPtpRepositoryManagerImpl,
+      masterDataRepositoryObj: ptpmomMasterDataRepositoryImpl,
+      accountDetailsRepository: accountDetailsRepositoryImpl,
+      allocatedAccountsRepository: accountsRepositoryImpl,
+      unDepositedPaymentsRepository: unDepositedPaymentsRepositoryImpl,
+      userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
+      systemStatusManager: MockSystemStatusManagerData(),
+      storage: mockStorage,
+      configMasterDataRepository: mockConfigMasterDataRepository,
+    );
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<RecordPtpBloc>(
@@ -944,16 +944,16 @@ void main() {
     mockUserLocationDbDataSourceImpl = MockUserLocationDbDataSourceImpl();
 
     RecordPtpBloc recordPtpMomBloc = RecordPtpBloc(
-        recordPtpMomRepository: recordPtpRepositoryManagerImpl,
-        masterDataRepositoryObj: ptpmomMasterDataRepositoryImpl,
-        accountDetailsRepository: accountDetailsRepositoryImpl,
-        allocatedAccountsRepository: accountsRepositoryImpl,
-        unDepositedPaymentsRepository: unDepositedPaymentsRepositoryImpl,
-        userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
-        systemStatusManager: MockRecordPtpSystemStatusManagerDataWithOption(),
-        storage: mockStorage,
-        configMasterDataRepository: mockConfigMasterDataRepository,
-        );
+      recordPtpMomRepository: recordPtpRepositoryManagerImpl,
+      masterDataRepositoryObj: ptpmomMasterDataRepositoryImpl,
+      accountDetailsRepository: accountDetailsRepositoryImpl,
+      allocatedAccountsRepository: accountsRepositoryImpl,
+      unDepositedPaymentsRepository: unDepositedPaymentsRepositoryImpl,
+      userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
+      systemStatusManager: MockRecordPtpSystemStatusManagerDataWithOption(),
+      storage: mockStorage,
+      configMasterDataRepository: mockConfigMasterDataRepository,
+    );
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<RecordPtpBloc>(
@@ -1075,16 +1075,16 @@ void main() {
     mockUserLocationDbDataSourceImpl = MockUserLocationDbDataSourceImpl();
 
     RecordPtpBloc recordPtpMomBloc = RecordPtpBloc(
-        recordPtpMomRepository: recordPtpRepositoryManagerImpl,
-        masterDataRepositoryObj: ptpmomMasterDataRepositoryImpl,
-        accountDetailsRepository: accountDetailsRepositoryImpl,
-        allocatedAccountsRepository: accountsRepositoryImpl,
-        unDepositedPaymentsRepository: unDepositedPaymentsRepositoryImpl,
-        userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
-        systemStatusManager: MockRecordPtpSystemStatusManagerData(),
-        storage: mockStorage,
-        configMasterDataRepository: mockConfigMasterDataRepository,
-        );
+      recordPtpMomRepository: recordPtpRepositoryManagerImpl,
+      masterDataRepositoryObj: ptpmomMasterDataRepositoryImpl,
+      accountDetailsRepository: accountDetailsRepositoryImpl,
+      allocatedAccountsRepository: accountsRepositoryImpl,
+      unDepositedPaymentsRepository: unDepositedPaymentsRepositoryImpl,
+      userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
+      systemStatusManager: MockRecordPtpSystemStatusManagerData(),
+      storage: mockStorage,
+      configMasterDataRepository: mockConfigMasterDataRepository,
+    );
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<RecordPtpBloc>(
@@ -1239,16 +1239,16 @@ void main() {
     mockUserLocationDbDataSourceImpl = MockUserLocationDbDataSourceImpl();
 
     RecordPtpBloc recordPtpMomBloc = RecordPtpBloc(
-        recordPtpMomRepository: recordPtpRepositoryManagerImpl,
-        masterDataRepositoryObj: ptpmomMasterDataRepositoryImpl,
-        accountDetailsRepository: accountDetailsRepositoryImpl,
-        allocatedAccountsRepository: accountsRepositoryImpl,
-        unDepositedPaymentsRepository: unDepositedPaymentsRepositoryImpl,
-        userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
-        systemStatusManager: MockSystemStatusManagerData(),
-        storage: mockStorage,
-        configMasterDataRepository: mockConfigMasterDataRepository,
-        );
+      recordPtpMomRepository: recordPtpRepositoryManagerImpl,
+      masterDataRepositoryObj: ptpmomMasterDataRepositoryImpl,
+      accountDetailsRepository: accountDetailsRepositoryImpl,
+      allocatedAccountsRepository: accountsRepositoryImpl,
+      unDepositedPaymentsRepository: unDepositedPaymentsRepositoryImpl,
+      userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
+      systemStatusManager: MockSystemStatusManagerData(),
+      storage: mockStorage,
+      configMasterDataRepository: mockConfigMasterDataRepository,
+    );
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<RecordPtpBloc>(
@@ -1364,16 +1364,16 @@ void main() {
     mockUserLocationDbDataSourceImpl = MockUserLocationDbDataSourceImpl();
 
     RecordPtpBloc recordPtpMomBloc = RecordPtpBloc(
-        recordPtpMomRepository: recordPtpRepositoryManagerImpl,
-        masterDataRepositoryObj: ptpmomMasterDataRepositoryImpl,
-        accountDetailsRepository: accountDetailsRepositoryImpl,
-        allocatedAccountsRepository: accountsRepositoryImpl,
-        unDepositedPaymentsRepository: unDepositedPaymentsRepositoryImpl,
-        userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
-        systemStatusManager: MockRecordPtpSystemStatusManagerDataWithOption(),
-        storage: mockStorage,
-        configMasterDataRepository: mockConfigMasterDataRepository,
-        );
+      recordPtpMomRepository: recordPtpRepositoryManagerImpl,
+      masterDataRepositoryObj: ptpmomMasterDataRepositoryImpl,
+      accountDetailsRepository: accountDetailsRepositoryImpl,
+      allocatedAccountsRepository: accountsRepositoryImpl,
+      unDepositedPaymentsRepository: unDepositedPaymentsRepositoryImpl,
+      userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
+      systemStatusManager: MockRecordPtpSystemStatusManagerDataWithOption(),
+      storage: mockStorage,
+      configMasterDataRepository: mockConfigMasterDataRepository,
+    );
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<RecordPtpBloc>(
@@ -1486,16 +1486,16 @@ void main() {
     mockUserLocationDbDataSourceImpl = MockUserLocationDbDataSourceImpl();
 
     RecordPtpBloc recordPtpMomBloc = RecordPtpBloc(
-        recordPtpMomRepository: recordPtpRepositoryManagerImpl,
-        masterDataRepositoryObj: ptpmomMasterDataRepositoryImpl,
-        accountDetailsRepository: accountDetailsRepositoryImpl,
-        allocatedAccountsRepository: accountsRepositoryImpl,
-        unDepositedPaymentsRepository: unDepositedPaymentsRepositoryImpl,
-        userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
-        systemStatusManager: MockSystemStatusManagerData(),
-        storage: mockStorage,
-        configMasterDataRepository: mockConfigMasterDataRepository,
-        );
+      recordPtpMomRepository: recordPtpRepositoryManagerImpl,
+      masterDataRepositoryObj: ptpmomMasterDataRepositoryImpl,
+      accountDetailsRepository: accountDetailsRepositoryImpl,
+      allocatedAccountsRepository: accountsRepositoryImpl,
+      unDepositedPaymentsRepository: unDepositedPaymentsRepositoryImpl,
+      userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
+      systemStatusManager: MockSystemStatusManagerData(),
+      storage: mockStorage,
+      configMasterDataRepository: mockConfigMasterDataRepository,
+    );
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<RecordPtpBloc>(
@@ -1610,16 +1610,16 @@ void main() {
     mockUserLocationDbDataSourceImpl = MockUserLocationDbDataSourceImpl();
 
     RecordPtpBloc recordPtpMomBloc = RecordPtpBloc(
-        recordPtpMomRepository: recordPtpRepositoryManagerImpl,
-        masterDataRepositoryObj: ptpmomMasterDataRepositoryImpl,
-        accountDetailsRepository: accountDetailsRepositoryImpl,
-        allocatedAccountsRepository: accountsRepositoryImpl,
-        unDepositedPaymentsRepository: unDepositedPaymentsRepositoryImpl,
-        userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
-        systemStatusManager: MockSystemStatusManagerData(),
-        storage: mockStorage,
-        configMasterDataRepository: mockConfigMasterDataRepository,
-        );
+      recordPtpMomRepository: recordPtpRepositoryManagerImpl,
+      masterDataRepositoryObj: ptpmomMasterDataRepositoryImpl,
+      accountDetailsRepository: accountDetailsRepositoryImpl,
+      allocatedAccountsRepository: accountsRepositoryImpl,
+      unDepositedPaymentsRepository: unDepositedPaymentsRepositoryImpl,
+      userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
+      systemStatusManager: MockSystemStatusManagerData(),
+      storage: mockStorage,
+      configMasterDataRepository: mockConfigMasterDataRepository,
+    );
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<RecordPtpBloc>(
@@ -1737,24 +1737,24 @@ void main() {
 
     var unDepositedPaymentsRepositoryImpl = UnDepositedPaymentsRepositoryImpl(
         networkInfo: MockNetworkConnectivityInfo(),
-        unDepositedPaymentsApi: MockUnDepositedPayments(),
-        dataSource: MockUnDepositedPaymentsDB());
+        unDepositedPaymentsApi: MockUnDepositedPaymentsApi(),
+        dataSource: MockUnDepositedPaymentsDbDataSource());
 
     mockStorage = MockStorage();
     mockConfigMasterDataRepository = MockConfigMasterDataRepository();
     mockUserLocationDbDataSourceImpl = MockUserLocationDbDataSourceImpl();
 
     RecordPtpBloc recordPtpMomBloc = RecordPtpBloc(
-        recordPtpMomRepository: recordPtpRepositoryManagerImpl,
-        masterDataRepositoryObj: ptpmomMasterDataRepositoryImpl,
-        accountDetailsRepository: accountDetailsRepositoryImpl,
-        allocatedAccountsRepository: accountsRepositoryImpl,
-        unDepositedPaymentsRepository: unDepositedPaymentsRepositoryImpl,
-        userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
-        systemStatusManager: MockSystemStatusManagerData(),
-        storage: mockStorage,
-        configMasterDataRepository: mockConfigMasterDataRepository,
-        );
+      recordPtpMomRepository: recordPtpRepositoryManagerImpl,
+      masterDataRepositoryObj: ptpmomMasterDataRepositoryImpl,
+      accountDetailsRepository: accountDetailsRepositoryImpl,
+      allocatedAccountsRepository: accountsRepositoryImpl,
+      unDepositedPaymentsRepository: unDepositedPaymentsRepositoryImpl,
+      userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
+      systemStatusManager: MockSystemStatusManagerData(),
+      storage: mockStorage,
+      configMasterDataRepository: mockConfigMasterDataRepository,
+    );
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<RecordPtpBloc>(
@@ -1859,16 +1859,16 @@ void main() {
     mockUserLocationDbDataSourceImpl = MockUserLocationDbDataSourceImpl();
 
     RecordPtpBloc recordPtpMomBloc = RecordPtpBloc(
-        recordPtpMomRepository: recordPtpRepositoryManagerImpl,
-        masterDataRepositoryObj: ptpmomMasterDataRepositoryImpl,
-        accountDetailsRepository: accountDetailsRepositoryImpl,
-        allocatedAccountsRepository: accountsRepositoryImpl,
-        unDepositedPaymentsRepository: unDepositedPaymentsRepositoryImpl,
-        userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
-        systemStatusManager: MockRecordPtpSystemStatusManagerData(),
-        storage: mockStorage,
-        configMasterDataRepository: mockConfigMasterDataRepository,
-        );
+      recordPtpMomRepository: recordPtpRepositoryManagerImpl,
+      masterDataRepositoryObj: ptpmomMasterDataRepositoryImpl,
+      accountDetailsRepository: accountDetailsRepositoryImpl,
+      allocatedAccountsRepository: accountsRepositoryImpl,
+      unDepositedPaymentsRepository: unDepositedPaymentsRepositoryImpl,
+      userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
+      systemStatusManager: MockRecordPtpSystemStatusManagerData(),
+      storage: mockStorage,
+      configMasterDataRepository: mockConfigMasterDataRepository,
+    );
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<RecordPtpBloc>(
@@ -1999,16 +1999,16 @@ void main() {
     mockUserLocationDbDataSourceImpl = MockUserLocationDbDataSourceImpl();
 
     RecordPtpBloc recordPtpMomBloc = RecordPtpBloc(
-        recordPtpMomRepository: recordPtpRepositoryManagerImpl,
-        masterDataRepositoryObj: ptpmomMasterDataRepositoryImpl,
-        accountDetailsRepository: accountDetailsRepositoryImpl,
-        allocatedAccountsRepository: accountsRepositoryImpl,
-        unDepositedPaymentsRepository: unDepositedPaymentsRepositoryImpl,
-        userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
-        systemStatusManager: MockRecordPtpSystemStatusManagerData(),
-        storage: mockStorage,
-        configMasterDataRepository: mockConfigMasterDataRepository,
-        );
+      recordPtpMomRepository: recordPtpRepositoryManagerImpl,
+      masterDataRepositoryObj: ptpmomMasterDataRepositoryImpl,
+      accountDetailsRepository: accountDetailsRepositoryImpl,
+      allocatedAccountsRepository: accountsRepositoryImpl,
+      unDepositedPaymentsRepository: unDepositedPaymentsRepositoryImpl,
+      userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
+      systemStatusManager: MockRecordPtpSystemStatusManagerData(),
+      storage: mockStorage,
+      configMasterDataRepository: mockConfigMasterDataRepository,
+    );
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<RecordPtpBloc>(
@@ -2139,16 +2139,16 @@ void main() {
     mockUserLocationDbDataSourceImpl = MockUserLocationDbDataSourceImpl();
 
     RecordPtpBloc recordPtpMomBloc = RecordPtpBloc(
-        recordPtpMomRepository: recordPtpRepositoryManagerImpl,
-        masterDataRepositoryObj: ptpmomMasterDataRepositoryImpl,
-        accountDetailsRepository: accountDetailsRepositoryImpl,
-        allocatedAccountsRepository: accountsRepositoryImpl,
-        unDepositedPaymentsRepository: unDepositedPaymentsRepositoryImpl,
-        userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
-        systemStatusManager: MockRecordPtpSystemStatusManagerData(),
-        storage: mockStorage,
-        configMasterDataRepository: mockConfigMasterDataRepository,
-        );
+      recordPtpMomRepository: recordPtpRepositoryManagerImpl,
+      masterDataRepositoryObj: ptpmomMasterDataRepositoryImpl,
+      accountDetailsRepository: accountDetailsRepositoryImpl,
+      allocatedAccountsRepository: accountsRepositoryImpl,
+      unDepositedPaymentsRepository: unDepositedPaymentsRepositoryImpl,
+      userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
+      systemStatusManager: MockRecordPtpSystemStatusManagerData(),
+      storage: mockStorage,
+      configMasterDataRepository: mockConfigMasterDataRepository,
+    );
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<RecordPtpBloc>(
@@ -2280,16 +2280,16 @@ void main() {
     mockUserLocationDbDataSourceImpl = MockUserLocationDbDataSourceImpl();
 
     RecordPtpBloc recordPtpMomBloc = RecordPtpBloc(
-        recordPtpMomRepository: recordPtpRepositoryManagerImpl,
-        masterDataRepositoryObj: ptpmomMasterDataRepositoryImpl,
-        accountDetailsRepository: accountDetailsRepositoryImpl,
-        allocatedAccountsRepository: accountsRepositoryImpl,
-        unDepositedPaymentsRepository: unDepositedPaymentsRepositoryImpl,
-        userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
-        systemStatusManager: MockRecordPtpSystemStatusManagerData(),
-        storage: mockStorage,
-        configMasterDataRepository: mockConfigMasterDataRepository,
-        );
+      recordPtpMomRepository: recordPtpRepositoryManagerImpl,
+      masterDataRepositoryObj: ptpmomMasterDataRepositoryImpl,
+      accountDetailsRepository: accountDetailsRepositoryImpl,
+      allocatedAccountsRepository: accountsRepositoryImpl,
+      unDepositedPaymentsRepository: unDepositedPaymentsRepositoryImpl,
+      userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
+      systemStatusManager: MockRecordPtpSystemStatusManagerData(),
+      storage: mockStorage,
+      configMasterDataRepository: mockConfigMasterDataRepository,
+    );
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<RecordPtpBloc>(
@@ -2421,16 +2421,16 @@ void main() {
     mockUserLocationDbDataSourceImpl = MockUserLocationDbDataSourceImpl();
 
     RecordPtpBloc recordPtpMomBloc = RecordPtpBloc(
-        recordPtpMomRepository: recordPtpRepositoryManagerImpl,
-        masterDataRepositoryObj: ptpmomMasterDataRepositoryImpl,
-        accountDetailsRepository: accountDetailsRepositoryImpl,
-        allocatedAccountsRepository: accountsRepositoryImpl,
-        unDepositedPaymentsRepository: unDepositedPaymentsRepositoryImpl,
-        userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
-        systemStatusManager: MockRecordPtpSystemStatusManagerData(),
-        storage: mockStorage,
-        configMasterDataRepository: mockConfigMasterDataRepository,
-        );
+      recordPtpMomRepository: recordPtpRepositoryManagerImpl,
+      masterDataRepositoryObj: ptpmomMasterDataRepositoryImpl,
+      accountDetailsRepository: accountDetailsRepositoryImpl,
+      allocatedAccountsRepository: accountsRepositoryImpl,
+      unDepositedPaymentsRepository: unDepositedPaymentsRepositoryImpl,
+      userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
+      systemStatusManager: MockRecordPtpSystemStatusManagerData(),
+      storage: mockStorage,
+      configMasterDataRepository: mockConfigMasterDataRepository,
+    );
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<RecordPtpBloc>(
@@ -2566,16 +2566,16 @@ void main() {
     mockUserLocationDbDataSourceImpl = MockUserLocationDbDataSourceImpl();
 
     RecordPtpBloc recordPtpMomBloc = RecordPtpBloc(
-        recordPtpMomRepository: recordPtpRepositoryManagerImpl,
-        masterDataRepositoryObj: ptpmomMasterDataRepositoryImpl,
-        accountDetailsRepository: accountDetailsRepositoryImpl,
-        allocatedAccountsRepository: accountsRepositoryImpl,
-        unDepositedPaymentsRepository: unDepositedPaymentsRepositoryImpl,
-        userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
-        systemStatusManager: MockRecordPtpSystemStatusManagerData(),
-        storage: mockStorage,
-        configMasterDataRepository: mockConfigMasterDataRepository,
-        );
+      recordPtpMomRepository: recordPtpRepositoryManagerImpl,
+      masterDataRepositoryObj: ptpmomMasterDataRepositoryImpl,
+      accountDetailsRepository: accountDetailsRepositoryImpl,
+      allocatedAccountsRepository: accountsRepositoryImpl,
+      unDepositedPaymentsRepository: unDepositedPaymentsRepositoryImpl,
+      userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
+      systemStatusManager: MockRecordPtpSystemStatusManagerData(),
+      storage: mockStorage,
+      configMasterDataRepository: mockConfigMasterDataRepository,
+    );
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<RecordPtpBloc>(
@@ -2694,16 +2694,16 @@ void main() {
     mockUserLocationDbDataSourceImpl = MockUserLocationDbDataSourceImpl();
 
     RecordPtpBloc recordPtpMomBloc = RecordPtpBloc(
-        recordPtpMomRepository: recordPtpRepositoryManagerImpl,
-        masterDataRepositoryObj: ptpmomMasterDataRepositoryImpl,
-        accountDetailsRepository: accountDetailsRepositoryImpl,
-        allocatedAccountsRepository: accountsRepositoryImpl,
-        unDepositedPaymentsRepository: unDepositedPaymentsRepositoryImpl,
-        userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
-        systemStatusManager: MockRecordPtpSystemStatusManagerData(),
-        storage: mockStorage,
-        configMasterDataRepository: mockConfigMasterDataRepository,
-        );
+      recordPtpMomRepository: recordPtpRepositoryManagerImpl,
+      masterDataRepositoryObj: ptpmomMasterDataRepositoryImpl,
+      accountDetailsRepository: accountDetailsRepositoryImpl,
+      allocatedAccountsRepository: accountsRepositoryImpl,
+      unDepositedPaymentsRepository: unDepositedPaymentsRepositoryImpl,
+      userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
+      systemStatusManager: MockRecordPtpSystemStatusManagerData(),
+      storage: mockStorage,
+      configMasterDataRepository: mockConfigMasterDataRepository,
+    );
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<RecordPtpBloc>(

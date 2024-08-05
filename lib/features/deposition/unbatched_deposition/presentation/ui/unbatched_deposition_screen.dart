@@ -321,7 +321,8 @@ class UnBatchedDepositionScreen extends StatelessWidget {
                     DepositionStatus.createPayInSlipFailure ||
                 state.depositionState ==
                     DepositionStatus.createPayInSlipSuccess ||
-                state.depositionState == DepositionStatus.rectifyPisSuccess) {
+                state.depositionState == DepositionStatus.rectifyPisSuccess ||
+                state.depositionState == DepositionStatus.permissionCheck) {
               DepositionChipFilterType selectedFilter =
                   DepositionChipFilterType.cash;
               bool isRectifyPis = false;

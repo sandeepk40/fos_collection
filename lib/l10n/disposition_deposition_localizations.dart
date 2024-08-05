@@ -1248,6 +1248,12 @@ abstract class DispositionAndDepositionLocalizations {
   /// In en, this message translates to:
   /// **'PIS already rectified'**
   String get pisAlreadyRectifiedText;
+
+  /// No description provided for @consumedLimitAPIFailureText.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash limit check failed. Please try again after some time'**
+  String get consumedLimitAPIFailureText;
 }
 
 class _DispositionAndDepositionLocalizationsDelegate extends LocalizationsDelegate<DispositionAndDepositionLocalizations> {

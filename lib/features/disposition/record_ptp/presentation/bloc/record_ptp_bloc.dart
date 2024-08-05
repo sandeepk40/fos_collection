@@ -5,6 +5,7 @@ import "package:database/collection/data_sync/ptp_mom_master_data_db_source_impl
 import "package:database/collection/undeposited_payments/undeposited_payments_db_source_impl.dart";
 import "package:dls/assets/app_asset.dart";
 import "package:equatable/equatable.dart";
+import "package:firebase_crashlytics/firebase_crashlytics.dart";
 import "package:flutter/cupertino.dart";
 import "package:network/assets/constants.dart";
 import "package:storage/storage_manager.dart";
@@ -366,7 +367,6 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     UserInfoEntity userInfoEntity = UserSessionInfo().userInfoEntity;
     await Future.wait([
       _getMasterData(emit),
-      _getConsumedLimit(emit),
       _checkLinkedLoan(event, emit),
       if (!userInfoEntity.isSupervisor())
         _getSuperVisorVisitDetails(event.hpaNumber ?? "", emit),
@@ -461,6 +461,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
   }
 
   Future<void> _getConsumedLimit(Emitter<RecordPtpDataState> emit) async {
+    emit(state.copyWith(showLoader: true));
     final Result<ConsumedLimitEntity> result =
         await recordPtpMomRepository.getConsumedLimit(
             clusterId:
@@ -472,9 +473,19 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     if (result is Success<ConsumedLimitEntity>) {
       recordPtpMomEntity.totalConsumedLimit =
           int.tryParse(result.data.totalConsumedLimit ?? "");
+      if ((recordPtpMomEntity.totalConsumedLimit ?? 0) >=
+          MasterConfig.dataConfig.kDailyCashCollectionLimit) {
+        recordPtpMomEntity.consumedLimitType = ConsumedLimitType.exceedLimit;
+      }
     } else if (result is Fail) {
-      emit(state.copyWith(showLoader: false));
+      FirebaseCrashlytics.instance.recordError(
+          Exception(
+              "Consumed Limit API Failed for ${UserSessionInfo().userInfoEntity.name}: ${CommonUtils.getEmpCodeLastFourCharacters()}"),
+          null,
+          fatal: true);
+      recordPtpMomEntity.consumedLimitType = ConsumedLimitType.apiFailed;
     }
+    emit(state.copyWith(showLoader: false));
   }
 
   Future<void> _getUnDepositedPayments(Emitter<RecordPtpDataState> emit) async {
@@ -660,6 +671,11 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
             kCollectPayment) {
           switch (recordPtpMomEntity.selectSubDispositionEntity?.actionCode) {
             case kCashActionCode:
+              if (recordPtpMomEntity.totalConsumedLimit == null) {
+                await _getConsumedLimit(emit);
+              }
+              await _restrictNonDigitalPayment(emit);
+              break;
             case kChequeActionCode:
             case kDdActionCode:
               await _restrictNonDigitalPayment(emit);
@@ -1107,8 +1123,8 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
 
   bool validateCollectPaymentWithCash() {
     return (recordPtpMomEntity.selectSubDispositionEntity?.name == kCash &&
-            ((recordPtpMomEntity.totalConsumedLimit ?? 0) >=
-                MasterConfig.dataConfig.kDailyCashCollectionLimit))
+            recordPtpMomEntity.consumedLimitType !=
+                ConsumedLimitType.withInLimit)
         ? false
         : true;
   }

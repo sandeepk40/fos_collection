@@ -83,7 +83,8 @@ class RecordPtpEntity with EquatableMixin {
       this.uploadGovtLetterImages,
       this.isSupervisor,
       this.allowLinkedLoanDisposition,
-      this.linkedLoanCount});
+      this.linkedLoanCount,
+      this.consumedLimitType = ConsumedLimitType.withInLimit});
 
   AllocatedAccountEntity? allocatedAccountEntity;
   List<String> modeOfContact;
@@ -153,6 +154,7 @@ class RecordPtpEntity with EquatableMixin {
   bool? isSupervisor;
   bool? allowLinkedLoanDisposition;
   int? linkedLoanCount;
+  ConsumedLimitType consumedLimitType;
 
   @override
   List<Object?> get props => [
@@ -218,7 +220,8 @@ class RecordPtpEntity with EquatableMixin {
         uploadNotaryAgreementImages,
         isSupervisor,
         allowLinkedLoanDisposition,
-        linkedLoanCount
+        linkedLoanCount,
+        consumedLimitType,
       ];
 
   RecordPtpWhichForm? whichFormCase() {

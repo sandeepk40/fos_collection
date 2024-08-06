@@ -781,12 +781,19 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
             event.isSupervisorVisit;
         break;
       case RecordPtpFieldSelect.calenderDate:
-        recordPtpMomEntity.calenderDate = event.calenderDate;
+        validateFormatCalendarDate(event.calenderDate ?? "");
         break;
       default:
         return;
     }
     _updateUIBasedOnFields(emit);
+  }
+
+  void validateFormatCalendarDate(String value) {
+    recordPtpMomEntity.calenderDate =
+        date_time_helper.DateTimeHelper.changeDateFormatRecordPtp(
+            date_time_helper.DateTimeHelper.getDateFromString(
+                value.replaceAll("/", "-"), kDashCharacter));
   }
 
   FutureOr<void> _collectPaymentProceed(
@@ -968,7 +975,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
         recordPtpMomEntity.allocatedAccountEntity?.lineOfBusiness == kBFE
             ? date_time_helper.DateTimeHelper.changeDateFormatRecordPtpPopup(
                 date_time_helper.DateTimeHelper.getDateFromString(
-                    recordPtpMomEntity.calenderDate))
+                    recordPtpMomEntity.calenderDate, kDashCharacter))
             : date_time_helper.DateTimeHelper.changeDateFormatRecordPtpPopup(
                 recordPtpMomEntity.date));
 

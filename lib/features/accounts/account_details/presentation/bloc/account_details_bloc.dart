@@ -388,6 +388,9 @@ class AccountDetailsBloc
     if (result is Success<PaymentHistoryEntity>) {
       AllocatedAccountEntity? allocatedAccountEntity =
           allocatedAccountsRepository.fetchAccountForSelectedHPA(hpaNumber);
+      result.data.payments?.sort((a,b){
+        return DateTime.parse(b.paymentDate ?? "").compareTo(DateTime.parse(a.paymentDate?? ""));
+      });
       emit(state.copyWith(
           status: AccountDetailStatus.accountDetailsSuccess,
           accountDetailsEntity: accountDetailsEntity.copyWith(

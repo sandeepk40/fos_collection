@@ -115,16 +115,11 @@ class DateTimeHelper {
     return formattedDate;
   }
 
-  static DateTime getDateFromString(String? dateString, [String? formatType]) {
-    final outputFormat;
+  static DateTime getDateFromString(String? dateString) {
     if (dateString == null) {
       return DateTime.now();
     }
-    if (formatType == kDashCharacter) {
-      outputFormat = DateFormat("dd-MM-yyyy");
-    } else {
-      outputFormat = DateFormat("dd/MM/yyyy");
-    }
+    final outputFormat = DateFormat("dd/MM/yyyy");
     DateTime date = outputFormat.parse(dateString);
     return date;
   }

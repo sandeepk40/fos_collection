@@ -50,7 +50,7 @@ HistoryDetailsModel _$HistoryDetailsModelFromJson(Map<String, dynamic> json) =>
       disposition: json['disposition'] as String? ?? '',
       subDisposition: json['subDisposition'] as String? ?? '',
       actionCode: json['actionCode'] as String? ?? '',
-      ptpAmount: json['ptpAmount'] as int? ?? 0,
+      ptpAmount: (json['ptpAmount'] as num?)?.toDouble() ?? 0.0,
       ptpDate: json['ptpDate'] as String? ?? '',
       followUpDate: json['followUpDate'] as String? ?? '',
       contactNumber: json['contactNumber'] as String? ?? '',

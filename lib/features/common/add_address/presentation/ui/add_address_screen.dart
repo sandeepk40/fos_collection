@@ -307,7 +307,7 @@ class _AddAdressViewState extends State<AddAdressView> {
                                         TextEditingController(),
                                 isMandatory: true,
                                 inputFormatters: [
-                                  FilteringTextInputFormatter.allow(RegExp(kAlphaNumericRegXText))
+                                  FilteringTextInputFormatter.allow(RegExp(kAlphaNumericSpaceRegXText))
                                 ],
                               ),
                               OutlinedTextFieldWidgetV2(
@@ -322,7 +322,7 @@ class _AddAdressViewState extends State<AddAdressView> {
                                         TextEditingController(),
                                 isMandatory: true,
                                 inputFormatters: [
-                                  FilteringTextInputFormatter.allow(RegExp(kAlphaNumericRegXText))
+                                  FilteringTextInputFormatter.allow(RegExp(kAlphaNumericSpaceRegXText))
                                 ],
                               ),
                               OutlinedTextFieldWidgetV2(
@@ -336,7 +336,7 @@ class _AddAdressViewState extends State<AddAdressView> {
                                     textEditingControllerAddressLine3 ??
                                         TextEditingController(),
                                 inputFormatters: [
-                                  FilteringTextInputFormatter.allow(RegExp(kAlphaNumericRegXText))
+                                  FilteringTextInputFormatter.allow(RegExp(kAlphaNumericSpaceRegXText))
                                 ],
                               ),
                               DropDownSearchableWidget(

@@ -251,7 +251,7 @@ class DateTimeHelper {
     if (parsedDate == null) {
       return null;
     }
-    final format = DateFormat(DateFormater.yyyyMMdd);
+    final format = DateFormat(DateFormater.yyyyMMddHHmmss);
     final formattedDate = format.format(parsedDate);
     return formattedDate;
   }

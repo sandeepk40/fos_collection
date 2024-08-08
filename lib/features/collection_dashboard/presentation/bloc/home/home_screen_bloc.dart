@@ -4,6 +4,7 @@ import "dart:io";
 import "package:bloc/bloc.dart";
 import "package:database/user/user_account_database_connectorImpl.dart";
 import "package:equatable/equatable.dart";
+import "package:firebase_crashlytics/firebase_crashlytics.dart";
 import "package:flutter/cupertino.dart";
 import "package:meta/meta.dart";
 import "package:network/repository/models/result.dart";
@@ -13,6 +14,7 @@ import "package:fos_mobile_common/fos_mobile_common.dart";
 
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/utils/collection_dashboard_data_sync_info.dart";
+import "../../../../../core/utils/common_utils.dart";
 import "../../../../../core/utils/user_session_info.dart";
 import "../../../../../network/network_service.dart";
 import "../../../../common/account/data/datasource/local/allocated_accounts_db_datasource.dart";
@@ -165,6 +167,8 @@ class HomeScreenBloc extends Bloc<HomeScreenEvent, HomeScreenCompletedState> {
           stateCounter: uniqueStateCounter()));
       UserSessionInfo().userInfoEntity = await userInfoRepository.getUserInfo();
       userInfoEntity = UserSessionInfo().userInfoEntity;
+      FirebaseCrashlytics.instance.log(
+          "Home Screen Bloc User Info Local DB data ${UserSessionInfo().userInfoEntity.toString()}: ${CommonUtils.getEmpCodeLastFourCharacters()} ${userInfoEntity.toString()}");
       if (userInfoEntity.branchCode != null &&
           (userInfoEntity.branchCode?.isNotEmpty ?? false) &&
           userInfoEntity.mobileNo != null &&
@@ -177,6 +181,10 @@ class HomeScreenBloc extends Bloc<HomeScreenEvent, HomeScreenCompletedState> {
         if (result is Success<UserInfoEntity>) {
           UserSessionInfo().userInfoEntity = result.data;
           userInfoEntity = UserSessionInfo().userInfoEntity;
+          FirebaseCrashlytics.instance.log(
+              "Home Screen Bloc User Info API response ${UserSessionInfo().userInfoEntity.toString()}: ${CommonUtils.getEmpCodeLastFourCharacters()} ${result.data.toString()}");
+          FirebaseCrashlytics.instance.log(
+              "Home Screen Bloc User Info Post API call ${UserSessionInfo().userInfoEntity.name}: ${CommonUtils.getEmpCodeLastFourCharacters()} ${userInfoEntity.toString()}");
           await _updateHomeScreenData(emit, HomeScreenStatus.success,
               userInfoEntity: userInfoEntity);
         } else if (result is Fail) {

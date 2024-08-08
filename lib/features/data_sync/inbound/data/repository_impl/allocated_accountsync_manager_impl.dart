@@ -1,11 +1,14 @@
 import "package:database/collection/data_sync/allocated_accountsync_db_source_impl.dart";
 import "package:clock/clock.dart";
+import "package:firebase_crashlytics/firebase_crashlytics.dart";
 import "package:flutter/cupertino.dart";
 import "package:network/repository/models/result.dart";
 import "package:storage/storage_manager.dart";
 
 import "../../../../../core/constants/app_constants.dart";
+import "../../../../../core/utils/common_utils.dart";
 import "../../../../../core/utils/date_time_helper.dart";
+import "../../../../../core/utils/user_session_info.dart";
 import "../../../../common/user/data/repository_impl/user_info_repository_impl.dart";
 import "../../../../common/user/domain/entities/user_info_entity.dart";
 import "../../../../common/user/domain/repository/user_info_repository.dart";
@@ -204,6 +207,21 @@ class AllocatedAccountSyncManagerImpl implements AllocatedAccountSyncManager {
     final hpaNumbers =
         allocatedAccountSyncDBSource.getHPANumbersWithNoPaymentHistory();
     if (hpaNumbers.isNotEmpty) {
+      //TODO:- if branch code is not available fetching from user's API
+      if (userInfoEntity.branchCode == null ||
+          userInfoEntity.branchCode?.isEmpty == true) {
+        FirebaseCrashlytics.instance.recordError(
+            Exception(
+                "Allocated Accounts Offline Sync Payment history Branch code empty ${UserSessionInfo().userInfoEntity.name}: ${CommonUtils.getEmpCodeLastFourCharacters()}"),
+            null,
+            fatal: true);
+        final Result<UserInfoEntity> result =
+            await userInfoRepository.fetchUserInfoData();
+        if (result is Success<UserInfoEntity>) {
+          UserSessionInfo().userInfoEntity = result.data;
+          userInfoEntity = UserSessionInfo().userInfoEntity;
+        }
+      }
       await fetchPaymentHistory(hpaNumbers, userInfoEntity.branchCode ?? "");
     }
     isStartAccountSync = false;

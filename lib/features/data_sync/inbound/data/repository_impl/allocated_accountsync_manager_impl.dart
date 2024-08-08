@@ -163,6 +163,7 @@ class AllocatedAccountSyncManagerImpl implements AllocatedAccountSyncManager {
     } else if (result is Fail) {
       // if (result.errorMessage == "Storage Failure") {}
       await _stoppedAccountSync(lastSyncServerDateTime);
+      return;
     }
   }
 

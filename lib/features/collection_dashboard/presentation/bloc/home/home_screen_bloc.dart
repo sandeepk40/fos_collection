@@ -151,6 +151,42 @@ class HomeScreenBloc extends Bloc<HomeScreenEvent, HomeScreenCompletedState> {
     bool enableDaemonApp =
         (await remoteConfigRepository.getRemoteConfigData()).enableDaemonApp ??
             false;
+    late UserInfoEntity userInfoEntity;
+    bool networkStatus = await _getNetworkStatus();
+    emit(state.copyWith(
+        status: HomeScreenStatus.loading,
+        isNetworkStatus: networkStatus,
+        stateCounter: uniqueStateCounter()));
+    UserSessionInfo().userInfoEntity = await userInfoRepository.getUserInfo();
+    userInfoEntity = UserSessionInfo().userInfoEntity;
+    FirebaseCrashlytics.instance.log(
+        "Home Screen Bloc User Info Local DB data ${UserSessionInfo().userInfoEntity.toString()}: ${CommonUtils.getEmpCodeLastFourCharacters()} ${userInfoEntity.toString()}");
+    if (userInfoEntity.branchCode != null &&
+        (userInfoEntity.branchCode?.isNotEmpty ?? false) &&
+        userInfoEntity.mobileNo != null &&
+        (userInfoEntity.mobileNo?.isNotEmpty ?? false)) {
+      await _updateHomeScreenData(emit, HomeScreenStatus.success,
+          userInfoEntity: userInfoEntity);
+    } else {
+      final Result<UserInfoEntity> result =
+          await userInfoRepository.fetchUserInfoData();
+      if (result is Success<UserInfoEntity>) {
+        UserSessionInfo().userInfoEntity = result.data;
+        userInfoEntity = UserSessionInfo().userInfoEntity;
+        FirebaseCrashlytics.instance.log(
+            "Home Screen Bloc User Info API response ${UserSessionInfo().userInfoEntity.toString()}: ${CommonUtils.getEmpCodeLastFourCharacters()} ${result.data.toString()}");
+        FirebaseCrashlytics.instance.log(
+            "Home Screen Bloc User Info Post API call ${UserSessionInfo().userInfoEntity.name}: ${CommonUtils.getEmpCodeLastFourCharacters()} ${userInfoEntity.toString()}");
+        await _updateHomeScreenData(emit, HomeScreenStatus.success,
+            userInfoEntity: userInfoEntity);
+      } else if (result is Fail) {
+        handleFailure(emit, result as Fail);
+      }
+    }
+    await fetchDashboardDetails(
+      userInfoEntity: userInfoEntity,
+      emit: emit,
+    );
     if (enableDaemonApp && Platform.isAndroid) {
       emit(state.copyWith(
           showLoader: false,
@@ -158,43 +194,6 @@ class HomeScreenBloc extends Bloc<HomeScreenEvent, HomeScreenCompletedState> {
           enableDaemonApp: enableDaemonApp,
           status: HomeScreenStatus.enabledDaemonApp,
           stateCounter: uniqueStateCounter()));
-    } else {
-      late UserInfoEntity userInfoEntity;
-      bool networkStatus = await _getNetworkStatus();
-      emit(state.copyWith(
-          status: HomeScreenStatus.loading,
-          isNetworkStatus: networkStatus,
-          stateCounter: uniqueStateCounter()));
-      UserSessionInfo().userInfoEntity = await userInfoRepository.getUserInfo();
-      userInfoEntity = UserSessionInfo().userInfoEntity;
-      FirebaseCrashlytics.instance.log(
-          "Home Screen Bloc User Info Local DB data ${UserSessionInfo().userInfoEntity.toString()}: ${CommonUtils.getEmpCodeLastFourCharacters()} ${userInfoEntity.toString()}");
-      if (userInfoEntity.branchCode != null &&
-          (userInfoEntity.branchCode?.isNotEmpty ?? false) &&
-          userInfoEntity.mobileNo != null &&
-          (userInfoEntity.mobileNo?.isNotEmpty ?? false)) {
-        await _updateHomeScreenData(emit, HomeScreenStatus.success,
-            userInfoEntity: userInfoEntity);
-      } else {
-        final Result<UserInfoEntity> result =
-            await userInfoRepository.fetchUserInfoData();
-        if (result is Success<UserInfoEntity>) {
-          UserSessionInfo().userInfoEntity = result.data;
-          userInfoEntity = UserSessionInfo().userInfoEntity;
-          FirebaseCrashlytics.instance.log(
-              "Home Screen Bloc User Info API response ${UserSessionInfo().userInfoEntity.toString()}: ${CommonUtils.getEmpCodeLastFourCharacters()} ${result.data.toString()}");
-          FirebaseCrashlytics.instance.log(
-              "Home Screen Bloc User Info Post API call ${UserSessionInfo().userInfoEntity.name}: ${CommonUtils.getEmpCodeLastFourCharacters()} ${userInfoEntity.toString()}");
-          await _updateHomeScreenData(emit, HomeScreenStatus.success,
-              userInfoEntity: userInfoEntity);
-        } else if (result is Fail) {
-          handleFailure(emit, result as Fail);
-        }
-      }
-      await fetchDashboardDetails(
-        userInfoEntity: userInfoEntity,
-        emit: emit,
-      );
     }
   }
 

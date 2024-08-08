@@ -67,8 +67,15 @@ class AllocatedAccountSyncRepositoryImpl
                   models: response.offlineData?.allocatedAccounts ?? [],
                   lastServerSyncDateTime: lastServerSyncDateTime);
           final result =
-              await _accountSyncDb.storeAllocatedAccounts(accountsForDb);
-          if (!result) {
+              await _accountSyncDb.storeAllocatedAccountsNew(accountsForDb);
+          if (!result["hasData"]) {
+            FirebaseCrashlytics.instance.log(
+                "Allocated Accounts Offline Failed while Saving into Local DB ${UserSessionInfo().userInfoEntity.name}: ${CommonUtils.getEmpCodeLastFourCharacters()} ${result["error"]}");
+            FirebaseCrashlytics.instance.recordError(
+                Exception(
+                    "Allocated Accounts Offline Failed while Saving into Local DB ${UserSessionInfo().userInfoEntity.name}: ${CommonUtils.getEmpCodeLastFourCharacters()} ${result["error"]}"),
+                null,
+                fatal: true);
             return Result.apiFailure("Storage Failure");
           }
           return Result.success(AllocatedAccountOfflineDataEntity(

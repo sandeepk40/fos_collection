@@ -5,6 +5,7 @@ import "dart:io" show Platform;
 import "package:bloc/bloc.dart";
 import "package:dls/assets/app_asset.dart";
 import "package:equatable/equatable.dart";
+import "package:firebase_crashlytics/firebase_crashlytics.dart";
 import "package:flutter/foundation.dart";
 import "package:fos_mobile_plugin/flutter_bluetooth_vt97_printer_plugin.dart";
 import "package:network/repository/models/result.dart";
@@ -370,6 +371,8 @@ class AccountDetailsBloc
             paymentHistoryEntity:
                 paymentHistoryEntity.copyWith(isLoading: true))));
     userInfoEntity = UserSessionInfo().userInfoEntity;
+    FirebaseCrashlytics.instance.log(
+        "Account Details Bloc Payment History Fetch ${UserSessionInfo().userInfoEntity.name}: ${CommonUtils.getEmpCodeLastFourCharacters()} ${userInfoEntity.toString()}");
     final Result<PaymentHistoryEntity> result =
         await paymentHistoryRepository.fetchPaymentHistory(
             hpaNumber: hpaNumber, branchCode: userInfoEntity?.branchCode ?? "");
@@ -388,8 +391,9 @@ class AccountDetailsBloc
     if (result is Success<PaymentHistoryEntity>) {
       AllocatedAccountEntity? allocatedAccountEntity =
           allocatedAccountsRepository.fetchAccountForSelectedHPA(hpaNumber);
-      result.data.payments?.sort((a,b){
-        return DateTime.parse(b.paymentDate ?? "").compareTo(DateTime.parse(a.paymentDate?? ""));
+      result.data.payments?.sort((a, b) {
+        return DateTime.parse(b.paymentDate ?? "")
+            .compareTo(DateTime.parse(a.paymentDate ?? ""));
       });
       emit(state.copyWith(
           status: AccountDetailStatus.accountDetailsSuccess,

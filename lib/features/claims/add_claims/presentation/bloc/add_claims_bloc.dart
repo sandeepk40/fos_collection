@@ -167,7 +167,8 @@ class AddClaimsBloc extends Bloc<AddClaimsEvent, AddClaimsPageState> {
   }
 
   bool _checkNullEmptyValue(String? value) {
-    if ((value?.isEmpty ?? false) || value == null) {
+    if ((value?.isEmpty ?? false || value == null) ||
+        (RegExp(kWhiteSpaceRegex).hasMatch(value ?? ""))) {
       return true;
     }
     return false;

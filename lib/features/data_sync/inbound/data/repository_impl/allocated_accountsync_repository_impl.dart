@@ -38,7 +38,11 @@ class AllocatedAccountSyncRepositoryImpl
             AllocatedAccountSyncDBSourceImpl(
                 buildNumber: databaseSchemaVersion),
         _accountLastSyncApi = accountLastSyncApi ??
-            AccountLastSyncApi(CollectionNetworkClient().dio);
+            AccountLastSyncApi(CollectionNetworkClient().dio) {
+    _accountSyncDb.setLogs(logs: (message) {
+      FirebaseCrashlytics.instance.log(message);
+    });
+  }
 
   @override
   Future<Result<AllocatedAccountOfflineDataEntity>>

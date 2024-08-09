@@ -677,10 +677,15 @@ class AccountDetailsBloc
   FutureOr<void> _selectApplicationForContact(
       ContactApplicationClickEvent event,
       Emitter<AccountDetailsDataState> emit) async {
-    AllocatedAccountEntity? allocatedAccountEntity =
-        allocatedAccountsRepository.fetchAccountForSelectedHPA(event.hpaNumber);
-    refineMobileNumberFromContactNumberEntityModel(
-        allocatedAccountEntity?.contactNumberList ?? []);
+    if (event.contactList.isEmpty) {
+      AllocatedAccountEntity? allocatedAccountEntity =
+          allocatedAccountsRepository
+              .fetchAccountForSelectedHPA(event.hpaNumber);
+      refineMobileNumberFromContactNumberEntityModel(
+          allocatedAccountEntity?.contactNumberList ?? []);
+    } else {
+      refineMobileNumberFromContactNumberEntityModel(event.contactList ?? []);
+    }
     int numberOfContactNumber = _checkNumberOfMobileContacts();
 
     if (numberOfContactNumber == 0) {

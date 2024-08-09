@@ -2,6 +2,7 @@ import "package:database/collection/data_sync/allocated_accountsync_db_source_im
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/core/constants/app_constants.dart";
 import "package:fos_collection/core/utils/ticker.dart";
+import "package:fos_collection/features/add_contact/add_number/data/repository_imp/generate_otp_repository_impl.dart";
 import "package:fos_collection/features/add_contact/verify_number/data/repository_imp/re_generate_otp_repository_impl.dart";
 import "package:fos_collection/features/add_contact/verify_number/data/repository_imp/verify_otp_repository_impl.dart";
 import "package:fos_collection/features/add_contact/verify_number/presentation/bloc/verify_otp_bloc.dart";
@@ -26,6 +27,9 @@ class MockTicker extends Mock implements Ticker {}
 class MockAddAddressRepository extends Mock
     implements AddAddressRepositoryImpl {}
 
+class MockGenerateOtpRepository extends Mock
+    implements GenerateOtpRepositoryImpl {}
+
 void main() {
   group("VerifyOtpBloc", () {
     late VerifyOtpBloc verifyOtpBloc;
@@ -35,6 +39,7 @@ void main() {
     late MockNetworkConnectivityInfo mockNetworkConnectivityInfo;
     late Ticker mockTicker;
     late MockAddAddressRepository mockAddAddressRepository;
+    late MockGenerateOtpRepository mockGenerateOtpRepository;
 
     List<AllocatedAccountEntity> getAllocatedAccounts() {
       return [AllocatedAccountEntity(), AllocatedAccountEntity()];
@@ -47,6 +52,7 @@ void main() {
       mockNetworkConnectivityInfo = MockNetworkConnectivityInfo();
       mockTicker = MockTicker();
       mockAddAddressRepository = MockAddAddressRepository();
+      mockGenerateOtpRepository = MockGenerateOtpRepository();
 
       verifyOtpBloc = VerifyOtpBloc(
           verifyOtpRepository: mockVerifyOtpRepository,
@@ -54,7 +60,8 @@ void main() {
           allocatedAccountSyncDBSource: mockAllocatedAccountSyncDBSource,
           ticker: mockTicker,
           connectivityInfo: mockNetworkConnectivityInfo,
-          addAddressRepository: mockAddAddressRepository);
+          addAddressRepository: mockAddAddressRepository,
+          generateOtpRepository: mockGenerateOtpRepository);
       kOTPExpiryDuration = 300;
     });
     test("Initial state should be correct", () {

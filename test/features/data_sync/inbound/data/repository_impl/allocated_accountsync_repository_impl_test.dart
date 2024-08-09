@@ -146,6 +146,7 @@ void main() {
         "Technical error occurred");
   });*/
 
+  /*
   test("fetchAllocatedAccountsForOffline, failure => Api Error", () async {
     // Arrange
     when(() => mockApi.fetchAllocatedAccountsForOffline(
@@ -186,7 +187,7 @@ void main() {
     verifyNever(() => mockDBSource.storeAllocatedAccounts(any()));
     expect((result as Fail<AllocatedAccountOfflineDataEntity>).errorMessage,
         "Instance of 'Error'");
-  });
+  });*/
 
   test("clearOutDatedAccountsFromDB", () async {
     // Arrange

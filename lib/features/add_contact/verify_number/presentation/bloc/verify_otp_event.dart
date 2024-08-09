@@ -20,6 +20,15 @@ class OnResendOtp extends VerifyOtpEvent {
   List<Object?> get props => [mobileNumber];
 }
 
+class AlternateNumberOtpGenerateEvent extends VerifyOtpEvent {
+  final String mobileNumber;
+
+  AlternateNumberOtpGenerateEvent(this.mobileNumber);
+
+  @override
+  List<Object?> get props => [mobileNumber];
+}
+
 class OnVerifyOtpForPrimaryNo extends VerifyOtpEvent {
   final String pin;
   final String mobileNumber;

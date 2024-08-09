@@ -5,6 +5,7 @@ import "package:database/collection/data_sync/ptp_mom_master_data_db_source_impl
 import "package:database/collection/undeposited_payments/undeposited_payments_db_source_impl.dart";
 import "package:dls/assets/app_asset.dart";
 import "package:equatable/equatable.dart";
+import "package:firebase_crashlytics/firebase_crashlytics.dart";
 import "package:flutter/cupertino.dart";
 import "package:network/assets/constants.dart";
 import "package:storage/storage_manager.dart";
@@ -349,15 +350,23 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
       AllocatedAccountEntity? allocatedAccountEntity =
           allocatedAccountsRepository
               .fetchAccountForSelectedHPA(event.hpaNumber);
-      recordPtpMomEntity.allocatedAccountEntity = allocatedAccountEntity;
-      _updateUIBasedOnFields(emit, isShowLoader: true);
+      if (allocatedAccountEntity == null ||
+          allocatedAccountEntity.loanAccountNumber.isEmpty == true ||
+          allocatedAccountEntity.contactNumberList?.isEmpty == true ||
+          allocatedAccountEntity.clusterId?.isEmpty == true) {
+        emit(state.copyWith(showLoader: true));
+        await getAccountDetailsApi(event.hpaNumber ?? "", emit);
+      } else {
+        recordPtpMomEntity.allocatedAccountEntity = allocatedAccountEntity;
+        _updateUIBasedOnFields(emit, isShowLoader: true);
+      }
     } else {
+      emit(state.copyWith(showLoader: true));
       await getAccountDetailsApi(event.hpaNumber ?? "", emit);
     }
     UserInfoEntity userInfoEntity = UserSessionInfo().userInfoEntity;
     await Future.wait([
       _getMasterData(emit),
-      _getConsumedLimit(emit),
       _checkLinkedLoan(event, emit),
       if (!userInfoEntity.isSupervisor())
         _getSuperVisorVisitDetails(event.hpaNumber ?? "", emit),
@@ -452,6 +461,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
   }
 
   Future<void> _getConsumedLimit(Emitter<RecordPtpDataState> emit) async {
+    emit(state.copyWith(showLoader: true));
     final Result<ConsumedLimitEntity> result =
         await recordPtpMomRepository.getConsumedLimit(
             clusterId:
@@ -463,9 +473,19 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     if (result is Success<ConsumedLimitEntity>) {
       recordPtpMomEntity.totalConsumedLimit =
           int.tryParse(result.data.totalConsumedLimit ?? "");
+      if ((recordPtpMomEntity.totalConsumedLimit ?? 0) >=
+          MasterConfig.dataConfig.kDailyCashCollectionLimit) {
+        recordPtpMomEntity.consumedLimitType = ConsumedLimitType.exceedLimit;
+      }
     } else if (result is Fail) {
-      emit(state.copyWith(showLoader: false));
+      FirebaseCrashlytics.instance.recordError(
+          Exception(
+              "Consumed Limit API Failed for ${UserSessionInfo().userInfoEntity.name}: ${CommonUtils.getEmpCodeLastFourCharacters()}"),
+          null,
+          fatal: true);
+      recordPtpMomEntity.consumedLimitType = ConsumedLimitType.apiFailed;
     }
+    emit(state.copyWith(showLoader: false));
   }
 
   Future<void> _getUnDepositedPayments(Emitter<RecordPtpDataState> emit) async {
@@ -516,8 +536,8 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
       srVisitStatusDspDate: accountDetailsEntity.srVisitStatusDspDate,
       srVisitStatusExpDate: accountDetailsEntity.srVisitStatusExpDate,
       loanAccountNumber: accountDetailsEntity.hpaNumber ?? "",
-      accountName:
-          "${accountDetailsEntity.customerDetailsEntity?.firstName.toString()} ${(accountDetailsEntity.customerDetailsEntity?.middleName.toString())} ${accountDetailsEntity.customerDetailsEntity?.lastName.toString()}",
+      accountName: accountDetailsEntity.borrowerDetailsEntity?.isIndividual ?? false ?
+      "${accountDetailsEntity.customerDetailsEntity?.firstName.toString()} ${(accountDetailsEntity.customerDetailsEntity?.middleName.toString())} ${accountDetailsEntity.customerDetailsEntity?.lastName.toString()}" : accountDetailsEntity.borrowerDetailsEntity?.entityName ?? "",
       currentDemand: accountDetailsEntity.loanDetailsEntity?.currentDemand,
       customerEmail:
           accountDetailsEntity.borrowerDetailsEntity?.representativeEmailId,
@@ -651,6 +671,12 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
             kCollectPayment) {
           switch (recordPtpMomEntity.selectSubDispositionEntity?.actionCode) {
             case kCashActionCode:
+              if (recordPtpMomEntity.totalConsumedLimit == null &&
+                  !(recordPtpMomEntity.isOffline ?? false)) {
+                await _getConsumedLimit(emit);
+              }
+              await _restrictNonDigitalPayment(emit);
+              break;
             case kChequeActionCode:
             case kDdActionCode:
               await _restrictNonDigitalPayment(emit);
@@ -755,12 +781,19 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
             event.isSupervisorVisit;
         break;
       case RecordPtpFieldSelect.calenderDate:
-        recordPtpMomEntity.calenderDate = event.calenderDate;
+        validateFormatCalendarDate(event.calenderDate ?? "");
         break;
       default:
         return;
     }
     _updateUIBasedOnFields(emit);
+  }
+
+  void validateFormatCalendarDate(String value) {
+    recordPtpMomEntity.calenderDate =
+        date_time_helper.DateTimeHelper.changeDateFormatRecordPtp(
+            date_time_helper.DateTimeHelper.getDateFromString(
+                value.replaceAll("/", "-"), kDashCharacter));
   }
 
   FutureOr<void> _collectPaymentProceed(
@@ -942,7 +975,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
         recordPtpMomEntity.allocatedAccountEntity?.lineOfBusiness == kBFE
             ? date_time_helper.DateTimeHelper.changeDateFormatRecordPtpPopup(
                 date_time_helper.DateTimeHelper.getDateFromString(
-                    recordPtpMomEntity.calenderDate))
+                    recordPtpMomEntity.calenderDate, kDashCharacter))
             : date_time_helper.DateTimeHelper.changeDateFormatRecordPtpPopup(
                 recordPtpMomEntity.date));
 
@@ -1098,8 +1131,8 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
 
   bool validateCollectPaymentWithCash() {
     return (recordPtpMomEntity.selectSubDispositionEntity?.name == kCash &&
-            ((recordPtpMomEntity.totalConsumedLimit ?? 0) >=
-                MasterConfig.dataConfig.kDailyCashCollectionLimit))
+            recordPtpMomEntity.consumedLimitType !=
+                ConsumedLimitType.withInLimit)
         ? false
         : true;
   }

@@ -116,12 +116,15 @@ class CollectPaymentBloc
 
   FutureOr<void> _onCheckAllDeniedRestriction(SubmitCollectPaymentEvent event,
       Emitter<CollectPaymentDataState> emit) async {
+    emit(state.copyWith(key: UniqueKey(), showLoader: true, showMessage: ""));
     await systemStatusManager.requestAllRestrictions();
     final deniedRestrictions =
         systemStatusManager.permanentlyDeniedMandatoryRestrictions();
     if (deniedRestrictions.isNotEmpty) {
       emit(state.copyWith(
         key: UniqueKey(),
+        showLoader: false,
+        showMessage: "",
         restriction: deniedRestrictions,
       ));
     } else {
@@ -196,7 +199,11 @@ class CollectPaymentBloc
       if (event.callRecordMomApi) {
         await callRecordMom(emit);
       } else {
-        emit(state.copyWith(key: UniqueKey(), showDynamicQrCode: true));
+        emit(state.copyWith(
+            key: UniqueKey(),
+            showLoader: false,
+            showMessage: "",
+            showDynamicQrCode: true));
       }
     } else {
       double currentDayTotalCollectedPayment =
@@ -222,7 +229,6 @@ class CollectPaymentBloc
   }
 
   FutureOr<void> callRecordMom(Emitter<CollectPaymentDataState> emit) async {
-    emit(state.copyWith(key: UniqueKey(), showLoader: true, showMessage: ""));
     paymentEntity.recordPtpEntity.transactionType =
         paymentEntity.transactionList;
     final Result result = await recordPtpMomRepository.recordPtpMom(
@@ -265,7 +271,6 @@ class CollectPaymentBloc
   }
 
   FutureOr<void> callSubmitApi(Emitter<CollectPaymentDataState> emit) async {
-    emit(state.copyWith(key: UniqueKey(), showLoader: true, showMessage: ""));
     CommonUtils.getCurrentPosition().then((position) {
       if (position != null) {
         userLocationDbDataSourceImpl.storeUserLocationData(
@@ -286,7 +291,11 @@ class CollectPaymentBloc
 
   FutureOr<void> handleCollectPaymentFailure(
       Emitter<CollectPaymentDataState> emit, String errorMessage) async {
-    emit(state.copyWith(key: UniqueKey(), succesAlert: false, showMessage: ""));
+    emit(state.copyWith(
+        key: UniqueKey(),
+        showLoader: false,
+        succesAlert: false,
+        showMessage: ""));
   }
 
   FutureOr<void> handleCollectPaymentSuccess(
@@ -543,7 +552,7 @@ class CollectPaymentBloc
         listCollectionPaymentFieldError.add(collectionPaymentFieldError);
       }
 
-      if (paymentEntity.accountHolderName?.isEmpty ?? true) {
+      if ((paymentEntity.accountHolderName?.isEmpty ?? true) || !CommonUtils.isAlphaNumeric(paymentEntity.accountHolderName ?? "")) {
         isDataValid = false;
       }
       if (paymentEntity.accountNumber?.isEmpty ?? true) {
@@ -564,17 +573,17 @@ class CollectPaymentBloc
 
       if (paymentEntity.recordPtpEntity.selectSubDispositionEntity!.name
           .contains(kCheque)) {
-        if (paymentEntity.chequeNumber?.isEmpty ?? true) {
+        if ((paymentEntity.chequeNumber?.isEmpty ?? true)|| !CommonUtils.isAlphaNumeric(paymentEntity.chequeNumber ?? "")) {
           isDataValid = false;
         }
       } else if (paymentEntity.recordPtpEntity.selectSubDispositionEntity!.name
           .contains(kDD)) {
-        if (paymentEntity.ddNumber?.isEmpty ?? true) {
+        if ((paymentEntity.ddNumber?.isEmpty ?? true) || !CommonUtils.isAlphaNumeric(paymentEntity.ddNumber ?? "")) {
           isDataValid = false;
         }
       }
 
-      if (paymentEntity.ifsc != null && paymentEntity.ifsc!.length < 11) {
+      if (paymentEntity.ifsc != null && paymentEntity.ifsc!.length < 11 && !CommonUtils.isAlphaNumeric(paymentEntity.ifsc ?? "" )) {
         isValidIfsc = false;
         paymentEntity.bankName = "";
         paymentEntity.branchName = "";

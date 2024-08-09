@@ -586,4 +586,7 @@ class DispositionAndDepositionLocalizationsEn extends DispositionAndDepositionLo
 
   @override
   String get pisAlreadyRectifiedText => 'PIS already rectified';
+
+  @override
+  String get consumedLimitAPIFailureText => 'Cash limit check failed. Please try again after some time';
 }

@@ -73,7 +73,7 @@ class PISDetailsActions {
               return BlocProvider(
                 create: (context) => DepositionBloc()
                   ..add(FromRectifyClickEvent(
-                      rectifyPisEntity: state.rectifyPisEntity)),
+                      rectifyPisEntity: state.rectifyPisEntity, pisDetailsEntity: state.pisDetailsEntity)),
                 child: DepositionScreen(isFromNotification: true),
               );
             },

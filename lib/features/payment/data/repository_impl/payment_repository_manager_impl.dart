@@ -190,6 +190,7 @@ class PaymentRepositoryManagerImpl extends PaymentRepositoryManager {
       if (allocatedAccountDB != null) {
         var paymentHistoryDB =
             await requestMapper.createPaymentHistory(collectPayment: dbModel);
+        paymentHistoryDB.isReceiptPrintable = false;
         await _accountSyncDb.addPaymentHistory(
             allocatedAccount: allocatedAccountDB,
             paymentHistoryDB: paymentHistoryDB);

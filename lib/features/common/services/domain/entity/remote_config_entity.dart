@@ -9,6 +9,7 @@ class RemoteConfigEntity with EquatableMixin {
   final bool? forceUpdate;
   final bool? fosAppMaintanceMode;
   final bool? enableRootDetection;
+  final bool? enableDaemonApp;
   final String? clientId;
   final String? clientSecret;
   final String? smsNumber;
@@ -24,7 +25,8 @@ class RemoteConfigEntity with EquatableMixin {
       this.enableRootDetection,
       this.clientId,
       this.clientSecret,
-      this.smsNumber});
+      this.smsNumber,
+      this.enableDaemonApp});
 
   RemoteConfigEntity copyWith(
       {String? forceUpdateTitle,
@@ -35,9 +37,10 @@ class RemoteConfigEntity with EquatableMixin {
       bool? forceUpdate,
       bool? fosAppMaintanceMode,
       bool? enableRootDetection,
+      bool? enableDaemonApp,
       String? clientId,
-        String? clientSecret,
-        String? smsNumber}) {
+      String? clientSecret,
+      String? smsNumber}) {
     return RemoteConfigEntity(
       forceUpdateTitle: forceUpdateTitle ?? this.forceUpdateTitle,
       fosAppVersion: fosAppVersion ?? this.fosAppVersion,
@@ -51,6 +54,7 @@ class RemoteConfigEntity with EquatableMixin {
       clientId: clientId ?? this.clientId,
       clientSecret: clientSecret ?? this.clientSecret,
       smsNumber: smsNumber ?? this.smsNumber,
+      enableDaemonApp: enableDaemonApp ?? this.enableDaemonApp,
     );
   }
 
@@ -67,5 +71,6 @@ class RemoteConfigEntity with EquatableMixin {
         clientId,
         clientSecret,
         smsNumber,
+        enableDaemonApp,
       ];
 }

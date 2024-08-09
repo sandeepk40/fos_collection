@@ -269,11 +269,6 @@ LoanDetails _$LoanDetailsFromJson(Map<String, dynamic> json) => LoanDetails(
       npaCategory: json['npaCategory'] as String? ?? '',
       openingDPD: json['openingDPD'] as String? ?? '',
       peakAgeing: json['peakAgeing'] as int? ?? 0,
-      repaymentSchedule: (json['repaymentSchedule'] as List<dynamic>?)
-              ?.map(
-                  (e) => RepaymentSchedule.fromJson(e as Map<String, dynamic>))
-              .toList() ??
-          [],
       totalOverdue: (json['totalOverdue'] as num?)?.toDouble() ?? 0.0,
       currentDemand: (json['currentDemand'] as num?)?.toDouble() ?? 0.0,
       overdueDemand: (json['overdueDemand'] as num?)?.toDouble() ?? 0.0,
@@ -327,7 +322,6 @@ Map<String, dynamic> _$LoanDetailsToJson(LoanDetails instance) =>
       'loanTenure': instance.loanTenure,
       'loanRate': instance.loanRate,
       'repoStatus': instance.repoStatus,
-      'repaymentSchedule': instance.repaymentSchedule,
       'legalInitiated': instance.legalInitiated,
       'nachStatus': instance.nachStatus,
       'legalInitiatedDate': instance.legalInitiatedDate,

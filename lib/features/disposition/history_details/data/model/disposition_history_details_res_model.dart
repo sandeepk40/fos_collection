@@ -71,8 +71,8 @@ class HistoryDetailsModel {
   @JsonKey(name: "actionCode", defaultValue: "")
   final String actionCode;
 
-  @JsonKey(name: "ptpAmount", defaultValue: 0)
-  final int ptpAmount;
+  @JsonKey(name: "ptpAmount", defaultValue: 0.0)
+  final double ptpAmount;
 
   @JsonKey(name: "ptpDate", defaultValue: "")
   final String ptpDate;

@@ -95,6 +95,8 @@ class AllocatedAccountSyncRepositoryImpl
           return Result.failure(response.errorResponse);
       }
     } catch (e) {
+      FirebaseCrashlytics.instance.log(
+          "Allocated Accounts Offline Failed Repo Catch Bloc ${UserSessionInfo().userInfoEntity.name}: ${CommonUtils.getEmpCodeLastFourCharacters()} ${e.toString()}");
       return Result.apiFailure(e);
     }
   }

@@ -197,6 +197,11 @@ class MockAllocatedAccountSyncDBSource implements AllocatedAccountSyncDBSource {
     // TODO: implement storeAllocatedAccountsNew
     throw UnimplementedError();
   }
+
+  @override
+  void setLogs({required Function(String p1)? logs}) {
+    // TODO: implement setLogs
+  }
 }
 
 class MockUserLocationDbDataSourceImpl extends Mock

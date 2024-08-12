@@ -160,7 +160,7 @@ class HomeScreenBloc extends Bloc<HomeScreenEvent, HomeScreenCompletedState> {
     UserSessionInfo().userInfoEntity = await userInfoRepository.getUserInfo();
     userInfoEntity = UserSessionInfo().userInfoEntity;
     FirebaseCrashlytics.instance.log(
-        "Home Screen Bloc User Info Local DB data ${UserSessionInfo().userInfoEntity.toString()}: ${CommonUtils.getEmpCodeLastFourCharacters()} ${userInfoEntity.toString()}");
+        "Home Screen Bloc User Info Local DB data ${_getUserDetailsForLogs(UserSessionInfo().userInfoEntity)}: ${CommonUtils.getEmpCodeLastFourCharacters()}");
     if (userInfoEntity.branchCode != null &&
         (userInfoEntity.branchCode?.isNotEmpty ?? false) &&
         userInfoEntity.mobileNo != null &&
@@ -174,9 +174,7 @@ class HomeScreenBloc extends Bloc<HomeScreenEvent, HomeScreenCompletedState> {
         UserSessionInfo().userInfoEntity = result.data;
         userInfoEntity = UserSessionInfo().userInfoEntity;
         FirebaseCrashlytics.instance.log(
-            "Home Screen Bloc User Info API response ${UserSessionInfo().userInfoEntity.toString()}: ${CommonUtils.getEmpCodeLastFourCharacters()} ${result.data.toString()}");
-        FirebaseCrashlytics.instance.log(
-            "Home Screen Bloc User Info Post API call ${UserSessionInfo().userInfoEntity.name}: ${CommonUtils.getEmpCodeLastFourCharacters()} ${userInfoEntity.toString()}");
+            "Home Screen Bloc User Info session data ${_getUserDetailsForLogs(UserSessionInfo().userInfoEntity)}: ${CommonUtils.getEmpCodeLastFourCharacters()} API Response${_getUserDetailsForLogs(result.data)}");
         await _updateHomeScreenData(emit, HomeScreenStatus.success,
             userInfoEntity: userInfoEntity);
       } else if (result is Fail) {
@@ -202,6 +200,10 @@ class HomeScreenBloc extends Bloc<HomeScreenEvent, HomeScreenCompletedState> {
       Emitter<HomeScreenCompletedState> emit) async {
     dashboardStatus = event.status;
     loadingStatusHandling(emit);
+  }
+
+  String _getUserDetailsForLogs(UserInfoEntity userInfoEntity) {
+    return "${userInfoEntity.branchCode} ${userInfoEntity.mobileNo} ${userInfoEntity.emailId}";
   }
 
   void loadingStatusHandling(Emitter<HomeScreenCompletedState> emit) {

@@ -50,6 +50,7 @@ int kOTPResendOptionTime = 30; // in seconds, configurable
 int kOTPResendMaxLimit = 3;
 int kDataRefreshTimerInterval = 10;
 String kDashCharacter = "-";
+String kWhiteSpaceRegex = r"^\s*$";
 
 List<String> kShowPrintReceiptModes = ["cash", "dd", "cheque"];
 String kRequiredFieldMsg = "This field is required.";

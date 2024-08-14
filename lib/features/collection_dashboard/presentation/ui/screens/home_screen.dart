@@ -10,6 +10,7 @@ import "package:dls/widgets/appbar/new_dashboard_appbar_widget.dart";
 import "package:dls/widgets/dialog_box/custom_dialog_box_widget.dart";
 import "package:firebase_crashlytics/firebase_crashlytics.dart";
 import "package:flutter/material.dart";
+import "package:flutter/services.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:network/utils/connectivity_info.dart";
 import "package:storage/storage_manager.dart";
@@ -111,7 +112,7 @@ class _HomeScreenViewState extends State<HomeScreenView> {
           .add(CollectionInboundSyncStatusEvent(status: dashboardState.status));
     }, builder: (dashboardContext, dashboardState) {
       return BlocConsumer<HomeScreenBloc, HomeScreenCompletedState>(
-          listener: (context, state) {
+          listener: (context, state) async {
         switch (state.status) {
           case HomeScreenStatus.failure:
             if (state.errorMessage.isNotEmpty) {
@@ -124,11 +125,21 @@ class _HomeScreenViewState extends State<HomeScreenView> {
             break;
           case HomeScreenStatus.enabledDaemonApp:
             if (state.enableDaemonApp && Platform.isAndroid) {
-              AppCheck()
-                  .checkAvailability(AllocatedAccountsConstants.kPackage)
-                  .then((app) => {})
-                  .onError((error, stackTrace) async =>
-                      await _openDeamonAppErrorScreen(context));
+             var result = await AppCheck().checkAvailability(AllocatedAccountsConstants.kPackage);
+             if(result != null && result.appName?.isNotEmpty == true){
+                const platform = MethodChannel("SMS_CHANNEL");
+
+                platform.invokeMethod<int>('getDemonAppVersionCode').then((value) =>{
+                  if((value?.toInt() ?? 0) <= 2){
+
+                  }
+        });
+
+             }else{
+                await _openDeamonAppErrorScreen(context);
+             }
+
+
             }
             break;
           default:

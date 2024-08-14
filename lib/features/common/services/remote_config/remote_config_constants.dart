@@ -12,4 +12,5 @@ class RemoteConfigConstants {
   static const String kDemonClientSecret = "demon_client_secret";
   static const String kSmsNumber = "sms_number";
   static const String kEnableDaemonApp = "enable_daemon_app";
+  static const String kDemonAppVersion = "demon_AppVersion";
 }

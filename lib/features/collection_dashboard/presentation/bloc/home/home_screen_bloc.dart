@@ -151,6 +151,9 @@ class HomeScreenBloc extends Bloc<HomeScreenEvent, HomeScreenCompletedState> {
     bool enableDaemonApp =
         (await remoteConfigRepository.getRemoteConfigData()).enableDaemonApp ??
             false;
+    int demonAppVersion =
+        (await remoteConfigRepository.getRemoteConfigData()).demonAppVersion ??
+            0;
     late UserInfoEntity userInfoEntity;
     bool networkStatus = await _getNetworkStatus();
     emit(state.copyWith(
@@ -191,7 +194,8 @@ class HomeScreenBloc extends Bloc<HomeScreenEvent, HomeScreenCompletedState> {
           showWidgetLoader: false,
           enableDaemonApp: enableDaemonApp,
           status: HomeScreenStatus.enabledDaemonApp,
-          stateCounter: uniqueStateCounter()));
+          stateCounter: uniqueStateCounter(),
+          demonAppVersion: demonAppVersion));
     }
   }
 

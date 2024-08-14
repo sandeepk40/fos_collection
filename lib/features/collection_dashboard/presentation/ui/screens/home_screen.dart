@@ -125,21 +125,21 @@ class _HomeScreenViewState extends State<HomeScreenView> {
             break;
           case HomeScreenStatus.enabledDaemonApp:
             if (state.enableDaemonApp && Platform.isAndroid) {
-             var result = await AppCheck().checkAvailability(AllocatedAccountsConstants.kPackage);
-             if(result != null && result.appName?.isNotEmpty == true){
+              AppCheck()
+                  .checkAvailability(AllocatedAccountsConstants.kPackage)
+                  .then((app) async {
                 const platform = MethodChannel("SMS_CHANNEL");
-
-                platform.invokeMethod<int>('getDemonAppVersionCode').then((value) =>{
-                  if((value?.toInt() ?? 0) <= 2){
-
+                platform
+                    .invokeMethod<int>('getDemonAppVersionCode')
+                    .then((value) async {
+                  int currentVersion = (value?.toInt() ?? 0);
+                  int demonAppVersion = state.demonAppVersion ?? 0;
+                  if (currentVersion < demonAppVersion) {
+                    await _openDeamonAppErrorScreen(context);
                   }
-        });
-
-             }else{
-                await _openDeamonAppErrorScreen(context);
-             }
-
-
+                });
+              }).onError((error, stackTrace) async =>
+                      await _openDeamonAppErrorScreen(context));
             }
             break;
           default:

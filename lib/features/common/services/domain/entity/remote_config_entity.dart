@@ -13,6 +13,7 @@ class RemoteConfigEntity with EquatableMixin {
   final String? clientId;
   final String? clientSecret;
   final String? smsNumber;
+  final int? demonAppVersion;
 
   RemoteConfigEntity(
       {this.forceUpdateTitle,
@@ -26,7 +27,8 @@ class RemoteConfigEntity with EquatableMixin {
       this.clientId,
       this.clientSecret,
       this.smsNumber,
-      this.enableDaemonApp});
+      this.enableDaemonApp,
+      this.demonAppVersion});
 
   RemoteConfigEntity copyWith(
       {String? forceUpdateTitle,
@@ -40,22 +42,23 @@ class RemoteConfigEntity with EquatableMixin {
       bool? enableDaemonApp,
       String? clientId,
       String? clientSecret,
-      String? smsNumber}) {
+      String? smsNumber,
+      int? demonAppVersion}) {
     return RemoteConfigEntity(
-      forceUpdateTitle: forceUpdateTitle ?? this.forceUpdateTitle,
-      fosAppVersion: fosAppVersion ?? this.fosAppVersion,
-      maintanceTitle: maintanceTitle ?? this.maintanceTitle,
-      refreshCollectionData:
-          refreshCollectionData ?? this.refreshCollectionData,
-      offlineMode: offlineMode ?? this.offlineMode,
-      forceUpdate: forceUpdate ?? this.forceUpdate,
-      fosAppMaintanceMode: fosAppMaintanceMode ?? this.fosAppMaintanceMode,
-      enableRootDetection: enableRootDetection ?? this.enableRootDetection,
-      clientId: clientId ?? this.clientId,
-      clientSecret: clientSecret ?? this.clientSecret,
-      smsNumber: smsNumber ?? this.smsNumber,
-      enableDaemonApp: enableDaemonApp ?? this.enableDaemonApp,
-    );
+        forceUpdateTitle: forceUpdateTitle ?? this.forceUpdateTitle,
+        fosAppVersion: fosAppVersion ?? this.fosAppVersion,
+        maintanceTitle: maintanceTitle ?? this.maintanceTitle,
+        refreshCollectionData:
+            refreshCollectionData ?? this.refreshCollectionData,
+        offlineMode: offlineMode ?? this.offlineMode,
+        forceUpdate: forceUpdate ?? this.forceUpdate,
+        fosAppMaintanceMode: fosAppMaintanceMode ?? this.fosAppMaintanceMode,
+        enableRootDetection: enableRootDetection ?? this.enableRootDetection,
+        clientId: clientId ?? this.clientId,
+        clientSecret: clientSecret ?? this.clientSecret,
+        smsNumber: smsNumber ?? this.smsNumber,
+        enableDaemonApp: enableDaemonApp ?? this.enableDaemonApp,
+        demonAppVersion: demonAppVersion ?? this.demonAppVersion);
   }
 
   @override
@@ -72,5 +75,6 @@ class RemoteConfigEntity with EquatableMixin {
         clientSecret,
         smsNumber,
         enableDaemonApp,
+        demonAppVersion
       ];
 }

@@ -69,6 +69,9 @@ class RemoteConfigRepositoryImpl extends RemoteConfigRepository {
         return Result.apiFailure("Remote config data storage failure");
       }
       Storage.secureManager.setItem(
+          key: RemoteConfigConstants.kDemonRSAKey,
+          value: remoteConfigValues[RemoteConfigConstants.kDemonRSAKey]);
+      Storage.secureManager.setItem(
           key: RemoteConfigConstants.kDemonClientId,
           value: remoteConfigValues[RemoteConfigConstants.kDemonClientId]);
       Storage.secureManager.setItem(

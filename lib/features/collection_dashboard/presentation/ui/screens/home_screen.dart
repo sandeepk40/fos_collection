@@ -130,11 +130,12 @@ class _HomeScreenViewState extends State<HomeScreenView> {
                   .then((app) async {
                 const platform = MethodChannel("SMS_CHANNEL");
                 platform
-                    .invokeMethod<int>('getDemonAppVersionCode')
+                    .invokeMethod<List<int>>('getDemonAppVersionCode')
                     .then((value) async {
-                  int currentVersion = (value?.toInt() ?? 0);
+                  int currentVersion = (value?.elementAt(0) ?? 0);
+                  int sms_granted = (value?.elementAt(1) ?? 0);
                   int demonAppVersion = state.demonAppVersion ?? 0;
-                  if (currentVersion < demonAppVersion) {
+                  if (currentVersion < demonAppVersion || sms_granted < 1) {
                     await _openDeamonAppErrorScreen(context);
                   }
                 });

@@ -70,6 +70,7 @@ class UserInfoRepositoryImpl extends UserInfoRepository {
                   sub: userData?.empCode ?? "",
                   verticalCode: verticalCode,
                   userRole: userRole,
+                  isConsentRequired: userData?.isConsentRequired ?? true,
                   mobileNo: userData?.mobileNo ?? "",
                   designationCode: userData?.designationCode ?? "",
                   branchCode: userData?.branchCode ?? "",

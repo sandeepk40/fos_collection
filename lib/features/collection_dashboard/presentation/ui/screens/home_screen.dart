@@ -132,10 +132,10 @@ class _HomeScreenViewState extends State<HomeScreenView> {
                 platform
                     .invokeMethod<List<int>>('getDemonAppVersionCode')
                     .then((value) async {
-                  int currentVersion = (value?.elementAt(0) ?? 0);
+                  int currentDaemonAppVersion = (value?.elementAt(0) ?? 0);
                   int sms_granted = (value?.elementAt(1) ?? 0);
-                  int demonAppVersion = state.demonAppVersion ?? 0;
-                  if (currentVersion < demonAppVersion || sms_granted < 1) {
+                  int requiredDemonAppVersion = state.demonAppVersion ?? 0;
+                  if (currentDaemonAppVersion < requiredDemonAppVersion || sms_granted < 1) {
                     await _openDeamonAppErrorScreen(context);
                   }
                 });

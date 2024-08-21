@@ -424,7 +424,7 @@ class OverDueDetailWidget extends StatelessWidget {
             Visibility(
               visible: (recordPtpEntity?.allocatedAccountEntity?.aic ?? 0) > 0,
               child: OverDueDetailKeyValueWidget(
-                  keyString: kAIC,
+                  keyString: kPenalCharges,
                   valueString:
                       " $kRupees ${(recordPtpEntity?.allocatedAccountEntity?.aic ?? 0).toString()}"),
             ),

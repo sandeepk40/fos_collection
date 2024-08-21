@@ -899,7 +899,13 @@ class AllocatedAccountLocalizationsEn extends AllocatedAccountLocalizations {
   String get aicChargesPending => 'AIC charges Pending';
 
   @override
+  String get penalChargesPending => 'Penal charges Pending';
+
+  @override
   String get totalAicOf => 'Total AIC of';
+
+  @override
+  String get totalPenalChargesOf => 'Total Penal Charges of';
 
   @override
   String get pendingFoCustomer => 'pending for this customer';

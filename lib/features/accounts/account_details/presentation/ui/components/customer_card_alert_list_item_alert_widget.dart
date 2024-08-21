@@ -218,7 +218,7 @@ class CustomerCardAlertListItemWidget extends StatelessWidget {
         }
         return repossesed;
       case AlertType.aicPendingStatus:
-        return "${context.allocatedAccountLocalization.aicChargesPending}";
+        return "${context.allocatedAccountLocalization.penalChargesPending}";
     }
   }
 
@@ -239,7 +239,7 @@ class CustomerCardAlertListItemWidget extends StatelessWidget {
       case AlertType.repossessStatus:
         break;
       case AlertType.aicPendingStatus:
-        return "${context.allocatedAccountLocalization.totalAicOf} ";
+        return "${context.allocatedAccountLocalization.totalPenalChargesOf} ";
     }
     return null;
   }

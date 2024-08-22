@@ -205,10 +205,10 @@ class PaymentRepositoryManagerImpl extends PaymentRepositoryManager {
     data["amount"] = paymentEntity.totalTransactionAmount.toString();
     data["date"] = currentDate.DateTimeHelper.getCalendarDate(DateTime.now());
     data["sap_id"] = UserSessionInfo().userInfoEntity.empCode ?? "" ;
-    data["public_key"] = Config.manager.getStringConfig(key: ConfigKeys.rsaKey);
+    data["public_key"] = await Storage.secureManager.getItem(key: RemoteConfigConstants.kDemonRSAKey);
     data["client_id"] =     await Storage.secureManager.getItem(key: RemoteConfigConstants.kDemonClientId);
     data["client_secret"] = await Storage.secureManager.getItem(key: RemoteConfigConstants.kDemonClientSecret);
-    data["smsNumber"] = "9619392818";//(await Storage.secureManager.getItem(key: RemoteConfigConstants.kSmsNumber)).toString();
+    data["smsNumber"] = (await Storage.secureManager.getItem(key: RemoteConfigConstants.kSmsNumber)).toString();
 
     platform.invokeMethod("sendSMS",data);
 

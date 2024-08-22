@@ -10,6 +10,7 @@ import "package:dls/widgets/appbar/new_dashboard_appbar_widget.dart";
 import "package:dls/widgets/dialog_box/custom_dialog_box_widget.dart";
 import "package:firebase_crashlytics/firebase_crashlytics.dart";
 import "package:flutter/material.dart";
+import "package:flutter/services.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:network/utils/connectivity_info.dart";
 import "package:storage/storage_manager.dart";
@@ -111,7 +112,7 @@ class _HomeScreenViewState extends State<HomeScreenView> {
           .add(CollectionInboundSyncStatusEvent(status: dashboardState.status));
     }, builder: (dashboardContext, dashboardState) {
       return BlocConsumer<HomeScreenBloc, HomeScreenCompletedState>(
-          listener: (context, state) {
+          listener: (context, state) async {
         switch (state.status) {
           case HomeScreenStatus.failure:
             if (state.errorMessage.isNotEmpty) {
@@ -126,8 +127,19 @@ class _HomeScreenViewState extends State<HomeScreenView> {
             if (state.enableDaemonApp && Platform.isAndroid) {
               AppCheck()
                   .checkAvailability(AllocatedAccountsConstants.kPackage)
-                  .then((app) => {})
-                  .onError((error, stackTrace) async =>
+                  .then((app) async {
+                const platform = MethodChannel("SMS_CHANNEL");
+                platform
+                    .invokeMethod<List<int>>('getDemonAppVersionCode')
+                    .then((value) async {
+                  int currentDaemonAppVersion = (value?.elementAt(0) ?? 0);
+                  int smsGranted = (value?.elementAt(1) ?? 0);
+                  int requiredDemonAppVersion = state.demonAppVersion ?? 0;
+                  if (currentDaemonAppVersion < requiredDemonAppVersion || smsGranted < 1) {
+                    await _openDeamonAppErrorScreen(context);
+                  }
+                });
+              }).onError((error, stackTrace) async =>
                       await _openDeamonAppErrorScreen(context));
             }
             break;

@@ -22,21 +22,21 @@ abstract class HomeScreenState extends Equatable {
 }
 
 class HomeScreenCompletedState extends HomeScreenState {
-  const HomeScreenCompletedState({
-    this.listAccounts = const [],
-    this.searchText = "",
-    this.isSearched = false,
-    this.userInfoEntity,
-    this.errorMessage = "",
-    this.isNetworkStatus = false,
-    this.notificationCount = 0,
-    this.status = HomeScreenStatus.none,
-    this.stateCounter = 0,
-    this.homeScreenEntity,
-    this.showLoader = true,
-    this.showWidgetLoader,
-    this.enableDaemonApp = false,
-  });
+  const HomeScreenCompletedState(
+      {this.listAccounts = const [],
+      this.searchText = "",
+      this.isSearched = false,
+      this.userInfoEntity,
+      this.errorMessage = "",
+      this.isNetworkStatus = false,
+      this.notificationCount = 0,
+      this.status = HomeScreenStatus.none,
+      this.stateCounter = 0,
+      this.homeScreenEntity,
+      this.showLoader = true,
+      this.showWidgetLoader,
+      this.enableDaemonApp = false,
+      this.demonAppVersion = 0});
 
   final List<AllocatedAccountEntity> listAccounts;
   final HomeScreenEntity? homeScreenEntity;
@@ -51,6 +51,7 @@ class HomeScreenCompletedState extends HomeScreenState {
   final bool showLoader;
   final bool? showWidgetLoader;
   final bool enableDaemonApp;
+  final int? demonAppVersion;
 
   HomeScreenCompletedState copyWith(
       {List<AllocatedAccountEntity>? listAccounts,
@@ -65,22 +66,23 @@ class HomeScreenCompletedState extends HomeScreenState {
       int? stateCounter,
       bool? showLoader,
       bool? showWidgetLoader,
-      bool? enableDaemonApp}) {
+      bool? enableDaemonApp,
+      int? demonAppVersion}) {
     return HomeScreenCompletedState(
-      homeScreenEntity: homeScreenEntity ?? this.homeScreenEntity,
-      listAccounts: listAccounts ?? this.listAccounts,
-      isSearched: isSearched ?? this.isSearched,
-      searchText: searchText ?? this.searchText,
-      userInfoEntity: userInfoEntity ?? this.userInfoEntity,
-      notificationCount: notificationCount ?? this.notificationCount,
-      errorMessage: errorMessage ?? this.errorMessage,
-      isNetworkStatus: isNetworkStatus ?? this.isNetworkStatus,
-      status: status ?? this.status,
-      stateCounter: stateCounter ?? this.stateCounter,
-      showLoader: showLoader ?? this.showLoader,
-      showWidgetLoader: showWidgetLoader ?? this.showWidgetLoader,
-      enableDaemonApp: enableDaemonApp ?? this.enableDaemonApp,
-    );
+        homeScreenEntity: homeScreenEntity ?? this.homeScreenEntity,
+        listAccounts: listAccounts ?? this.listAccounts,
+        isSearched: isSearched ?? this.isSearched,
+        searchText: searchText ?? this.searchText,
+        userInfoEntity: userInfoEntity ?? this.userInfoEntity,
+        notificationCount: notificationCount ?? this.notificationCount,
+        errorMessage: errorMessage ?? this.errorMessage,
+        isNetworkStatus: isNetworkStatus ?? this.isNetworkStatus,
+        status: status ?? this.status,
+        stateCounter: stateCounter ?? this.stateCounter,
+        showLoader: showLoader ?? this.showLoader,
+        showWidgetLoader: showWidgetLoader ?? this.showWidgetLoader,
+        enableDaemonApp: enableDaemonApp ?? this.enableDaemonApp,
+        demonAppVersion: demonAppVersion ?? this.demonAppVersion);
   }
 
   @override
@@ -98,5 +100,6 @@ class HomeScreenCompletedState extends HomeScreenState {
         showLoader,
         showWidgetLoader,
         enableDaemonApp,
+        demonAppVersion
       ];
 }

@@ -60,12 +60,17 @@ class RemoteConfigRepositoryImpl extends RemoteConfigRepository {
             remoteConfigValues[RemoteConfigConstants.kRefreshCollectionData],
         enableDaemonApp:
             remoteConfigValues[RemoteConfigConstants.kEnableDaemonApp],
+        demonAppVersion:
+            remoteConfigValues[RemoteConfigConstants.kDemonAppVersion],
       ));
       kOTPExpiryDuration =
           remoteConfigValues[RemoteConfigConstants.kOtpTimeOut];
       if (!remoteConfigData) {
         return Result.apiFailure("Remote config data storage failure");
       }
+      Storage.secureManager.setItem(
+          key: RemoteConfigConstants.kDemonRSAKey,
+          value: remoteConfigValues[RemoteConfigConstants.kDemonRSAKey]);
       Storage.secureManager.setItem(
           key: RemoteConfigConstants.kDemonClientId,
           value: remoteConfigValues[RemoteConfigConstants.kDemonClientId]);
@@ -93,6 +98,7 @@ class RemoteConfigRepositoryImpl extends RemoteConfigRepository {
         forceUpdate: remoteConfigData?.forceUpdate,
         maintanceTitle: remoteConfigData?.maintanceTitle,
         offlineMode: remoteConfigData?.offlineMode,
-        enableDaemonApp: remoteConfigData?.enableDaemonApp);
+        enableDaemonApp: remoteConfigData?.enableDaemonApp,
+        demonAppVersion: remoteConfigData?.demonAppVersion?.toInt());
   }
 }

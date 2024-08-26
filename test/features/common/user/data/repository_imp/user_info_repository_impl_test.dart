@@ -71,6 +71,7 @@ void main() {
       branchCode: "HO",
       mailId: "AGARWALLA.ROHIT@MAHINDRA.COM",
       mobileNo: "9678006780",
+      isConsentRequired: true,
       reportingTo: "",
       verticalCode: "");
   UserInfoResponseData userInfoResponseData = UserInfoResponseData(

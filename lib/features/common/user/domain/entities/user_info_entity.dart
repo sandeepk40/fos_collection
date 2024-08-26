@@ -11,6 +11,7 @@ class UserInfoEntity with EquatableMixin {
   final String? mobileNo;
   final UserRole? userRole;
   final UserType? userType;
+  final bool? isConsentRequired;
   final UserAccessType? userAccessType;
   final List<Reportee>? reporteesList;
 
@@ -20,6 +21,7 @@ class UserInfoEntity with EquatableMixin {
       this.designationCode,
       this.branchCode,
       this.emailId,
+      this.isConsentRequired,
       this.mobileNo,
       this.userRole = UserRole.businessAndCollections,
       this.userType = UserType.blm,
@@ -38,6 +40,7 @@ class UserInfoEntity with EquatableMixin {
       designationCode: designationCode,
       branchCode: branchCode,
       emailId: emailId,
+      isConsentRequired: isConsentRequired,
       mobileNo: mobileNo,
       userRole: userRole ?? this.userRole,
       userType: userType ?? this.userType,

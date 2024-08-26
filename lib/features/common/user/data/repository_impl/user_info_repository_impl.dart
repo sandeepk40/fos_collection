@@ -70,6 +70,7 @@ class UserInfoRepositoryImpl extends UserInfoRepository {
                   sub: userData?.empCode ?? "",
                   verticalCode: verticalCode,
                   userRole: userRole,
+                  isConsentRequired: userData?.isConsentRequired ?? true,
                   mobileNo: userData?.mobileNo ?? "",
                   designationCode: userData?.designationCode ?? "",
                   branchCode: userData?.branchCode ?? "",
@@ -135,6 +136,7 @@ class UserInfoRepositoryImpl extends UserInfoRepository {
         emailId: userData.email,
         mobileNo: userData.mobileNo,
         userRole: userRole,
+        isConsentRequired: userData.isConsentRequired,
         userType: userType,
         userAccessType: userAccessType,
         reporteesList: dbMapToModel(userData.reporteesList));

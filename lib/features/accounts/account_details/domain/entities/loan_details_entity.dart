@@ -149,7 +149,7 @@ class LoanDetailsEntity {
           cellText:
               "${CommonUtils.formatAmountWithCommas(chequeReturnCharges ?? 0.00)}")
     ];
-    data[kAIC] = [
+    data[kPenalCharges] = [
       TableCell(cellText: "${CommonUtils.formatAmountWithCommas(aic ?? 0.00)}")
     ];
     data[kLegalCharges] = [

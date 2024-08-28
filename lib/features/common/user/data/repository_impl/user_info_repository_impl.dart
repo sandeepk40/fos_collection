@@ -15,10 +15,11 @@ import "../../domain/repository/user_info_repository.dart";
 import "../../domain/user_info_enum_extensions.dart";
 import "../datasource/remote/user_info_api.dart";
 import "../models/user_info_response_model.dart";
+import "package:storage/storage_manager.dart";
 
 class UserInfoRepositoryImpl extends UserInfoRepository {
-  late NetworkConnectivityInfo? networkInfo;
   late Storage _secureStorage;
+  late NetworkConnectivityInfo? networkInfo;
   late UserInfoApi _userInfoApi;
   late UserAccountDatabaseConnector _userAccountDatabaseConnector;
 
@@ -61,6 +62,7 @@ class UserInfoRepositoryImpl extends UserInfoRepository {
           String userRole = userType.userStatus.name;
           String verticalCode =
               userData?.verticalCode?.toLowerCase() ?? UserType.blm.name;
+          await _setUserVerticalCodeInSecureStorage(verticalCode: verticalCode);
           String userAccessType = response.data?.reporteesList?.isEmpty ?? true
               ? UserAccessType.fieldExecutive.name
               : UserAccessType.abmOrACM.name;

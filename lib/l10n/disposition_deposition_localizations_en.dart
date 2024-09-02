@@ -577,4 +577,16 @@ class DispositionAndDepositionLocalizationsEn extends DispositionAndDepositionLo
 
   @override
   String get insuranceClaimFormImage => 'Insurance Claim Form Image';
+
+  @override
+  String get rectifyLinkText => 'Rectify now';
+
+  @override
+  String get multiplePisExist => 'Multiple rejected PIS exists:';
+
+  @override
+  String get pisAlreadyRectifiedText => 'PIS already rectified';
+
+  @override
+  String get consumedLimitAPIFailureText => 'Cash limit check failed. Please try again after some time';
 }

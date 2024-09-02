@@ -18,6 +18,9 @@ import "../../../../common/add_address/data/repository_impl/add_address_reposito
 import "../../../../common/add_address/domain/entities/add_address_entity.dart";
 import "../../../../common/add_address/domain/entities/pin_code_address_entity.dart";
 import "../../../../common/add_address/domain/repositories/add_address_repository.dart";
+import "../../../add_number/data/repository_imp/generate_otp_repository_impl.dart";
+import "../../../add_number/domain/entities/generate_otp_entity.dart";
+import "../../../add_number/domain/repositories/generate_otp_repository.dart";
 import "../../data/repository_imp/re_generate_otp_repository_impl.dart";
 import "../../data/repository_imp/verify_otp_repository_impl.dart";
 import "../../domain/entities/re_generate_otp_entity.dart";
@@ -42,6 +45,7 @@ class VerifyOtpBloc extends Bloc<VerifyOtpEvent, VerifyOtpDataState> {
   final RegenerateOtpRepository reGenerateOtpRepository;
   final AddAddressRepository? addAddressRepository;
   final AllocatedAccountSyncDBSource allocatedAccountSyncDBSource;
+  final GenerateOtpRepository _generateOtpRepository;
   final String otpExpired = "OTPEXPIRED";
 
   VerifyOtpBloc(
@@ -49,6 +53,7 @@ class VerifyOtpBloc extends Bloc<VerifyOtpEvent, VerifyOtpDataState> {
       VerifyOtpRepository? verifyOtpRepository,
       AddAddressRepository? addAddressRepository,
       RegenerateOtpRepository? reGenerateOtpRepository,
+      GenerateOtpRepository? generateOtpRepository,
       AllocatedAccountSyncDBSource? allocatedAccountSyncDBSource,
       Ticker? ticker})
       : connectivityInfo = connectivityInfo ?? NetworkConnectivityInfo(),
@@ -62,17 +67,46 @@ class VerifyOtpBloc extends Bloc<VerifyOtpEvent, VerifyOtpDataState> {
         allocatedAccountSyncDBSource = allocatedAccountSyncDBSource ??
             AllocatedAccountSyncDBSourceImpl(
                 buildNumber: databaseSchemaVersion),
+        _generateOtpRepository =
+            generateOtpRepository ?? GenerateOtpRepositoryImpl(),
         _ticker = ticker ?? Ticker(),
         super(VerifyOtpDataState()) {
     on<OnOtpStartTimer>(_eventOnOtpStartTimer);
     on<OnResendOtp>(_eventOnRegenerateOp);
     on<TimerTicked>(_eventOnTicked);
     on<OnVerifyOtpForPrimaryNo>(_eventOnVerifyOtp);
+    on<AlternateNumberOtpGenerateEvent>(_eventOnAlternateNumberOtpGenerate);
   }
 
   Future<void> _eventOnOtpStartTimer(
       OnOtpStartTimer event, Emitter<VerifyOtpDataState> emit) async {
     await _startTimer(emit);
+  }
+
+  Future<void> _eventOnAlternateNumberOtpGenerate(
+      AlternateNumberOtpGenerateEvent event,
+      Emitter<VerifyOtpDataState> emit) async {
+    emit(state.copyWith(
+        key: generateCounter(), isShowLoader: true, isApiCall: true));
+    final Result<GenerateOtpEntity> result =
+        await _generateOtpRepository.requestGenerateOtp(
+            customerNumber: event.mobileNumber,
+            ipAddress:
+                await DeviceInfoHelper(ipAddress: IpAddress()).getIpAddress());
+    if (result is Success<GenerateOtpEntity>) {
+      _resetTimer(emit);
+      emit(state.copyWith(
+        key: generateCounter(),
+        isApiCall: false,
+        isShowLoader: false,
+      ));
+    } else if (result is Fail) {
+      emit(state.copyWith(
+          key: generateCounter(),
+          isShowLoader: false,
+          isApiCall: false,
+          toastMessage: VerifyOtpToastMessage.failure));
+    }
   }
 
   Future<void> _eventOnVerifyOtp(

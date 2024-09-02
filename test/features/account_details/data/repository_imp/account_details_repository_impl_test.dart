@@ -214,7 +214,6 @@ void main() {
             peakAgeing: 0,
             totalOverdue: 0.0,
             vehicleReleaseCharges: 0.0,
-            repaymentSchedule: [RepaymentSchedule()],
           ),
           vehicleDetails: VehicleDetails(
               rcUpdated: true,

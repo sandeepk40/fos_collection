@@ -91,17 +91,19 @@ class UserData {
   late String? reportingTo;
   @JsonKey(name: "verticalCode", defaultValue: "")
   late String? verticalCode;
+  @JsonKey(name: "isConsentRequired", defaultValue: true)
+  late bool? isConsentRequired;
 
-  UserData({
-    required this.empCode,
-    required this.name,
-    required this.designationCode,
-    required this.branchCode,
-    required this.mailId,
-    required this.mobileNo,
-    required this.reportingTo,
-    required this.verticalCode,
-  });
+  UserData(
+      {required this.empCode,
+      required this.name,
+      required this.designationCode,
+      required this.branchCode,
+      required this.mailId,
+      required this.mobileNo,
+      required this.reportingTo,
+      required this.verticalCode,
+      required this.isConsentRequired});
 
   factory UserData.fromJson(Map<String, dynamic> json) =>
       _$UserDataFromJson(json);

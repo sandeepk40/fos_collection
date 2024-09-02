@@ -4,6 +4,7 @@ import "package:dls/colors/app_theme_context_extension.dart";
 import "package:flutter/material.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
+import "../../../../../core/extensions/enum_extensions.dart";
 import "../../../domain/entities/notification_entity.dart";
 
 class UnReadNotificationCardWidget extends StatelessWidget {
@@ -435,19 +436,25 @@ class UnReadNotificationCardWidget extends StatelessWidget {
 
   String? _getNACHChangeTitle(BuildContext context,
       {String? nachStatus, String? nachMode, String? loanAccountNumber}) {
-    switch (nachStatus) {
-      case kSuccessText:
-        return "$nachMode ${context.collectionCommonLocalization.nachMandateSuccessHeader}";
+    if ((nachStatus ?? "").isNotEmpty) {
+      switch (nachStatus!.capitalizeWithLowercase()) {
+        case kSuccessText:
+          return "$nachMode ${context.collectionCommonLocalization.nachMandateSuccessHeader}";
 
-      case kDeclined:
-        return "$nachMode ${context.collectionCommonLocalization.nachMandateDeclinedHeader} $loanAccountNumber";
+        case kActive:
+          return "$nachMode ${context.collectionCommonLocalization.nachMandateSuccessHeader}";
 
-      case kPending:
-        return "$nachMode ${context.collectionCommonLocalization.nachMandatePendingHeader}";
+        case kDeclined:
+          return "$nachMode ${context.collectionCommonLocalization.nachMandateDeclinedHeader} $loanAccountNumber";
 
-      default:
-        return null;
+        case kPending:
+          return "$nachMode ${context.collectionCommonLocalization.nachMandatePendingHeader}";
+
+        default:
+          return null;
+      }
     }
+    return null;
   }
 
   String? _getNACHChangeBody({
@@ -455,19 +462,25 @@ class UnReadNotificationCardWidget extends StatelessWidget {
     String? loanAccountNumber,
     required BuildContext context,
   }) {
-    switch (notificationSubtype) {
-      case kSuccessText:
-        return "${context.collectionCommonLocalization.nachMandateSuccessBody} $loanAccountNumber";
+    if ((notificationSubtype ?? "").isNotEmpty) {
+      switch (notificationSubtype!.capitalizeWithLowercase()) {
+        case kSuccessText:
+          return "${context.collectionCommonLocalization.nachMandateSuccessBody} $loanAccountNumber";
 
-      case kDeclined:
-        return "${context.collectionCommonLocalization.nachMandateDeclinedBodyPrefix} $loanAccountNumber ${context.collectionCommonLocalization.nachMandateDeclinedBodySuffix}";
+        case kActive:
+          return "${context.collectionCommonLocalization.nachMandateSuccessBody} $loanAccountNumber";
 
-      case kPending:
-        return "${context.collectionCommonLocalization.nachMandatePendingBodyPrefix} $loanAccountNumber ${context.collectionCommonLocalization.nachMandatePendingBodySuffix}";
+        case kDeclined:
+          return "${context.collectionCommonLocalization.nachMandateDeclinedBodyPrefix} $loanAccountNumber ${context.collectionCommonLocalization.nachMandateDeclinedBodySuffix}";
 
-      default:
-        return null;
+        case kPending:
+          return "${context.collectionCommonLocalization.nachMandatePendingBodyPrefix} $loanAccountNumber ${context.collectionCommonLocalization.nachMandatePendingBodySuffix}";
+
+        default:
+          return null;
+      }
     }
+    return null;
   }
 
   String? _getFESRVisitChangeTitle(

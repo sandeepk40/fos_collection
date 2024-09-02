@@ -2,9 +2,11 @@ import "package:database/user/user_account_database_connector.dart";
 import "package:database/user/user_account_database_connectorImpl.dart";
 import "package:database/user/user_profile_db.dart";
 import "package:network/endpoints/common/error_response.dart";
+import "package:network/assets/constants.dart";
 import "package:network/utils/connectivity_info.dart";
 import "package:network/repository/models/result.dart";
 import "package:realm/realm.dart";
+import "package:storage/storage.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../network/network_service.dart";
@@ -13,8 +15,10 @@ import "../../domain/repository/user_info_repository.dart";
 import "../../domain/user_info_enum_extensions.dart";
 import "../datasource/remote/user_info_api.dart";
 import "../models/user_info_response_model.dart";
+import "package:storage/storage_manager.dart";
 
 class UserInfoRepositoryImpl extends UserInfoRepository {
+  late Storage _secureStorage;
   late NetworkConnectivityInfo? networkInfo;
   late UserInfoApi _userInfoApi;
   late UserAccountDatabaseConnector _userAccountDatabaseConnector;
@@ -28,6 +32,18 @@ class UserInfoRepositoryImpl extends UserInfoRepository {
     _userAccountDatabaseConnector = userAccountDatabaseConnector ??
         UserAccountDatabaseConnectorImpl(buildNumber: databaseSchemaVersion);
     _userInfoApi = userInfoApi ?? UserInfoApi(CollectionNetworkClient().dio);
+    _secureStorage = Storage.secureManager;
+  }
+
+  Future<bool> _setUserVerticalCodeInSecureStorage(
+      {required String verticalCode}) async {
+    try {
+      await _secureStorage.setItem(
+          key: USER_VERTICAL_CODE, value: verticalCode);
+      return true;
+    } on Exception catch (_) {
+      return false;
+    }
   }
 
   @override
@@ -46,14 +62,17 @@ class UserInfoRepositoryImpl extends UserInfoRepository {
           String userRole = userType.userStatus.name;
           String verticalCode =
               userData?.verticalCode?.toLowerCase() ?? UserType.blm.name;
+          await _setUserVerticalCodeInSecureStorage(verticalCode: verticalCode);
           String userAccessType = response.data?.reporteesList?.isEmpty ?? true
               ? UserAccessType.fieldExecutive.name
               : UserAccessType.abmOrACM.name;
+          await _setUserVerticalCodeInSecureStorage(verticalCode: verticalCode);
           final userProfileData =
               await _userAccountDatabaseConnector.updateUserProfileData(
                   sub: userData?.empCode ?? "",
                   verticalCode: verticalCode,
                   userRole: userRole,
+                  isConsentRequired: userData?.isConsentRequired ?? true,
                   mobileNo: userData?.mobileNo ?? "",
                   designationCode: userData?.designationCode ?? "",
                   branchCode: userData?.branchCode ?? "",
@@ -84,6 +103,9 @@ class UserInfoRepositoryImpl extends UserInfoRepository {
   Future<UserInfoEntity> getUserInfo() async {
     try {
       UserProfileDB userInfo = _userAccountDatabaseConnector.queryUserInfo();
+      String verticalCode =
+          userInfo.verticalCode?.toLowerCase() ?? UserType.blm.name;
+      await _setUserVerticalCodeInSecureStorage(verticalCode: verticalCode);
       return _fetchUserInfo(userInfo);
     } catch (e) {
       return UserInfoEntity();
@@ -116,6 +138,7 @@ class UserInfoRepositoryImpl extends UserInfoRepository {
         emailId: userData.email,
         mobileNo: userData.mobileNo,
         userRole: userRole,
+        isConsentRequired: userData.isConsentRequired,
         userType: userType,
         userAccessType: userAccessType,
         reporteesList: dbMapToModel(userData.reporteesList));

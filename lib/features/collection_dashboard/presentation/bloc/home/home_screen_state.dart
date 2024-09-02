@@ -10,6 +10,7 @@ enum HomeScreenStatus {
   failure,
   urlRedirectFailure,
   landingPageDataLoaded,
+  enabledDaemonApp,
   none,
 }
 
@@ -32,7 +33,10 @@ class HomeScreenCompletedState extends HomeScreenState {
       this.status = HomeScreenStatus.none,
       this.stateCounter = 0,
       this.homeScreenEntity,
-      this.showLoader});
+      this.showLoader = true,
+      this.showWidgetLoader,
+      this.enableDaemonApp = false,
+      this.demonAppVersion = 0});
 
   final List<AllocatedAccountEntity> listAccounts;
   final HomeScreenEntity? homeScreenEntity;
@@ -44,7 +48,10 @@ class HomeScreenCompletedState extends HomeScreenState {
   final bool isNetworkStatus;
   final int? notificationCount;
   final int? stateCounter;
-  final bool? showLoader;
+  final bool showLoader;
+  final bool? showWidgetLoader;
+  final bool enableDaemonApp;
+  final int? demonAppVersion;
 
   HomeScreenCompletedState copyWith(
       {List<AllocatedAccountEntity>? listAccounts,
@@ -57,7 +64,10 @@ class HomeScreenCompletedState extends HomeScreenState {
       HomeScreenStatus? status,
       HomeScreenEntity? homeScreenEntity,
       int? stateCounter,
-      bool? showLoader}) {
+      bool? showLoader,
+      bool? showWidgetLoader,
+      bool? enableDaemonApp,
+      int? demonAppVersion}) {
     return HomeScreenCompletedState(
         homeScreenEntity: homeScreenEntity ?? this.homeScreenEntity,
         listAccounts: listAccounts ?? this.listAccounts,
@@ -69,7 +79,10 @@ class HomeScreenCompletedState extends HomeScreenState {
         isNetworkStatus: isNetworkStatus ?? this.isNetworkStatus,
         status: status ?? this.status,
         stateCounter: stateCounter ?? this.stateCounter,
-        showLoader: showLoader ?? this.showLoader);
+        showLoader: showLoader ?? this.showLoader,
+        showWidgetLoader: showWidgetLoader ?? this.showWidgetLoader,
+        enableDaemonApp: enableDaemonApp ?? this.enableDaemonApp,
+        demonAppVersion: demonAppVersion ?? this.demonAppVersion);
   }
 
   @override
@@ -84,6 +97,9 @@ class HomeScreenCompletedState extends HomeScreenState {
         errorMessage,
         status,
         isNetworkStatus,
-        showLoader
+        showLoader,
+        showWidgetLoader,
+        enableDaemonApp,
+        demonAppVersion
       ];
 }

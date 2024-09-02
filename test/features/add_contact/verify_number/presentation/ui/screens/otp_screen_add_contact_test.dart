@@ -4,6 +4,8 @@ import "package:flutter_bloc/flutter_bloc.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/core/constants/allocated_accounts_widget_keys.dart";
 import "package:fos_collection/core/utils/ticker.dart";
+import "package:fos_collection/features/add_contact/add_number/data/repository_imp/generate_otp_repository_impl.dart";
+import "package:fos_collection/features/add_contact/add_number/domain/repositories/generate_otp_repository.dart";
 import "package:fos_collection/features/add_contact/verify_number/data/repository_imp/re_generate_otp_repository_impl.dart";
 import "package:fos_collection/features/add_contact/verify_number/data/repository_imp/verify_otp_repository_impl.dart";
 import "package:fos_collection/features/add_contact/verify_number/domain/repositories/re_generate_otp_repository.dart";
@@ -19,6 +21,7 @@ import "package:fos_collection/features/common/contact_address/domain/repositori
 import "package:mocktail/mocktail.dart";
 
 import "../../../../../common/testable_widget_wrapper.dart";
+import "../../../../mock_data/mock_add_contact_data_source.dart";
 import "../../../../mock_data/mock_otp_screen_add_contact_data_source.dart";
 
 class MockNavigatorObserver extends Mock implements NavigatorObserver {}
@@ -76,11 +79,17 @@ void main() {
             networkInfo: MockNetworkConnectivityInfoOtp(),
             reGenerateOtpApi: MockRegenerateOtpApi());
 
+    final GenerateOtpRepository generateOtpRepository =
+        GenerateOtpRepositoryImpl(
+            networkInfo: MockNetworkConnectivityInfoOtp(),
+            generateOtpApi: MockSuccessGenerateOtpApi());
+
     final VerifyOtpBloc addAddressBloc = VerifyOtpBloc(
       connectivityInfo: MockNetworkConnectivityInfoOtp(),
       addAddressRepository: addAddressRepository,
       verifyOtpRepository: verifyOtpRepository,
       reGenerateOtpRepository: reGenerateOtpRepository,
+      generateOtpRepository: generateOtpRepository,
       ticker: MockTicker(),
       allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSourceImpl(),
     );
@@ -130,11 +139,17 @@ void main() {
             networkInfo: MockNetworkConnectivityInfoOtp(),
             reGenerateOtpApi: MockRegenerateOtpApi());
 
+    final GenerateOtpRepository generateOtpRepository =
+        GenerateOtpRepositoryImpl(
+            networkInfo: MockNetworkConnectivityInfoOtp(),
+            generateOtpApi: MockSuccessGenerateOtpApi());
+
     final VerifyOtpBloc verifyOtpBloc = VerifyOtpBloc(
       connectivityInfo: MockNetworkConnectivityInfoOtp(),
       addAddressRepository: addAddressRepository,
       verifyOtpRepository: verifyOtpRepository,
       reGenerateOtpRepository: reGenerateOtpRepository,
+      generateOtpRepository: generateOtpRepository,
       ticker: MockTicker(),
       allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSourceImpl(),
     );
@@ -206,11 +221,17 @@ void main() {
             networkInfo: MockNetworkConnectivityInfoOtp(),
             reGenerateOtpApi: MockRegenerateOtpApi());
 
+    final GenerateOtpRepository generateOtpRepository =
+        GenerateOtpRepositoryImpl(
+            networkInfo: MockNetworkConnectivityInfoOtp(),
+            generateOtpApi: MockSuccessGenerateOtpApi());
+
     final VerifyOtpBloc verifyOtpBloc = VerifyOtpBloc(
       connectivityInfo: MockNetworkConnectivityInfoOtp(),
       addAddressRepository: addAddressRepository,
       verifyOtpRepository: verifyOtpRepository,
       reGenerateOtpRepository: reGenerateOtpRepository,
+      generateOtpRepository: generateOtpRepository,
       ticker: MockTicker(),
       allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSourceImpl(),
     );
@@ -281,11 +302,17 @@ void main() {
             networkInfo: MockNetworkConnectivityInfoOtp(),
             reGenerateOtpApi: MockRegenerateOtpApi());
 
+    final GenerateOtpRepository generateOtpRepository =
+        GenerateOtpRepositoryImpl(
+            networkInfo: MockNetworkConnectivityInfoOtp(),
+            generateOtpApi: MockSuccessGenerateOtpApi());
+
     final VerifyOtpBloc verifyOtpBloc = VerifyOtpBloc(
       connectivityInfo: MockNetworkConnectivityInfoOtp(),
       addAddressRepository: addAddressRepository,
       verifyOtpRepository: verifyOtpRepository,
       reGenerateOtpRepository: reGenerateOtpRepository,
+      generateOtpRepository: generateOtpRepository,
       ticker: MockTicker(),
       allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSourceImpl(),
     );
@@ -337,11 +364,17 @@ void main() {
             networkInfo: MockNetworkConnectivityInfoOtp(),
             reGenerateOtpApi: MockRegenerateOtpApi());
 
+    final GenerateOtpRepository generateOtpRepository =
+        GenerateOtpRepositoryImpl(
+            networkInfo: MockNetworkConnectivityInfoOtp(),
+            generateOtpApi: MockSuccessGenerateOtpApi());
+
     final VerifyOtpBloc verifyOtpBloc = VerifyOtpBloc(
       connectivityInfo: MockNetworkConnectivityInfoOtp(),
       addAddressRepository: addAddressRepository,
       verifyOtpRepository: verifyOtpRepository,
       reGenerateOtpRepository: reGenerateOtpRepository,
+      generateOtpRepository: generateOtpRepository,
       ticker: MockTicker(),
       allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSourceImpl(),
     );
@@ -393,11 +426,17 @@ void main() {
             networkInfo: MockNetworkConnectivityInfoOtpNotConnected(),
             reGenerateOtpApi: MockRegenerateOtpApi());
 
+    final GenerateOtpRepository generateOtpRepository =
+        GenerateOtpRepositoryImpl(
+            networkInfo: MockNetworkConnectivityInfoOtp(),
+            generateOtpApi: MockSuccessGenerateOtpApi());
+
     final VerifyOtpBloc verifyOtpBloc = VerifyOtpBloc(
       connectivityInfo: MockNetworkConnectivityInfoOtpNotConnected(),
       addAddressRepository: addAddressRepository,
       verifyOtpRepository: verifyOtpRepository,
       reGenerateOtpRepository: reGenerateOtpRepository,
+      generateOtpRepository: generateOtpRepository,
       ticker: MockTicker(),
       allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSourceImpl(),
     );
@@ -449,11 +488,17 @@ void main() {
             networkInfo: MockNetworkConnectivityInfoOtp(),
             reGenerateOtpApi: MockRegenerateOtpApiFailure());
 
+    final GenerateOtpRepository generateOtpRepository =
+        GenerateOtpRepositoryImpl(
+            networkInfo: MockNetworkConnectivityInfoOtp(),
+            generateOtpApi: MockSuccessGenerateOtpApi());
+
     final VerifyOtpBloc verifyOtpBloc = VerifyOtpBloc(
       connectivityInfo: MockNetworkConnectivityInfoOtp(),
       addAddressRepository: addAddressRepository,
       verifyOtpRepository: verifyOtpRepository,
       reGenerateOtpRepository: reGenerateOtpRepository,
+      generateOtpRepository: generateOtpRepository,
       ticker: MockTicker(),
       allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSourceImpl(),
     );
@@ -515,11 +560,17 @@ void main() {
             networkInfo: MockNetworkConnectivityInfoOtpNotConnected(),
             reGenerateOtpApi: MockRegenerateOtpApiFailure());
 
+    final GenerateOtpRepository generateOtpRepository =
+        GenerateOtpRepositoryImpl(
+            networkInfo: MockNetworkConnectivityInfoOtp(),
+            generateOtpApi: MockSuccessGenerateOtpApi());
+
     final VerifyOtpBloc verifyOtpBloc = VerifyOtpBloc(
       connectivityInfo: MockNetworkConnectivityInfoOtp(),
       addAddressRepository: addAddressRepository,
       verifyOtpRepository: verifyOtpRepository,
       reGenerateOtpRepository: reGenerateOtpRepository,
+      generateOtpRepository: generateOtpRepository,
       ticker: MockTicker(),
       allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSourceImpl(),
     );
@@ -581,11 +632,17 @@ void main() {
             networkInfo: MockNetworkConnectivityInfoOtp(),
             reGenerateOtpApi: MockRegenerateOtpApiFailure());
 
+    final GenerateOtpRepository generateOtpRepository =
+        GenerateOtpRepositoryImpl(
+            networkInfo: MockNetworkConnectivityInfoOtp(),
+            generateOtpApi: MockSuccessGenerateOtpApi());
+
     final VerifyOtpBloc verifyOtpBloc = VerifyOtpBloc(
       connectivityInfo: MockNetworkConnectivityInfoOtp(),
       addAddressRepository: addAddressRepository,
       verifyOtpRepository: verifyOtpRepository,
       reGenerateOtpRepository: reGenerateOtpRepository,
+      generateOtpRepository: generateOtpRepository,
       ticker: MockTicker(),
       allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSourceImpl(),
     );

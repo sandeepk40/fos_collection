@@ -110,7 +110,7 @@ class NotificationListingScreenActions {
                       PISDetailsRequestModel(payInSlipNo: pisNumber),
                 ),
               ),
-            child: PISDetailsScreen(),
+            child: PISDetailsScreen(isFromNotification: true),
           );
         },
       ),

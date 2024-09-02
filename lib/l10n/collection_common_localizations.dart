@@ -2052,6 +2052,96 @@ abstract class CollectionCommonLocalizations {
   /// In en, this message translates to:
   /// **'Please contact helpdesk for resolution.'**
   String get deamonAppErrorDescription;
+
+  /// No description provided for @modeOfTravel.
+  ///
+  /// In en, this message translates to:
+  /// **'Mode of Travel'**
+  String get modeOfTravel;
+
+  /// No description provided for @visitPurpose.
+  ///
+  /// In en, this message translates to:
+  /// **'Visit Purpose'**
+  String get visitPurpose;
+
+  /// No description provided for @applicationId.
+  ///
+  /// In en, this message translates to:
+  /// **'Application ID'**
+  String get applicationId;
+
+  /// No description provided for @enterApplicationId.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter Application ID'**
+  String get enterApplicationId;
+
+  /// No description provided for @thisFieldIsRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'This field is required.'**
+  String get thisFieldIsRequired;
+
+  /// No description provided for @customerName.
+  ///
+  /// In en, this message translates to:
+  /// **'Customer Name'**
+  String get customerName;
+
+  /// No description provided for @enterCustomerName.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter Customer Name'**
+  String get enterCustomerName;
+
+  /// No description provided for @purpose.
+  ///
+  /// In en, this message translates to:
+  /// **'Purpose'**
+  String get purpose;
+
+  /// No description provided for @subPurpose.
+  ///
+  /// In en, this message translates to:
+  /// **'Sub Purpose'**
+  String get subPurpose;
+
+  /// No description provided for @pleaseWait.
+  ///
+  /// In en, this message translates to:
+  /// **'Please Wait'**
+  String get pleaseWait;
+
+  /// No description provided for @submittedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Submitted Successfully'**
+  String get submittedSuccessfully;
+
+  /// No description provided for @close.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get close;
+
+  /// No description provided for @claims.
+  ///
+  /// In en, this message translates to:
+  /// **'Claims'**
+  String get claims;
+
+  /// No description provided for @ok.
+  ///
+  /// In en, this message translates to:
+  /// **'OK'**
+  String get ok;
+
+  /// No description provided for @facingSomeTechnicalIssue.
+  ///
+  /// In en, this message translates to:
+  /// **'Facing Some Technical Issue'**
+  String get facingSomeTechnicalIssue;
 }
 
 class _CollectionCommonLocalizationsDelegate extends LocalizationsDelegate<CollectionCommonLocalizations> {

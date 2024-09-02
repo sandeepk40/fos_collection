@@ -142,13 +142,17 @@ class OtpForAddContactScreenView extends StatelessWidget {
                 buildContext: context,
                 isCloseButtonVisible: true,
                 onCloseClick: () {
-                  context.read<VerifyOtpBloc>().add(OnResendOtp(mobileNumber));
+                  context
+                      .read<VerifyOtpBloc>()
+                      .add(AlternateNumberOtpGenerateEvent(mobileNumber));
                 },
                 title:
                     context.collectionCommonLocalization.verificationSuccessful,
                 subTitle: context.collectionCommonLocalization.otpSent,
                 onVerify: () {
-                  context.read<VerifyOtpBloc>().add(OnResendOtp(mobileNumber));
+                  context
+                      .read<VerifyOtpBloc>()
+                      .add(AlternateNumberOtpGenerateEvent(mobileNumber));
                 });
           } else if (state.alert == VerifyOtpAlert.OTPPrimaryFailed) {
             AddContactDialogHelper.showPopupForOTPScreen(

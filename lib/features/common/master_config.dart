@@ -3,11 +3,20 @@ import "../data_sync/inbound/domain/entities/ptp_mom_config_collections_data_ent
 
 class MasterConfig {
   static bool isConfigUpdated = false;
+  static bool isClaimsConfigUpdated = false;
 
   static final dataConfig = _MasterDataConfig();
   static final dispositionDropdown = _MasterDispositionDropdown();
   static final paymentDropdown = _MasterPaymentDropdown();
   static List<NestedConfigDropdown> helpdeskIssueTypesDropDropdownList = [];
+  static final _MasterClaimsDropdown masterClaimsDropdown =
+      _MasterClaimsDropdown();
+}
+
+class _MasterClaimsDropdown {
+  List<String> modeOfTravel = [];
+  List<String> visitPurpose = [];
+  List<NestedConfigDropdown> purpose = [];
 }
 
 class _MasterDispositionDropdown {
@@ -49,8 +58,9 @@ class _MasterDataConfig {
 class NestedConfigDropdown {
   final String value;
   final List<NestedConfigDropdown>? children;
+  final String? code;
 
-  const NestedConfigDropdown({required this.value, this.children});
+  const NestedConfigDropdown({required this.value, this.children, this.code});
 }
 
 enum DashboardItem {

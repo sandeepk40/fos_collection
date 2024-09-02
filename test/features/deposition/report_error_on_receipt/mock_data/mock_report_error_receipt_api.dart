@@ -297,4 +297,16 @@ class MockAllocatedAccountSyncDBSource implements AllocatedAccountSyncDBSource {
     // TODO: implement addContactNumber
     throw UnimplementedError();
   }
+
+  @override
+  Future<Map<String, dynamic>> storeAllocatedAccountsNew(
+      List<AllocatedAccountDB> accounts) {
+    // TODO: implement storeAllocatedAccountsNew
+    throw UnimplementedError();
+  }
+
+  @override
+  void setLogs({required Function(String p1)? logs}) {
+    // TODO: implement setLogs
+  }
 }

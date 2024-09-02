@@ -14,6 +14,7 @@ import "../../../../../core/components/custom_loading_indicator.dart";
 import "../../../../../core/components/section_container.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
+import "../../../../claims/add_claims/presentation/ui/add_claims_screen.dart";
 import "../../../../deposition/unbatched_deposition/presentation/bloc/deposition_bloc.dart";
 import "../../../../deposition/unbatched_deposition/presentation/ui/unbatched_deposition_screen.dart";
 import "../../../../helpdesk/helpdesk/presentation/ui/helpdesk_ticket_screen.dart";
@@ -221,7 +222,7 @@ class _CollectionBottomNavigationViewState
                     );
                   }),
             ),
-            if (state.status == CollectionDashboardStatus.loading ||
+            if (state.status != CollectionDashboardStatus.loaded ||
                 state.isShowLoader == true) ...[
               Container(
                 color: Colors.transparent,
@@ -449,6 +450,15 @@ class _CollectionBottomNavigationViewState
                               ?.push(MaterialPageRoute(builder: (context) {
                             return QuickLinksScreen();
                           }));
+                        }
+                        break;
+                      case 4:
+                        {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                                builder: (context) => const AddClaimsScreen()),
+                          );
                         }
                         break;
                     }

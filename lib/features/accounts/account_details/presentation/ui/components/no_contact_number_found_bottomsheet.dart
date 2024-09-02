@@ -9,10 +9,14 @@ import "../../../../../../core/extensions/collection_localization_extension.dart
 
 class NoContactBottomsheet extends StatelessWidget {
   final ContactActionItemType contactActionItemType;
+  final Function()? onTapAddNumber;
+
   const NoContactBottomsheet({
     super.key,
     required this.contactActionItemType,
+    this.onTapAddNumber,
   });
+
   String getErrorMessage(
       ContactActionItemType contactActionItemType, BuildContext context) {
     if (ContactActionItemType.whatsApp.name == contactActionItemType.name) {
@@ -75,27 +79,32 @@ class NoContactBottomsheet extends StatelessWidget {
                     left: Constants.kSize50,
                     bottom: Constants.kSize30,
                   ),
-                  child: Row(
-                    children: [
-                      Icon(
-                        FOSIcons.plus_icon,
-                        size: Constants.kSize16,
-                        color: context.getColor(
-                          AppColor.secondary_blue,
+                  child: InkWell(
+                    onTap: () {
+                      onTapAddNumber?.call();
+                    },
+                    child: Row(
+                      children: [
+                        Icon(
+                          FOSIcons.plus_icon,
+                          size: Constants.kSize16,
+                          color: context.getColor(
+                            AppColor.secondary_blue,
+                          ),
                         ),
-                      ),
-                      SizedBox(width: Constants.kSize10),
-                      Text(
-                          context.allocatedAccountLocalization
-                              .addContactNumberText,
-                          style: Theme.of(context)
-                              .textTheme
-                              .titleSmall
-                              ?.copyWith(
-                                  fontSize: Constants.kSize18,
-                                  color: context
-                                      .getColor(AppColor.secondary_blue))),
-                    ],
+                        SizedBox(width: Constants.kSize10),
+                        Text(
+                            context.allocatedAccountLocalization
+                                .addContactNumberText,
+                            style: Theme.of(context)
+                                .textTheme
+                                .titleSmall
+                                ?.copyWith(
+                                    fontSize: Constants.kSize18,
+                                    color: context
+                                        .getColor(AppColor.secondary_blue))),
+                      ],
+                    ),
                   ),
                 ),
               ],

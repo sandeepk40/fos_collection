@@ -1,8 +1,8 @@
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
+import "view_soa_screen.dart";
 import "payment_link_screen.dart";
 import "../../../../../core/constants/app_constants.dart";
-import "../../../../accounts/account_details/presentation/ui/view_soa_screen.dart";
 import "../../../../common/soa/component/bloc/soa_bloc.dart";
 import "../../../../payment/presentation/bloc/collect_payment_bloc.dart";
 import "../../../../payment/presentation/ui/collect_payment_screen.dart";

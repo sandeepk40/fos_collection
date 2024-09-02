@@ -1,8 +1,10 @@
 import "dart:async";
+import "dart:io";
 
 import "package:bloc/bloc.dart";
 import "package:database/user/user_account_database_connectorImpl.dart";
 import "package:equatable/equatable.dart";
+import "package:firebase_crashlytics/firebase_crashlytics.dart";
 import "package:flutter/cupertino.dart";
 import "package:meta/meta.dart";
 import "package:network/repository/models/result.dart";
@@ -12,6 +14,7 @@ import "package:fos_mobile_common/fos_mobile_common.dart";
 
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/utils/collection_dashboard_data_sync_info.dart";
+import "../../../../../core/utils/common_utils.dart";
 import "../../../../../core/utils/user_session_info.dart";
 import "../../../../../network/network_service.dart";
 import "../../../../common/account/data/datasource/local/allocated_accounts_db_datasource.dart";
@@ -23,6 +26,8 @@ import "../../../../common/account/domain/repositories/allocated_accounts_reposi
 import "../../../../common/collection_summary/data/repo_impl/collection_summary_repo_impl.dart";
 import "../../../../common/collection_summary/domain/repo/collection_summary_repo.dart";
 import "../../../../common/collection_summary/domain/sync_status.dart";
+import "../../../../common/services/data/respository_impl/remote_config_repository_impl.dart";
+import "../../../../common/services/domain/repository/remote_config_repository.dart";
 import "../../../../common/user/data/repository_impl/user_info_repository_impl.dart";
 import "../../../../common/user/domain/entities/user_info_entity.dart";
 import "../../../../common/user/domain/repository/user_info_repository.dart";
@@ -48,16 +53,19 @@ class HomeScreenBloc extends Bloc<HomeScreenEvent, HomeScreenCompletedState> {
   late URLLauncherHelper urlLauncherHelper;
   int stateCounter = 0;
   late CollectionSummaryRepo collectionSummaryRepo;
+  late RemoteConfigRepository remoteConfigRepository;
+  CollectionDashboardStatus? dashboardStatus;
 
-  HomeScreenBloc(
-      {UserInfoRepository? userInfoRepository,
-      AllocatedAccountsRepository? accountListingRepo,
-      NotificationsRepository? notificationsRepo,
-      NetworkConnectivityInfo? networkConnectivityInfo,
-      DashboardRepository? dashboardRepository,
-      URLLauncherHelper? urlLauncherHelper,
-      CollectionSummaryRepo? collectionSummaryRepo})
-      : super(HomeScreenCompletedState(status: HomeScreenStatus.initial)) {
+  HomeScreenBloc({
+    UserInfoRepository? userInfoRepository,
+    AllocatedAccountsRepository? accountListingRepo,
+    NotificationsRepository? notificationsRepo,
+    NetworkConnectivityInfo? networkConnectivityInfo,
+    DashboardRepository? dashboardRepository,
+    URLLauncherHelper? urlLauncherHelper,
+    CollectionSummaryRepo? collectionSummaryRepo,
+    RemoteConfigRepository? remoteConfigRepository,
+  }) : super(HomeScreenCompletedState(status: HomeScreenStatus.initial)) {
     this.urlLauncherHelper = urlLauncherHelper ?? URLLauncherHelper();
     this.networkConnectivityInfo =
         networkConnectivityInfo ?? NetworkConnectivityInfo();
@@ -81,6 +89,9 @@ class HomeScreenBloc extends Bloc<HomeScreenEvent, HomeScreenCompletedState> {
         );
     this.collectionSummaryRepo = collectionSummaryRepo ??
         CollectionSummaryRepoImpl(networkInfo: NetworkConnectivityInfo());
+    this.remoteConfigRepository =
+        remoteConfigRepository ?? RemoteConfigRepositoryImpl();
+
     on<GetLandingCollectionsEvent>(_getUserInfo);
     on<HomeSearchIconTapEvent>(_homeScreenSearchIconTap);
     on<SearchScreenSearchIconTapEvent>(_onFetchAllocatedAccountsOnSearch);
@@ -137,6 +148,12 @@ class HomeScreenBloc extends Bloc<HomeScreenEvent, HomeScreenCompletedState> {
 
   FutureOr<void> _getUserInfo(GetLandingCollectionsEvent event,
       Emitter<HomeScreenCompletedState> emit) async {
+    bool enableDaemonApp =
+        (await remoteConfigRepository.getRemoteConfigData()).enableDaemonApp ??
+            false;
+    int demonAppVersion =
+        (await remoteConfigRepository.getRemoteConfigData()).demonAppVersion ??
+            0;
     late UserInfoEntity userInfoEntity;
     bool networkStatus = await _getNetworkStatus();
     emit(state.copyWith(
@@ -145,6 +162,8 @@ class HomeScreenBloc extends Bloc<HomeScreenEvent, HomeScreenCompletedState> {
         stateCounter: uniqueStateCounter()));
     UserSessionInfo().userInfoEntity = await userInfoRepository.getUserInfo();
     userInfoEntity = UserSessionInfo().userInfoEntity;
+    FirebaseCrashlytics.instance.log(
+        "Home Screen Bloc User Info Local DB data ${_getUserDetailsForLogs(UserSessionInfo().userInfoEntity)}: ${CommonUtils.getEmpCodeLastFourCharacters()}");
     if (userInfoEntity.branchCode != null &&
         (userInfoEntity.branchCode?.isNotEmpty ?? false) &&
         userInfoEntity.mobileNo != null &&
@@ -157,6 +176,8 @@ class HomeScreenBloc extends Bloc<HomeScreenEvent, HomeScreenCompletedState> {
       if (result is Success<UserInfoEntity>) {
         UserSessionInfo().userInfoEntity = result.data;
         userInfoEntity = UserSessionInfo().userInfoEntity;
+        FirebaseCrashlytics.instance.log(
+            "Home Screen Bloc User Info session data ${_getUserDetailsForLogs(UserSessionInfo().userInfoEntity)}: ${CommonUtils.getEmpCodeLastFourCharacters()} API Response${_getUserDetailsForLogs(result.data)}");
         await _updateHomeScreenData(emit, HomeScreenStatus.success,
             userInfoEntity: userInfoEntity);
       } else if (result is Fail) {
@@ -167,9 +188,17 @@ class HomeScreenBloc extends Bloc<HomeScreenEvent, HomeScreenCompletedState> {
       userInfoEntity: userInfoEntity,
       emit: emit,
     );
+    if (enableDaemonApp && Platform.isAndroid) {
+      emit(state.copyWith(
+          showLoader: false,
+          showWidgetLoader: false,
+          enableDaemonApp: enableDaemonApp,
+          status: HomeScreenStatus.enabledDaemonApp,
+          stateCounter: uniqueStateCounter(),
+          demonAppVersion: demonAppVersion));
+    }
   }
 
-  CollectionDashboardStatus? dashboardStatus;
   FutureOr<void> _collectionInboundSyncStatus(
       CollectionInboundSyncStatusEvent event,
       Emitter<HomeScreenCompletedState> emit) async {
@@ -177,17 +206,31 @@ class HomeScreenBloc extends Bloc<HomeScreenEvent, HomeScreenCompletedState> {
     loadingStatusHandling(emit);
   }
 
+  String _getUserDetailsForLogs(UserInfoEntity userInfoEntity) {
+    return "${userInfoEntity.branchCode} ${userInfoEntity.mobileNo} ${userInfoEntity.emailId}";
+  }
+
   void loadingStatusHandling(Emitter<HomeScreenCompletedState> emit) {
-    if (state.showLoader != true &&
-        (state.status != HomeScreenStatus.landingPageDataLoaded ||
-            dashboardStatus == CollectionDashboardStatus.loading)) {
-      emit(
-          state.copyWith(showLoader: true, stateCounter: uniqueStateCounter()));
-    } else if (state.showLoader == true &&
-        (state.status == HomeScreenStatus.landingPageDataLoaded &&
-            dashboardStatus == CollectionDashboardStatus.loaded)) {
+    dashboardStatus = dashboardStatus ?? CollectionDashboardStatus.loaded;
+    if (dashboardStatus != CollectionDashboardStatus.loaded) {
+      if (state.showLoader != true) {
+        emit(state.copyWith(
+            showLoader: true,
+            showWidgetLoader: false,
+            stateCounter: uniqueStateCounter()));
+      }
+    } else if (state.status != HomeScreenStatus.landingPageDataLoaded) {
+      if (state.showWidgetLoader != true) {
+        emit(state.copyWith(
+            showWidgetLoader: true,
+            showLoader: false,
+            stateCounter: uniqueStateCounter()));
+      }
+    } else {
       emit(state.copyWith(
-          showLoader: false, stateCounter: uniqueStateCounter()));
+          showWidgetLoader: false,
+          showLoader: false,
+          stateCounter: uniqueStateCounter()));
     }
   }
 

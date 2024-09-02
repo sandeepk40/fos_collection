@@ -50,10 +50,10 @@ class CollectPaymentRequestMapper {
   static String totalReceivedAmountKey = "totalReceivedAmount";
   static String totalTransactionAmountKey = "totalTransactionAmount";
   static String amountToBeReturnedKey = "amountToBeReturned";
-  static String loanAccountBranchCode = "branchCode";
-  static String depositorName = "depositorName";
-  static String depositorMobileNumber = "depositorMobileNumber";
-  static String customerState = "customerState";
+  static String loanAccountBranchCodeKey = "branchCode";
+  static String depositorNameKey = "depositorName";
+  static String depositorMobileNumberKey = "depositorMobileNumber";
+  static String customerStateKey = "customerState";
 
   // Need to confirm
   static String totalOverdueAmountKey = "totalOverdueAmount";
@@ -101,7 +101,7 @@ class CollectPaymentRequestMapper {
       collectPaymentMap[branchNameKey] = paymentEntity.branchName;
     }
     collectPaymentMap[branchIdKey] = paymentEntity.branchId;
-    collectPaymentMap[loanAccountBranchCode] = paymentEntity
+    collectPaymentMap[loanAccountBranchCodeKey] = paymentEntity
         .recordPtpEntity.allocatedAccountEntity?.loanAccountBranchCode;
 
     List<Map<String, dynamic>> listTransactionDetails = [];
@@ -117,7 +117,8 @@ class CollectPaymentRequestMapper {
                   ""),
           transactionTypeDescKey: element.name,
           insuranceTypeKey: element.children?.isNotEmpty == true
-              ? element.selectedChildName : "",
+              ? element.selectedChildName
+              : "",
           amountTobeCollectedKey: element.value,
         };
         listTransactionDetails.add(transactionDetail);
@@ -129,10 +130,10 @@ class CollectPaymentRequestMapper {
 
     if (paymentEntity.recordPtpEntity.allocatedAccountEntity?.accountType ==
         kAutofin) {
-      collectPaymentMap[depositorName] = paymentEntity.depositorName;
-      collectPaymentMap[depositorMobileNumber] =
+      collectPaymentMap[depositorNameKey] = paymentEntity.depositorName;
+      collectPaymentMap[depositorMobileNumberKey] =
           paymentEntity.depositorMobileNumber;
-      collectPaymentMap[customerState] = paymentEntity.customerState;
+      collectPaymentMap[customerStateKey] = paymentEntity.customerState;
     }
 
     collectPaymentMap[totalTransactionAmountKey] =
@@ -254,9 +255,10 @@ class CollectPaymentRequestMapper {
     }
     if (dbModel.loanAccountType != null &&
         dbModel.loanAccountType == kAutofin) {
-      collectPaymentMap[depositorName] = dbModel.depositorName;
-      collectPaymentMap[depositorMobileNumber] = dbModel.depositorMobileNumber;
-      collectPaymentMap[customerState] = dbModel.customerState;
+      collectPaymentMap[depositorNameKey] = dbModel.depositorName;
+      collectPaymentMap[depositorMobileNumberKey] =
+          dbModel.depositorMobileNumber;
+      collectPaymentMap[customerStateKey] = dbModel.customerState;
     }
     if (dbModel.totalOverdueAmount != null) {
       collectPaymentMap[totalOverdueAmountKey] = dbModel.totalOverdueAmount;
@@ -266,6 +268,10 @@ class CollectPaymentRequestMapper {
     }
     if (dbModel.paymentMode != null) {
       collectPaymentMap[paymentModeKey] = dbModel.paymentMode;
+    }
+    if (dbModel.loanAccountBranchCode != null) {
+      collectPaymentMap[loanAccountBranchCodeKey] =
+          dbModel.loanAccountBranchCode;
     }
     return collectPaymentMap;
   }
@@ -298,9 +304,9 @@ class CollectPaymentRequestMapper {
       ddNumber: collectPaymentMap[ddNumberKey] as String?,
       ddDate: collectPaymentMap[ddDateKey] as String?,
       depositorMobileNumber:
-          collectPaymentMap[depositorMobileNumber] as String?,
-      depositorName: collectPaymentMap[depositorName] as String?,
-      customerState: collectPaymentMap[customerState] as String?,
+          collectPaymentMap[depositorMobileNumberKey] as String?,
+      depositorName: collectPaymentMap[depositorNameKey] as String?,
+      customerState: collectPaymentMap[customerStateKey] as String?,
       totalTransactionAmount:
           collectPaymentMap[totalTransactionAmountKey] as double?,
       loanAccountType: collectPaymentMap[loanAccountTypeKey] as String?,
@@ -314,7 +320,7 @@ class CollectPaymentRequestMapper {
       paymentMode: collectPaymentMap[paymentModeKey] as String?,
       receiptNo: (collectPaymentMap[receiptNoKey] as int?)?.toString() ?? null,
       loanAccountBranchCode:
-          collectPaymentMap[loanAccountBranchCode] as String?,
+          collectPaymentMap[loanAccountBranchCodeKey] as String?,
     );
   }
 

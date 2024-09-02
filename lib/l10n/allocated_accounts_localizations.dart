@@ -1720,7 +1720,7 @@ abstract class AllocatedAccountLocalizations {
   /// No description provided for @linkSentToRegisteredMobile.
   ///
   /// In en, this message translates to:
-  /// **'Link is sent to the selected/registered mobile number and Email.'**
+  /// **'Link is sent to the selected/registered mobile number'**
   String get linkSentToRegisteredMobile;
 
   /// No description provided for @okText.
@@ -1867,11 +1867,23 @@ abstract class AllocatedAccountLocalizations {
   /// **'AIC charges Pending'**
   String get aicChargesPending;
 
+  /// No description provided for @penalChargesPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Penal charges Pending'**
+  String get penalChargesPending;
+
   /// No description provided for @totalAicOf.
   ///
   /// In en, this message translates to:
   /// **'Total AIC of'**
   String get totalAicOf;
+
+  /// No description provided for @totalPenalChargesOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Penal Charges of'**
+  String get totalPenalChargesOf;
 
   /// No description provided for @pendingFoCustomer.
   ///

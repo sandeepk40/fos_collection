@@ -429,9 +429,6 @@ class LoanDetails {
   @JsonKey(name: "repoStatus", defaultValue: "")
   late String? repoStatus;
 
-  @JsonKey(name: "repaymentSchedule", defaultValue: [])
-  late List<RepaymentSchedule>? repaymentSchedule;
-
   @JsonKey(name: "legalInitiated", defaultValue: false)
   final bool? legalInitiated;
 
@@ -476,7 +473,6 @@ class LoanDetails {
       this.npaCategory,
       this.openingDPD,
       this.peakAgeing,
-      this.repaymentSchedule,
       this.totalOverdue,
       this.currentDemand,
       this.overdueDemand,

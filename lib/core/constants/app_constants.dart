@@ -7,6 +7,7 @@ int kEndTime = 19;
 int kNextOneMonth = 30;
 double kValueOne = 1;
 int kAddCommentsMaxLength = 500;
+int kAddClaimsTextFieldMaxLength = 200;
 int kMaxFileLength = 4;
 int kSingleImageLength = 1;
 int kPleaseMentionedMaxLength = 50;
@@ -48,6 +49,8 @@ int kOTPExpiryDuration = 0; // in seconds,configurable
 int kOTPResendOptionTime = 30; // in seconds, configurable
 int kOTPResendMaxLimit = 3;
 int kDataRefreshTimerInterval = 10;
+String kDashCharacter = "-";
+String kWhiteSpaceRegex = r"^\s*$";
 
 List<String> kShowPrintReceiptModes = ["cash", "dd", "cheque"];
 String kRequiredFieldMsg = "This field is required.";
@@ -128,4 +131,15 @@ enum DepositionNavigatePage {
   rejectedPisPage,
   unBatchedDepositionScreen,
   rectifiedDepositionScreen
+}
+
+class ClaimsConstants {
+  static const String kBackButton = "backButton";
+  static const String kModeOfTravel = "modeOfTravel";
+  static const String kPurpose = "purpose";
+  static const String kSubPurpose = "subPurpose";
+  static const String kVisitPurpose = "visitPurpose";
+  static const String kCustomer = "Customer";
+  static const String kAlphaNumericRegex = "[0-9a-zA-Z ]";
+  static const String kAlphaRegex = "[a-zA-Z ]";
 }

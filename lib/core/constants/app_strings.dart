@@ -55,6 +55,7 @@ const String kNoOfInstallmentsPaid = "No of installments paid";
 const String kTotalOverdue = "Total overdue amount";
 const String kPaymentMode = "Payment Mode";
 const String kAIC = "AIC";
+const String kPenalCharges = "Penal Charges";
 const String kVehicleReleaseCharges = "Vehicle release charges";
 const String kRepossessionCharges = "Repossession charges";
 const String kNPACategory = "NPA category";
@@ -449,6 +450,7 @@ const String kOutboundSynchronizationInProgressMsg =
     "Outbound synchronization is in progress...";
 const String kAlphaRegXText = "[a-zA-Z ]";
 const String kAlphaNumericRegXText = "[0-9a-zA-Z]";
+const String kAlphaNumericSpaceRegXText = "[0-9a-zA-Z, ]";
 const String kTotalOverDueAmountErrorMessage =
     "Total received amount cannot be lesser than total transaction amount";
 const String kTravelDebt = "Travel debt";

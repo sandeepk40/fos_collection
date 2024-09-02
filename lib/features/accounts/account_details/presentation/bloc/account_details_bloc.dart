@@ -5,6 +5,7 @@ import "dart:io" show Platform;
 import "package:bloc/bloc.dart";
 import "package:dls/assets/app_asset.dart";
 import "package:equatable/equatable.dart";
+import "package:firebase_crashlytics/firebase_crashlytics.dart";
 import "package:flutter/foundation.dart";
 import "package:flutter/services.dart";
 import "package:fos_mobile_plugin/flutter_bluetooth_vt97_printer_plugin.dart";
@@ -321,9 +322,12 @@ class AccountDetailsBloc
         contactActionItemModelList: customerDetailsEntity.getContactActionItems(
             isOffline: accountDetailsEntity.isOffline ?? false));
     LegalHistoryEntity? legalHistoryEntity = accEntity.legalHistoryEntity;
-    legalHistoryEntity =
-        legalHistoryEntity?.copyWith(legalInitiated: legalInitiated) ??
-            LegalHistoryEntity(legalInitiated: legalInitiated);
+    legalHistoryEntity = legalHistoryEntity?.copyWith(
+            legalInitiated:
+                accountDetailsEntity.loanDetailsEntity?.legalInitiated) ??
+        LegalHistoryEntity(
+            legalInitiated:
+                accountDetailsEntity.loanDetailsEntity?.legalInitiated);
     accountDetailsEntity = accountDetailsEntity.copyWith(
         legalHistoryEntity: legalHistoryEntity,
         customerDetailsEntity: customerDetailsEntity,
@@ -368,6 +372,8 @@ class AccountDetailsBloc
             paymentHistoryEntity:
                 paymentHistoryEntity.copyWith(isLoading: true))));
     userInfoEntity = UserSessionInfo().userInfoEntity;
+    FirebaseCrashlytics.instance.log(
+        "Account Details Bloc Payment History Fetch ${UserSessionInfo().userInfoEntity.name}: ${CommonUtils.getEmpCodeLastFourCharacters()} ${userInfoEntity.toString()}");
     final Result<PaymentHistoryEntity> result =
         await paymentHistoryRepository.fetchPaymentHistory(
             hpaNumber: hpaNumber, branchCode: userInfoEntity?.branchCode ?? "");
@@ -384,6 +390,12 @@ class AccountDetailsBloc
     }
 
     if (result is Success<PaymentHistoryEntity>) {
+      AllocatedAccountEntity? allocatedAccountEntity =
+          allocatedAccountsRepository.fetchAccountForSelectedHPA(hpaNumber);
+      result.data.payments?.sort((a, b) {
+        return DateTime.parse(b.paymentDate ?? "")
+            .compareTo(DateTime.parse(a.paymentDate ?? ""));
+      });
       emit(state.copyWith(
           status: AccountDetailStatus.accountDetailsSuccess,
           accountDetailsEntity: accountDetailsEntity.copyWith(
@@ -397,8 +409,10 @@ class AccountDetailsBloc
                   principalPlaceForBusiness:
                       result.data.principalPlaceForBusiness,
                   branch: result.data.branch,
-                  currentNACHMandateStatus:
-                      accountDetailsEntity.loanBankAccountEntity?.nachStatus,
+                  currentNACHMandateStatus: accountDetailsEntity.isOffline ??
+                          false
+                      ? allocatedAccountEntity?.nachOfflineStatus
+                      : accountDetailsEntity.loanBankAccountEntity?.nachStatus,
                   payments: result.data.payments,
                   userId: userInfoEntity?.empCode,
                   accountHolderName: accountDetailsEntity
@@ -408,8 +422,11 @@ class AccountDetailsBloc
                   accountNumber: accountDetailsEntity
                       .loanBankAccountEntity?.bankAccountNumber,
                   nachCurrentStatusTypes: getNachType(
-                      accountDetailsEntity.loanBankAccountEntity?.nachStatus ??
-                          "")))));
+                      accountDetailsEntity.isOffline ?? false
+                          ? allocatedAccountEntity?.nachOfflineStatus ?? ""
+                          : accountDetailsEntity
+                                  .loanBankAccountEntity?.nachStatus ??
+                              "")))));
     } else if (result is Fail) {
       emit(state.copyWith(
           status: AccountDetailStatus.accountDetailsSuccess,
@@ -671,10 +688,15 @@ class AccountDetailsBloc
   FutureOr<void> _selectApplicationForContact(
       ContactApplicationClickEvent event,
       Emitter<AccountDetailsDataState> emit) async {
-    AllocatedAccountEntity? allocatedAccountEntity =
-        allocatedAccountsRepository.fetchAccountForSelectedHPA(event.hpaNumber);
-    refineMobileNumberFromContactNumberEntityModel(
-        allocatedAccountEntity?.contactNumberList ?? []);
+    if (event.contactList.isEmpty) {
+      AllocatedAccountEntity? allocatedAccountEntity =
+          allocatedAccountsRepository
+              .fetchAccountForSelectedHPA(event.hpaNumber);
+      refineMobileNumberFromContactNumberEntityModel(
+          allocatedAccountEntity?.contactNumberList ?? []);
+    } else {
+      refineMobileNumberFromContactNumberEntityModel(event.contactList ?? []);
+    }
     int numberOfContactNumber = _checkNumberOfMobileContacts();
 
     if (numberOfContactNumber == 0) {

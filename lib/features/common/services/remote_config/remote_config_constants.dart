@@ -9,6 +9,9 @@ class RemoteConfigConstants {
   static const String kRefreshCollectionData = "Refresh_collection_Data";
   static const String kOtpTimeOut = "OtpTimeOut";
   static const String kDemonClientId = "demon_client_id";
+  static const String kDemonRSAKey = "daemon_rsa_key";
   static const String kDemonClientSecret = "demon_client_secret";
   static const String kSmsNumber = "sms_number";
+  static const String kEnableDaemonApp = "enable_daemon_app";
+  static const String kDemonAppVersion = "demon_AppVersion";
 }

@@ -3,7 +3,6 @@ import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/extensions/enum_extensions.dart";
 import "../../../../../core/utils/common_utils.dart";
 import "../../../../common/account/utils/allocated_accounts_utils.dart";
-import "repayment_schedule_entity.dart";
 import "../../presentation/ui/components/table_widget.dart";
 
 class LoanDetailsEntity {
@@ -45,11 +44,11 @@ class LoanDetailsEntity {
   double? amountFinanced;
   int? tenure;
   double? rate;
-  List<RepaymentScheduleEntity>? repaymentScheduleEntity;
   String? repoStatus;
   bool? preApprovedSettlementOffer;
   bool? approvedSettlement;
   bool? showLinkedLoanUpdates;
+  bool? legalInitiated;
 
   LoanDetailsEntity(
       {this.hpa,
@@ -82,7 +81,6 @@ class LoanDetailsEntity {
       this.disposalLossDate,
       this.deliquencyString,
       this.collectionPropensity,
-      this.repaymentScheduleEntity,
       this.amountFinanced,
       this.dueDate,
       this.dueDay,
@@ -92,7 +90,9 @@ class LoanDetailsEntity {
       this.tenure,
       this.repoStatus,
       this.approvedSettlement,
-      this.preApprovedSettlementOffer,this.showLinkedLoanUpdates});
+      this.preApprovedSettlementOffer,
+      this.showLinkedLoanUpdates,
+      this.legalInitiated});
 
   LinkedHashMap<String, List<TableCell>> loanDetails() {
     LinkedHashMap<String, List<TableCell>> data = LinkedHashMap();
@@ -149,7 +149,7 @@ class LoanDetailsEntity {
           cellText:
               "${CommonUtils.formatAmountWithCommas(chequeReturnCharges ?? 0.00)}")
     ];
-    data[kAIC] = [
+    data[kPenalCharges] = [
       TableCell(cellText: "${CommonUtils.formatAmountWithCommas(aic ?? 0.00)}")
     ];
     data[kLegalCharges] = [
@@ -176,41 +176,6 @@ class LoanDetailsEntity {
     data[kRepaymentScheduleView] = [
       TableCell(cellText: kView, isHyperLink: true)
     ];
-    return data;
-  }
-
-  LinkedHashMap<String, List<TableCell>> getRepaymentScheduleDetails() {
-    LinkedHashMap<String, List<TableCell>> data = LinkedHashMap();
-    data[kInstallmentNo] = [
-      TableCell(cellText: kInstallmentDate, isHeader: true),
-      TableCell(cellText: kInstallmentAmount, isHeader: true)
-    ];
-    double total = 0.00;
-    repaymentScheduleEntity?.forEach((repaymentData) {
-      total += (repaymentData.installmentAmount ?? 0.00);
-      data["${repaymentData.installmentNo}"] = [
-        TableCell(cellText: "${repaymentData.installmentDate}"),
-        TableCell(
-            cellText:
-                "${CommonUtils.formatAmountWithCommas(repaymentData.installmentAmount ?? 0.0)}")
-      ];
-    });
-    data[kTotal] = [
-      TableCell(cellText: ""),
-      TableCell(
-          cellText: "${CommonUtils.formatAmountWithCommas(total)}",
-          isBoldText: true)
-    ];
-    return data;
-  }
-
-  LinkedHashMap<String, String> getRepaymentScheduleBasicDetails() {
-    LinkedHashMap<String, String> data = LinkedHashMap();
-    data[kInstallmentType] = instalmentType ?? "";
-    data[kAmountFinanced] =
-        "${CommonUtils.formatAmountWithCommas(amountFinanced ?? 0.00)}";
-    data[kTenure] = "${tenure ?? ""}";
-    data[kRate] = "${rate ?? "0.0"}";
     return data;
   }
 }

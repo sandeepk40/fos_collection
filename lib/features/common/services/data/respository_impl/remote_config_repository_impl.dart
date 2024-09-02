@@ -42,37 +42,45 @@ class RemoteConfigRepositoryImpl extends RemoteConfigRepository {
       debugPrint("the remote config values are -->$remoteConfigValues");
 
       final remoteConfigData =
-          await remoteConfigDataDBSource
-              .storeRemoteConfigData(
-                  remoteConfigData:
-                      RemoteConfigData(ObjectId(),
-                          forceUpdate: remoteConfigValues[
-                              RemoteConfigConstants.kForceUpdate],
-                          enableRootDetection: remoteConfigValues[
-                              RemoteConfigConstants.kEnableRootDetection],
-                          forceUpdateTitle: remoteConfigValues[
-                              RemoteConfigConstants.kForceUpdateTitle],
-                          fosAppMaintanceMode: remoteConfigValues[
-                              RemoteConfigConstants.kFosAppMaintanceMode],
-                          fosAppVersion: remoteConfigValues[
-                              RemoteConfigConstants.kFosAppVersion],
-                          maintanceTitle: remoteConfigValues[
-                              RemoteConfigConstants.kMaintanceTitle],
-                          offlineMode: remoteConfigValues[
-                              RemoteConfigConstants.kOfflineMode],
-                          refreshCollectionData: remoteConfigValues[
-                              RemoteConfigConstants.kRefreshCollectionData]));
+          await remoteConfigDataDBSource.storeRemoteConfigData(
+              remoteConfigData: RemoteConfigData(
+        ObjectId(),
+        forceUpdate: remoteConfigValues[RemoteConfigConstants.kForceUpdate],
+        enableRootDetection:
+            remoteConfigValues[RemoteConfigConstants.kEnableRootDetection],
+        forceUpdateTitle:
+            remoteConfigValues[RemoteConfigConstants.kForceUpdateTitle],
+        fosAppMaintanceMode:
+            remoteConfigValues[RemoteConfigConstants.kFosAppMaintanceMode],
+        fosAppVersion: remoteConfigValues[RemoteConfigConstants.kFosAppVersion],
+        maintanceTitle:
+            remoteConfigValues[RemoteConfigConstants.kMaintanceTitle],
+        offlineMode: remoteConfigValues[RemoteConfigConstants.kOfflineMode],
+        refreshCollectionData:
+            remoteConfigValues[RemoteConfigConstants.kRefreshCollectionData],
+        enableDaemonApp:
+            remoteConfigValues[RemoteConfigConstants.kEnableDaemonApp],
+        demonAppVersion:
+            remoteConfigValues[RemoteConfigConstants.kDemonAppVersion],
+      ));
       kOTPExpiryDuration =
           remoteConfigValues[RemoteConfigConstants.kOtpTimeOut];
       if (!remoteConfigData) {
         return Result.apiFailure("Remote config data storage failure");
       }
-      Storage.secureManager.setItem(key: RemoteConfigConstants.kDemonClientId, value: remoteConfigValues[
-      RemoteConfigConstants.kDemonClientId]);
-      Storage.secureManager.setItem(key: RemoteConfigConstants.kDemonClientSecret, value: remoteConfigValues[
-      RemoteConfigConstants.kDemonClientSecret]);
-      Storage.secureManager.setItem(key: RemoteConfigConstants.kSmsNumber, value: remoteConfigValues[
-      RemoteConfigConstants.kSmsNumber].toString());
+      Storage.secureManager.setItem(
+          key: RemoteConfigConstants.kDemonRSAKey,
+          value: remoteConfigValues[RemoteConfigConstants.kDemonRSAKey]);
+      Storage.secureManager.setItem(
+          key: RemoteConfigConstants.kDemonClientId,
+          value: remoteConfigValues[RemoteConfigConstants.kDemonClientId]);
+      Storage.secureManager.setItem(
+          key: RemoteConfigConstants.kDemonClientSecret,
+          value: remoteConfigValues[RemoteConfigConstants.kDemonClientSecret]);
+      Storage.secureManager.setItem(
+          key: RemoteConfigConstants.kSmsNumber,
+          value:
+              remoteConfigValues[RemoteConfigConstants.kSmsNumber].toString());
       return Result.success(true);
     } catch (e) {
       return Result.apiFailure(e);
@@ -89,6 +97,8 @@ class RemoteConfigRepositoryImpl extends RemoteConfigRepository {
         enableRootDetection: remoteConfigData?.enableRootDetection,
         forceUpdate: remoteConfigData?.forceUpdate,
         maintanceTitle: remoteConfigData?.maintanceTitle,
-        offlineMode: remoteConfigData?.offlineMode);
+        offlineMode: remoteConfigData?.offlineMode,
+        enableDaemonApp: remoteConfigData?.enableDaemonApp,
+        demonAppVersion: remoteConfigData?.demonAppVersion?.toInt());
   }
 }

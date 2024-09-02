@@ -1,19 +1,32 @@
 import "dart:async";
+import "package:flutter/cupertino.dart";
 
 class TimerService {
-  late Timer _timer;
+  Timer? _timer;
 
   void startTimer(Function() onApiCallforStatus, int timeForApiPeriodicCall) {
+    if (_timer != null && _timer!.isActive) {
+      debugPrint("Timer already running. Cancelling existing timer.");
+      _timer!.cancel();
+    }
+
     _timer = Timer.periodic(Duration(seconds: timeForApiPeriodicCall), (_) {
       onApiCallforStatus();
     });
   }
 
   void cancelTimer() {
-    _timer.cancel();
+    if (_timer != null) {
+      debugPrint("Cancelling timer...");
+      _timer!.cancel();
+      _timer = null;
+      debugPrint("Timer cancelled.");
+    } else {
+      debugPrint("No active timer to cancel.");
+    }
   }
 
   bool isActiveTimerStatus() {
-    return _timer.isActive;
+    return _timer?.isActive ?? false;
   }
 }

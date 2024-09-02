@@ -176,6 +176,7 @@ class _SRPScreenViewState extends State<SRPScreenView> {
                                   children: [
                                     GoogleMap(
                                       compassEnabled: false,
+                                      zoomControlsEnabled: false,
                                       trafficEnabled: true,
                                       onMapCreated: _onMapCreated,
                                       markers: _markers,

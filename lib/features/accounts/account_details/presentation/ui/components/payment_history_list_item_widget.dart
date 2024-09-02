@@ -10,6 +10,7 @@ import "../../../../../../core/extensions/collection_localization_extension.dart
 import "../../../../../../core/utils/common_utils.dart";
 import "../../../../../../core/utils/date_time_helper.dart";
 import "../../../../../../core/utils/toast_helper.dart";
+import "../../../../allocated_accounts/allocated_accounts_constants.dart";
 import "../../../domain/entities/payment_history_entity.dart";
 import "../../bloc/account_details_bloc.dart";
 import "column_data_widget.dart";
@@ -45,6 +46,14 @@ class _PaymentHistoryListItemWidgetState
       widget.printData(widget.itemEntity, widget.paymentHistoryEntity);
     }
     return true;
+  }
+
+  String getMaskedNumber(String mobileNo) {
+    if (RegExp(AllocatedAccountsConstants.kMobileNumberRegXText)
+        .hasMatch(mobileNo)) {
+      return "${context.collectionCommonLocalization.maskedPlaceHolder}${mobileNo.substring(6)}";
+    }
+    return mobileNo;
   }
 
   @override
@@ -116,9 +125,9 @@ class _PaymentHistoryListItemWidgetState
                         data: widget.itemEntity.paymentMode ?? "")),
                 Expanded(
                     child: ColumnDataWidget(
-                        label: context
-                            .allocatedAccountLocalization.mobileNumberText,
-                        data: widget.itemEntity.mobileNo ?? ""))
+                  label: context.allocatedAccountLocalization.mobileNumberText,
+                  data: getMaskedNumber(widget.itemEntity.mobileNo ?? ""),
+                ))
               ],
             ),
             SizedBox(

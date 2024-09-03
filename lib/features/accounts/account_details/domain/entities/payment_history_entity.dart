@@ -4,6 +4,7 @@ import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/collection_enums.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/extensions/enum_extensions.dart";
+import "../../../allocated_accounts/allocated_accounts_constants.dart";
 import "../../data/model/payment_history_response_model.dart";
 import "../../presentation/ui/components/table_widget.dart";
 import "package:intl/intl.dart";
@@ -101,11 +102,19 @@ class PaymentHistoryEntity extends Equatable {
     );
   }
 
+  String getMaskedNumber(String mobileNo) {
+    if (RegExp(AllocatedAccountsConstants.kMobileNumberRegXText)
+        .hasMatch(mobileNo)) {
+      return "$kMaskingString${mobileNo.substring(6)}";
+    }
+    return mobileNo;
+  }
+
   LinkedHashMap<String, List<TableCell>>? paymentHistoryDetails() {
     LinkedHashMap<String, List<TableCell>> paymentHistoryTableData =
         LinkedHashMap();
     paymentHistoryTableData[kLastReceiptIssuedMobileNo] = [
-      TableCell(cellText: lastReceiptIssuedMobileNo ?? ""),
+      TableCell(cellText: getMaskedNumber(lastReceiptIssuedMobileNo ?? "")),
       TableCell(cellText: "")
     ];
     paymentHistoryTableData[kSOA] = [

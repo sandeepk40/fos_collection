@@ -393,6 +393,7 @@ const String noContactDetailFound = "No contact details found for this account";
 const String kSOA = "SOA";
 const String kCurrentNACHMandateStatus = "Current NACH Mandate Status";
 const String kLastReceiptIssuedMobileNo = "Last Receipt Issued Mobile No.";
+const String kMaskingString = "XXXXXX";
 const String kFail = "failure";
 const String kActive = "Active";
 const String kInActive = "Inactive";

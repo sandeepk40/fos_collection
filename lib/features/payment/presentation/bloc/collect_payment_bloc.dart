@@ -495,6 +495,7 @@ class CollectPaymentBloc
     if (paymentEntity.transactionList != null &&
         paymentEntity.transactionList?.isNotEmpty == true) {
       for (var i = 0; i < paymentEntity.transactionList!.length; i++) {
+        paymentEntity.transactionList?[i].transactionErrorMessage = "";
         if (paymentEntity.transactionList![i].value == 0) {
           isDataValid = false;
           break;

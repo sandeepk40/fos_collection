@@ -39,6 +39,9 @@ class ContactActionItemWidget extends StatelessWidget {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: <Widget>[
+                const SizedBox(
+                  height: Constants.kSize8,
+                ),
                 Icon(
                   iconData,
                   color: isEnable

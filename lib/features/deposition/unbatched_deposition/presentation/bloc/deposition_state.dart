@@ -21,6 +21,7 @@ class DepositionDataState extends Equatable {
     Key? key,
     final DepositionStatus? depositionState,
     final String? errorMessage,
+    final bool? isButtonEnable,
     final UnBatchedPaymentEntity? unBatchedPaymentEntity,
     final CreatePayInSlipEntity? createPayInSlipEntity,
     List<RestrictionType>? restriction,
@@ -35,6 +36,7 @@ class DepositionDataState extends Equatable {
   }) {
     return DepositionDataState(
       key: key ?? this.key,
+      isButtonEnable: isButtonEnable ?? this.isButtonEnable,
       depositionState: depositionState ?? this.depositionState,
       unBatchedPaymentEntity:
           unBatchedPaymentEntity?.copyWith() ?? this.unBatchedPaymentEntity,
@@ -65,6 +67,7 @@ class DepositionDataState extends Equatable {
   final PISDetailsEntity? rejectedPisDetailsEntity;
   final RectifyPisEntity? rectifyPisEntity;
   final bool isRectify;
+  final bool? isButtonEnable;
   final BankBranchDepositionEntity? bankBranchDepositionEntity;
   final DepositionNavigatePage? navigateTo;
   final List<ReceiptDataEntity>? selectedReceiptsToRectify;
@@ -73,6 +76,7 @@ class DepositionDataState extends Equatable {
   const DepositionDataState({
     this.depositionState = DepositionStatus.initial,
     this.key,
+    this.isButtonEnable,
     this.errorMessage,
     this.unBatchedPaymentEntity,
     this.createPayInSlipEntity,
@@ -91,6 +95,7 @@ class DepositionDataState extends Equatable {
   List<Object?> get props => [
         depositionState,
         key,
+        isButtonEnable,
         unBatchedPaymentEntity,
         createPayInSlipEntity,
         restriction,

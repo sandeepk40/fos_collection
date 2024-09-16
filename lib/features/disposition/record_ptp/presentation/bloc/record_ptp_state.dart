@@ -7,6 +7,7 @@ class RecordPtpDataState extends Equatable {
     this.fieldError,
     this.showMessage,
     this.showLoader,
+    this.submitButtonEnable,
     this.recordPtpMomAlert,
     this.collectPaymentScreenNavigation = false,
     this.stateCounter = 0,
@@ -23,6 +24,8 @@ class RecordPtpDataState extends Equatable {
   final RecordPtpEntity? recordPtpEntity;
   final PtpMomFieldError? fieldError;
   final bool? showLoader;
+  final bool? submitButtonEnable;
+
   final String? showMessage;
   final RecordPtpAlert? recordPtpMomAlert;
   final bool collectPaymentScreenNavigation;
@@ -41,6 +44,7 @@ class RecordPtpDataState extends Equatable {
       PtpMomFieldError? fieldError,
       bool? showLoader,
       String? showMessage,
+      bool? submitButtonEnable,
       RecordPtpAlert? recordPtpMomAlert,
       RecordPtpStateStatus? ptpMomState,
       bool? collectPaymentScreenNavigation,
@@ -57,6 +61,7 @@ class RecordPtpDataState extends Equatable {
       recordPtpEntity: recordPtpEntity ?? this.recordPtpEntity,
       fieldError: fieldError?.copyWith() ?? this.fieldError,
       showMessage: showMessage ?? this.showMessage,
+      submitButtonEnable: submitButtonEnable ?? this.submitButtonEnable,
       showLoader: showLoader ?? this.showLoader,
       recordPtpMomAlert: recordPtpMomAlert?.copyWith() ?? null,
       collectPaymentScreenNavigation: collectPaymentScreenNavigation ?? false,
@@ -86,6 +91,7 @@ class RecordPtpDataState extends Equatable {
         isAddNumber,
         isAddAddress,
         isOffline,
+        submitButtonEnable,
         key,
       ];
 }

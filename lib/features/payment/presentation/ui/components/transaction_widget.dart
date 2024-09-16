@@ -195,6 +195,15 @@ class _TransactionRowState extends State<_TransactionRow> {
     super.dispose();
   }
 
+  List<String> getTransactionDropdownList(List value) {
+    if (value.isNotEmpty) {
+      value[value.indexWhere((element) => element == kAIC)] = kPenalCharges;
+      return value.cast<String>();
+    } else {
+      return [];
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     if (double.parse(
@@ -265,10 +274,14 @@ class _TransactionRowState extends State<_TransactionRow> {
             selectedItem: widget.transactionTypeEntity.name,
             errorIcon: FOSIcons.error_icon,
             errorText: kRequiredFieldMsg,
-            dropdownItems: widget.list.map((e) => e.name).toList(),
+            dropdownItems: getTransactionDropdownList(
+                widget.list.map((e) => e.name).toList()),
             width: CommonUtils.getDropDownWidth(context),
             onSelected: (String value) {
               setState(() {
+                if (value == kPenalCharges) {
+                  value = kAIC;
+                }
                 TransactionTypeData? temp = widget.insurancelist
                     .firstWhereOrNull((e) => e.name.contains(value));
                 if (temp != null) {

@@ -116,7 +116,11 @@ class CollectPaymentBloc
 
   FutureOr<void> _onCheckAllDeniedRestriction(SubmitCollectPaymentEvent event,
       Emitter<CollectPaymentDataState> emit) async {
-    emit(state.copyWith(key: UniqueKey(), showLoader: true, showMessage: ""));
+    emit(state.copyWith(
+        key: UniqueKey(),
+        showLoader: true,
+        isSubmitEnable: false,
+        showMessage: ""));
     await systemStatusManager.requestAllRestrictions();
     final deniedRestrictions =
         systemStatusManager.permanentlyDeniedMandatoryRestrictions();
@@ -124,6 +128,7 @@ class CollectPaymentBloc
       emit(state.copyWith(
         key: UniqueKey(),
         showLoader: false,
+        isSubmitEnable: true,
         showMessage: "",
         restriction: deniedRestrictions,
       ));
@@ -137,6 +142,7 @@ class CollectPaymentBloc
     emit(state.copyWith(
         key: UniqueKey(),
         showLoader: false,
+        isSubmitEnable: true,
         showMessage: "",
         succesAlert: false));
   }
@@ -202,6 +208,7 @@ class CollectPaymentBloc
         emit(state.copyWith(
             key: UniqueKey(),
             showLoader: false,
+            isSubmitEnable: true,
             showMessage: "",
             showDynamicQrCode: true));
       }
@@ -216,6 +223,7 @@ class CollectPaymentBloc
         emit(state.copyWith(
             key: UniqueKey(),
             showLoader: false,
+            isSubmitEnable: true,
             succesAlert: false,
             allowedAmount: (MasterConfig.dataConfig.kDailyCashCollectionLimit -
                     (paymentEntity.recordPtpEntity.totalConsumedLimit ?? 0))
@@ -266,6 +274,7 @@ class CollectPaymentBloc
     emit(state.copyWith(
         key: UniqueKey(),
         showLoader: false,
+        isSubmitEnable: true,
         succesAlert: true,
         showMessage: ""));
   }
@@ -294,6 +303,7 @@ class CollectPaymentBloc
     emit(state.copyWith(
         key: UniqueKey(),
         showLoader: false,
+        isSubmitEnable: true,
         succesAlert: false,
         showMessage: ""));
   }
@@ -304,6 +314,7 @@ class CollectPaymentBloc
     emit(state.copyWith(
         key: UniqueKey(),
         showLoader: false,
+        isSubmitEnable: true,
         succesAlert: true,
         showMessage: ""));
   }

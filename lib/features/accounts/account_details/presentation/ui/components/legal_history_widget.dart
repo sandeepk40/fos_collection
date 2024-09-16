@@ -38,24 +38,18 @@ class LegalHistoryWidget extends StatelessWidget {
     LinkedHashMap<String, List<table.TableCell>> data = LinkedHashMap();
     data[context.allocatedAccountLocalization.loanRecallNoticeText] = [
       table.TableCell(
-          cellText: (legalHistoryEntity?.legalInitiated ?? false)
-              ? context.allocatedAccountLocalization.viewText
-              : context.allocatedAccountLocalization.noText,
-          isHyperLink: (legalHistoryEntity?.legalInitiated ?? false))
+          cellText: context.allocatedAccountLocalization.viewText,
+          isHyperLink: true)
     ];
     data[context.allocatedAccountLocalization.demandNoticeText] = [
       table.TableCell(
-          cellText: (legalHistoryEntity?.legalInitiated ?? false)
-              ? context.allocatedAccountLocalization.viewText
-              : context.allocatedAccountLocalization.noText,
-          isHyperLink: (legalHistoryEntity?.legalInitiated ?? false))
+          cellText: context.allocatedAccountLocalization.viewText,
+          isHyperLink: true)
     ];
     data[context.allocatedAccountLocalization.arbitrationNoticeText] = [
       table.TableCell(
-          cellText: (legalHistoryEntity?.legalInitiated ?? false)
-              ? context.allocatedAccountLocalization.viewText
-              : context.allocatedAccountLocalization.noText,
-          isHyperLink: (legalHistoryEntity?.legalInitiated ?? false))
+          cellText: context.allocatedAccountLocalization.viewText,
+          isHyperLink: true)
     ];
     return data;
   }
@@ -93,26 +87,20 @@ class LegalHistoryWidget extends StatelessWidget {
   }
 
   void onLoanRecallNoticeTap(BuildContext context) {
-    if (legalHistoryEntity?.legalInitiated ?? false) {
-      context
-          .read<AccountDetailsBloc>()
-          .add(GetLegalHistoryEvent(docSubTypes: DocSubTypes.recallNotice));
-    }
+    context
+        .read<AccountDetailsBloc>()
+        .add(GetLegalHistoryEvent(docSubTypes: DocSubTypes.recallNotice));
   }
 
   void onDemandNoticeTap(BuildContext context) {
-    if (legalHistoryEntity?.legalInitiated ?? false) {
-      context
-          .read<AccountDetailsBloc>()
-          .add(GetLegalHistoryEvent(docSubTypes: DocSubTypes.demandNotice));
-    }
+    context
+        .read<AccountDetailsBloc>()
+        .add(GetLegalHistoryEvent(docSubTypes: DocSubTypes.demandNotice));
   }
 
   void onArbitrationNoticeTap(BuildContext context) {
-    if (legalHistoryEntity?.legalInitiated ?? false) {
-      context
-          .read<AccountDetailsBloc>()
-          .add(GetLegalHistoryEvent(docSubTypes: DocSubTypes.arbNotice));
-    }
+    context
+        .read<AccountDetailsBloc>()
+        .add(GetLegalHistoryEvent(docSubTypes: DocSubTypes.arbNotice));
   }
 }

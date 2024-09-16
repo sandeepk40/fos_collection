@@ -184,11 +184,13 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
 
   FutureOr<void> _onRecordPtpFieldConfirmEvent(RecordPtpFieldConfirmEvent event,
       Emitter<RecordPtpDataState> emit) async {
+    initiateRequestState(emit);
     await _submitButtonClicked(emit, allowLinkedLoanDisposition: true);
   }
 
   FutureOr<void> _onRecordPtpFieldSkipEvent(
       RecordPtpFieldSkipEvent event, Emitter<RecordPtpDataState> emit) async {
+    initiateRequestState(emit);
     await _submitButtonClicked(emit);
   }
 
@@ -226,11 +228,15 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
 
   FutureOr<void> _onCheckAllDeniedRestriction(
       RecordPtpFieldSubmitEvent event, Emitter<RecordPtpDataState> emit) async {
+    initiateRequestState(emit);
     await systemStatusManager.requestAllRestrictions();
     final deniedRestrictions =
         systemStatusManager.permanentlyDeniedMandatoryRestrictions();
     if (deniedRestrictions.isNotEmpty) {
-      emit(state.copyWith(restriction: deniedRestrictions, key: UniqueKey()));
+      emit(state.copyWith(
+          restriction: deniedRestrictions,
+          key: UniqueKey(),
+          submitButtonEnable: true));
     } else {
       if (recordPtpMomEntity.allocatedAccountEntity?.clusterId != null &&
           (event.hpaNumber?.isNotEmpty ?? false)) {
@@ -238,6 +244,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
           if (_showLinkedBottomSheet) {
             emit(state.copyWith(
                 ptpMomState: RecordPtpStateStatus.showBottomSheet,
+                submitButtonEnable: true,
                 stateCounter: uniqueStateCounter()));
           } else {
             await _submitButtonClicked(emit);
@@ -328,6 +335,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
       String message, Emitter<RecordPtpDataState> emit) {
     emit(state.copyWith(
       stateCounter: uniqueStateCounter(),
+      submitButtonEnable: true,
       showMessage: message,
     ));
   }
@@ -796,14 +804,24 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
                 value.replaceAll("/", "-"), kDashCharacter));
   }
 
+  void initiateRequestState(emit) {
+    state.recordPtpEntity?.isSubmitEnable = false;
+    emit(state.copyWith(
+        submitButtonEnable: false,
+        showLoader: true,
+        ptpMomState: RecordPtpStateStatus.loading));
+  }
+
   FutureOr<void> _collectPaymentProceed(
       RecordPtpCollectPaymentProceedEvent event,
       Emitter<RecordPtpDataState> emit) async {
+    initiateRequestState(emit);
     if (await recordPtpMomRepository.checkOnline() == false &&
         recordPtpMomEntity.selectDispositionEntity?.name == kCollectPayment &&
         recordPtpMomEntity.selectSubDispositionEntity?.name == kDynamicQR) {
       return emit(state.copyWith(
         showLoader: false,
+        submitButtonEnable: true,
         stateCounter: uniqueStateCounter(),
         recordPtpMomAlert: RecordPtpAlert(
           image: AppAsset.withdraw_prompt,
@@ -814,7 +832,6 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
       ));
     }
 
-    emit(state.copyWith(showLoader: true));
     final Result offlineResult =
         await recordPtpMomRepository.offlineRestriction();
     if (offlineResult is Fail) {
@@ -828,6 +845,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
       }
       return emit(state.copyWith(
         stateCounter: uniqueStateCounter(),
+        submitButtonEnable: true,
         showLoader: false,
         recordPtpMomAlert: RecordPtpAlert(
           image: AppAsset.withdraw_prompt,
@@ -850,8 +868,6 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
 
   FutureOr<void> _submitButtonClicked(Emitter<RecordPtpDataState> emit,
       {bool allowLinkedLoanDisposition = false}) async {
-    emit(state.copyWith(
-        showLoader: true, ptpMomState: RecordPtpStateStatus.loading));
     if (recordPtpMomEntity.selectModeOfContact == kVisit &&
         (recordPtpMomEntity.longitude == null ||
             recordPtpMomEntity.latitude == null)) {
@@ -899,6 +915,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     emit(state.copyWith(
       stateCounter: uniqueStateCounter(),
       showLoader: false,
+      submitButtonEnable: true,
       recordPtpMomAlert: RecordPtpAlert(
           image: AppAsset.document_failed,
           title: kPtpSubmitFailureMessage,
@@ -981,6 +998,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
 
     emit(state.copyWith(
       stateCounter: uniqueStateCounter(),
+      submitButtonEnable: true,
       ptpMomState: RecordPtpStateStatus.submittedSuccessfully,
       showLoader: false,
       recordPtpMomAlert: RecordPtpAlert(

@@ -472,8 +472,10 @@ class _RecordPtpViewState extends State<RecordPtpView> {
                           bottom: Constants.kPadding20),
                       child: BlocBuilder<RecordPtpBloc, RecordPtpDataState>(
                         builder: (context, state) {
-                          bool? isShowSubmit =
-                              state.recordPtpEntity?.isSubmitEnable;
+                                                    bool? isShowSubmit =
+                              state.recordPtpEntity?.isSubmitEnable == true
+                                  ? state.recordPtpEntity?.isSubmitEnable
+                                  : state.submitButtonEnable;
                           String? hpaNo = state.recordPtpEntity
                               ?.allocatedAccountEntity?.loanAccountNumber;
                           String? buttonTitle =

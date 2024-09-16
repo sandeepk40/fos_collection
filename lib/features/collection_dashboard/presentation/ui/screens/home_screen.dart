@@ -1,7 +1,6 @@
 import "dart:io";
 
 import "package:appcheck/appcheck.dart";
-import "package:config/config.dart";
 import "package:dls/assets/app_asset.dart";
 import "package:dls/assets/constants.dart";
 import "package:dls/colors/app_colors.dart";
@@ -130,12 +129,13 @@ class _HomeScreenViewState extends State<HomeScreenView> {
                   .then((app) async {
                 const platform = MethodChannel("SMS_CHANNEL");
                 platform
-                    .invokeMethod<List<int>>('getDemonAppVersionCode')
+                    .invokeMethod<List<int>>("getDemonAppVersionCode")
                     .then((value) async {
                   int currentDaemonAppVersion = (value?.elementAt(0) ?? 0);
                   int smsGranted = (value?.elementAt(1) ?? 0);
                   int requiredDemonAppVersion = state.demonAppVersion ?? 0;
-                  if (currentDaemonAppVersion < requiredDemonAppVersion || smsGranted < 1) {
+                  if (currentDaemonAppVersion < requiredDemonAppVersion ||
+                      smsGranted < 1) {
                     await _openDeamonAppErrorScreen(context);
                   }
                 });
@@ -619,11 +619,8 @@ class _HomeScreenViewState extends State<HomeScreenView> {
   }
 
   Future _openDeamonAppErrorScreen(BuildContext buildContext) async {
-    FirebaseCrashlytics.instance.recordError(
-        Exception(
-            "Demon App not installed for ${UserSessionInfo().userInfoEntity.name}: ${CommonUtils.getEmpCodeLastFourCharacters()}"),
-        null,
-        fatal: true);
+    FirebaseCrashlytics.instance.log(
+        "Demon App not installed for  ${UserSessionInfo().userInfoEntity.name}: ${CommonUtils.getEmpCodeLastFourCharacters()}");
     return showDialog(
       context: buildContext,
       builder: (BuildContext context) {

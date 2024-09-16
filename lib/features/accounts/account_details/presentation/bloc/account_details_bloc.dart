@@ -516,12 +516,12 @@ class AccountDetailsBloc
     emit(state.copyWith(
         status: AccountDetailStatus.printReceiptLoading,
         isPrinterConnected: state.isPrinterConnected ?? false));
-    try {
-      const platform = MethodChannel("SMS_CHANNEL");
-      platform.invokeMethod("saveLogo", {});
-    }catch(e){
-      debugPrint(e.toString());
-    }
+    // try {
+    //   const platform = MethodChannel("SMS_CHANNEL");
+    //   platform.invokeMethod("saveLogo", {});
+    // } catch (e) {
+    //   debugPrint(e.toString());
+    // }
     var encryptedValue = await _generateQRLinkData(
         refNo: event.itemEntity.receiptNo ?? "",
         refType: "RT",
@@ -534,7 +534,7 @@ class AccountDetailsBloc
             status: AccountDetailStatus.printReceiptSuccess,
             stateCounter: uniqueStateCounter(),
             isPrinterConnected: true));
-        await _flutterBluetoothVt97PrinterPlugin.printEvoluteData("\n", 2);
+        // await _flutterBluetoothVt97PrinterPlugin.printEvoluteData("\n", 2);
         await PrinterUtils.printEvoluteReceipt(
             _flutterBluetoothVt97PrinterPlugin,
             event.historyEntity,
@@ -576,7 +576,7 @@ class AccountDetailsBloc
           emit(state.copyWith(
               status: AccountDetailStatus.printReceiptSuccess,
               stateCounter: uniqueStateCounter()));
-        } );
+        });
       }
     }
     if (event.printerName.startsWith(kVisiontekPrefix)) {

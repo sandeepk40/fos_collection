@@ -196,11 +196,11 @@ class _TransactionRowState extends State<_TransactionRow> {
   }
 
   List<String> getTransactionDropdownList(List value) {
-    if (value.isNotEmpty) {
+   if (value.isNotEmpty && value.contains(kAIC)) {
       value[value.indexWhere((element) => element == kAIC)] = kPenalCharges;
       return value.cast<String>();
     } else {
-      return [];
+      return value.cast<String>();
     }
   }
 

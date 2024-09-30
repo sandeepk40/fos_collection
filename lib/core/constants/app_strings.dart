@@ -456,6 +456,13 @@ const String kTotalOverDueAmountErrorMessage =
     "Total received amount cannot be lesser than total transaction amount";
 const String kTravelDebt = "Travel debt";
 
+const String kCashLowerCase = "cash";
+const String kChequeLowerCase = "cheque";
+const String kDDLowerCase = "dd";
+const String kDymamicQRLowerCase = "dynamic qr";
+
+const String kBadDebt = "Bad Debt";
+
 String kTravelDebtErrorMessage() {
   return "Travel debit limit of ₹${MasterConfig.dataConfig.kTravelDebtExceedLimit} has exceeded";
 }

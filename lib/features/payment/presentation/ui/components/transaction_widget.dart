@@ -43,6 +43,15 @@ class TransactionWidget extends StatelessWidget {
       list.clear();
       list.addAll(finOneList);
     }
+
+    if ((accountType.contains(kAutofin)) &&
+        (recordPtpEntity?.isAccountBadDebt ?? false)) {
+      list.clear();
+      list.addAll(CommonUtils.getAutoFinTransactioBadDebtList(
+          transactionMode:
+              recordPtpEntity?.selectSubDispositionEntity?.name ?? ""));
+    }
+
     return SingleChildScrollView(
       child: Wrap(children: [
         ListView.separated(

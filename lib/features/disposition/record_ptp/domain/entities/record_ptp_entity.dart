@@ -67,6 +67,7 @@ class RecordPtpEntity with EquatableMixin {
       this.contactFullAddress = "",
       this.isAllocatedUser,
       this.isOffline,
+      this.isAccountBadDebt,
       this.isSubmitEnable,
       this.ptpDateList,
       this.userId,
@@ -145,6 +146,7 @@ class RecordPtpEntity with EquatableMixin {
   String? contactFullAddress;
   bool? isAllocatedUser;
   bool? isOffline;
+  bool? isAccountBadDebt;
   bool? isSubmitEnable;
   List<DateTime>? ptpDateList;
   String? userId;
@@ -206,6 +208,7 @@ class RecordPtpEntity with EquatableMixin {
         contactAddressText,
         isAllocatedUser,
         isOffline,
+        isAccountBadDebt,
         isSubmitEnable,
         userId,
         superVisorVisitStatus,

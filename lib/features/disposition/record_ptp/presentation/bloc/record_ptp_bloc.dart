@@ -532,6 +532,9 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
   void handleAccountDetailsSuccess(Emitter<RecordPtpDataState> emit,
       AccountDetailsEntity accountDetailsEntity) {
     recordPtpMomEntity.userId = accountDetailsEntity.allocatedUser;
+    recordPtpMomEntity.isAccountBadDebt =
+        accountDetailsEntity.loanDetailsEntity?.contractStatus == kBadDebt;
+
     recordPtpMomEntity.allocatedAccountEntity =
         _mapToAllocatedAccountEntity(accountDetailsEntity);
     _updateUIBasedOnFields(emit, isShowLoader: true);

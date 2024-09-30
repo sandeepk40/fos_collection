@@ -3,6 +3,7 @@ import "dart:developer" as developer;
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
 import "../../../../../core/constants/app_constants.dart";
+import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/extensions/list_extensions.dart";
 import "../../../../../core/utils/date_time_helper.dart";
 import "../../../../../network/network_service.dart";
@@ -227,6 +228,28 @@ class ConfigMasterDataRepositoryImpl implements ConfigMasterDataRepository {
               getNestDropdownValueList(item.configValues);
           break;
 
+        case "Autofin transactions types - BD":
+          for (var item in item.configValues ?? []) {
+            if ((item.value).toLowerCase() == kCashLowerCase &&
+                item.isChildPresent) {
+              MasterConfig.paymentDropdown.autoFinCashBadDebtTransactioList =
+                  getNestDropdownValueList(item.children);
+            } else if ((item.value).toLowerCase() == kChequeLowerCase &&
+                item.isChildPresent) {
+              MasterConfig.paymentDropdown.autoFinChequeBadDebtTransactioList =
+                  getNestDropdownValueList(item.children);
+            } else if ((item.value).toLowerCase() == kDDLowerCase &&
+                item.isChildPresent) {
+              MasterConfig.paymentDropdown.autoFinDDBadDebtTransactioList =
+                  getNestDropdownValueList(item.children);
+            } else if ((item.value).toLowerCase() == kDymamicQRLowerCase &&
+                item.isChildPresent) {
+              MasterConfig
+                      .paymentDropdown.autoFinDynamicQRBadDebtTransactioList =
+                  getNestDropdownValueList(item.children);
+            }
+          }
+          break;
         case "kTravelDebtExceedLimit":
           var value = getFirstValue<int>(item.configValues);
           if (value != null) {

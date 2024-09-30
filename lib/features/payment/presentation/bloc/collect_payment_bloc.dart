@@ -338,11 +338,26 @@ class CollectPaymentBloc
       Emitter<CollectPaymentDataState> emit) async {
     paymentEntity =
         CollectionPaymentEntity(recordPtpEntity: event.recordPtpEntity!);
+    paymentEntity.transactionList = getTransactionDropDownValue();
+
+    paymentEntity.denominationList = [DenominationEntity("500", 0, 0)];
+    emit(state.copyWith(key: UniqueKey(), paymentEntity: paymentEntity));
+  }
+
+  List<TransactionTypeData> getTransactionDropDownValue() {
     if (paymentEntity.recordPtpEntity.allocatedAccountEntity?.accountType ==
+            kAutofin &&
+        (paymentEntity.recordPtpEntity.isAccountBadDebt ?? false)) {
+      return getBadDebtTransactionDropdownValue(
+          transactionMode:
+              paymentEntity.recordPtpEntity.selectSubDispositionEntity?.name ??
+                  "");
+    } else if (paymentEntity
+            .recordPtpEntity.allocatedAccountEntity?.accountType ==
         kAutofin) {
       var list = CommonUtils.getAutoFinTransactionList();
       if (list.isNotEmpty) {
-        paymentEntity.transactionList = [
+        return [
           TransactionTypeData(
               name: CommonUtils.getAutoFinTransactionList().first.name,
               value: CommonUtils.getAmount(
@@ -355,7 +370,7 @@ class CollectPaymentBloc
     } else {
       var list = CommonUtils.getFinOneTransactionList();
       if (list.isNotEmpty) {
-        paymentEntity.transactionList = [
+        return [
           TransactionTypeData(
               name: CommonUtils.getFinOneTransactionList().first.name,
               value: CommonUtils.getAmount(
@@ -366,9 +381,30 @@ class CollectPaymentBloc
         ];
       }
     }
+    return [];
+  }
 
-    paymentEntity.denominationList = [DenominationEntity("500", 0, 0)];
-    emit(state.copyWith(key: UniqueKey(), paymentEntity: paymentEntity));
+  List<TransactionTypeData> getBadDebtTransactionDropdownValue(
+      {required String transactionMode}) {
+    var list = CommonUtils.getAutoFinTransactioBadDebtList(
+        transactionMode: transactionMode);
+    if (list.isNotEmpty) {
+      return [
+        TransactionTypeData(
+            name: CommonUtils.getAutoFinTransactioBadDebtList(
+                    transactionMode: transactionMode)
+                .first
+                .name,
+            value: CommonUtils.getAmount(
+                transactionType: CommonUtils.getAutoFinTransactioBadDebtList(
+                        transactionMode: transactionMode)
+                    .first
+                    .name,
+                recordPtpEntity: paymentEntity.recordPtpEntity),
+            code: 0)
+      ];
+    }
+    return [];
   }
 
   FutureOr<void> _getFieldChange(CollectPaymentFieldChangeEvent event,

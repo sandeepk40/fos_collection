@@ -7,7 +7,6 @@ import "package:dls/assets/app_asset.dart";
 import "package:equatable/equatable.dart";
 import "package:firebase_crashlytics/firebase_crashlytics.dart";
 import "package:flutter/foundation.dart";
-import "package:flutter/services.dart";
 import "package:fos_mobile_plugin/flutter_bluetooth_vt97_printer_plugin.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
@@ -695,7 +694,7 @@ class AccountDetailsBloc
       refineMobileNumberFromContactNumberEntityModel(
           allocatedAccountEntity?.contactNumberList ?? []);
     } else {
-      refineMobileNumberFromContactNumberEntityModel(event.contactList ?? []);
+      refineMobileNumberFromContactNumberEntityModel(event.contactList);
     }
     int numberOfContactNumber = _checkNumberOfMobileContacts();
 

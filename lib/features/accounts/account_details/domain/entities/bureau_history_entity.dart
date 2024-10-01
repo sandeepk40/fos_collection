@@ -34,7 +34,9 @@ class BureauHistoryEntity {
       TableCell(cellText: offUsLastPaymentDate ?? "")
     ];
     data[kOffUsPaymentAmount] = [
-      TableCell(cellText: "${CommonUtils.formatAmountWithCommas(offUsLastPaymentAmount ?? 0.00)}")
+      TableCell(
+          cellText:
+              "${CommonUtils.formatAmountWithCommas(offUsLastPaymentAmount ?? 0.00)}")
     ];
     data[kOffUsDefaultDate] = [TableCell(cellText: offUsDefaultDate ?? "")];
     data[kOffUsDefaultDPD] = [

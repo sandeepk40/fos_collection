@@ -48,7 +48,9 @@ void main() {
           "Performance",
           Flexible(
               child: HomePerformanceWidget(
-                  performanceMetricList: performanceMetricList, isOnline: true,)));
+            performanceMetricList: performanceMetricList,
+            isOnline: true,
+          )));
       await tester.pumpWidgetBuilder(builder.build(),
           wrapper: collectionMaterialWidgetWrapper());
       await screenMatchesGolden(
@@ -58,12 +60,14 @@ void main() {
 
   testGoldens(
     "Home Screen Performance Widget Offline",
-        (tester) async {
+    (tester) async {
       builder.addScenario(
           "Performance",
           Flexible(
               child: HomePerformanceWidget(
-                performanceMetricList: performanceMetricList, isOnline: false,)));
+            performanceMetricList: performanceMetricList,
+            isOnline: false,
+          )));
       await tester.pumpWidgetBuilder(builder.build(),
           wrapper: collectionMaterialWidgetWrapper());
       await screenMatchesGolden(

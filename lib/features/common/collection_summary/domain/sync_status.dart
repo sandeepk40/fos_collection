@@ -1,6 +1,1 @@
-enum SyncStatus{
-  inProgress,
-  Success,
-  failed,
-  none
-}
+enum SyncStatus { inProgress, Success, failed, none }

@@ -1,14 +1,12 @@
 part of "account_details_bloc.dart";
 
-@immutable
-abstract class AccountDetailsEvent extends Equatable {
+sealed class AccountDetailsEvent extends Equatable {
   const AccountDetailsEvent();
-
   @override
   List<Object> get props => [];
 }
 
-class PrintDataEvent extends AccountDetailsEvent {
+final class PrintDataEvent extends AccountDetailsEvent {
   final String printerName;
   final String printerId;
   final PaymentHistoryItemEntity itemEntity;
@@ -21,29 +19,28 @@ class PrintDataEvent extends AccountDetailsEvent {
       required this.itemEntity});
 }
 
-class GetAccountDetailsEvent extends AccountDetailsEvent {
+final class GetAccountDetailsEvent extends AccountDetailsEvent {
   final AccountDetailsRequestModel accountDetailsRequestModel;
   final List<ContactNumberEntity>? listContactNumbers;
   final String? customerEmail;
   final bool? legalInitiated;
   final bool? paymentHistoryExpand;
 
-  const GetAccountDetailsEvent({
-    required this.accountDetailsRequestModel,
-    this.listContactNumbers,
-    this.customerEmail,
-    this.legalInitiated,
-    this.paymentHistoryExpand
-  });
+  const GetAccountDetailsEvent(
+      {required this.accountDetailsRequestModel,
+      this.listContactNumbers,
+      this.customerEmail,
+      this.legalInitiated,
+      this.paymentHistoryExpand});
 }
 
-class GetBatteryLevelAccDetailsEvent extends AccountDetailsEvent {}
+final class GetBatteryLevelAccDetailsEvent extends AccountDetailsEvent {}
 
-class noContactDetailsPresent extends AccountDetailsEvent {
+final class noContactDetailsPresent extends AccountDetailsEvent {
   const noContactDetailsPresent();
 }
 
-class AccountAccordionExpandEvent extends AccountDetailsEvent {
+final class AccountAccordionExpandEvent extends AccountDetailsEvent {
   final bool isExpanded;
   final int accordionIndex;
   final AccAccordionType accordionType;
@@ -54,11 +51,11 @@ class AccountAccordionExpandEvent extends AccountDetailsEvent {
       required this.accordionType});
 }
 
-class GetSOAPdfEvent extends AccountDetailsEvent {
+final class GetSOAPdfEvent extends AccountDetailsEvent {
   const GetSOAPdfEvent();
 }
 
-class ContactApplicationClickEvent extends AccountDetailsEvent {
+final class ContactApplicationClickEvent extends AccountDetailsEvent {
   final ContactActionItemType? contactActionItemType;
   final List<ContactNumberEntity> contactList;
   final String hpaNumber;
@@ -69,7 +66,7 @@ class ContactApplicationClickEvent extends AccountDetailsEvent {
       required this.hpaNumber});
 }
 
-class GetStatCardClickEvent extends AccountDetailsEvent {
+final class GetStatCardClickEvent extends AccountDetailsEvent {
   final String hpaNumber;
 
   GetStatCardClickEvent({
@@ -77,13 +74,13 @@ class GetStatCardClickEvent extends AccountDetailsEvent {
   });
 }
 
-class ResendReceiptEvent extends AccountDetailsEvent {
+final class ResendReceiptEvent extends AccountDetailsEvent {
   final PaymentHistoryItemEntity paymentHistoryItemEntity;
 
   const ResendReceiptEvent({required this.paymentHistoryItemEntity});
 }
 
-class LaunchContactApplicationClickEvent extends AccountDetailsEvent {
+final class LaunchContactApplicationClickEvent extends AccountDetailsEvent {
   final ContactActionItemType? contactActionItemType;
   final ContactNumberEntity? contactNumberEntity;
 
@@ -91,13 +88,13 @@ class LaunchContactApplicationClickEvent extends AccountDetailsEvent {
       {this.contactActionItemType, this.contactNumberEntity});
 }
 
-class GetLatLongEvent extends AccountDetailsEvent {
+final class GetLatLongEvent extends AccountDetailsEvent {
   final String address;
 
   const GetLatLongEvent({required this.address});
 }
 
-class PrintReceiptEvent extends AccountDetailsEvent {
+final class PrintReceiptEvent extends AccountDetailsEvent {
   final String hpa;
   final String receiptNo;
   final String amount;
@@ -113,13 +110,13 @@ class PrintReceiptEvent extends AccountDetailsEvent {
   });
 }
 
-class GetLegalHistoryEvent extends AccountDetailsEvent {
+final class GetLegalHistoryEvent extends AccountDetailsEvent {
   final DocSubTypes docSubTypes;
 
   const GetLegalHistoryEvent({required this.docSubTypes});
 }
 
-class PennyDropEvent extends AccountDetailsEvent {
+final class PennyDropEvent extends AccountDetailsEvent {
   final PaymentHistoryEntity? paymentHistoryEntity;
   final int? count;
   final bool isTryAgain;
@@ -130,12 +127,12 @@ class PennyDropEvent extends AccountDetailsEvent {
       this.isTryAgain = false});
 }
 
-class ViewMoreOrLessEvent extends AccountDetailsEvent {
+final class ViewMoreOrLessEvent extends AccountDetailsEvent {
   final bool? isAlertListExpanded;
 
   const ViewMoreOrLessEvent({this.isAlertListExpanded});
 }
 
-class ResetStateEvent extends AccountDetailsEvent {
+final class ResetStateEvent extends AccountDetailsEvent {
   const ResetStateEvent();
 }

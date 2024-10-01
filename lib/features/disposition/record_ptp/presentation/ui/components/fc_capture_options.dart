@@ -8,7 +8,6 @@ import "package:flutter/material.dart";
 import "../../../../../../core/constants/app_colors.dart";
 import "../../../../../../core/extensions/collection_localization_extension.dart";
 
-
 class FcCaptureOptionsWidget extends StatelessWidget {
   final List<String> listOptions;
   final Function(String) onOptionSelection;
@@ -16,7 +15,6 @@ class FcCaptureOptionsWidget extends StatelessWidget {
   const FcCaptureOptionsWidget(
       {super.key, required this.listOptions, required this.onOptionSelection});
 
- 
   @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(
@@ -31,7 +29,8 @@ class FcCaptureOptionsWidget extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        context.dispositionAndDepositionLocalization.selectImageSourceText,
+                        context.dispositionAndDepositionLocalization
+                            .selectImageSourceText,
                         style: AppFonts.georamaSemiBold16,
                       ),
                     ],

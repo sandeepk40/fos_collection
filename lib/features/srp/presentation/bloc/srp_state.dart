@@ -11,7 +11,7 @@ enum SRPStatus {
   none,
 }
 
-class SRPState extends Equatable {
+final class SRPState extends Equatable {
   final SRPStatus status;
   final String errorMessage;
   final SRPDataEntity? srpDataEntity;

@@ -1,9 +1,8 @@
 part of "attachments_bloc.dart";
 
-@immutable
-abstract class AttachmentsEvent {}
+sealed class AttachmentsEvent {}
 
-class CreateFileEvent extends AttachmentsEvent {
+final class CreateFileEvent extends AttachmentsEvent {
   final List<int> byteData;
   final String base64Data;
   final FileType fileType;
@@ -16,7 +15,7 @@ class CreateFileEvent extends AttachmentsEvent {
       required this.fileType});
 }
 
-class DeletFileEvent extends AttachmentsEvent {
+final class DeletFileEvent extends AttachmentsEvent {
   final String filePath;
 
   DeletFileEvent(this.filePath);

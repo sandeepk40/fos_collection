@@ -32,7 +32,7 @@ class VerifyOtpRepositoryImpl extends VerifyOtpRepository {
           mobile: customerNumber ?? "");
       VerifyOtpResponseModel response = await verifyOtpApi.requestVerifyOtpCall(
           verifyOtpRequestModel: verifyOtpRequestModel);
-      switch (checkResponseStatus(response.status ?? "")) {
+      switch (checkResponseStatus(response.status)) {
         case APIStatus.success:
           VerifyOtpEntity verifyOtpEntity = VerifyOtpEntity();
 

@@ -141,7 +141,8 @@ class CloudTelephonyBloc
       await launchUrl(parsedUrl);
     } else {
       if (UserSessionInfo().userInfoEntity.mobileNo?.isNotEmpty ?? false) {
-        await _onlineCallClick(contactNumber, UserSessionInfo().userInfoEntity.mobileNo ?? "", emit);
+        await _onlineCallClick(contactNumber,
+            UserSessionInfo().userInfoEntity.mobileNo ?? "", emit);
       } else {
         emit(state.copyWith(
             key: ValueKey(counter++),

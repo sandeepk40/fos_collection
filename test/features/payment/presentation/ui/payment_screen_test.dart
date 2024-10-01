@@ -4,7 +4,6 @@ import "package:flutter_bloc/flutter_bloc.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/core/components/contact_list_bottom_sheet.dart";
 import "package:fos_collection/core/constants/allocated_accounts_widget_keys.dart";
-import "package:fos_collection/core/constants/app_constants.dart";
 import "package:fos_collection/core/constants/app_strings.dart";
 import "package:fos_collection/core/utils/user_session_info.dart";
 import "package:fos_collection/features/common/account/data/repository_imp/call_status_repository_impl.dart";
@@ -179,9 +178,7 @@ void main() {
           onlineCallRepo: onlineCallRepositoryFailImpl,
           callStatusRepository: callStatusRepositoryFailImpl,
           allocatedAccountsRepository: MockAllocatedAccountsRepository());
-      userSessionInfo.userInfoEntity = UserInfoEntity(
-          mobileNo: ""
-      );
+      userSessionInfo.userInfoEntity = UserInfoEntity(mobileNo: "");
       // Act
       final TestableWidgetWrapper widget = TestableWidgetWrapper(
           mockObserver: mockNavigatorObserver,

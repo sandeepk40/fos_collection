@@ -10,7 +10,6 @@ import "package:fos_collection/features/claims/add_claims/presentation/bloc/add_
 import "package:fos_collection/features/data_sync/inbound/data/datasource/claims_config_data_api.dart";
 import "package:fos_collection/features/data_sync/inbound/data/models/claims_config_data_resp.dart";
 import "package:fos_collection/features/data_sync/inbound/data/repository_impl/claims_config_master_data_respository_impl.dart";
-import "package:fos_collection/features/data_sync/inbound/domain/repository/claims_config_master_data_repository.dart";
 import "package:fos_mobile_common/fos_mobile_common.dart";
 import "package:mocktail/mocktail.dart";
 import "package:network/repository/models/result.dart";
@@ -44,11 +43,13 @@ void main() {
   late MockSystemStatusManager mockSystemStatusManager;
   late MockClaimsConfigMasterDataDBSource mockClaimsConfigMasterDataDBSource;
   late MockNetworkConnectivityInfo mockNetworkConnectivityInfo;
-  late ClaimsConfigMasterDataRepository claimsConfigMasterDataRepository;
+  // late ClaimsConfigMasterDataRepository claimsConfigMasterDataRepository;
 
   void locationPluginMethod() {
-    MethodChannel("flutter.baseflow.com/geolocator")
-        .setMockMethodCallHandler((MethodCall methodCall) async {
+    final gelocatorChannel = MethodChannel("flutter.baseflow.com/geolocator");
+
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(gelocatorChannel, (methodCall) async {
       if (methodCall.method == "getCurrentPosition") {
         return true; // set initial values here if desired
       }
@@ -57,16 +58,21 @@ void main() {
   }
 
   void checkNetwork() {
-    MethodChannel("dev.fluttercommunity.plus/connectivity")
-        .setMockMethodCallHandler((MethodCall methodCall) async {
+    final connectivityChannel =
+        MethodChannel("dev.fluttercommunity.plus/connectivity");
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(connectivityChannel, (methodCall) async {
       if (methodCall.method == "isConnected") {
         return true; // set initial values here if desired
       }
       return null;
     });
 
-    MethodChannel("dev.fluttercommunity.plus/NetworkConnectivityInfo")
-        .setMockMethodCallHandler((MethodCall methodCall) async {
+    final networkConnectivityInfoChannel =
+        MethodChannel("dev.fluttercommunity.plus/NetworkConnectivityInfo");
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(networkConnectivityInfoChannel,
+            (methodCall) async {
       if (methodCall.method == "isConnected") {
         return true; // set initial values here if desired
       }
@@ -81,11 +87,11 @@ void main() {
         mockNetworkConnectivityInfo = MockNetworkConnectivityInfo(),
         mockClaimsConfigMasterDataDBSource =
             MockClaimsConfigMasterDataDBSource(),
-        claimsConfigMasterDataRepository = ClaimsConfigMasterDataRepositoryImpl(
-          claimsConfigDataApi: mockClaimsConfigApi,
-          claimsConfigMasterDataDBSource: mockClaimsConfigMasterDataDBSource,
-          connectivityInfo: mockNetworkConnectivityInfo,
-        ),
+        // claimsConfigMasterDataRepository = ClaimsConfigMasterDataRepositoryImpl(
+        //   claimsConfigDataApi: mockClaimsConfigApi,
+        //   claimsConfigMasterDataDBSource: mockClaimsConfigMasterDataDBSource,
+        //   connectivityInfo: mockNetworkConnectivityInfo,
+        // ),
         locationPluginMethod(),
         checkNetwork(),
         mockClaimsConfigMasterDataDBSource =

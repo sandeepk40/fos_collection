@@ -1,4 +1,4 @@
-part of 'add_address_bloc.dart';
+part of "add_address_bloc.dart";
 
 enum AddAddressStatus {
   initial,
@@ -10,7 +10,7 @@ enum AddAddressStatus {
   locateFromMap,
 }
 
-class AddAddressDataState extends Equatable {
+final class AddAddressDataState extends Equatable {
   const AddAddressDataState({
     this.addAddressStatus,
     this.key,

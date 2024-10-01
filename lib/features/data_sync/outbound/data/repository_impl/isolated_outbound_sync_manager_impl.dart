@@ -21,8 +21,6 @@ import "../../../../common/user/user_info_imports.dart";
 import "../../../../common/utils/logger_env_parsing.dart";
 import "post_event_outbound_sync_event.dart";
 import "package:fos_mobile_common/fos_mobile_common.dart";
-import "package:network/assets/constants.dart";
-import "package:network/authentication/apigee/apigee_auth.dart";
 import "package:storage/storage.dart";
 import "package:database/collection/data_sync/outbound_sync_event_db_source_impl.dart";
 

@@ -1,6 +1,6 @@
 import "package:equatable/equatable.dart";
 
-class LegalHistoryRequestModel with EquatableMixin {
+final class LegalHistoryRequestModel with EquatableMixin {
   String hpaNumber;
   String docSubType;
   String containerKey;

@@ -11,13 +11,13 @@ enum VerifyOtpToastMessage { noInternet, failure }
 enum VerifyOtpAlert {
   maxOTPattempt,
   maxVerifyAttempt,
-  OTPExpired,
-  OTPPrimaryVerified,
-  OTPPrimaryFailed,
+  otpExpired,
+  otpPrimaryVerified,
+  otpPrimaryFailed,
   success,
 }
 
-class VerifyOtpDataState extends Equatable {
+final class VerifyOtpDataState extends Equatable {
   VerifyOtpDataState copyWith({
     final VerifyOtpStatus? status,
     final int? key,

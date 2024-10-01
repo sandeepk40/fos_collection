@@ -220,7 +220,7 @@ class _HomeScreenViewState extends State<HomeScreenView> {
         SliverAppBar(
           expandedHeight: homeScreenEntity == null
               ? Constants.kSize50
-              : (homeScreenEntity.isSuperVisor ?? false
+              : (homeScreenEntity.isSuperVisor
                   ? Constants.kSize50
                   : Constants.kSize150),
           backgroundColor: AppColors.primaryBlack,
@@ -229,7 +229,7 @@ class _HomeScreenViewState extends State<HomeScreenView> {
             child: Text(
               homeScreenEntity == null
                   ? ""
-                  : (homeScreenEntity.isSuperVisor ?? false
+                  : (homeScreenEntity.isSuperVisor
                       ? context
                           .collectionCommonLocalization.collectionsDashboardText
                       : context.collectionCommonLocalization
@@ -239,7 +239,7 @@ class _HomeScreenViewState extends State<HomeScreenView> {
           ),
           flexibleSpace: homeScreenEntity == null
               ? null
-              : (homeScreenEntity.isSuperVisor ?? false
+              : (homeScreenEntity.isSuperVisor
                   ? null
                   : HomeHeaderWidget(
                       isSuperVisor: homeScreenEntity.isSuperVisor,
@@ -352,9 +352,9 @@ class _HomeScreenViewState extends State<HomeScreenView> {
                                             case MyTaskType.is3PlusBrokenPTP:
                                             case MyTaskType.ffContracts:
                                             case MyTaskType
-                                                .is30Plus6MOBContracts:
+                                                  .is30Plus6MOBContracts:
                                             case MyTaskType
-                                                .lastPlusCurrentMonthUnpaid:
+                                                  .lastPlusCurrentMonthUnpaid:
                                             case MyTaskType.ageing1FF:
                                             case MyTaskType.ageing3FF:
                                             case MyTaskType.stage3Contracts:
@@ -624,11 +624,8 @@ class _HomeScreenViewState extends State<HomeScreenView> {
     return showDialog(
       context: buildContext,
       builder: (BuildContext context) {
-        return WillPopScope(
-          onWillPop: () async {
-            // Prevent back button popup is shown
-            return false;
-          },
+        return PopScope(
+          onPopInvoked: (didPop) => false,
           child: CustomDialogBoxWidget(
             image: AppAsset.technical_error,
             title: context.collectionCommonLocalization.deamonAppErrorTitle,

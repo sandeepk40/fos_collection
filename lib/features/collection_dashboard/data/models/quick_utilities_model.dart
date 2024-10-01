@@ -1,8 +1,5 @@
-class QuickUtilitiesModel {
-  QuickUtilitiesModel(
-      {required this.menu,
-      this.title = "",
-      this.badgeCount});
+final class QuickUtilitiesModel {
+  QuickUtilitiesModel({required this.menu, this.title = "", this.badgeCount});
 
   final String title;
   final QuickUtilMenu menu;

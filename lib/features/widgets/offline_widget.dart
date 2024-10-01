@@ -35,8 +35,9 @@ class OfflineWidget extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                     Text(
-                      context.allocatedAccountLocalization.currentlyYouAreInOfflineModeText,
+                    Text(
+                      context.allocatedAccountLocalization
+                          .currentlyYouAreInOfflineModeText,
                       style: AppFonts.georamaSemiBold12,
                     ),
                     const SizedBox(height: Constants.kSize5),
@@ -53,7 +54,8 @@ class OfflineWidget extends StatelessWidget {
                             subTitle.isNotEmpty
                                 ? subTitle
                                 : "${context.collectionCommonLocalization.lastSyncOnText} : ${snapshot.requireData}",
-                            style: AppFonts.georamaMedium12.copyWith(fontWeight: FontWeight.w400),
+                            style: AppFonts.georamaMedium12
+                                .copyWith(fontWeight: FontWeight.w400),
                           );
                         }
                       },

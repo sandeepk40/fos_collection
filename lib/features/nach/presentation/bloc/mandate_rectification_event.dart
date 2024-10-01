@@ -1,8 +1,8 @@
 part of "mandate_rectification_bloc.dart";
 
-abstract class MandateRectificationEvent extends Equatable {}
+sealed class MandateRectificationEvent extends Equatable {}
 
-class MandateRectificationInitialEvent extends MandateRectificationEvent {
+final class MandateRectificationInitialEvent extends MandateRectificationEvent {
   @override
   List<Object?> get props => [];
 }

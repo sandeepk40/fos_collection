@@ -1,4 +1,3 @@
-
 import "package:flutter/material.dart";
 
 class AddAddressWidgetKeys {
@@ -11,6 +10,4 @@ class AddAddressWidgetKeys {
   static final noDataFound = Key("no_data_found");
   static final cityWidgetKey = Key("city_key");
   static final talukaWidgetKey = Key("taluka_key");
-
-
 }

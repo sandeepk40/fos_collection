@@ -34,16 +34,21 @@ class MockNavigatorObserver extends Mock implements NavigatorObserver {}
 class MockBuildContext extends Mock implements BuildContext {}
 
 void checkNetwork() {
-  MethodChannel("dev.fluttercommunity.plus/connectivity")
-      .setMockMethodCallHandler((MethodCall methodCall) async {
+  final connectivityChannel =
+      MethodChannel("dev.fluttercommunity.plus/connectivity");
+  TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+      .setMockMethodCallHandler(connectivityChannel, (methodCall) async {
     if (methodCall.method == "isConnected") {
       return true; // set initial values here if desired
     }
     return "isConnected";
   });
 
-  MethodChannel("dev.fluttercommunity.plus/NetworkConnectivityInfo")
-      .setMockMethodCallHandler((MethodCall methodCall) async {
+  final networkConnectivityInfoChannel =
+      MethodChannel("dev.fluttercommunity.plus/NetworkConnectivityInfo");
+  TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+      .setMockMethodCallHandler(networkConnectivityInfoChannel,
+          (methodCall) async {
     if (methodCall.method == "isConnected") {
       return true; // set initial values here if desired
     }
@@ -52,13 +57,13 @@ void checkNetwork() {
 }
 
 void main() {
-  late MockOnlineCallApi mockOnlineCallApi;
+  // late MockOnlineCallApi mockOnlineCallApi;
   late MockOnlineCallFailureApi mockOnlineCallFailureApi;
-  late OnlineCallRepositoryImpl onlineCallRepositoryImpl;
+  // late OnlineCallRepositoryImpl onlineCallRepositoryImpl;
   late OnlineCallRepositoryImpl onlineCallRepositoryFailImpl;
-  late CallStatusRepositoryImpl callStatusRepositoryImpl;
+  // late CallStatusRepositoryImpl callStatusRepositoryImpl;
   late CallStatusRepositoryImpl callStatusRepositoryFailImpl;
-  late MockCallStatusCompletedApi mockCallStatusCompletedApi;
+  // late MockCallStatusCompletedApi mockCallStatusCompletedApi;
   late MockCallStatusFailureApi mockCallStatusFailureApi;
   late UserSessionInfo userSessionInfo;
 
@@ -68,27 +73,29 @@ void main() {
     registerFallbackValue(FakeRoute());
     checkNetwork();
     userSessionInfo = UserSessionInfo();
-    mockOnlineCallApi = MockOnlineCallApi();
+    // mockOnlineCallApi = MockOnlineCallApi();
     mockOnlineCallFailureApi = MockOnlineCallFailureApi();
-    onlineCallRepositoryImpl = OnlineCallRepositoryImpl(
-        networkInfo: MockNetworkConnectivityInfoConnected(),
-        onlineCallApi: mockOnlineCallApi);
+    // onlineCallRepositoryImpl = OnlineCallRepositoryImpl(
+    //     networkInfo: MockNetworkConnectivityInfoConnected(),
+    //     onlineCallApi: mockOnlineCallApi);
     onlineCallRepositoryFailImpl = OnlineCallRepositoryImpl(
         networkInfo: MockNetworkConnectivityInfoConnected(),
         onlineCallApi: mockOnlineCallFailureApi);
-    mockCallStatusCompletedApi = MockCallStatusCompletedApi();
+    // mockCallStatusCompletedApi = MockCallStatusCompletedApi();
     mockCallStatusFailureApi = MockCallStatusFailureApi();
-    callStatusRepositoryImpl = CallStatusRepositoryImpl(
-        networkInfo: MockNetworkConnectivityInfoConnected(),
-        callStatusInfoApi: mockCallStatusCompletedApi);
+    // callStatusRepositoryImpl = CallStatusRepositoryImpl(
+    //     networkInfo: MockNetworkConnectivityInfoConnected(),
+    //     callStatusInfoApi: mockCallStatusCompletedApi);
     callStatusRepositoryFailImpl = CallStatusRepositoryImpl(
         networkInfo: MockNetworkConnectivityInfoConnected(),
         callStatusInfoApi: mockCallStatusFailureApi);
-    userSessionInfo.userInfoEntity =
-        UserInfoEntity(mobileNo: "9876543211",userAccessType: UserAccessType.abmOrACM, reporteesList: [
-      Reportee(userName: "Test", sapCode: "1000005597"),
-      Reportee(userName: "Test1", sapCode: "1000005597")
-    ]);
+    userSessionInfo.userInfoEntity = UserInfoEntity(
+        mobileNo: "9876543211",
+        userAccessType: UserAccessType.abmOrACM,
+        reporteesList: [
+          Reportee(userName: "Test", sapCode: "1000005597"),
+          Reportee(userName: "Test1", sapCode: "1000005597")
+        ]);
   });
 
   testWidgets("My Calendar Screen Intial Setup Heat Intensity Calendar",
@@ -110,7 +117,6 @@ void main() {
         WeekViewCalendarRepositoryImpl(
             networkInfo: MockNetworkConnectivityInfoConnected(),
             weekViewCalendarApi: MockWeekViewCalendarApi());
-
 
     final MyCalendarBloc myCalendarBloc = MyCalendarBloc(
         connectivityInfo: MockNetworkConnectivityInfoConnected(),
@@ -405,7 +411,6 @@ void main() {
             networkInfo: MockNetworkConnectivityInfoConnected(),
             weekViewCalendarApi: MockWeekViewCalendarApi());
 
-
     final MyCalendarBloc myCalendarBloc = MyCalendarBloc(
         connectivityInfo: MockNetworkConnectivityInfoConnected(),
         weekViewCalendarRepository: weekViewCalendarRepository,
@@ -457,7 +462,6 @@ void main() {
         WeekViewCalendarRepositoryImpl(
             networkInfo: MockNetworkConnectivityInfoConnected(),
             weekViewCalendarApi: MockWeekViewCalendarApi());
-
 
     final MyCalendarBloc myCalendarBloc = MyCalendarBloc(
         connectivityInfo: MockNetworkConnectivityInfoConnected(),
@@ -524,7 +528,6 @@ void main() {
             networkInfo: MockNetworkConnectivityInfoConnected(),
             weekViewCalendarApi: MockWeekViewCalendarApi());
 
-
     final MyCalendarBloc myCalendarBloc = MyCalendarBloc(
         connectivityInfo: MockNetworkConnectivityInfoConnected(),
         weekViewCalendarRepository: weekViewCalendarRepository,
@@ -589,7 +592,6 @@ void main() {
             networkInfo: MockNetworkConnectivityInfoConnected(),
             weekViewCalendarApi: MockWeekViewCalendarApi());
 
-
     final MyCalendarBloc myCalendarBloc = MyCalendarBloc(
         connectivityInfo: MockNetworkConnectivityInfoConnected(),
         weekViewCalendarRepository: weekViewCalendarRepository,
@@ -653,7 +655,6 @@ void main() {
         WeekViewCalendarRepositoryImpl(
             networkInfo: MockNetworkConnectivityInfoConnected(),
             weekViewCalendarApi: MockWeekViewCalendarApi());
-
 
     final MyCalendarBloc myCalendarBloc = MyCalendarBloc(
         connectivityInfo: MockNetworkConnectivityInfoConnected(),
@@ -720,7 +721,6 @@ void main() {
         WeekViewCalendarRepositoryImpl(
             networkInfo: MockNetworkConnectivityInfoConnected(),
             weekViewCalendarApi: MockMyCalendarApiNoData());
-
 
     final MyCalendarBloc myCalendarBloc = MyCalendarBloc(
         connectivityInfo: MockNetworkConnectivityInfoConnected(),
@@ -790,7 +790,6 @@ void main() {
             networkInfo: MockNetworkConnectivityInfoConnected(),
             weekViewCalendarApi: MockMyCalendarApiFailure());
 
-
     final MyCalendarBloc myCalendarBloc = MyCalendarBloc(
         connectivityInfo: MockNetworkConnectivityInfoConnected(),
         weekViewCalendarRepository: weekViewCalendarRepository,
@@ -857,7 +856,6 @@ void main() {
             networkInfo: MockNetworkConnectivityInfoConnected(),
             weekViewCalendarApi: MockMyCalendarApiFailure());
 
-
     final MyCalendarBloc myCalendarBloc = MyCalendarBloc(
         connectivityInfo: MockNetworkConnectivityInfoConnected(),
         weekViewCalendarRepository: weekViewCalendarRepository,
@@ -912,7 +910,6 @@ void main() {
         WeekViewCalendarRepositoryImpl(
             networkInfo: MockNetworkConnectivityInfoConnected(),
             weekViewCalendarApi: MockMyCalendarApiFailure());
-
 
     final MyCalendarBloc myCalendarBloc = MyCalendarBloc(
         connectivityInfo: MockNetworkConnectivityInfoConnected(),
@@ -973,7 +970,6 @@ void main() {
             networkInfo: MockNetworkConnectivityInfoConnected(),
             weekViewCalendarApi: MockMyCalendarApiFailure());
 
-
     final MyCalendarBloc myCalendarBloc = MyCalendarBloc(
         connectivityInfo: MockNetworkConnectivityInfoConnected(),
         weekViewCalendarRepository: weekViewCalendarRepository,
@@ -1019,8 +1015,6 @@ void main() {
   testWidgets(
       "AllocatedAccount - Cloud Telephony - Multiple Contact - show bottom sheet",
       (WidgetTester tester) async {
-
-
     final MockAllocatedAccountSuccessApiWithMultipleContacts
         mockAllocatedAccountSuccessApiWithMultipleContacts =
         MockAllocatedAccountSuccessApiWithMultipleContacts();
@@ -1049,7 +1043,6 @@ void main() {
         WeekViewCalendarRepositoryImpl(
             networkInfo: MockNetworkConnectivityInfoConnected(),
             weekViewCalendarApi: MockMyCalendarApiFailure());
-
 
     final MyCalendarBloc myCalendarBloc = MyCalendarBloc(
         connectivityInfo: MockNetworkConnectivityInfoConnected(),
@@ -1140,7 +1133,6 @@ void main() {
             networkInfo: MockNetworkConnectivityInfoConnected(),
             weekViewCalendarApi: MockMyCalendarApiFailure());
 
-
     final MyCalendarBloc myCalendarBloc = MyCalendarBloc(
         connectivityInfo: MockNetworkConnectivityInfoConnected(),
         weekViewCalendarRepository: weekViewCalendarRepository,
@@ -1190,7 +1182,6 @@ void main() {
   testWidgets(
       "AllocatedAccount - Cloud Telephony - Multiple Contact-Call Started-Call Completed ",
       (WidgetTester tester) async {
-
     final MockAllocatedAccountSuccessApiWithMultipleContacts
         mockAllocatedAccountSuccessApiWithMultipleContacts =
         MockAllocatedAccountSuccessApiWithMultipleContacts();
@@ -1225,7 +1216,6 @@ void main() {
         WeekViewCalendarRepositoryImpl(
             networkInfo: MockNetworkConnectivityInfoConnected(),
             weekViewCalendarApi: MockMyCalendarApiFailure());
-
 
     final MyCalendarBloc myCalendarBloc = MyCalendarBloc(
         connectivityInfo: MockNetworkConnectivityInfoConnected(),
@@ -1295,8 +1285,6 @@ void main() {
   testWidgets(
       "AllocatedAccount - Cloud Telephony - Multiple Contact-Call Not Connected ",
       (WidgetTester tester) async {
-
-
     final MockAllocatedAccountSuccessApiWithMultipleContacts
         mockAllocatedAccountSuccessApiWithMultipleContacts =
         MockAllocatedAccountSuccessApiWithMultipleContacts();
@@ -1332,7 +1320,6 @@ void main() {
         WeekViewCalendarRepositoryImpl(
             networkInfo: MockNetworkConnectivityInfoConnected(),
             weekViewCalendarApi: MockMyCalendarApiFailure());
-
 
     final MyCalendarBloc myCalendarBloc = MyCalendarBloc(
         connectivityInfo: MockNetworkConnectivityInfoConnected(),
@@ -1401,8 +1388,6 @@ void main() {
   testWidgets(
       "AllocatedAccount - Cloud Telephony - Multiple Contact-Call Failure ",
       (WidgetTester tester) async {
-
-
     final MockAllocatedAccountSuccessApiWithMultipleContacts
         mockAllocatedAccountSuccessApiWithMultipleContacts =
         MockAllocatedAccountSuccessApiWithMultipleContacts();
@@ -1438,7 +1423,6 @@ void main() {
         WeekViewCalendarRepositoryImpl(
             networkInfo: MockNetworkConnectivityInfoConnected(),
             weekViewCalendarApi: MockMyCalendarApiFailure());
-
 
     final MyCalendarBloc myCalendarBloc = MyCalendarBloc(
         connectivityInfo: MockNetworkConnectivityInfoConnected(),

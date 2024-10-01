@@ -10,6 +10,4 @@ class ContactsHpaSearchWidgetKeys {
   static final noDataFound = Key("no_data_found");
   static final cityWidgetKey = Key("city_key");
   static final talukaWidgetKey = Key("taluka_key");
-
-
 }

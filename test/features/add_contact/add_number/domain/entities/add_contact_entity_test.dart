@@ -11,7 +11,7 @@ void main() {
       final props = entity.props;
 
       // Assert
-      expect(props, [null, null,null,null]);
+      expect(props, [null, null, null, null]);
     });
 
     test("equality should work correctly", () {
@@ -49,14 +49,18 @@ void main() {
       expect(entity1 == entity2, false);
     });
 
-    test("equality should handle both mobile number and submit enabled state", () {
+    test("equality should handle both mobile number and submit enabled state",
+        () {
       // Arrange
-      final entity1 = AddContactEntity()..mobileNumber = "1234567890"..isSubmitEnabled = true;
-      final entity2 = AddContactEntity()..mobileNumber = "1234567890"..isSubmitEnabled = true;
+      final entity1 = AddContactEntity()
+        ..mobileNumber = "1234567890"
+        ..isSubmitEnabled = true;
+      final entity2 = AddContactEntity()
+        ..mobileNumber = "1234567890"
+        ..isSubmitEnabled = true;
 
       // Act & Assert
       expect(entity1 == entity2, true);
     });
   });
 }
-

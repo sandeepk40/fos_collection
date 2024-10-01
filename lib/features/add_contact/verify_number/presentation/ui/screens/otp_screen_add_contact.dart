@@ -49,7 +49,7 @@ class OtpForAddContactScreen extends StatelessWidget {
   }
 }
 
-class OtpForAddContactScreenView extends StatelessWidget {
+class OtpForAddContactScreenView extends StatefulWidget {
   OtpForAddContactScreenView(
       {super.key,
       required this.mobileNumber,
@@ -62,9 +62,30 @@ class OtpForAddContactScreenView extends StatelessWidget {
   final String hpaNumber;
   final AddressEntity? primaryAddressEntity;
   final String primaryMobileNumber;
-  FocusNode pinFocusNode = FocusNode();
   final List<ContactNumberEntity>? contactNumberEntity;
-  TextEditingController pinController = TextEditingController();
+
+  @override
+  State<OtpForAddContactScreenView> createState() =>
+      _OtpForAddContactScreenViewState();
+}
+
+class _OtpForAddContactScreenViewState
+    extends State<OtpForAddContactScreenView> {
+  final FocusNode pinFocusNode = FocusNode();
+
+  late TextEditingController pinController;
+
+  @override
+  void initState() {
+    super.initState();
+    pinController = TextEditingController();
+  }
+
+  @override
+  void dispose() {
+    super.dispose();
+    pinController.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -128,33 +149,31 @@ class OtpForAddContactScreenView extends StatelessWidget {
                   collectionGlobalNavigatorKey.currentState?.pop();
                 },
                 isDismissBackScreen: true);
-          } else if (state.alert == VerifyOtpAlert.OTPExpired) {
+          } else if (state.alert == VerifyOtpAlert.otpExpired) {
             AddContactDialogHelper.showPopupForOTPScreen(
                 buildContext: context,
                 isCloseButtonVisible: true,
                 title: context.collectionCommonLocalization.otpExpired,
                 subTitle: context.collectionCommonLocalization.tryAgain,
                 isDismissBackScreen: false);
-          } else if (state.alert == VerifyOtpAlert.OTPPrimaryVerified) {
+          } else if (state.alert == VerifyOtpAlert.otpPrimaryVerified) {
             pinFocusNode.unfocus();
             pinController.clear();
             AddContactDialogHelper.showPopupForSuccessPrimaryNumber(
                 buildContext: context,
                 isCloseButtonVisible: true,
                 onCloseClick: () {
-                  context
-                      .read<VerifyOtpBloc>()
-                      .add(AlternateNumberOtpGenerateEvent(mobileNumber));
+                  context.read<VerifyOtpBloc>().add(
+                      AlternateNumberOtpGenerateEvent(widget.mobileNumber));
                 },
                 title:
                     context.collectionCommonLocalization.verificationSuccessful,
                 subTitle: context.collectionCommonLocalization.otpSent,
                 onVerify: () {
-                  context
-                      .read<VerifyOtpBloc>()
-                      .add(AlternateNumberOtpGenerateEvent(mobileNumber));
+                  context.read<VerifyOtpBloc>().add(
+                      AlternateNumberOtpGenerateEvent(widget.mobileNumber));
                 });
-          } else if (state.alert == VerifyOtpAlert.OTPPrimaryFailed) {
+          } else if (state.alert == VerifyOtpAlert.otpPrimaryFailed) {
             AddContactDialogHelper.showPopupForOTPScreen(
                 buildContext: context,
                 isCloseButtonVisible: true,
@@ -214,8 +233,8 @@ class OtpForAddContactScreenView extends StatelessWidget {
                                 ),
                                 TextSpan(
                                   text: state.isPrimaryOtpVerified ?? false
-                                      ? "${context.collectionCommonLocalization.maskedPlaceHolder}${getLastFourDigits(mobileNumber, context.collectionCommonLocalization.invalidNumber)}"
-                                      : "${context.collectionCommonLocalization.maskedPlaceHolder}${getLastFourDigits(primaryMobileNumber, context.collectionCommonLocalization.invalidNumber)}",
+                                      ? "${context.collectionCommonLocalization.maskedPlaceHolder}${getLastFourDigits(widget.mobileNumber, context.collectionCommonLocalization.invalidNumber)}"
+                                      : "${context.collectionCommonLocalization.maskedPlaceHolder}${getLastFourDigits(widget.primaryMobileNumber, context.collectionCommonLocalization.invalidNumber)}",
                                 ),
                                 WidgetSpan(
                                   child: SizedBox(width: Constants.kSize5),
@@ -239,11 +258,11 @@ class OtpForAddContactScreenView extends StatelessWidget {
                                   OnVerifyOtpForPrimaryNo(
                                       pin,
                                       state.isPrimaryOtpVerified ?? false
-                                          ? mobileNumber
-                                          : primaryMobileNumber,
-                                      hpaNumber,
-                                      primaryAddressEntity,
-                                      contactNumberEntity ?? []));
+                                          ? widget.mobileNumber
+                                          : widget.primaryMobileNumber,
+                                      widget.hpaNumber,
+                                      widget.primaryAddressEntity,
+                                      widget.contactNumberEntity ?? []));
                             },
                             onChanged: (value) {},
                             focusNode: pinFocusNode,
@@ -264,8 +283,8 @@ class OtpForAddContactScreenView extends StatelessWidget {
                                     context.read<VerifyOtpBloc>().add(
                                         OnResendOtp(
                                             state.isPrimaryOtpVerified ?? false
-                                                ? mobileNumber
-                                                : primaryMobileNumber));
+                                                ? widget.mobileNumber
+                                                : widget.primaryMobileNumber));
                                   },
                                   child: RichText(
                                     text: TextSpan(

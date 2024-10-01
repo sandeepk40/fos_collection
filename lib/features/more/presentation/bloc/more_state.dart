@@ -5,7 +5,7 @@ enum MoreStatus {
   resetUserInfo,
 }
 
-class MoreDataState extends Equatable {
+final class MoreDataState extends Equatable {
   MoreDataState({this.moreStatus});
   final MoreStatus? moreStatus;
 

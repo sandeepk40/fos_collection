@@ -3,7 +3,6 @@ import "package:flutter/services.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/core/constants/allocated_accounts_widget_keys.dart";
-import "package:fos_collection/core/utils/ticker.dart";
 import "package:fos_collection/features/add_contact/add_number/data/repository_imp/generate_otp_repository_impl.dart";
 import "package:fos_collection/features/add_contact/add_number/domain/repositories/generate_otp_repository.dart";
 import "package:fos_collection/features/add_contact/verify_number/data/repository_imp/re_generate_otp_repository_impl.dart";
@@ -13,7 +12,6 @@ import "package:fos_collection/features/add_contact/verify_number/domain/reposit
 import "package:fos_collection/features/add_contact/verify_number/presentation/bloc/verify_otp_bloc.dart";
 import "package:fos_collection/features/add_contact/verify_number/presentation/ui/screens/otp_screen_add_contact.dart";
 import "package:fos_collection/features/common/account/domain/entities/contact_address_entity.dart";
-import "package:fos_collection/features/common/add_address/add_address_widget_keys.dart";
 import "package:fos_collection/features/common/add_address/data/repository_impl/add_address_repository_impl.dart";
 import "package:fos_collection/features/common/add_address/domain/repositories/add_address_repository.dart";
 import "package:fos_collection/features/common/contact_address/data/repository_impl/cutomer_contact_details_repository_impl.dart";
@@ -29,16 +27,21 @@ class MockNavigatorObserver extends Mock implements NavigatorObserver {}
 class MockBuildContext extends Mock implements BuildContext {}
 
 void checkNetwork() {
-  MethodChannel("dev.fluttercommunity.plus/connectivity")
-      .setMockMethodCallHandler((MethodCall methodCall) async {
+  final connectivityChannel =
+      MethodChannel("dev.fluttercommunity.plus/connectivity");
+  TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+      .setMockMethodCallHandler(connectivityChannel, (methodCall) async {
     if (methodCall.method == "isConnected") {
       return true; // set initial values here if desired
     }
     return "isConnected";
   });
 
-  MethodChannel("dev.fluttercommunity.plus/NetworkConnectivityInfo")
-      .setMockMethodCallHandler((MethodCall methodCall) async {
+  final networkConnectivityInfoChannel =
+      MethodChannel("dev.fluttercommunity.plus/NetworkConnectivityInfo");
+  TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+      .setMockMethodCallHandler(networkConnectivityInfoChannel,
+          (methodCall) async {
     if (methodCall.method == "isConnected") {
       return true; // set initial values here if desired
     }

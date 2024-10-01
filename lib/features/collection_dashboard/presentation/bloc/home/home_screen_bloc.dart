@@ -2,7 +2,7 @@ import "dart:async";
 import "dart:io";
 
 import "package:bloc/bloc.dart";
-import "package:database/user/user_account_database_connectorImpl.dart";
+import "package:database/user/user_account_database_connector_impl.dart";
 import "package:equatable/equatable.dart";
 import "package:firebase_crashlytics/firebase_crashlytics.dart";
 import "package:flutter/cupertino.dart";

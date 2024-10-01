@@ -186,15 +186,18 @@ class _FETrackingViewState extends State<FETrackingView> {
       name: name,
     ).toBitmapDescriptor(
         logicalSize: Size(size, size), waitToRender: Duration());
-    _markers.add(Marker(
+    _markers.add(
+      Marker(
         markerId: MarkerId(latLng.toString()),
         position: latLng,
         icon: widget,
         infoWindow: InfoWindow(),
         onTap: () {
-          context
-              .read<FETrackingBloc>()
-              .add(OnFETrackingMarkerTapEvent(userId: userId));
-        }));
+          context.read<FETrackingBloc>().add(
+                OnFETrackingMarkerTapEvent(userId: userId),
+              );
+        },
+      ),
+    );
   }
 }

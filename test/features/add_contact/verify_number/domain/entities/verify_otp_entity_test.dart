@@ -1,4 +1,3 @@
-
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/features/add_contact/verify_number/domain/entities/verify_otp_entity.dart";
 
@@ -49,7 +48,7 @@ void main() {
       expect(entity.status, null);
     });
     test("Creating an instance with empty status", () {
-      final entity = VerifyOtpEntity(status:false);
+      final entity = VerifyOtpEntity(status: false);
       expect(entity.message, null);
       expect(entity.status, false);
     });

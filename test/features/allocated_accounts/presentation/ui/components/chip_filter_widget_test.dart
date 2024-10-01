@@ -47,7 +47,7 @@ void main() {
     FilterCategoryEntity filterItem =
         FilterCategoryEntity(categoryName: "Filters");
     FilterCategoryEntity sortItem = FilterCategoryEntity(categoryName: "Sort");
-    List<FilterCategoryEntity>? listFilterCategories = [filterItem];
+    // List<FilterCategoryEntity>? listFilterCategories = [filterItem];
 
     SearchFilterEntity sfe =
         SearchFilterEntity(filterItem: filterItem, sortItem: sortItem);

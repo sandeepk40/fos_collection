@@ -657,308 +657,304 @@ void main() {
     await tester.pumpAndSettle(const Duration(milliseconds: 400));
   });
 
-  testWidgets(
-      "Notifications => ACCOUNT_LINKED_LOANS onTap Notification card",
-          (WidgetTester tester) async {
-        MockNotificationsSuccessApi mockNotificationsSuccessApi =
+  testWidgets("Notifications => ACCOUNT_LINKED_LOANS onTap Notification card",
+      (WidgetTester tester) async {
+    MockNotificationsSuccessApi mockNotificationsSuccessApi =
         MockNotificationsSuccessApi();
-        MockAccountDetailsApi mockAccountDetailsApi = MockAccountDetailsApi();
-        notificationsRepositoryImpl = NotificationsRepositoryImpl(
-            notificationsDbDataSource: mockNotificationsSource,
-            networkConnectivityInfo: MockNetworkConnectivityInfo(),
-            notificationsApi: mockNotificationsSuccessApi);
+    MockAccountDetailsApi mockAccountDetailsApi = MockAccountDetailsApi();
+    notificationsRepositoryImpl = NotificationsRepositoryImpl(
+        notificationsDbDataSource: mockNotificationsSource,
+        networkConnectivityInfo: MockNetworkConnectivityInfo(),
+        notificationsApi: mockNotificationsSuccessApi);
 
-        accountDetailsRepositoryImpl = AccountDetailsRepositoryImpl(
-            networkInfo: MockNetworkConnectivityInfo(),
-            accountDetailsApi: mockAccountDetailsApi,
-            accountListingDbDataSource: mockAllocatedAccountsDbDataSource);
+    accountDetailsRepositoryImpl = AccountDetailsRepositoryImpl(
+        networkInfo: MockNetworkConnectivityInfo(),
+        accountDetailsApi: mockAccountDetailsApi,
+        accountListingDbDataSource: mockAllocatedAccountsDbDataSource);
 
-        final NotificationBloc notificationBloc = NotificationBloc(
-            notificationsRepository: notificationsRepositoryImpl,
-            accountDetailsRepository: accountDetailsRepositoryImpl,
-            networkConnectivityInfo: MockNetworkConnectivityInfo(),
-            notificationSource: mockNotificationsSource);
+    final NotificationBloc notificationBloc = NotificationBloc(
+        notificationsRepository: notificationsRepositoryImpl,
+        accountDetailsRepository: accountDetailsRepositoryImpl,
+        networkConnectivityInfo: MockNetworkConnectivityInfo(),
+        notificationSource: mockNotificationsSource);
 
-        mockNavigatorObserver = MockNavigatorObserver();
+    mockNavigatorObserver = MockNavigatorObserver();
 
-        when(() => mockNotificationsSource.deleteOldNotifications(any()))
-            .thenAnswer((_) => true);
+    when(() => mockNotificationsSource.deleteOldNotifications(any()))
+        .thenAnswer((_) => true);
 
-        when(() => mockNotificationsSource.deleteDuplicateNotifications(any()))
-            .thenAnswer((_) => Future.value(true));
+    when(() => mockNotificationsSource.deleteDuplicateNotifications(any()))
+        .thenAnswer((_) => Future.value(true));
 
-        when(() => mockNotificationsSource.saveGroupNotifications(any()))
-            .thenAnswer((_) => true);
+    when(() => mockNotificationsSource.saveGroupNotifications(any()))
+        .thenAnswer((_) => true);
 
-        when(() => mockNotificationsSource.fetchReceivedNotifications(any()))
-            .thenAnswer((_) => getAccountLinkedLoanNotificationTypeDB());
+    when(() => mockNotificationsSource.fetchReceivedNotifications(any()))
+        .thenAnswer((_) => getAccountLinkedLoanNotificationTypeDB());
 
-        when(() => mockNotificationsSource.markNotificationsAsRead(any()))
-            .thenAnswer((_) => Future.value(true));
+    when(() => mockNotificationsSource.markNotificationsAsRead(any()))
+        .thenAnswer((_) => Future.value(true));
 
-        final TestableWidgetWrapper widget = TestableWidgetWrapper(
-          mockObserver: mockNavigatorObserver,
-          childWidget: BlocProvider<NotificationBloc>(
-              create: (_) => notificationBloc..add(GetInitialValues()),
-              child: NotificationListingScreenView(
-                notificationListingScreenActions:
+    final TestableWidgetWrapper widget = TestableWidgetWrapper(
+      mockObserver: mockNavigatorObserver,
+      childWidget: BlocProvider<NotificationBloc>(
+          create: (_) => notificationBloc..add(GetInitialValues()),
+          child: NotificationListingScreenView(
+            notificationListingScreenActions:
                 MockNotificationListingScreenActions(),
-              )),
-        );
+          )),
+    );
 
-        await tester.pumpWidget(widget);
-        await tester.binding.setSurfaceSize(Size(1064, 768));
-        await tester.pumpAndSettle(const Duration(milliseconds: 400));
-        expect(find.byType(NotificationListingScreenView), findsWidgets);
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+    expect(find.byType(NotificationListingScreenView), findsWidgets);
 
-        expect(find.byType(UnReadNotificationCardWidget), findsWidgets);
-        final notificationTap = find.byType(GestureDetector).first;
-        expect(notificationTap, findsOneWidget);
-        await tester.tap(notificationTap);
-        await tester.pumpAndSettle(const Duration(milliseconds: 400));
-      });
+    expect(find.byType(UnReadNotificationCardWidget), findsWidgets);
+    final notificationTap = find.byType(GestureDetector).first;
+    expect(notificationTap, findsOneWidget);
+    await tester.tap(notificationTap);
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+  });
 
   testWidgets(
       "Notifications => DATAMART_LINKED_LOANS With NPA onTap Notification card",
-          (WidgetTester tester) async {
-        MockNotificationsSuccessApi mockNotificationsSuccessApi =
+      (WidgetTester tester) async {
+    MockNotificationsSuccessApi mockNotificationsSuccessApi =
         MockNotificationsSuccessApi();
-        MockAccountDetailsApi mockAccountDetailsApi = MockAccountDetailsApi();
-        notificationsRepositoryImpl = NotificationsRepositoryImpl(
-            notificationsDbDataSource: mockNotificationsSource,
-            networkConnectivityInfo: MockNetworkConnectivityInfo(),
-            notificationsApi: mockNotificationsSuccessApi);
+    MockAccountDetailsApi mockAccountDetailsApi = MockAccountDetailsApi();
+    notificationsRepositoryImpl = NotificationsRepositoryImpl(
+        notificationsDbDataSource: mockNotificationsSource,
+        networkConnectivityInfo: MockNetworkConnectivityInfo(),
+        notificationsApi: mockNotificationsSuccessApi);
 
-        accountDetailsRepositoryImpl = AccountDetailsRepositoryImpl(
-            networkInfo: MockNetworkConnectivityInfo(),
-            accountDetailsApi: mockAccountDetailsApi,
-            accountListingDbDataSource: mockAllocatedAccountsDbDataSource);
+    accountDetailsRepositoryImpl = AccountDetailsRepositoryImpl(
+        networkInfo: MockNetworkConnectivityInfo(),
+        accountDetailsApi: mockAccountDetailsApi,
+        accountListingDbDataSource: mockAllocatedAccountsDbDataSource);
 
-        final NotificationBloc notificationBloc = NotificationBloc(
-            notificationsRepository: notificationsRepositoryImpl,
-            accountDetailsRepository: accountDetailsRepositoryImpl,
-            networkConnectivityInfo: MockNetworkConnectivityInfo(),
-            notificationSource: mockNotificationsSource);
+    final NotificationBloc notificationBloc = NotificationBloc(
+        notificationsRepository: notificationsRepositoryImpl,
+        accountDetailsRepository: accountDetailsRepositoryImpl,
+        networkConnectivityInfo: MockNetworkConnectivityInfo(),
+        notificationSource: mockNotificationsSource);
 
-        mockNavigatorObserver = MockNavigatorObserver();
+    mockNavigatorObserver = MockNavigatorObserver();
 
-        when(() => mockNotificationsSource.deleteOldNotifications(any()))
-            .thenAnswer((_) => true);
+    when(() => mockNotificationsSource.deleteOldNotifications(any()))
+        .thenAnswer((_) => true);
 
-        when(() => mockNotificationsSource.deleteDuplicateNotifications(any()))
-            .thenAnswer((_) => Future.value(true));
+    when(() => mockNotificationsSource.deleteDuplicateNotifications(any()))
+        .thenAnswer((_) => Future.value(true));
 
-        when(() => mockNotificationsSource.saveGroupNotifications(any()))
-            .thenAnswer((_) => true);
+    when(() => mockNotificationsSource.saveGroupNotifications(any()))
+        .thenAnswer((_) => true);
 
-        when(() => mockNotificationsSource.fetchReceivedNotifications(any()))
-            .thenAnswer((_) => getDatamartLinkedLoanNotificationTypeWithNPADB());
+    when(() => mockNotificationsSource.fetchReceivedNotifications(any()))
+        .thenAnswer((_) => getDatamartLinkedLoanNotificationTypeWithNPADB());
 
-        when(() => mockNotificationsSource.markNotificationsAsRead(any()))
-            .thenAnswer((_) => Future.value(true));
+    when(() => mockNotificationsSource.markNotificationsAsRead(any()))
+        .thenAnswer((_) => Future.value(true));
 
-        final TestableWidgetWrapper widget = TestableWidgetWrapper(
-          mockObserver: mockNavigatorObserver,
-          childWidget: BlocProvider<NotificationBloc>(
-              create: (_) => notificationBloc..add(GetInitialValues()),
-              child: NotificationListingScreenView(
-                notificationListingScreenActions:
+    final TestableWidgetWrapper widget = TestableWidgetWrapper(
+      mockObserver: mockNavigatorObserver,
+      childWidget: BlocProvider<NotificationBloc>(
+          create: (_) => notificationBloc..add(GetInitialValues()),
+          child: NotificationListingScreenView(
+            notificationListingScreenActions:
                 MockNotificationListingScreenActions(),
-              )),
-        );
+          )),
+    );
 
-        await tester.pumpWidget(widget);
-        await tester.binding.setSurfaceSize(Size(1064, 768));
-        await tester.pumpAndSettle(const Duration(milliseconds: 400));
-        expect(find.byType(NotificationListingScreenView), findsWidgets);
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+    expect(find.byType(NotificationListingScreenView), findsWidgets);
 
-        expect(find.byType(UnReadNotificationCardWidget), findsWidgets);
-        final notificationTap = find.byType(GestureDetector).first;
-        expect(notificationTap, findsOneWidget);
-        await tester.tap(notificationTap);
-        await tester.pumpAndSettle(const Duration(milliseconds: 400));
-      });
+    expect(find.byType(UnReadNotificationCardWidget), findsWidgets);
+    final notificationTap = find.byType(GestureDetector).first;
+    expect(notificationTap, findsOneWidget);
+    await tester.tap(notificationTap);
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+  });
 
-  testWidgets(
-      "Notifications => DATAMART_LINKED_LOANS onTap Notification card",
-          (WidgetTester tester) async {
-        MockNotificationsSuccessApi mockNotificationsSuccessApi =
+  testWidgets("Notifications => DATAMART_LINKED_LOANS onTap Notification card",
+      (WidgetTester tester) async {
+    MockNotificationsSuccessApi mockNotificationsSuccessApi =
         MockNotificationsSuccessApi();
-        MockAccountDetailsApi mockAccountDetailsApi = MockAccountDetailsApi();
-        notificationsRepositoryImpl = NotificationsRepositoryImpl(
-            notificationsDbDataSource: mockNotificationsSource,
-            networkConnectivityInfo: MockNetworkConnectivityInfo(),
-            notificationsApi: mockNotificationsSuccessApi);
+    MockAccountDetailsApi mockAccountDetailsApi = MockAccountDetailsApi();
+    notificationsRepositoryImpl = NotificationsRepositoryImpl(
+        notificationsDbDataSource: mockNotificationsSource,
+        networkConnectivityInfo: MockNetworkConnectivityInfo(),
+        notificationsApi: mockNotificationsSuccessApi);
 
-        accountDetailsRepositoryImpl = AccountDetailsRepositoryImpl(
-            networkInfo: MockNetworkConnectivityInfo(),
-            accountDetailsApi: mockAccountDetailsApi,
-            accountListingDbDataSource: mockAllocatedAccountsDbDataSource);
+    accountDetailsRepositoryImpl = AccountDetailsRepositoryImpl(
+        networkInfo: MockNetworkConnectivityInfo(),
+        accountDetailsApi: mockAccountDetailsApi,
+        accountListingDbDataSource: mockAllocatedAccountsDbDataSource);
 
-        final NotificationBloc notificationBloc = NotificationBloc(
-            notificationsRepository: notificationsRepositoryImpl,
-            accountDetailsRepository: accountDetailsRepositoryImpl,
-            networkConnectivityInfo: MockNetworkConnectivityInfo(),
-            notificationSource: mockNotificationsSource);
+    final NotificationBloc notificationBloc = NotificationBloc(
+        notificationsRepository: notificationsRepositoryImpl,
+        accountDetailsRepository: accountDetailsRepositoryImpl,
+        networkConnectivityInfo: MockNetworkConnectivityInfo(),
+        notificationSource: mockNotificationsSource);
 
-        mockNavigatorObserver = MockNavigatorObserver();
+    mockNavigatorObserver = MockNavigatorObserver();
 
-        when(() => mockNotificationsSource.deleteOldNotifications(any()))
-            .thenAnswer((_) => true);
+    when(() => mockNotificationsSource.deleteOldNotifications(any()))
+        .thenAnswer((_) => true);
 
-        when(() => mockNotificationsSource.deleteDuplicateNotifications(any()))
-            .thenAnswer((_) => Future.value(true));
+    when(() => mockNotificationsSource.deleteDuplicateNotifications(any()))
+        .thenAnswer((_) => Future.value(true));
 
-        when(() => mockNotificationsSource.saveGroupNotifications(any()))
-            .thenAnswer((_) => true);
+    when(() => mockNotificationsSource.saveGroupNotifications(any()))
+        .thenAnswer((_) => true);
 
-        when(() => mockNotificationsSource.fetchReceivedNotifications(any()))
-            .thenAnswer((_) => getDatamartLinkedLoanNotificationTypeDB());
+    when(() => mockNotificationsSource.fetchReceivedNotifications(any()))
+        .thenAnswer((_) => getDatamartLinkedLoanNotificationTypeDB());
 
-        when(() => mockNotificationsSource.markNotificationsAsRead(any()))
-            .thenAnswer((_) => Future.value(true));
+    when(() => mockNotificationsSource.markNotificationsAsRead(any()))
+        .thenAnswer((_) => Future.value(true));
 
-        final TestableWidgetWrapper widget = TestableWidgetWrapper(
-          mockObserver: mockNavigatorObserver,
-          childWidget: BlocProvider<NotificationBloc>(
-              create: (_) => notificationBloc..add(GetInitialValues()),
-              child: NotificationListingScreenView(
-                notificationListingScreenActions:
+    final TestableWidgetWrapper widget = TestableWidgetWrapper(
+      mockObserver: mockNavigatorObserver,
+      childWidget: BlocProvider<NotificationBloc>(
+          create: (_) => notificationBloc..add(GetInitialValues()),
+          child: NotificationListingScreenView(
+            notificationListingScreenActions:
                 MockNotificationListingScreenActions(),
-              )),
-        );
+          )),
+    );
 
-        await tester.pumpWidget(widget);
-        await tester.binding.setSurfaceSize(Size(1064, 768));
-        await tester.pumpAndSettle(const Duration(milliseconds: 400));
-        expect(find.byType(NotificationListingScreenView), findsWidgets);
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+    expect(find.byType(NotificationListingScreenView), findsWidgets);
 
-        expect(find.byType(UnReadNotificationCardWidget), findsWidgets);
-        final notificationTap = find.byType(GestureDetector).first;
-        expect(notificationTap, findsOneWidget);
-        await tester.tap(notificationTap);
-        await tester.pumpAndSettle(const Duration(milliseconds: 400));
-      });
+    expect(find.byType(UnReadNotificationCardWidget), findsWidgets);
+    final notificationTap = find.byType(GestureDetector).first;
+    expect(notificationTap, findsOneWidget);
+    await tester.tap(notificationTap);
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+  });
 
-  testWidgets(
-      "Notifications => PAYMENT_LINKED_LOAN onTap Notification card",
-          (WidgetTester tester) async {
-        MockNotificationsSuccessApi mockNotificationsSuccessApi =
+  testWidgets("Notifications => PAYMENT_LINKED_LOAN onTap Notification card",
+      (WidgetTester tester) async {
+    MockNotificationsSuccessApi mockNotificationsSuccessApi =
         MockNotificationsSuccessApi();
-        MockAccountDetailsApi mockAccountDetailsApi = MockAccountDetailsApi();
-        notificationsRepositoryImpl = NotificationsRepositoryImpl(
-            notificationsDbDataSource: mockNotificationsSource,
-            networkConnectivityInfo: MockNetworkConnectivityInfo(),
-            notificationsApi: mockNotificationsSuccessApi);
+    MockAccountDetailsApi mockAccountDetailsApi = MockAccountDetailsApi();
+    notificationsRepositoryImpl = NotificationsRepositoryImpl(
+        notificationsDbDataSource: mockNotificationsSource,
+        networkConnectivityInfo: MockNetworkConnectivityInfo(),
+        notificationsApi: mockNotificationsSuccessApi);
 
-        accountDetailsRepositoryImpl = AccountDetailsRepositoryImpl(
-            networkInfo: MockNetworkConnectivityInfo(),
-            accountDetailsApi: mockAccountDetailsApi,
-            accountListingDbDataSource: mockAllocatedAccountsDbDataSource);
+    accountDetailsRepositoryImpl = AccountDetailsRepositoryImpl(
+        networkInfo: MockNetworkConnectivityInfo(),
+        accountDetailsApi: mockAccountDetailsApi,
+        accountListingDbDataSource: mockAllocatedAccountsDbDataSource);
 
-        final NotificationBloc notificationBloc = NotificationBloc(
-            notificationsRepository: notificationsRepositoryImpl,
-            accountDetailsRepository: accountDetailsRepositoryImpl,
-            networkConnectivityInfo: MockNetworkConnectivityInfo(),
-            notificationSource: mockNotificationsSource);
+    final NotificationBloc notificationBloc = NotificationBloc(
+        notificationsRepository: notificationsRepositoryImpl,
+        accountDetailsRepository: accountDetailsRepositoryImpl,
+        networkConnectivityInfo: MockNetworkConnectivityInfo(),
+        notificationSource: mockNotificationsSource);
 
-        mockNavigatorObserver = MockNavigatorObserver();
+    mockNavigatorObserver = MockNavigatorObserver();
 
-        when(() => mockNotificationsSource.deleteOldNotifications(any()))
-            .thenAnswer((_) => true);
+    when(() => mockNotificationsSource.deleteOldNotifications(any()))
+        .thenAnswer((_) => true);
 
-        when(() => mockNotificationsSource.deleteDuplicateNotifications(any()))
-            .thenAnswer((_) => Future.value(true));
+    when(() => mockNotificationsSource.deleteDuplicateNotifications(any()))
+        .thenAnswer((_) => Future.value(true));
 
-        when(() => mockNotificationsSource.saveGroupNotifications(any()))
-            .thenAnswer((_) => true);
+    when(() => mockNotificationsSource.saveGroupNotifications(any()))
+        .thenAnswer((_) => true);
 
-        when(() => mockNotificationsSource.fetchReceivedNotifications(any()))
-            .thenAnswer((_) => getPaymentLinkedLoanNotificationTypeDB());
+    when(() => mockNotificationsSource.fetchReceivedNotifications(any()))
+        .thenAnswer((_) => getPaymentLinkedLoanNotificationTypeDB());
 
-        when(() => mockNotificationsSource.markNotificationsAsRead(any()))
-            .thenAnswer((_) => Future.value(true));
+    when(() => mockNotificationsSource.markNotificationsAsRead(any()))
+        .thenAnswer((_) => Future.value(true));
 
-        final TestableWidgetWrapper widget = TestableWidgetWrapper(
-          mockObserver: mockNavigatorObserver,
-          childWidget: BlocProvider<NotificationBloc>(
-              create: (_) => notificationBloc..add(GetInitialValues()),
-              child: NotificationListingScreenView(
-                notificationListingScreenActions:
+    final TestableWidgetWrapper widget = TestableWidgetWrapper(
+      mockObserver: mockNavigatorObserver,
+      childWidget: BlocProvider<NotificationBloc>(
+          create: (_) => notificationBloc..add(GetInitialValues()),
+          child: NotificationListingScreenView(
+            notificationListingScreenActions:
                 MockNotificationListingScreenActions(),
-              )),
-        );
+          )),
+    );
 
-        await tester.pumpWidget(widget);
-        await tester.binding.setSurfaceSize(Size(1064, 768));
-        await tester.pumpAndSettle(const Duration(milliseconds: 400));
-        expect(find.byType(NotificationListingScreenView), findsWidgets);
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+    expect(find.byType(NotificationListingScreenView), findsWidgets);
 
-        expect(find.byType(UnReadNotificationCardWidget), findsWidgets);
-        final notificationTap = find.byType(GestureDetector).first;
-        expect(notificationTap, findsOneWidget);
-        await tester.tap(notificationTap);
-        await tester.pumpAndSettle(const Duration(milliseconds: 400));
-      });
+    expect(find.byType(UnReadNotificationCardWidget), findsWidgets);
+    final notificationTap = find.byType(GestureDetector).first;
+    expect(notificationTap, findsOneWidget);
+    await tester.tap(notificationTap);
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+  });
 
-  testWidgets(
-      "Notifications => REJECTED_PIS onTap Notification card",
-          (WidgetTester tester) async {
-        MockNotificationsSuccessApi mockNotificationsSuccessApi =
+  testWidgets("Notifications => REJECTED_PIS onTap Notification card",
+      (WidgetTester tester) async {
+    MockNotificationsSuccessApi mockNotificationsSuccessApi =
         MockNotificationsSuccessApi();
-        MockAccountDetailsApi mockAccountDetailsApi = MockAccountDetailsApi();
-        notificationsRepositoryImpl = NotificationsRepositoryImpl(
-            notificationsDbDataSource: mockNotificationsSource,
-            networkConnectivityInfo: MockNetworkConnectivityInfo(),
-            notificationsApi: mockNotificationsSuccessApi);
+    MockAccountDetailsApi mockAccountDetailsApi = MockAccountDetailsApi();
+    notificationsRepositoryImpl = NotificationsRepositoryImpl(
+        notificationsDbDataSource: mockNotificationsSource,
+        networkConnectivityInfo: MockNetworkConnectivityInfo(),
+        notificationsApi: mockNotificationsSuccessApi);
 
-        accountDetailsRepositoryImpl = AccountDetailsRepositoryImpl(
-            networkInfo: MockNetworkConnectivityInfo(),
-            accountDetailsApi: mockAccountDetailsApi,
-            accountListingDbDataSource: mockAllocatedAccountsDbDataSource);
+    accountDetailsRepositoryImpl = AccountDetailsRepositoryImpl(
+        networkInfo: MockNetworkConnectivityInfo(),
+        accountDetailsApi: mockAccountDetailsApi,
+        accountListingDbDataSource: mockAllocatedAccountsDbDataSource);
 
-        final NotificationBloc notificationBloc = NotificationBloc(
-            notificationsRepository: notificationsRepositoryImpl,
-            accountDetailsRepository: accountDetailsRepositoryImpl,
-            networkConnectivityInfo: MockNetworkConnectivityInfo(),
-            notificationSource: mockNotificationsSource);
+    final NotificationBloc notificationBloc = NotificationBloc(
+        notificationsRepository: notificationsRepositoryImpl,
+        accountDetailsRepository: accountDetailsRepositoryImpl,
+        networkConnectivityInfo: MockNetworkConnectivityInfo(),
+        notificationSource: mockNotificationsSource);
 
-        mockNavigatorObserver = MockNavigatorObserver();
+    mockNavigatorObserver = MockNavigatorObserver();
 
-        when(() => mockNotificationsSource.deleteOldNotifications(any()))
-            .thenAnswer((_) => true);
+    when(() => mockNotificationsSource.deleteOldNotifications(any()))
+        .thenAnswer((_) => true);
 
-        when(() => mockNotificationsSource.deleteDuplicateNotifications(any()))
-            .thenAnswer((_) => Future.value(true));
+    when(() => mockNotificationsSource.deleteDuplicateNotifications(any()))
+        .thenAnswer((_) => Future.value(true));
 
-        when(() => mockNotificationsSource.saveGroupNotifications(any()))
-            .thenAnswer((_) => true);
+    when(() => mockNotificationsSource.saveGroupNotifications(any()))
+        .thenAnswer((_) => true);
 
-        when(() => mockNotificationsSource.fetchReceivedNotifications(any()))
-            .thenAnswer((_) => getRejectedPisNotificationTypeDB());
+    when(() => mockNotificationsSource.fetchReceivedNotifications(any()))
+        .thenAnswer((_) => getRejectedPisNotificationTypeDB());
 
-        when(() => mockNotificationsSource.markNotificationsAsRead(any()))
-            .thenAnswer((_) => Future.value(true));
+    when(() => mockNotificationsSource.markNotificationsAsRead(any()))
+        .thenAnswer((_) => Future.value(true));
 
-        final TestableWidgetWrapper widget = TestableWidgetWrapper(
-          mockObserver: mockNavigatorObserver,
-          childWidget: BlocProvider<NotificationBloc>(
-              create: (_) => notificationBloc..add(GetInitialValues()),
-              child: NotificationListingScreenView(
-                notificationListingScreenActions:
+    final TestableWidgetWrapper widget = TestableWidgetWrapper(
+      mockObserver: mockNavigatorObserver,
+      childWidget: BlocProvider<NotificationBloc>(
+          create: (_) => notificationBloc..add(GetInitialValues()),
+          child: NotificationListingScreenView(
+            notificationListingScreenActions:
                 MockNotificationListingScreenActions(),
-              )),
-        );
+          )),
+    );
 
-        await tester.pumpWidget(widget);
-        await tester.binding.setSurfaceSize(Size(1064, 768));
-        await tester.pumpAndSettle(const Duration(milliseconds: 400));
-        expect(find.byType(NotificationListingScreenView), findsWidgets);
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+    expect(find.byType(NotificationListingScreenView), findsWidgets);
 
-        expect(find.byType(UnReadNotificationCardWidget), findsWidgets);
-        final notificationTap = find.byType(GestureDetector).first;
-        expect(notificationTap, findsOneWidget);
-        await tester.tap(notificationTap);
-        await tester.pumpAndSettle(const Duration(milliseconds: 400));
-      });
+    expect(find.byType(UnReadNotificationCardWidget), findsWidgets);
+    final notificationTap = find.byType(GestureDetector).first;
+    expect(notificationTap, findsOneWidget);
+    await tester.tap(notificationTap);
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+  });
 }

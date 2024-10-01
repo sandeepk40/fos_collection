@@ -1,14 +1,11 @@
-import "dart:convert";
-import "dart:typed_data";
-
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
 
-import '../../../../../network/network_service.dart';
-import '../../domain/entities/attachment_download_entity.dart';
-import '../../domain/repositories/attachment_download_repository.dart';
-import '../datasource/remote/attachment_download_api.dart';
-import '../model/attachment_download_res_model.dart';
+import "../../../../../network/network_service.dart";
+import "../../domain/entities/attachment_download_entity.dart";
+import "../../domain/repositories/attachment_download_repository.dart";
+import "../datasource/remote/attachment_download_api.dart";
+import "../model/attachment_download_res_model.dart";
 
 class AttachmentDownloadRepositoryImpl extends AttachmentDownloadRepository {
   final NetworkConnectivityInfo networkInfo;

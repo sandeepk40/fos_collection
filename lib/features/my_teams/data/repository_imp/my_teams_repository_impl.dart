@@ -94,13 +94,13 @@ class MyTeamsRepositoryImpl extends MyTeamsRepository {
                           case CollectionSummaryActivityType.customerVisited:
                           case CollectionSummaryActivityType.receiptsIssued:
                           case CollectionSummaryActivityType.ptpCount:
-
                           case CollectionSummaryActivityType.is3PlusBrokenPtp:
-                          case CollectionSummaryActivityType.noOfCustomersThatCannotPay:
                           case CollectionSummaryActivityType
-                              .noOfCustomersThatWillNotPay:
+                                .noOfCustomersThatCannotPay:
                           case CollectionSummaryActivityType
-                              .noOfCustomersNonContactable:
+                                .noOfCustomersThatWillNotPay:
+                          case CollectionSummaryActivityType
+                                .noOfCustomersNonContactable:
                           case CollectionSummaryActivityType.undefined:
                             formatType = DashboardItemFormat.none;
                             break;
@@ -141,7 +141,7 @@ class MyTeamsRepositoryImpl extends MyTeamsRepository {
       required CollectionSummaryType type,
       required List<Map<String, dynamic>> dataItems,
       required List<DashboardDataValueEntity> masterConfiguration}) {
-    final items = dataItems ?? [];
+    final items = dataItems;
 
     final reporteesData = items.map((reporteeInfo) {
       final reporteeEntity = ReporteeEntity(

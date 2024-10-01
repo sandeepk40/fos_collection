@@ -3,7 +3,7 @@ import "dart:convert";
 import "dart:io";
 import "dart:typed_data";
 import "package:flutter/material.dart";
-import "package:fos_collection/core/utils/user_session_info.dart";
+import "user_session_info.dart";
 import "package:geolocator/geolocator.dart";
 import "package:network/utils/connectivity_info.dart";
 import "../../features/accounts/account_details/domain/entities/contact_address_entity.dart";

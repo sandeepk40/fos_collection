@@ -1,4 +1,4 @@
-import '../../../../../core/constants/app_constants.dart';
+import "../../../../../core/constants/app_constants.dart";
 import "../../domain/entities/locate_map_address.dart";
 
 class LocateOnMapScreenActions {

@@ -8,7 +8,6 @@ import "package:database/master/tables/bank_master.dart";
 import "package:network/endpoints/common/error_response.dart";
 import "package:network/utils/connectivity_info.dart";
 import "package:network/repository/models/result.dart";
-import "package:config/config.dart";
 import "package:storage/storage.dart";
 
 import "../../../../core/constants/app_constants.dart";
@@ -31,10 +30,8 @@ import "../datasource/remote/collect_payment_api.dart";
 import "../model/collect_payment_req_model.dart";
 import "../model/collect_payment_res_model.dart";
 import "../../../../../core/utils/user_session_info.dart";
-import 'package:flutter/services.dart';
-import 'package:fos_collection/core/utils/date_time_helper.dart' as currentDate;
-import "package:fos_collection/features/common/services/domain/repository/remote_config_repository.dart";
-import "../../../../features/common/services/data/respository_impl/remote_config_repository_impl.dart";
+import "package:flutter/services.dart";
+import "../../../../core/utils/date_time_helper.dart" as currentDate;
 
 class PaymentRepositoryManagerImpl extends PaymentRepositoryManager {
   final NetworkConnectivityInfo networkInfo;
@@ -199,18 +196,23 @@ class PaymentRepositoryManagerImpl extends PaymentRepositoryManager {
     _isolateOutboundSyncManager.startOutboundSyncScheduler();
     const platform = MethodChannel("SMS_CHANNEL");
 
-    Map<String,String> data = {};
+    Map<String, String> data = {};
     data["hpa_no"] = hpaNumber ?? "";
-    data["receipt_no"] = paymentEntity.paymentReceiptNumber?? "";
+    data["receipt_no"] = paymentEntity.paymentReceiptNumber ?? "";
     data["amount"] = paymentEntity.totalTransactionAmount.toString();
     data["date"] = currentDate.DateTimeHelper.getCalendarDate(DateTime.now());
-    data["sap_id"] = UserSessionInfo().userInfoEntity.empCode ?? "" ;
-    data["public_key"] = await Storage.secureManager.getItem(key: RemoteConfigConstants.kDemonRSAKey);
-    data["client_id"] =     await Storage.secureManager.getItem(key: RemoteConfigConstants.kDemonClientId);
-    data["client_secret"] = await Storage.secureManager.getItem(key: RemoteConfigConstants.kDemonClientSecret);
-    data["smsNumber"] = (await Storage.secureManager.getItem(key: RemoteConfigConstants.kSmsNumber)).toString();
+    data["sap_id"] = UserSessionInfo().userInfoEntity.empCode ?? "";
+    data["public_key"] = await Storage.secureManager
+        .getItem(key: RemoteConfigConstants.kDemonRSAKey);
+    data["client_id"] = await Storage.secureManager
+        .getItem(key: RemoteConfigConstants.kDemonClientId);
+    data["client_secret"] = await Storage.secureManager
+        .getItem(key: RemoteConfigConstants.kDemonClientSecret);
+    data["smsNumber"] = (await Storage.secureManager
+            .getItem(key: RemoteConfigConstants.kSmsNumber))
+        .toString();
 
-    platform.invokeMethod("sendSMS",data);
+    platform.invokeMethod("sendSMS", data);
 
     return Result.success(CollectPaymentResponseModel(
         status: "success",

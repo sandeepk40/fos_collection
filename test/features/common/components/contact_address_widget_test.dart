@@ -16,7 +16,7 @@ void main() {
       primaryBorrowerAddressType: "home",
       addressLine1: "206-jainagar",
       addressLine2: "patna",
-      addressLine3: '',
+      addressLine3: "",
       city: "uttar pradesh",
       state: "azamgarh",
       isAddressValid: true,
@@ -28,7 +28,7 @@ void main() {
       primaryBorrowerAddressType: "Primary address",
       addressLine1: "206-patna",
       addressLine2: "raipur",
-      addressLine3: 'jp nagar',
+      addressLine3: "jp nagar",
       city: "uttar pradesh",
       state: "azamgarh",
       isAddressValid: true,
@@ -40,7 +40,7 @@ void main() {
       primaryBorrowerAddressType: "Office address",
       addressLine1: "206-mangolia",
       addressLine2: "jp nagar",
-      addressLine3: 'raj',
+      addressLine3: "raj",
       city: "agara",
       state: "uttar pradesh",
       isAddressValid: true,
@@ -69,35 +69,31 @@ void main() {
     expect(find.byType(ContactAddressWidget), findsOneWidget);
   });
 
-  testWidgets("Contact Address View on  Tap",
-      (WidgetTester tester) async {
+  testWidgets("Contact Address View on  Tap", (WidgetTester tester) async {
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: buildAddressWidget(),
     );
     await tester.pumpWidget(widget);
     await tester.binding.setSurfaceSize(Size(1064, 768));
-    var bottomSheet =find.byKey( Key("bottomSheet_contact_address_widget"));
-
+    var bottomSheet = find.byKey(Key("bottomSheet_contact_address_widget"));
 
     expect(bottomSheet, findsWidgets);
 
-    GestureDetector? inkWellButton() =>
-        find.byKey(Key("k_bottom_sheet_contact_gesture_detect")).evaluate().first.widget
-        as GestureDetector;
+    GestureDetector? inkWellButton() => find
+        .byKey(Key("k_bottom_sheet_contact_gesture_detect"))
+        .evaluate()
+        .first
+        .widget as GestureDetector;
     inkWellButton()?.onTap!();
 
     await tester.pumpAndSettle();
 
     expect(find.byType(ContactAddressListWidget), findsWidgets);
-    var addAddress=find.byKey(Key("on_tap_add_address")).first;
+    var addAddress = find.byKey(Key("on_tap_add_address")).first;
     await tester.tap(addAddress);
     await tester.pumpAndSettle();
 
     expect(find.byType(ContactAddressListWidget), findsNothing);
-
-
-
-
   });
 }
 ////

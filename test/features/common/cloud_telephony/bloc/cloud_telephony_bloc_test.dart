@@ -1,7 +1,6 @@
 import "package:flutter/foundation.dart";
 import "package:flutter/services.dart";
 import "package:flutter_test/flutter_test.dart";
-import "package:fos_collection/core/constants/app_constants.dart";
 import "package:fos_collection/core/constants/app_strings.dart";
 import "package:fos_collection/core/entity/contact_number_entity.dart";
 import "package:fos_collection/core/utils/user_session_info.dart";
@@ -64,8 +63,9 @@ void main() {
   String callerId = "29918d9b-dc13-4db1-902c-e752d3b663c2";
 
   void launchUri() {
-    MethodChannel("plugins.flutter.io/url_launcher")
-        .setMockMethodCallHandler((MethodCall methodCall) async {
+    final urlLauncherChannel = MethodChannel("plugins.flutter.io/url_launcher");
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(urlLauncherChannel, (methodCall) async {
       if (methodCall.method == "launchUrl") {
         return true; // set initial values here if desired
       }
@@ -87,9 +87,7 @@ void main() {
       mockNetworkConnectivityInfo = MockNetworkConnectivityInfo();
       mockAllocatedAccountsRepository = MockAllocatedAccountsRepository();
       userSessionInfo = UserSessionInfo();
-      userSessionInfo.userInfoEntity = UserInfoEntity(
-          mobileNo: "8367771983"
-      );
+      userSessionInfo.userInfoEntity = UserInfoEntity(mobileNo: "8367771983");
       launchUri();
       cloudTelephonyBloc = CloudTelephonyBloc(
         onlineCallRepo: mockOnlineCallRepository,
@@ -150,8 +148,6 @@ void main() {
           .thenAnswer((_) => Future.value(Success(CallStatusEntity(
               status: AllocatedAccountsConstants.kCallStarted,
               message: "STARTED"))));
-
-
 
       // Act
       cloudTelephonyBloc.add(DecideOnlineCallEvent(
@@ -293,8 +289,6 @@ void main() {
               status: AllocatedAccountsConstants.kCallStarted,
               message: "STARTED"))));
 
-
-
       // Act
       cloudTelephonyBloc.add(OnlineOfflineContactsCallEvent(
           selectedContactNumber: customerNumber));
@@ -339,8 +333,6 @@ void main() {
               status: AllocatedAccountsConstants.kCallStarted,
               message: "Not Connected"))));
 
-
-
       // Act
       cloudTelephonyBloc.add(OnlineOfflineContactsCallEvent(
           selectedContactNumber: customerNumber));
@@ -376,8 +368,6 @@ void main() {
       when(() => mockOnlineCallRepository.requestOnlineCall(
               customerNumber: customerNumber, agentNumber: agentNumber))
           .thenAnswer((_) => Future.value(Fail(ErrorResponse("", [""]))));
-
-
 
       // Act
       cloudTelephonyBloc.add(OnlineOfflineContactsCallEvent(
@@ -429,8 +419,6 @@ void main() {
               status: AllocatedAccountsConstants.kCallStarted,
               message: "STARTED"))));
 
-
-
       // Act
       cloudTelephonyBloc.add(OnlineCallStatusEvent(callerId: callerId));
 
@@ -458,8 +446,6 @@ void main() {
               status: AllocatedAccountsConstants.kCallCompleted,
               message: "COMPLETED"))));
 
-
-
       // Act
       cloudTelephonyBloc.add(OnlineCallStatusEvent(callerId: callerId));
 
@@ -484,8 +470,6 @@ void main() {
 
       when(() => mockCallStatusRepository.getCallStatus(callerId: callerId))
           .thenAnswer((_) => Future.value(Fail(ErrorResponse("", [""]))));
-
-
 
       // Act
       cloudTelephonyBloc.add(OnlineCallStatusEvent(callerId: callerId));
@@ -531,8 +515,6 @@ void main() {
           .thenAnswer((_) => Future.value(Success(CallStatusEntity(
               status: AllocatedAccountsConstants.kCallStarted,
               message: "STARTED"))));
-
-
 
       // Act
       cloudTelephonyBloc.add(DecideOnlineCallForLinkedLoanEvent(

@@ -19,9 +19,9 @@ import "package:fos_collection/features/common/user/domain/entities/user_info_en
 import "package:fos_collection/features/common/user/domain/repository/user_info_repository.dart";
 import "package:fos_collection/features/helpdesk/raise_ticket/presentation/ui/raise_a_ticket_screen.dart";
 import "package:mocktail/mocktail.dart";
-import '../../../../common/account/data/datasource/local/allocated_accounts_db_datasource_test.dart';
+import "../../../../common/account/data/datasource/local/allocated_accounts_db_datasource_test.dart";
 import "../../../../common/testable_widget_wrapper.dart";
-import '../../../../common/account/mock_data/mock_allocated_accounts_remote_data_source.dart';
+import "../../../../common/account/mock_data/mock_allocated_accounts_remote_data_source.dart";
 
 class MockUserInfoRepository extends Mock implements UserInfoRepository {}
 
@@ -142,10 +142,10 @@ void main() async {
   testWidgets("Allocated Accounts - Actions  Navigate to Help Desk",
       (WidgetTester tester) async {
     final AllocatedAccountsBloc accountsBloc = AllocatedAccountsBloc(
-        accountListingRepo: accountsRepositoryImpl,
-        filterRepositoryRepo: filterRepositoryImpl,
-        onlineCallRepo: onlineCallRepositoryImpl,
-        callStatusRepository: callStatusRepositoryImpl,
+      accountListingRepo: accountsRepositoryImpl,
+      filterRepositoryRepo: filterRepositoryImpl,
+      onlineCallRepo: onlineCallRepositoryImpl,
+      callStatusRepository: callStatusRepositoryImpl,
     );
 
     final widget = TestableWidgetWrapperWithoutNavigator(
@@ -173,10 +173,10 @@ void main() async {
   testWidgets("Allocated Accounts - Actions  Navigate to Back",
       (WidgetTester tester) async {
     final AllocatedAccountsBloc accountsBloc = AllocatedAccountsBloc(
-        accountListingRepo: accountsRepositoryImpl,
-        filterRepositoryRepo: filterRepositoryImpl,
-        onlineCallRepo: onlineCallRepositoryImpl,
-        callStatusRepository: callStatusRepositoryImpl,
+      accountListingRepo: accountsRepositoryImpl,
+      filterRepositoryRepo: filterRepositoryImpl,
+      onlineCallRepo: onlineCallRepositoryImpl,
+      callStatusRepository: callStatusRepositoryImpl,
     );
 
     final widget = TestableWidgetWrapperWithoutNavigator(

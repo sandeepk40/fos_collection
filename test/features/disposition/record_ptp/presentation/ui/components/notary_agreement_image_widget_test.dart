@@ -8,12 +8,12 @@ void main() {
   late GoldenBuilder builder;
 
   setUp(
-        () => {builder = GoldenBuilder.grid(columns: 1, widthToHeightRatio: 1)},
+    () => {builder = GoldenBuilder.grid(columns: 1, widthToHeightRatio: 1)},
   );
 
   testGoldens(
     "Record PTP Notary Agreement Widget",
-        (tester) async {
+    (tester) async {
       builder
         ..addScenario(
           "Notary Agreement Widget",

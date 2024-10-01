@@ -1,6 +1,6 @@
 part of "notification_bloc.dart";
 
-class NotificationState extends Equatable {
+final class NotificationState extends Equatable {
   NotificationState copyWith(
       {final String? errorMessage,
       final Key? key,

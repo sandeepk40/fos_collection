@@ -40,9 +40,6 @@ void main() {
         branchCode: "HO",
         emailId: "AGARWALLA.ROHIT@MAHINDRA.COM",
         mobileNo: "9678006780",
-        userRole: UserRole.businessAndCollections,
-        userType: UserType.blm,
-        userAccessType: UserAccessType.fieldExecutive,
         reporteesList: [reportee]);
   });
 
@@ -50,7 +47,7 @@ void main() {
       (WidgetTester tester) async {
     MockPerformanceDetailsSuccessApi mockPerformanceDetailsSuccessApi =
         MockPerformanceDetailsSuccessApi();
-    MockUserInfo mockUserInfo = MockUserInfo();
+    // MockUserInfo mockUserInfo = MockUserInfo();
 
     performanceDetailsRepositoryImpl = PerformanceDetailsRepositoryImpl(
         networkInfo: MockNetworkConnectivityInfo(),
@@ -82,7 +79,7 @@ void main() {
       (WidgetTester tester) async {
     MockPerformanceDetailsFailureApi mockPerformanceDetailsFailureApi =
         MockPerformanceDetailsFailureApi();
-    MockUserInfo mockUserInfo = MockUserInfo();
+    // MockUserInfo mockUserInfo = MockUserInfo();
 
     performanceDetailsRepositoryImpl = PerformanceDetailsRepositoryImpl(
         networkInfo: MockNetworkConnectivityInfo(),
@@ -113,7 +110,7 @@ void main() {
   testWidgets("On app bar back arrow tapped", (WidgetTester tester) async {
     MockPerformanceDetailsSuccessApi mockPerformanceDetailsSuccessApi =
         MockPerformanceDetailsSuccessApi();
-    MockUserInfo mockUserInfo = MockUserInfo();
+    // MockUserInfo mockUserInfo = MockUserInfo();
 
     performanceDetailsRepositoryImpl = PerformanceDetailsRepositoryImpl(
         networkInfo: MockNetworkConnectivityInfo(),

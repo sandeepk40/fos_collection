@@ -68,7 +68,7 @@ void main() {
           ticketDetailUpdateRequestModel: TicketDetailUpdateRequestModel(
               uploadTicketAttachmentsList: [], description: "ASdfdf"),
           ticketId: "123"));
-          
+
       final result = await mockTicketRepositoryImpl.updateTicketDetailData(
           ticketId: "123",
           ticketDetailUpdateRequestModel: TicketDetailUpdateRequestModel(
@@ -89,7 +89,7 @@ void main() {
           ticketId: "123",
           ticketDetailUpdateRequestModel: TicketDetailUpdateRequestModel(
               uploadTicketAttachmentsList: [], description: ""));
-              
+
       expect(result.status, Status.Failure);
     });
   });

@@ -9,14 +9,14 @@ enum FilterDataStatus {
   none,
 }
 
-abstract class AllocatedAccountsFilterState extends Equatable {
+sealed class AllocatedAccountsFilterState extends Equatable {
   const AllocatedAccountsFilterState();
 
   @override
   List<Object?> get props => <Object?>[];
 }
 
-class FilterDataState {
+final class FilterDataState {
   const FilterDataState(
       {this.filterList = const [],
       this.status = FilterDataStatus.none,
@@ -35,8 +35,4 @@ class FilterDataState {
         currentSelectedFilterIndex:
             currentSelectedFilterIndex ?? this.currentSelectedFilterIndex);
   }
-
-  // @override
-  // List<Object?> get props => <Object?>[filterList, status,currentSelectedFilterIndex,selectedSubFilterValue];
 }
-

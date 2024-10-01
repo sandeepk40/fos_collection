@@ -5,14 +5,17 @@ import "package:fos_collection/features/helpdesk/raise_ticket/data/model/helpdes
 import "package:mocktail/mocktail.dart";
 import "package:retrofit/retrofit.dart";
 
-final helpdeskCreateTicketResponse = json.decode('''{"status":"success","data":{"service_request":{"id": 309}}}''');
+final helpdeskCreateTicketResponse = json
+    .decode('''{"status":"success","data":{"service_request":{"id": 309}}}''');
 
-class MockHelpdeskCreateTicketSuccessApi extends Mock implements RaiseHelpdeskTicketApi {
+class MockHelpdeskCreateTicketSuccessApi extends Mock
+    implements RaiseHelpdeskTicketApi {
   @override
   Future<HelpdeskCreateTicketResponseModel> createTicket(
-  @Body()  HelpdeskCreateTicketRequestModel helpdeskCreateTicketRequestModel
-) async {
-    final value = HelpdeskCreateTicketResponseModel.fromJson(helpdeskCreateTicketResponse);
+      @Body()
+      HelpdeskCreateTicketRequestModel helpdeskCreateTicketRequestModel) async {
+    final value = HelpdeskCreateTicketResponseModel.fromJson(
+        helpdeskCreateTicketResponse);
     return Future.value(value);
   }
 }

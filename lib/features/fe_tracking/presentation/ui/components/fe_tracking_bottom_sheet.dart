@@ -13,9 +13,9 @@ import "../../bloc/fe_tracking_bloc.dart";
 import "../../bloc/fe_tracking_event.dart";
 
 class FETrackingBottomSheet extends StatelessWidget {
-  bool isSwipeUp;
-  FETrackingEntity? selectedTrackingEntity;
-  Function(String number)? onTapCallIcon;
+  final bool isSwipeUp;
+  final FETrackingEntity? selectedTrackingEntity;
+  final Function(String number)? onTapCallIcon;
 
   FETrackingBottomSheet(
       {super.key,

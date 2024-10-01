@@ -11,7 +11,7 @@ enum DispositionHistoryStatus {
   none,
 }
 
-class DispositionHistoryDataState extends Equatable {
+final class DispositionHistoryDataState extends Equatable {
   const DispositionHistoryDataState(
       {this.dispositionHistoryStatus,
       this.key,

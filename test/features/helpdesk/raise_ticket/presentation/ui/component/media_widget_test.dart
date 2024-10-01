@@ -41,8 +41,8 @@ void main() {
             helpdeskCreateTicketApi: RaiseHelpdeskTicketApi(MockDio()));
 
     RaiseTicketHelpDeskBloc(
-        helpdeskRepository: helpdeskRepositoryImpl,
-        );
+      helpdeskRepository: helpdeskRepositoryImpl,
+    );
     final List<XFile> files = [XFile("test/resources/test_image.png")];
 
     int deletedIndex = -1;

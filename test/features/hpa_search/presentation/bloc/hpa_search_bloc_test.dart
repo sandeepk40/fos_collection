@@ -2,7 +2,6 @@ import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/features/common/account/domain/entities/allocated_account_entity.dart";
 import "package:fos_collection/features/common/account/domain/repositories/allocated_accounts_repository.dart";
 import "package:fos_collection/features/common/user/domain/entities/user_info_entity.dart";
-import "package:fos_collection/features/hpa_search/domain/repositories/hpa_search_repository.dart";
 import "package:fos_collection/features/hpa_search/presentation/bloc/hpa_search_bloc.dart";
 import "package:mocktail/mocktail.dart";
 import "package:network/endpoints/common/error_response.dart";
@@ -11,7 +10,7 @@ import "package:network/utils/connectivity_info.dart";
 
 import "../../../account_details/presentation/bloc/account_details_bloc_test.dart";
 
-class MockHpaSearchRepository extends Mock implements HpaSearchRepository {}
+// class MockHpaSearchRepository extends Mock implements HpaSearchRepository {}
 
 class MockNetworkConnectivityInfo extends Mock
     implements NetworkConnectivityInfo {
@@ -19,6 +18,7 @@ class MockNetworkConnectivityInfo extends Mock
   Future<bool> isConnected() {
     return Future.value(true);
   }
+
   @override
   Future<bool> isInternetAvailable() {
     return Future.value(true);
@@ -40,7 +40,7 @@ void main() {
         mockUserInfoRepository = MockUserInfoRepository(),
         mockAllocatedAccountsRepository = MockAllocatedAccountsRepository(),
         hpaSearchBloc = HpaSearchBloc(
-            allocatedAccountsRepository: mockAllocatedAccountsRepository,
+          allocatedAccountsRepository: mockAllocatedAccountsRepository,
         ),
       });
 

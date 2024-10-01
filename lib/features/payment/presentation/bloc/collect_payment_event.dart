@@ -1,11 +1,10 @@
 part of "collect_payment_bloc.dart";
 
-@immutable
-abstract class CollectPaymentEvent extends Equatable {
+sealed class CollectPaymentEvent extends Equatable {
   CollectPaymentEvent();
 }
 
-class CollectPaymentFieldChangeEvent extends CollectPaymentEvent {
+final class CollectPaymentFieldChangeEvent extends CollectPaymentEvent {
   final List<DenominationEntity>? denominationList;
   final List<TransactionTypeData>? transactionList;
   final CollectPaymentEnum? selectField;
@@ -29,7 +28,7 @@ class CollectPaymentFieldChangeEvent extends CollectPaymentEvent {
       ];
 }
 
-class TransactionListEvent extends CollectPaymentEvent {
+final class TransactionListEvent extends CollectPaymentEvent {
   bool isAdd;
   bool isDelete;
   TransactionTypeData? value;
@@ -40,12 +39,12 @@ class TransactionListEvent extends CollectPaymentEvent {
   List<Object?> get props => [isAdd, isDelete, value];
 }
 
-class PaymentOverDueInfoTappedEvent extends CollectPaymentEvent {
+final class PaymentOverDueInfoTappedEvent extends CollectPaymentEvent {
   @override
   List<Object?> get props => [];
 }
 
-class DenominationListEvent extends CollectPaymentEvent {
+final class DenominationListEvent extends CollectPaymentEvent {
   bool isAdd;
   bool isDelete;
   String value;
@@ -57,7 +56,7 @@ class DenominationListEvent extends CollectPaymentEvent {
   List<Object?> get props => [value, isAdd, isDelete];
 }
 
-class SearchIfscCodeEvent extends CollectPaymentEvent {
+final class SearchIfscCodeEvent extends CollectPaymentEvent {
   String ifscCode;
 
   SearchIfscCodeEvent(this.ifscCode);
@@ -66,7 +65,7 @@ class SearchIfscCodeEvent extends CollectPaymentEvent {
   List<Object?> get props => [];
 }
 
-class FailurePaymentEvent extends CollectPaymentEvent {
+final class FailurePaymentEvent extends CollectPaymentEvent {
   String errorMessage;
 
   FailurePaymentEvent({required this.errorMessage});
@@ -75,7 +74,7 @@ class FailurePaymentEvent extends CollectPaymentEvent {
   List<Object?> get props => [errorMessage];
 }
 
-class SubmitCollectPaymentEvent extends CollectPaymentEvent {
+final class SubmitCollectPaymentEvent extends CollectPaymentEvent {
   final bool callRecordMomApi;
 
   SubmitCollectPaymentEvent({this.callRecordMomApi = false});
@@ -84,7 +83,7 @@ class SubmitCollectPaymentEvent extends CollectPaymentEvent {
   List<Object?> get props => [];
 }
 
-class InitialCollectPaymentEvent extends CollectPaymentEvent {
+final class InitialCollectPaymentEvent extends CollectPaymentEvent {
   InitialCollectPaymentEvent({this.recordPtpEntity});
   RecordPtpEntity? recordPtpEntity;
 
@@ -92,7 +91,7 @@ class InitialCollectPaymentEvent extends CollectPaymentEvent {
   List<Object?> get props => [recordPtpEntity];
 }
 
-class AddNewContactEvent extends CollectPaymentEvent {
+final class AddNewContactEvent extends CollectPaymentEvent {
   @override
   List<Object?> get props => [];
 }

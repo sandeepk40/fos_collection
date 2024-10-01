@@ -1,7 +1,6 @@
 part of "ticket_detail_bloc.dart";
 
-@immutable
-abstract class TicketDetailState extends Equatable {
+sealed class TicketDetailState extends Equatable {
   const TicketDetailState();
 
   @override
@@ -22,8 +21,7 @@ enum TicketDetailStateStatus {
   expand
 }
 
-// ignore: must_be_immutable
-class GetUserTicketDataState extends TicketDetailState {
+final class GetUserTicketDataState extends TicketDetailState {
   TicketDetail? ticketDetailModel;
   TicketDetailAdditionalData? additionalData;
   TicketDetailStateStatus? status;

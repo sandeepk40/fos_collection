@@ -4,9 +4,11 @@ import "package:dls/colors/app_theme_context_extension.dart";
 import "package:flutter/material.dart";
 
 class InfoWindowWidget extends StatelessWidget {
-  Widget titleWidget;
+  final Widget titleWidget;
   final double arrowPosition;
+
   InfoWindowWidget({required this.titleWidget, required this.arrowPosition});
+
   @override
   Widget build(BuildContext context) {
     return Stack(

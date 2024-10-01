@@ -24,9 +24,9 @@ void main() {
       feTrackingApi: MockFETrackingSuccessApi(),
     );
     final FETrackingBloc feTrackingBloc = FETrackingBloc(
-        feTrackingRepository: feTrackingRepositoryImpl,
-        locationHelper: MockLocationHelper(),
-        );
+      feTrackingRepository: feTrackingRepositoryImpl,
+      locationHelper: MockLocationHelper(),
+    );
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<FETrackingBloc>(
@@ -49,9 +49,9 @@ void main() {
       feTrackingApi: MockFETrackingSuccessApiWithEmptyData(),
     );
     final FETrackingBloc feTrackingBloc = FETrackingBloc(
-        feTrackingRepository: feTrackingRepositoryImpl,
-        locationHelper: MockLocationHelper(),
-        );
+      feTrackingRepository: feTrackingRepositoryImpl,
+      locationHelper: MockLocationHelper(),
+    );
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<FETrackingBloc>(
@@ -71,9 +71,9 @@ void main() {
       feTrackingApi: MockFETrackingFailureApi(),
     );
     final FETrackingBloc feTrackingBloc = FETrackingBloc(
-        feTrackingRepository: feTrackingRepositoryImpl,
-        locationHelper: MockLocationHelper(),
-        );
+      feTrackingRepository: feTrackingRepositoryImpl,
+      locationHelper: MockLocationHelper(),
+    );
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<FETrackingBloc>(
@@ -94,9 +94,9 @@ void main() {
       feTrackingApi: MockFETrackingFailureApi(),
     );
     final FETrackingBloc feTrackingBloc = FETrackingBloc(
-        feTrackingRepository: feTrackingRepositoryImpl,
-        locationHelper: MockLocationHelper(),
-        );
+      feTrackingRepository: feTrackingRepositoryImpl,
+      locationHelper: MockLocationHelper(),
+    );
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<FETrackingBloc>(

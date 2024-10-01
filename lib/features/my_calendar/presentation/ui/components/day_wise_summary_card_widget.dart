@@ -11,9 +11,9 @@ import "../../../domain/entities/week_view_calendar_entity.dart";
 import "nudge_activity_widget.dart";
 
 class DayWiseSummaryCardWidget extends StatelessWidget {
-  WeekViewCalendarEntity activitiesCalendarEntity;
-  int index;
-  Function(WeekViewCalendarEntity, int, CalendarActivityType)? onTapCard;
+  final WeekViewCalendarEntity activitiesCalendarEntity;
+  final int index;
+  final Function(WeekViewCalendarEntity, int, CalendarActivityType)? onTapCard;
 
   DayWiseSummaryCardWidget(
       {super.key,
@@ -174,9 +174,9 @@ class DayWiseSummaryCardWidget extends StatelessWidget {
 }
 
 class DayCircularItem extends StatelessWidget {
-  String label;
-  String value;
-  bool isSelected;
+  final String label;
+  final String value;
+  final bool isSelected;
 
   DayCircularItem(
       {super.key,
@@ -209,10 +209,11 @@ class DayCircularItem extends StatelessWidget {
         Padding(
           padding: const EdgeInsets.only(top: Constants.kSize8),
           child: Center(
-              child: Text(
-            label,
-            style: AppFonts.georamaRegular12,
-          )),
+            child: Text(
+              label,
+              style: AppFonts.georamaRegular12,
+            ),
+          ),
         )
       ],
     );

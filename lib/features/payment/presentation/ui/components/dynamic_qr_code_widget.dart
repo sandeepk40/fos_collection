@@ -12,8 +12,8 @@ import "../../../../../core/constants/api_config.dart";
 import "../../bloc/dynamic_qr_code_bloc.dart";
 
 class DynamicQrCodeWidget extends StatelessWidget {
-  Function(String) onSuccessPayment;
-  Function(String) onFailurePayment;
+  final Function(String) onSuccessPayment;
+  final Function(String) onFailurePayment;
 
   DynamicQrCodeWidget(
       {Key? key,
@@ -86,8 +86,8 @@ class DynamicQRWebViewWidget extends StatefulWidget {
   final String? hpaNumber;
   final String? mobileNumber;
   final String? amount;
-  Function(String) onSuccessPayment;
-  Function(String) onFailurePayment;
+  final Function(String) onSuccessPayment;
+  final Function(String) onFailurePayment;
 
   @override
   State<DynamicQRWebViewWidget> createState() => _NewWebViewState();

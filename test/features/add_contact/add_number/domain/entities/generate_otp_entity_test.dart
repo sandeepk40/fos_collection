@@ -5,7 +5,8 @@ void main() {
   group("GenerateOtpEntity", () {
     test("props should return correct list of properties", () {
       // Arrange
-      final entity = GenerateOtpEntity(message: "Test message", status: "success");
+      final entity =
+          GenerateOtpEntity(message: "Test message", status: "success");
 
       // Act
       final props = entity.props;
@@ -16,8 +17,10 @@ void main() {
 
     test("equality should work correctly", () {
       // Arrange
-      final entity1 = GenerateOtpEntity(message: "Test message", status: "success");
-      final entity2 = GenerateOtpEntity(message: "Test message", status: "success");
+      final entity1 =
+          GenerateOtpEntity(message: "Test message", status: "success");
+      final entity2 =
+          GenerateOtpEntity(message: "Test message", status: "success");
 
       // Act & Assert
       expect(entity1 == entity2, true);
@@ -25,8 +28,10 @@ void main() {
 
     test("equality should handle different messages", () {
       // Arrange
-      final entity1 = GenerateOtpEntity(message: "Message 1", status: "success");
-      final entity2 = GenerateOtpEntity(message: "Message 2", status: "success");
+      final entity1 =
+          GenerateOtpEntity(message: "Message 1", status: "success");
+      final entity2 =
+          GenerateOtpEntity(message: "Message 2", status: "success");
 
       // Act & Assert
       expect(entity1 == entity2, false);
@@ -34,8 +39,10 @@ void main() {
 
     test("equality should handle different statuses", () {
       // Arrange
-      final entity1 = GenerateOtpEntity(message: "Test message", status: "success");
-      final entity2 = GenerateOtpEntity(message: "Test message", status: "failure");
+      final entity1 =
+          GenerateOtpEntity(message: "Test message", status: "success");
+      final entity2 =
+          GenerateOtpEntity(message: "Test message", status: "failure");
 
       // Act & Assert
       expect(entity1 == entity2, false);
@@ -43,8 +50,10 @@ void main() {
 
     test("equality should handle both message and status", () {
       // Arrange
-      final entity1 = GenerateOtpEntity(message: "Test message", status: "success");
-      final entity2 = GenerateOtpEntity(message: "Test message", status: "success");
+      final entity1 =
+          GenerateOtpEntity(message: "Test message", status: "success");
+      final entity2 =
+          GenerateOtpEntity(message: "Test message", status: "success");
 
       // Act & Assert
       expect(entity1 == entity2, true);

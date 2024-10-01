@@ -1,4 +1,3 @@
-import "package:database/collection/user_location/tables/user_location_data.dart";
 import "package:database/master/master_database_connector.dart";
 import "package:dls/assets/app_asset.dart";
 import "package:flutter/foundation.dart";
@@ -163,8 +162,9 @@ void main() {
       description: "");
 
   void locationPluginMethod() {
-    MethodChannel("flutter.baseflow.com/geolocator")
-        .setMockMethodCallHandler((MethodCall methodCall) async {
+    final gelocatorChannel = MethodChannel("flutter.baseflow.com/geolocator");
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(gelocatorChannel, (methodCall) async {
       if (methodCall.method == "getCurrentPosition") {
         return true; // set initial values here if desired
       }
@@ -173,16 +173,22 @@ void main() {
   }
 
   void checkNetwork() {
-    MethodChannel("dev.fluttercommunity.plus/connectivity")
-        .setMockMethodCallHandler((MethodCall methodCall) async {
+    final connectivityChannel =
+        MethodChannel("dev.fluttercommunity.plus/connectivity");
+
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(connectivityChannel, (methodCall) async {
       if (methodCall.method == "isConnected") {
         return true; // set initial values here if desired
       }
       return null;
     });
 
-    MethodChannel("dev.fluttercommunity.plus/NetworkConnectivityInfo")
-        .setMockMethodCallHandler((MethodCall methodCall) async {
+    final networkConnectivityInfoChannel =
+        MethodChannel("dev.fluttercommunity.plus/NetworkConnectivityInfo");
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(networkConnectivityInfoChannel,
+            (methodCall) async {
       if (methodCall.method == "isConnected") {
         return true; // set initial values here if desired
       }

@@ -22,10 +22,10 @@ class ACHMandateWidget extends StatelessWidget {
         child: Row(
           children: [
             Radio<String>(
-                fillColor: MaterialStateColor.resolveWith((states) => (achName ==
-                            NACHConstants.kUpi &&
-                        isValidACH) ||(achName ==
-                    NACHConstants.kScanNach)
+                fillColor: WidgetStateColor.resolveWith((states) => (achName ==
+                                NACHConstants.kUpi &&
+                            isValidACH) ||
+                        (achName == NACHConstants.kScanNach)
                     ? AppColors.primaryDisabledGrey
                     : selectedAchValue.isNotEmpty && achName == selectedAchValue
                         ? AppColors.secondaryBlue
@@ -39,8 +39,8 @@ class ACHMandateWidget extends StatelessWidget {
               achName,
               style: Theme.of(context).textTheme.bodyMedium!.copyWith(
                   fontWeight: FontWeight.w400,
-                  color: (achName == NACHConstants.kUpi && isValidACH) || (achName ==
-                      NACHConstants.kScanNach)
+                  color: (achName == NACHConstants.kUpi && isValidACH) ||
+                          (achName == NACHConstants.kScanNach)
                       ? AppColors.primaryDisabledGrey
                       : AppColors.primaryBlack),
             ),

@@ -1,7 +1,4 @@
-import "dart:typed_data";
-
 import "package:equatable/equatable.dart";
-import "dart:convert";
 
 class AttachmentDownloadEntity extends Equatable {
   final String attachmentData;

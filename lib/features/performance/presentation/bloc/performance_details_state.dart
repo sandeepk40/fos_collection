@@ -12,43 +12,36 @@ enum PerformanceDetailsStatus {
   none,
 }
 
-class PerformanceDetailsState extends Equatable {
+final class PerformanceDetailsState extends Equatable {
   final PerformanceDetailsStatus status;
   final String errorMessage;
   final Map<ReporteeEntity, List<PerformanceMetricEntity>> bodyData;
   final List<DashboardDataValueEntity>? headerRows;
   final int totalCount;
 
-  const PerformanceDetailsState(
-      {this.status = PerformanceDetailsStatus.none,
-        this.errorMessage = "",
-        required this.bodyData,
-        this.headerRows,
-        this.totalCount = 0,
-      });
+  const PerformanceDetailsState({
+    this.status = PerformanceDetailsStatus.none,
+    this.errorMessage = "",
+    required this.bodyData,
+    this.headerRows,
+    this.totalCount = 0,
+  });
 
-  PerformanceDetailsState copyWith({
-    String? errorMessage,
-    PerformanceDetailsStatus? status,
-    Map<ReporteeEntity, List<PerformanceMetricEntity>>? data,
-    List<DashboardDataValueEntity>? headerRows,
-    int? totalCount
-  }) {
+  PerformanceDetailsState copyWith(
+      {String? errorMessage,
+      PerformanceDetailsStatus? status,
+      Map<ReporteeEntity, List<PerformanceMetricEntity>>? data,
+      List<DashboardDataValueEntity>? headerRows,
+      int? totalCount}) {
     return PerformanceDetailsState(
         errorMessage: errorMessage ?? this.errorMessage,
         status: status ?? this.status,
         bodyData: data ?? bodyData,
         headerRows: headerRows ?? this.headerRows,
-        totalCount: totalCount ?? this.totalCount
-    );
+        totalCount: totalCount ?? this.totalCount);
   }
 
   @override
-  List<Object?> get props => <Object?>[
-    status,
-    errorMessage,
-    bodyData,
-    headerRows,
-    totalCount
-  ];
+  List<Object?> get props =>
+      <Object?>[status, errorMessage, bodyData, headerRows, totalCount];
 }

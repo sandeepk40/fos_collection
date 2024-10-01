@@ -3,10 +3,10 @@ import "package:equatable/equatable.dart";
 import "../../../../../core/collection_enums.dart";
 
 class AccordionEntity extends Equatable {
-  bool isEnable;
-  bool isExpanded;
-  String title;
-  AccAccordionType accordionType;
+  final bool isEnable;
+  final bool isExpanded;
+  final String title;
+  final AccAccordionType accordionType;
 
   AccordionEntity(
       {required this.isEnable,

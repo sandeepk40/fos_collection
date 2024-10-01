@@ -25,7 +25,8 @@ class PTPDateWidget extends StatelessWidget {
           bottom: Constants.kPadding10),
       child: FcDateComponentWidget(
         title: (dispositionName == kFollowUp)
-            ? context.dispositionAndDepositionLocalization.selectFollowUpDateText
+            ? context
+                .dispositionAndDepositionLocalization.selectFollowUpDateText
             : context.dispositionAndDepositionLocalization.selectPTPDateText,
         selectedDate: date,
         dateOption: ptpDateList ?? [],

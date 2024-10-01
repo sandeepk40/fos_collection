@@ -2,7 +2,7 @@ import "dart:async";
 
 import "package:clock/clock.dart";
 
-import "package:database/user/user_account_database_connectorImpl.dart";
+import "package:database/user/user_account_database_connector_impl.dart";
 
 import "package:equatable/equatable.dart";
 import "package:flutter/foundation.dart";
@@ -19,7 +19,6 @@ import "../../../../core/constants/app_strings.dart";
 import "package:database/collection/data_sync/ptp_mom_master_data_db_source_impl.dart";
 import "../../../../core/utils/user_session_info.dart";
 import "../../../common/master_config.dart";
-import "../../../common/services/domain/repository/remote_config_repository.dart";
 import "../../../common/user/user_info_imports.dart";
 import "../../../data_sync/inbound/data/repository_impl/allocated_accountsync_manager_impl.dart";
 import "../../../data_sync/inbound/data/repository_impl/config_master_data_repository_impl.dart";

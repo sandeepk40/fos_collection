@@ -33,7 +33,7 @@ class AddContactBottomSheet extends StatefulWidget {
   final Function(String hpaNumber, Map<String, String>? borrowerCoBorrowersMap)
       onSubmitSuccess;
   final Function(String errorMsg) onSubmitFailure;
-  SelectBankAccountEntity? entity;
+  final SelectBankAccountEntity? entity;
 
   AddContactBottomSheet(
       {super.key,
@@ -54,11 +54,11 @@ class AddContactBottomSheet extends StatefulWidget {
 }
 
 class _AddContactBottomSheetState extends State<AddContactBottomSheet> {
-  TextEditingController? ifscCodeController;
-  TextEditingController? bankNameController;
-  TextEditingController? accountNumberController;
-  TextEditingController? confirmAccountNumberController;
-  TextEditingController? accountHolderNameController;
+  late TextEditingController ifscCodeController;
+  late TextEditingController bankNameController;
+  late TextEditingController accountNumberController;
+  late TextEditingController confirmAccountNumberController;
+  late TextEditingController accountHolderNameController;
 
   @override
   void initState() {
@@ -69,9 +69,9 @@ class _AddContactBottomSheetState extends State<AddContactBottomSheet> {
     confirmAccountNumberController = TextEditingController();
     accountHolderNameController = TextEditingController();
     if (widget.entity != null) {
-      ifscCodeController?.text = widget.entity?.ifscCode ?? "";
-      accountNumberController?.text = widget.entity?.accountNumber ?? "";
-      confirmAccountNumberController?.text = widget.entity?.accountNumber ?? "";
+      ifscCodeController.text = widget.entity?.ifscCode ?? "";
+      accountNumberController.text = widget.entity?.accountNumber ?? "";
+      confirmAccountNumberController.text = widget.entity?.accountNumber ?? "";
     }
   }
 
@@ -86,8 +86,8 @@ class _AddContactBottomSheetState extends State<AddContactBottomSheet> {
         widget.onSubmitFailure(state.errorMessage);
       }
     }, builder: (context, state) {
-      accountHolderNameController?.text = state.accountName;
-      bankNameController?.text = state.bankName;
+      accountHolderNameController.text = state.accountName;
+      bankNameController.text = state.bankName;
       return Padding(
         padding: EdgeInsets.only(
             bottom: MediaQuery.of(context).viewInsets.bottom,
@@ -164,8 +164,7 @@ class _AddContactBottomSheetState extends State<AddContactBottomSheet> {
                             maxLines: 1,
                             labelText:
                                 context.allocatedAccountLocalization.ifscCode,
-                            textEditingController:
-                                ifscCodeController ?? TextEditingController(),
+                            textEditingController: ifscCodeController,
                             isMandatory: true,
                             helperIconData: FOSIcons.error_icon,
                             isError: state.ifscCodeErrMessage.isNotEmpty,
@@ -183,8 +182,8 @@ class _AddContactBottomSheetState extends State<AddContactBottomSheet> {
                                 padding: const EdgeInsets.only(
                                     top: Constants.kPadding12),
                                 child: InkWell(
-                                  onTap: () => widget.onIFSCConfirm(
-                                      ifscCodeController?.text ?? ""),
+                                  onTap: () => widget
+                                      .onIFSCConfirm(ifscCodeController.text),
                                   child: Text(
                                     context
                                         .allocatedAccountLocalization.confirm,
@@ -206,8 +205,7 @@ class _AddContactBottomSheetState extends State<AddContactBottomSheet> {
                             maxLines: 1,
                             labelText:
                                 context.allocatedAccountLocalization.bankName,
-                            textEditingController:
-                                bankNameController ?? TextEditingController(),
+                            textEditingController: bankNameController,
                             isMandatory: true,
                             editEnabled: false,
                             isLeftPaddingRequired: false,
@@ -227,8 +225,7 @@ class _AddContactBottomSheetState extends State<AddContactBottomSheet> {
                             maxLines: 1,
                             labelText: context
                                 .allocatedAccountLocalization.accountNumber,
-                            textEditingController: accountNumberController ??
-                                TextEditingController(),
+                            textEditingController: accountNumberController,
                             isMandatory: true,
                             obscureText: true,
                             obscuringCharacter: "X",
@@ -239,7 +236,7 @@ class _AddContactBottomSheetState extends State<AddContactBottomSheet> {
                             ],
                             onChanged: (accountNumber) {
                               widget.onChangeAccountNumber(accountNumber,
-                                  confirmAccountNumberController?.text ?? "");
+                                  confirmAccountNumberController.text);
                             },
                           ),
                         ),
@@ -264,12 +261,11 @@ class _AddContactBottomSheetState extends State<AddContactBottomSheet> {
                             labelText: context.allocatedAccountLocalization
                                 .confirmAccountNumber,
                             textEditingController:
-                                confirmAccountNumberController ??
-                                    TextEditingController(),
+                                confirmAccountNumberController,
                             isMandatory: true,
                             onChanged: (confirmAccountNumber) {
                               widget.onChangeAccountNumber(
-                                  accountNumberController?.text ?? "",
+                                  accountNumberController.text,
                                   confirmAccountNumber);
                             },
                           ),
@@ -284,9 +280,7 @@ class _AddContactBottomSheetState extends State<AddContactBottomSheet> {
                             maxLines: 1,
                             labelText: context
                                 .allocatedAccountLocalization.accountHolderName,
-                            textEditingController:
-                                accountHolderNameController ??
-                                    TextEditingController(),
+                            textEditingController: accountHolderNameController,
                             isMandatory: true,
                             editEnabled: false,
                             inputText: state.accountName,
@@ -373,11 +367,11 @@ class _AddContactBottomSheetState extends State<AddContactBottomSheet> {
 
   @override
   void dispose() {
-    ifscCodeController?.dispose();
-    bankNameController?.dispose();
-    accountNumberController?.dispose();
-    confirmAccountNumberController?.dispose();
-    accountHolderNameController?.dispose();
+    ifscCodeController.dispose();
+    bankNameController.dispose();
+    accountNumberController.dispose();
+    confirmAccountNumberController.dispose();
+    accountHolderNameController.dispose();
     super.dispose();
   }
 }

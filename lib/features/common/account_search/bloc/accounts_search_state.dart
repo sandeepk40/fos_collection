@@ -12,14 +12,14 @@ enum AccountsSearchStatus {
   none,
 }
 
-abstract class AccountsSearchState extends Equatable {
+sealed class AccountsSearchState extends Equatable {
   const AccountsSearchState();
 
   @override
   List<Object?> get props => <Object?>[];
 }
 
-class AccountsSearchDataState extends AccountsSearchState {
+final class AccountsSearchDataState extends AccountsSearchState {
   const AccountsSearchDataState({
     this.listAccounts = const [],
     this.filterListWithSelectedItems = const [],
@@ -70,7 +70,7 @@ class AccountsSearchDataState extends AccountsSearchState {
       String? contactNumber,
       String? message,
       List<ContactNumberEntity>? contactNumberListEntity,
-        AccountsSearchStatus? status,
+      AccountsSearchStatus? status,
       String? callId,
       bool? hasMultipleContactNumbers,
       String? hpaNumber,

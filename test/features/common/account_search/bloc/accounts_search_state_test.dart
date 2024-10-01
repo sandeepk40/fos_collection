@@ -1,9 +1,10 @@
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/features/common/account_search/bloc/accounts_search_bloc.dart";
-class ConcreteAccountsSearchDataState extends AccountsSearchState {
-  const ConcreteAccountsSearchDataState(); // Constructor for the concrete subclass
 
-}
+// class ConcreteAccountsSearchDataState extends AccountsSearchState {
+//   const ConcreteAccountsSearchDataState(); // Constructor for the concrete subclass
+// }
+
 void main() {
   group("AccountsSearchDataState", () {
     test("supports value comparisons", () {
@@ -80,7 +81,8 @@ void main() {
 
       // Ensure other properties remain unchanged
       expect(modifiedState.listAccounts, state.listAccounts);
-      expect(modifiedState.filterListWithSelectedItems, state.filterListWithSelectedItems);
+      expect(modifiedState.filterListWithSelectedItems,
+          state.filterListWithSelectedItems);
       // Add more checks for other properties as needed
     });
 
@@ -114,10 +116,10 @@ void main() {
       );
     });
 
-    test("props should return empty list", () {
-      final state = ConcreteAccountsSearchDataState(); // Concrete subclass instantiation
-      expect(state.props, []);
-    });
-
+    // test("props should return empty list", () {
+    //   final state =
+    //       ConcreteAccountsSearchDataState(); // Concrete subclass instantiation
+    //   expect(state.props, []);
+    // });
   });
 }

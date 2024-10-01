@@ -1,23 +1,22 @@
 part of "report_error_on_receipt_bloc.dart";
 
-@immutable
-abstract class ReportErrorOnReceiptEvent extends Equatable {
+sealed class ReportErrorOnReceiptEvent extends Equatable {
   const ReportErrorOnReceiptEvent();
 
   @override
   List<Object> get props => [];
 }
 
-class GetReportErrorOnReceiptsEvent extends ReportErrorOnReceiptEvent {
+final class GetReportErrorOnReceiptsEvent extends ReportErrorOnReceiptEvent {
   const GetReportErrorOnReceiptsEvent();
 }
 
-class ReportErrorReceiptEvent extends ReportErrorOnReceiptEvent {
+final class ReportErrorReceiptEvent extends ReportErrorOnReceiptEvent {
   final List<String> receiptNos;
   const ReportErrorReceiptEvent({required this.receiptNos});
 }
 
-class SelectManuallyReceiptsEvent extends ReportErrorOnReceiptEvent {
+final class SelectManuallyReceiptsEvent extends ReportErrorOnReceiptEvent {
   final bool? selectedValue;
   final int index;
   final bool? isRecentReceipt;

@@ -11,5 +11,5 @@ abstract class CancelPISApi {
   @POST("payment/cancelpis")
   Future<CancelPayInSlipResponseModel> cancelPayInSlipService(
       {@Body()
-          required CancelPayInSlipRequestModel cancelPayInSlipRequestModel});
+      required CancelPayInSlipRequestModel cancelPayInSlipRequestModel});
 }

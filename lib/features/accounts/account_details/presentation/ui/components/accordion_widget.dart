@@ -11,7 +11,7 @@ class AccordionWidget extends StatefulWidget {
   final Widget content;
   final double? contentHeight;
   final bool isExpanded;
-  late bool isMandatory;
+  final bool isMandatory;
   final bool? isEditable;
   final String? jsonKey;
   final ValueChanged<bool>? onExpansionChanged;
@@ -180,41 +180,16 @@ class _HeaderWidgetState extends State<HeaderWidget> {
             mainAxisSize: MainAxisSize.min,
             children: [
               Padding(
-                  padding:const EdgeInsets.only(
-                      left: Constants.kPadding8,
-                      top: Constants.kPadding20,
-                      bottom: Constants.kPadding20),
-                  child: widget.isMandatory
-                      ? Text.rich(
-                          semanticsLabel: widget.widget.title,
-                          TextSpan(
-                            children: <InlineSpan>[
-                              WidgetSpan(
-                                child: Text(widget.widget.title,
-                                    style: Theme.of(context)
-                                        .textTheme
-                                        .displayLarge
-                                        ?.copyWith(
-                                            fontWeight: FontWeight.w600,
-                                            fontSize: 16,
-                                            color: context.getColor(AppColor
-                                                .primary_shadow_black))),
-                              ),
-                              WidgetSpan(
-                                child: Text(
-                                  "*",
-                                  style: TextStyle(
-                                    color:
-                                        context.getColor(AppColor.primary_red),
-                                  ),
-                                ),
-                              )
-                            ],
-                          ),
-                        )
-                      : Text.rich(
-                          semanticsLabel: widget.widget.title,
-                          WidgetSpan(
+                padding: const EdgeInsets.only(
+                    left: Constants.kPadding8,
+                    top: Constants.kPadding20,
+                    bottom: Constants.kPadding20),
+                child: widget.isMandatory
+                    ? Text.rich(
+                        semanticsLabel: widget.widget.title,
+                        TextSpan(
+                          children: <InlineSpan>[
+                            WidgetSpan(
                               child: Text(widget.widget.title,
                                   style: Theme.of(context)
                                       .textTheme
@@ -222,8 +197,38 @@ class _HeaderWidgetState extends State<HeaderWidget> {
                                       ?.copyWith(
                                           fontWeight: FontWeight.w600,
                                           fontSize: 16,
-                                          color: context.getColor(AppColor
-                                              .primary_shadow_black)))))),
+                                          color: context.getColor(
+                                              AppColor.primary_shadow_black))),
+                            ),
+                            WidgetSpan(
+                              child: Text(
+                                "*",
+                                style: TextStyle(
+                                  color: context.getColor(AppColor.primary_red),
+                                ),
+                              ),
+                            )
+                          ],
+                        ),
+                      )
+                    : Text.rich(
+                        semanticsLabel: widget.widget.title,
+                        WidgetSpan(
+                          child: Text(
+                            widget.widget.title,
+                            style: Theme.of(context)
+                                .textTheme
+                                .displayLarge
+                                ?.copyWith(
+                                  fontWeight: FontWeight.w600,
+                                  fontSize: 16,
+                                  color: context
+                                      .getColor(AppColor.primary_shadow_black),
+                                ),
+                          ),
+                        ),
+                      ),
+              ),
             ],
           ),
         ),

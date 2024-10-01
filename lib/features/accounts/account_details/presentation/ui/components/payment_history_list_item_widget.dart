@@ -24,8 +24,8 @@ class PaymentHistoryListItemWidget extends StatefulWidget {
       required this.printData});
   final PaymentHistoryItemEntity itemEntity;
   final bool showPrintReceipt;
-  Function(PaymentHistoryItemEntity, PaymentHistoryEntity) printData;
-  PaymentHistoryEntity paymentHistoryEntity;
+  final Function(PaymentHistoryItemEntity, PaymentHistoryEntity) printData;
+  final PaymentHistoryEntity paymentHistoryEntity;
 
   @override
   State<PaymentHistoryListItemWidget> createState() =>

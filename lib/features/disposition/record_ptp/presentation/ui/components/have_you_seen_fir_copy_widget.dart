@@ -35,7 +35,8 @@ class HaveYouSeenFIRCopyWidget extends StatelessWidget {
           height: Constants.kPadding30,
         ),
         ModeOfContactWidget(
-          title: context.dispositionAndDepositionLocalization.haveYouSeenTheFIRText,
+          title: context
+              .dispositionAndDepositionLocalization.haveYouSeenTheFIRText,
           titleTextStyle: AppFonts.georamaRegular14,
           isMandatory: true,
           radioOptions: [kYes, kNo],

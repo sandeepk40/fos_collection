@@ -23,23 +23,23 @@ void main() {
     (tester) async {
       builder
         ..addScenario(
-        "Loan Details with data",
-        SizedBox(
-          height: 450,
-          child: LoanDetailsWidget(
-            loanDetailsEntity: getLoanDetails(),
+          "Loan Details with data",
+          SizedBox(
+            height: 450,
+            child: LoanDetailsWidget(
+              loanDetailsEntity: getLoanDetails(),
+            ),
           ),
-        ),
-      )
+        )
         ..addScenario(
-        "Loan Details without data",
-        SizedBox(
-          height: 450,
-          child: LoanDetailsWidget(
-            loanDetailsEntity: getLoanDetails(),
+          "Loan Details without data",
+          SizedBox(
+            height: 450,
+            child: LoanDetailsWidget(
+              loanDetailsEntity: getLoanDetails(),
+            ),
           ),
-        ),
-      );
+        );
       await tester.pumpWidgetBuilder(builder.build(),
           wrapper: materialAppWrapper(
             theme: AppTheme.lightTheme,

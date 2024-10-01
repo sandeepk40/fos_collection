@@ -1,7 +1,6 @@
 import "dart:io";
 import "dart:convert";
 import "package:bloc/bloc.dart";
-import "package:database/user/user_account_database_connectorImpl.dart";
 import "package:dls/assets/app_asset.dart";
 import "package:equatable/equatable.dart";
 import "package:flutter/foundation.dart";
@@ -12,9 +11,7 @@ import "../../../../../core/utils/common_utils.dart";
 import "../../../../../core/utils/user_session_info.dart";
 import "../../../../../network/network_service.dart";
 import "../../../../common/master_config.dart";
-import "../../../../common/user/data/repository_impl/user_info_repository_impl.dart";
 import "../../../../common/user/domain/entities/user_info_entity.dart";
-import "../../../../common/user/domain/repository/user_info_repository.dart";
 import "../../../../disposition/record_ptp/presentation/bloc/record_ptp_bloc.dart";
 import "../../data/datasource/raise_helpdesk_ticket_api.dart";
 import "../../data/model/helpdesk_issue_data_model.dart";
@@ -24,7 +21,6 @@ import "../../data/model/raise_a_ticket_data.dart";
 import "../../domain/repositories/raise_ticket_helpdesk_repository.dart";
 import "../../data/repository_impl/raise_ticket_helpdesk_repository_impl.dart";
 import "package:network/utils/connectivity_info.dart";
-import "../../../../../core/constants/app_constants.dart";
 import "package:network/endpoints/common/error_response.dart";
 
 part "helpdesk_create_ticket_event.dart";

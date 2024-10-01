@@ -4,7 +4,7 @@ enum MandateRectificationStatus {
   none,
 }
 
-class MandateRectificationState extends Equatable {
+final class MandateRectificationState extends Equatable {
   final MandateRectificationStatus status;
   final SelectBankAccountListEntity? bankAccountListEntity;
   final bool isRectifyEnable;

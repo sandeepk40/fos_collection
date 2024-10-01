@@ -17,14 +17,14 @@ enum CloudTelephonyStateStatus {
   none,
 }
 
-abstract class CloudTelephonyState extends Equatable {
+sealed class CloudTelephonyState extends Equatable {
   const CloudTelephonyState();
 
   @override
   List<Object?> get props => <Object?>[];
 }
 
-class CloudTelephonyDataState extends CloudTelephonyState {
+final class CloudTelephonyDataState extends CloudTelephonyState {
   const CloudTelephonyDataState({
     this.message = "",
     this.contactNumberListEntity = const [],

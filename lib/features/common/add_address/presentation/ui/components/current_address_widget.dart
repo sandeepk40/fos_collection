@@ -7,6 +7,12 @@ import "package:flutter/material.dart";
 import "../../../../../../core/extensions/collection_localization_extension.dart";
 
 class CurrentAddressWidget extends StatelessWidget {
+  final Function(double?, double?) locateOnMap;
+  final bool isLocationSelected;
+  final String? address;
+  final double? latitude;
+  final double? longitude;
+
   CurrentAddressWidget(
       {Key? key,
       required this.locateOnMap,
@@ -15,12 +21,6 @@ class CurrentAddressWidget extends StatelessWidget {
       this.longitude,
       required this.isLocationSelected})
       : super(key: key);
-
-  Function(double?, double?) locateOnMap;
-  bool isLocationSelected;
-  String? address;
-  double? latitude;
-  double? longitude;
 
   @override
   Widget build(BuildContext context) {

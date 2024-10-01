@@ -31,7 +31,6 @@ import "../../../../helpdesk/raise_ticket/presentation/ui/raise_a_ticket_screen.
 import "../../../../widgets/custom_dialog_box_widget.dart";
 import "../../../account_details/domain/entities/account_details_entity.dart";
 import "../../../account_details/domain/entities/contact_address_entity.dart";
-import "../../../account_details/presentation/ui/accounts_details_screen.dart";
 import "../../../account_details/presentation/ui/components/address_list_bottom_sheet.dart";
 import "../../../allocated_accounts/allocated_accounts_constants.dart";
 import "../../domain/entities/linked_loan_entity.dart";
@@ -43,20 +42,20 @@ import "linked_loan_screen_actions.dart";
 
 class LinkedLoanScreen extends StatelessWidget {
   final AccountDetailsEntity accountDetailsEntity;
-  LinkedLoanScreenActions? linkedLoanScreenActions;
-  late List<String> preSelectedCategories;
-  late String preSelectedSearch;
+  final LinkedLoanScreenActions? linkedLoanScreenActions;
+  final List<String> preSelectedCategories;
+  final String preSelectedSearch;
   LinkedLoanScreen(
       {super.key,
       required this.accountDetailsEntity,
       List<String>? preSelectedCategories,
       String? preSelectedSearch,
-      LinkedLoanScreenActions? linkedLoanScreenActions}) {
-    this.preSelectedCategories = preSelectedCategories ?? [];
-    this.linkedLoanScreenActions =
-        linkedLoanScreenActions ?? LinkedLoanScreenActions();
-    this.preSelectedSearch = preSelectedSearch ?? "";
-  }
+      LinkedLoanScreenActions? linkedLoanScreenActions})
+      : linkedLoanScreenActions =
+            linkedLoanScreenActions ?? LinkedLoanScreenActions(),
+        preSelectedCategories = preSelectedCategories ?? [],
+        preSelectedSearch = preSelectedSearch ?? "";
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -95,12 +94,19 @@ class LinkedLoanView extends StatefulWidget {
 class _LinkedLoanViewState extends State<LinkedLoanView> {
   TimerService? timerService;
 
-  final ScrollController _scrollController = ScrollController();
+  late ScrollController _scrollController;
 
   @override
   void initState() {
     super.initState();
+    _scrollController = ScrollController();
     _scrollController.addListener(_loadMoreData);
+  }
+
+  @override
+  void dispose() {
+    _scrollController.dispose();
+    super.dispose();
   }
 
   void _loadMoreData() {
@@ -498,6 +504,7 @@ class _LinkedLoanViewState extends State<LinkedLoanView> {
     );
   }
 
+  // TODO: Refactor
   Widget _showSearchWidget(BuildContext context) {
     return SearchWidget(
       searchTextMaxLength: AllocatedAccountsConstants.kMaxLength15,

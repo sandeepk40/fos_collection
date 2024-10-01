@@ -9,7 +9,6 @@ import "../../../../../../core/constants/app_constants.dart";
 import "../../../../../../core/constants/app_strings.dart";
 import "../../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../../core/utils/common_utils.dart";
-import "../../../../../common/master_config.dart";
 import "../../../../../data_sync/inbound/domain/entities/ptp_mom_master_data_offline_entity.dart";
 import "../../../../disposition_widget_keys.dart";
 import "../../../domain/entities/record_ptp_enums.dart";

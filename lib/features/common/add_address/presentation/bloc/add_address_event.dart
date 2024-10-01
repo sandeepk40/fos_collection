@@ -1,13 +1,12 @@
-part of 'add_address_bloc.dart';
+part of "add_address_bloc.dart";
 
-@immutable
-abstract class AddAddressEvent {}
+sealed class AddAddressEvent {}
 
-class IntialDataEvent extends AddAddressEvent {
+final class IntialDataEvent extends AddAddressEvent {
   IntialDataEvent();
 }
 
-class SubmitButtonEvent extends AddAddressEvent {
+final class SubmitButtonEvent extends AddAddressEvent {
   final String hpaNumber;
   final String phoneNumber;
   final String addressType;
@@ -22,7 +21,7 @@ class SubmitButtonEvent extends AddAddressEvent {
       required this.email});
 }
 
-class LocateFromMapEvent extends AddAddressEvent {
+final class LocateFromMapEvent extends AddAddressEvent {
   String city;
   String? taluka;
   String district;
@@ -50,7 +49,7 @@ class LocateFromMapEvent extends AddAddressEvent {
   });
 }
 
-class UpdateCityEvent extends AddAddressEvent {
+final class UpdateCityEvent extends AddAddressEvent {
   final String pinCode;
   final String cityName;
 
@@ -60,7 +59,7 @@ class UpdateCityEvent extends AddAddressEvent {
   });
 }
 
-class UpdatePinCodeEvent extends AddAddressEvent {
+final class UpdatePinCodeEvent extends AddAddressEvent {
   final String pinCode;
   final bool pinCodeError;
   final bool isPinCodeSelected;
@@ -71,7 +70,7 @@ class UpdatePinCodeEvent extends AddAddressEvent {
       required this.pinCodeError});
 }
 
-class UpdateFieldDataEvent extends AddAddressEvent {
+final class UpdateFieldDataEvent extends AddAddressEvent {
   final AddAddressFields addAddressFields;
   final String value;
 

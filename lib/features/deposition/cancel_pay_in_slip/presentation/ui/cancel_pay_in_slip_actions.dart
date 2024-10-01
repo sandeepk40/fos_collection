@@ -34,8 +34,7 @@ class CancelPayInSlipActions {
                       payInSlipNo: viewPayInSlipEntity.payInSlipNo),
                 ),
               ),
-            child: PISDetailsScreen(
-                viewPayInSlipEntity: viewPayInSlipEntity, isRejectedPIS: false),
+            child: PISDetailsScreen(viewPayInSlipEntity: viewPayInSlipEntity),
           );
         },
       ),

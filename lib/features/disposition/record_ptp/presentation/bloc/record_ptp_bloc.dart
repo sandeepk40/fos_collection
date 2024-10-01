@@ -549,8 +549,10 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
       srVisitStatusDspDate: accountDetailsEntity.srVisitStatusDspDate,
       srVisitStatusExpDate: accountDetailsEntity.srVisitStatusExpDate,
       loanAccountNumber: accountDetailsEntity.hpaNumber ?? "",
-      accountName: accountDetailsEntity.borrowerDetailsEntity?.isIndividual ?? false ?
-      "${accountDetailsEntity.customerDetailsEntity?.firstName.toString()} ${(accountDetailsEntity.customerDetailsEntity?.middleName.toString())} ${accountDetailsEntity.customerDetailsEntity?.lastName.toString()}" : accountDetailsEntity.borrowerDetailsEntity?.entityName ?? "",
+      accountName: accountDetailsEntity.borrowerDetailsEntity?.isIndividual ??
+              false
+          ? "${accountDetailsEntity.customerDetailsEntity?.firstName.toString()} ${(accountDetailsEntity.customerDetailsEntity?.middleName.toString())} ${accountDetailsEntity.customerDetailsEntity?.lastName.toString()}"
+          : accountDetailsEntity.borrowerDetailsEntity?.entityName ?? "",
       currentDemand: accountDetailsEntity.loanDetailsEntity?.currentDemand,
       customerEmail:
           accountDetailsEntity.borrowerDetailsEntity?.representativeEmailId,

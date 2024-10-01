@@ -9,7 +9,7 @@ enum AddClaimsStateStatus {
   failure,
 }
 
-class AddClaimsPageState extends Equatable {
+final class AddClaimsPageState extends Equatable {
   Key? key;
   final AddClaimsStateStatus status;
   List<NestedConfigDropdown>? claimsPurposeSubpurposeList = [];

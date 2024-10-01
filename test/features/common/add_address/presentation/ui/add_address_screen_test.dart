@@ -1,6 +1,5 @@
 import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:dls/widgets/buttons/filled_buttons/filled_button_widget.dart";
-import "package:dls/widgets/dialog_box/custom_dialog_box_widget.dart";
 import "package:flutter/cupertino.dart";
 import "package:flutter/services.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
@@ -23,16 +22,21 @@ class MockNavigatorObserver extends Mock implements NavigatorObserver {}
 class MockBuildContext extends Mock implements BuildContext {}
 
 void checkNetwork() {
-  MethodChannel("dev.fluttercommunity.plus/connectivity")
-      .setMockMethodCallHandler((MethodCall methodCall) async {
+  final connectivityChannel =
+      MethodChannel("dev.fluttercommunity.plus/connectivity");
+  TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+      .setMockMethodCallHandler(connectivityChannel, (methodCall) async {
     if (methodCall.method == "isConnected") {
       return true; // set initial values here if desired
     }
     return "isConnected";
   });
 
-  MethodChannel("dev.fluttercommunity.plus/NetworkConnectivityInfo")
-      .setMockMethodCallHandler((MethodCall methodCall) async {
+  final networkConnectivityInfoChannel =
+      MethodChannel("dev.fluttercommunity.plus/NetworkConnectivityInfo");
+  TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+      .setMockMethodCallHandler(networkConnectivityInfoChannel,
+          (methodCall) async {
     if (methodCall.method == "isConnected") {
       return true; // set initial values here if desired
     }

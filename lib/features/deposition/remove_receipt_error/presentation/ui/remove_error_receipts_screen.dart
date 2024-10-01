@@ -19,14 +19,13 @@ import "components/select_receipts_with_checkbox_widget.dart";
 import "remove_error_receipts_actions.dart";
 
 class RemoveErrorReceiptsScreen extends StatelessWidget {
-  RemoveErrorReceiptsActions? removeErrorReceiptsActions;
+  final RemoveErrorReceiptsActions? removeErrorReceiptsActions;
 
   RemoveErrorReceiptsScreen({
     Key? key,
     RemoveErrorReceiptsActions? actions,
-  }) : super(key: key) {
-    removeErrorReceiptsActions = actions ?? RemoveErrorReceiptsActions();
-  }
+  })  : removeErrorReceiptsActions = actions ?? RemoveErrorReceiptsActions(),
+        super(key: key);
 
   @override
   Widget build(BuildContext context) {

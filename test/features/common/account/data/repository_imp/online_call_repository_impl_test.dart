@@ -45,8 +45,8 @@ void main() {
     //             message: "Call successfully placed",
     //             status: "success",
     //             call_id: "501b9e18-33fc-4bbc-a92b-443bd2ca4cad")));
-    OnlineCallResponseModel responseModel = OnlineCallResponseModel(
-        status: "success");
+    OnlineCallResponseModel responseModel =
+        OnlineCallResponseModel(status: "success");
 
     test("Network Status when connected", () async {
       when(() => mockNetworkConnectivityInfo.isInternetAvailable())
@@ -80,8 +80,8 @@ void main() {
     });
 
     test("Online call Failure Status", () async {
-      var expectedResponse = OnlineCallResponseModel(
-          status: "failure", data: Data());
+      var expectedResponse =
+          OnlineCallResponseModel(status: "failure", data: Data());
       // Stub the `sound` method.
       when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(true));

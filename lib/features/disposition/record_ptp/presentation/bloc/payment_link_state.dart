@@ -6,12 +6,11 @@ import "package:fos_mobile_common/fos_mobile_common.dart";
 import "../../domain/entities/record_ptp_entity.dart";
 import "../../domain/entities/record_ptp_enums.dart";
 
-@immutable
-abstract class PaymentLinkState extends Equatable {
+sealed class PaymentLinkState extends Equatable {
   const PaymentLinkState();
 }
 
-class PaymentLinkDataState {
+final class PaymentLinkDataState {
   RecordPtpEntity? recordPtpEntity;
   Key? key;
   bool? isSubmitEnable;
@@ -56,17 +55,4 @@ class PaymentLinkDataState {
     this.restriction,
     this.isAddNumber,
   });
-
-  // @override
-  // List<Object?> get props => [
-  //       key,
-  //       recordPtpEntity,
-  //       isSubmitEnable,
-  //       showLoader,
-  //       recordPtpMomAlert,
-  //       showInfoView,
-  //       restriction,
-  //isAddNumber,
-  //       ptpMomState
-  //     ];
 }

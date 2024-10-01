@@ -1,9 +1,8 @@
-import 'dart:async';
+import "dart:async";
 
-import 'package:bloc/bloc.dart';
+import "package:bloc/bloc.dart";
 import "package:equatable/equatable.dart";
 import "package:flutter/material.dart";
-import 'package:meta/meta.dart';
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
 
@@ -18,9 +17,9 @@ import "../../domain/entities/pin_code_address_entity.dart";
 import "../../domain/entities/sub_address_code_value_entity.dart";
 import "../../domain/repositories/add_address_repository.dart";
 
-part 'add_address_event.dart';
+part "add_address_event.dart";
 
-part 'add_address_state.dart';
+part "add_address_state.dart";
 
 class AddAddressBloc extends Bloc<AddAddressEvent, AddAddressDataState> {
   final AddAddressRepository? addAddressRepository;

@@ -16,14 +16,13 @@ class ViewSOAScreen extends StatefulWidget {
   final String? empCode;
   final String? webViewUrl;
 
-  const ViewSOAScreen({super.key, this.contractNo, this.empCode,this.webViewUrl});
+  const ViewSOAScreen(
+      {super.key, this.contractNo, this.empCode, this.webViewUrl});
 
   @override
   State<StatefulWidget> createState() =>
       ViewSOAScreenState(contractNo: contractNo, empCode: empCode);
-
 }
-
 
 class ViewSOAScreenState extends State<ViewSOAScreen> {
   ViewSOAScreenState({this.contractNo, this.empCode});
@@ -36,7 +35,6 @@ class ViewSOAScreenState extends State<ViewSOAScreen> {
     SecureScreenHelper.instance.enable();
     super.initState();
   }
-
 
   @override
   Widget build(BuildContext context) {
@@ -95,4 +93,3 @@ class ViewSOAScreenState extends State<ViewSOAScreen> {
     super.dispose();
   }
 }
-

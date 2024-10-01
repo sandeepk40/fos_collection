@@ -3,13 +3,10 @@ import "package:flutter/cupertino.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/features/accounts/account_details/data/model/account_details_request_model.dart";
 import "package:fos_collection/features/accounts/account_details/domain/entities/account_details_entity.dart";
-import "package:fos_collection/features/accounts/account_details/domain/entities/borrower_details_entity.dart";
-import "package:fos_collection/features/accounts/account_details/domain/entities/contact_address_entity.dart";
 import "package:fos_collection/features/accounts/account_details/domain/repositories/account_details_repository.dart";
 import "package:fos_collection/features/notifications/domain/repositories/notifications_repository.dart";
 import "package:fos_collection/features/notifications/presentation/bloc/notification_bloc.dart";
 import "package:mocktail/mocktail.dart";
-import "package:network/endpoints/common/error_response.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
 

@@ -16,7 +16,6 @@ import "../../../../core/utils/common_utils.dart";
 import "../../../common/contacts_hpa_search/presentation/ui/contacts_hpa_search_screen.dart";
 import "../../../common/services/domain/repository/battery_manager.dart";
 import "../../../common/utils/battery_status_dialog_helper.dart";
-import "../../../add_contact/add_number/presentation/ui/screens/add_contact_screen.dart";
 import "../../../disposition/history/presentation/bloc/disposition_history_bloc.dart";
 import "../../../disposition/history/presentation/ui/disposition_history_screen.dart";
 import "../../../common/account/domain/entities/allocated_account_request_entity.dart";
@@ -27,7 +26,7 @@ import "../../../payment/presentation/ui/payment_screen.dart";
 import "../bloc/hpa_search_bloc.dart";
 
 class HpaSearchScreen extends StatefulWidget {
-  NavigationFrom? navigationFrom;
+  final NavigationFrom? navigationFrom;
 
   HpaSearchScreen({this.navigationFrom});
 
@@ -134,7 +133,6 @@ class _HpaSearchScreenState extends State<HpaSearchScreen> {
                             }));
                             break;
                           }
-                          break;
                         case 2:
                           {
                             collectionGlobalNavigatorKey.currentState

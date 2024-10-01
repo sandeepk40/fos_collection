@@ -2,19 +2,17 @@
 // import "package:flutter/material.dart";
 // import "package:flutter_bloc/flutter_bloc.dart";
 import "package:flutter_test/flutter_test.dart";
-import "package:fos_collection/features/nach/presentation/bloc/scan_natch_bloc.dart";
 //import "package:fos_collection/features/nach/presentation/ui/scan_nach_screen.dart";
-import "package:image_picker/image_picker.dart";
 //import "package:mocktail/mocktail.dart";
 //import 'package:mockito/.dart';
 //import 'package:mockito/mockito.dart';
 
 //@GenerateMocks([ScanNatchBloc])
 void main() {
-  var scanNatchBloc;
-  var xFile = XFile("test/resources/test_image.png");
+  // var scanNatchBloc;
+  // var xFile = XFile("test/resources/test_image.png");
   setUp(() {
-    scanNatchBloc = ScanNatchBloc();
+    // scanNatchBloc = ScanNatchBloc();
   });
   /*testWidgets("ScanNatchScreen renders correctly initially",
       (WidgetTester tester) async {

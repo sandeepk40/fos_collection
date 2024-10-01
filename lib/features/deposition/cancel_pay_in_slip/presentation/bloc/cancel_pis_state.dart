@@ -9,7 +9,7 @@ enum CancelPISStateStatus {
   none,
 }
 
-class CancelPISDataState extends Equatable {
+final class CancelPISDataState extends Equatable {
   CancelPISDataState copyWith(
       {Key? key,
       final CancelPISStateStatus? cancelPisStateStatus,
@@ -48,6 +48,13 @@ class CancelPISDataState extends Equatable {
       this.enableCancelPisButton = false});
 
   @override
-  List<Object?> get props =>
-      [cancelPisStateStatus, key, errorMessage, payInSlips, isSelectAll,enableCancelPisButton,cancelPISEntity];
+  List<Object?> get props => [
+        cancelPisStateStatus,
+        key,
+        errorMessage,
+        payInSlips,
+        isSelectAll,
+        enableCancelPisButton,
+        cancelPISEntity
+      ];
 }

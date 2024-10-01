@@ -49,7 +49,6 @@ void main() {
       expect(generateOtpRequest.mobile, "1234567890");
 
       expect(generateOtpRequest, equals(generateOtpRequestArrange));
-
     });
 
     test("toJson() and fromJson() should be inverses", () {
@@ -85,7 +84,8 @@ void main() {
       );
 
       expect(generateOtpRequest1, equals(generateOtpRequest2));
-      expect(generateOtpRequest1.hashCode, equals(generateOtpRequest2.hashCode));
+      expect(
+          generateOtpRequest1.hashCode, equals(generateOtpRequest2.hashCode));
       expect(generateOtpRequest1 == generateOtpRequest3, isFalse);
     });
   });

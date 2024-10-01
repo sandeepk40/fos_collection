@@ -17,7 +17,8 @@ class ImageProofWidget extends StatelessWidget {
       padding: const EdgeInsets.all(Constants.kPadding20),
       child: ImageCaptureWidget(
         title: context.dispositionAndDepositionLocalization.imageProofText,
-        subTitle: context.collectionCommonLocalization.captureAdditionalImagesText,
+        subTitle:
+            context.collectionCommonLocalization.captureAdditionalImagesText,
         isCameraOnly: true,
         isImageMandatory: true,
         imageList: selectedProofOfImages,

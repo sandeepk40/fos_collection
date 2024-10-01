@@ -48,7 +48,7 @@ class _TabWidgetState extends State<TabWidget>
           unselectedLabelColor: context.getColor(AppColor.primary_dark_grey),
           unselectedLabelStyle: Theme.of(context).textTheme.bodyMedium,
           indicatorColor: context.getColor(AppColor.secondary_blue),
-          overlayColor: MaterialStateProperty.resolveWith<Color>(
+          overlayColor: WidgetStateProperty.resolveWith<Color>(
             (states) => Colors.transparent,
           ),
           controller: widget.tabController,

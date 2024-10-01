@@ -1,7 +1,6 @@
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/core/entity/contact_number_entity.dart";
 import "package:fos_collection/features/add_contact/add_number/presentation/bloc/add_contact_bloc.dart";
-import "package:fos_collection/features/common/account/domain/entities/allocated_account_request_entity.dart";
 
 void main() {
   group("AddContactEvent", () {

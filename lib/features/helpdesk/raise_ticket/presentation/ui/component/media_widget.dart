@@ -37,30 +37,41 @@ class MediaWidget extends StatelessWidget {
                     },
                     child: Align(
                       alignment: Alignment.topRight,
-                      child: Icon(Icons.more_horiz, color: Colors.grey,),
+                      child: Icon(
+                        Icons.more_horiz,
+                        color: Colors.grey,
+                      ),
                     ),
                   ),
                 ),
                 Padding(
                   padding: const EdgeInsets.all(Constants.kSize15),
                   child: (fileList[index].mimeType == kImageMime ||
-                      fileList[index].mimeType == "" ||
-                      fileList[index].mimeType == null ||
-                      fileList[index].mimeType == kPNGMime) ? Image.file(
-                      File(fileList[index].path)) : Container(
-                    width: double.infinity,
-                    height: Constants.kSize150,
-                    child:Container(
-                      margin: const EdgeInsets.all(Constants.kSize38),
-                      padding: const EdgeInsets.all(Constants.kSize10),
-                      decoration: BoxDecoration(border: Border.all()), //       <--- BoxDecoration here
-                      child: Center(
-                        child: Text(
-                          fileList[index].mimeType == kPDFMime ? kPDF : kTIFF,
-                          style: TextStyle(fontSize: 30.0,color: AppColors.primaryDarkBlack),
+                          fileList[index].mimeType == "" ||
+                          fileList[index].mimeType == null ||
+                          fileList[index].mimeType == kPNGMime)
+                      ? Image.file(File(fileList[index].path))
+                      : Container(
+                          width: double.infinity,
+                          height: Constants.kSize150,
+                          child: Container(
+                            margin: const EdgeInsets.all(Constants.kSize38),
+                            padding: const EdgeInsets.all(Constants.kSize10),
+                            decoration: BoxDecoration(
+                                border: Border
+                                    .all()), //       <--- BoxDecoration here
+                            child: Center(
+                              child: Text(
+                                fileList[index].mimeType == kPDFMime
+                                    ? kPDF
+                                    : kTIFF,
+                                style: TextStyle(
+                                    fontSize: 30.0,
+                                    color: AppColors.primaryDarkBlack),
+                              ),
+                            ),
+                          ),
                         ),
-                      ),
-                    ),),
                 )
               ],
             ),
@@ -68,12 +79,14 @@ class MediaWidget extends StatelessWidget {
         });
   }
 
-  Future<void> showAlert(int index,BuildContext buildContext) async {
-    showDialog(context: buildContext,
+  Future<void> showAlert(int index, BuildContext buildContext) async {
+    showDialog(
+        context: buildContext,
         builder: (BuildContext context) {
           return AlertDialog(
             key: const Key("delete_item_alert"),
-            title:  Text(context.dispositionAndDepositionLocalization.doYouWantToDeleteThisItemText),
+            title: Text(context.dispositionAndDepositionLocalization
+                .doYouWantToDeleteThisItemText),
             actions: [
               ElevatedButton(
                   onPressed: () {

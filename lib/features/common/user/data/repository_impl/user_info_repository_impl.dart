@@ -1,5 +1,5 @@
 import "package:database/user/user_account_database_connector.dart";
-import "package:database/user/user_account_database_connectorImpl.dart";
+import "package:database/user/user_account_database_connector_impl.dart";
 import "package:database/user/user_profile_db.dart";
 import "package:network/endpoints/common/error_response.dart";
 import "package:network/assets/constants.dart";

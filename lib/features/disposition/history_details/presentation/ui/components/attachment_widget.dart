@@ -6,9 +6,9 @@ import "package:flutter/cupertino.dart";
 import "package:flutter/material.dart";
 
 class AttachmentWidget extends StatelessWidget {
-  Function(String, String)? onTapAttachment;
-  String imageName;
-  String imagePath;
+  final Function(String, String)? onTapAttachment;
+  final String imageName;
+  final String imagePath;
 
   AttachmentWidget(
       {Key? key,

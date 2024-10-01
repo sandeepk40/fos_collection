@@ -16,18 +16,17 @@ class ReceiptsWithErrorWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return ListView.builder(
         shrinkWrap: true,
-        itemCount: unBatchedPaymentListEntity
-            ?.receiptsWithError?.keys.length,
+        itemCount: unBatchedPaymentListEntity?.receiptsWithError?.keys.length,
         padding: EdgeInsets.zero,
         itemBuilder: (context, index) {
           return ReceiptErrorGroupWidget(
-              paymentModeLabel:
-              unBatchedPaymentListEntity
-                  ?.receiptsWithError?.keys
-                  .toList()[index].name.capitalize()??
+              paymentModeLabel: unBatchedPaymentListEntity
+                      ?.receiptsWithError?.keys
+                      .toList()[index]
+                      .name
+                      .capitalize() ??
                   "",
-              receiptDataEntityList:
-              unBatchedPaymentListEntity
+              receiptDataEntityList: unBatchedPaymentListEntity
                   ?.receiptsWithError?.values
                   .toList()[index]);
         });

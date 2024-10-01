@@ -24,6 +24,4 @@ class VerifyOtpRequestModel with EquatableMixin {
 
   @override
   List<Object?> get props => [ipaddress, otp, mobile];
-
-
 }

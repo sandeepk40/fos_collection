@@ -69,12 +69,11 @@ void main() {
 
     testWidgets("Ticket Detail Test has not additional Data (isExpanded)",
         (WidgetTester tester) async {
-
       final TicketDetailRepository ticketDetailRepository =
           TicketDetailRepositoryImpl(
               networkInfo: MockNetworkConnectivityInfo(),
               ticketDetailApi: mockTicketDetailApi);
-              
+
       final TicketDetailBloc ticketDetailBloc = TicketDetailBloc(
         ticketDetailRepository: ticketDetailRepository,
       );

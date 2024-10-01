@@ -37,7 +37,8 @@ class HaveYouSeenInsuranceClaimFormWidget extends StatelessWidget {
           height: Constants.kPadding30,
         ),
         ModeOfContactWidget(
-          title: context.dispositionAndDepositionLocalization.haveYouSeenTheInsuranceClaimFormText,
+          title: context.dispositionAndDepositionLocalization
+              .haveYouSeenTheInsuranceClaimFormText,
           titleTextStyle: AppFonts.georamaRegular14,
           isMandatory: true,
           radioOptions: [kYes, kNo],

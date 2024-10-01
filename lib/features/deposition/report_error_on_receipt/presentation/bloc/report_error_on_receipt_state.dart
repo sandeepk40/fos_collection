@@ -7,7 +7,7 @@ enum ReportErrorOnReceiptStatus {
   failure,
 }
 
-class ReportErrorOnReceiptState extends Equatable {
+final class ReportErrorOnReceiptState extends Equatable {
   ReportErrorOnReceiptState copyWith({
     Key? key,
     final String? errorMessage,
@@ -45,6 +45,7 @@ class ReportErrorOnReceiptState extends Equatable {
   final List<ReceiptDataEntity>? rejectedReceipts;
   final List<ReceiptDataEntity> selectedReceipts;
   final bool? enableReportErrReceiptButton;
+
   @override
   List<Object?> get props => [
         key,

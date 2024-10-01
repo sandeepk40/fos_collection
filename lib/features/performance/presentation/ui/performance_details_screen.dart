@@ -15,7 +15,6 @@ import "../../../../core/constants/allocated_accounts_widget_keys.dart";
 import "../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../core/utils/common_utils.dart";
 import "../../../collection_dashboard/domain/entities/performance/performance_metric_entity.dart";
-import "../../../common/master_config.dart";
 import "../../../widgets/collections_sticky_table/collection_metric_entity.dart";
 import "../../../widgets/collections_sticky_table/collections_sticky_table_widget.dart";
 import "../../../widgets/collections_sticky_table/format_type_extensions.dart";
@@ -24,7 +23,8 @@ import "../bloc/performance_details_event.dart";
 import "../bloc/performance_details_state.dart";
 
 class PerformanceDetailsScreen extends StatelessWidget {
-  List<PerformanceMetricEntity> performanceMetricList;
+  final List<PerformanceMetricEntity> performanceMetricList;
+
   PerformanceDetailsScreen({super.key, required this.performanceMetricList});
 
   @override
@@ -40,7 +40,8 @@ class PerformanceDetailsScreen extends StatelessWidget {
 }
 
 class PerformanceDetailsScreenView extends StatelessWidget {
-  List<PerformanceMetricEntity> performanceMetricList;
+  final List<PerformanceMetricEntity> performanceMetricList;
+
   PerformanceDetailsScreenView(
       {super.key, required this.performanceMetricList});
 
@@ -112,8 +113,7 @@ class PerformanceDetailsScreenView extends StatelessWidget {
                         return MapEntry(
                             StickyColumn(
                                 title:
-                                    "${key.name}\n(${key.contractCount.toInt()})" ??
-                                        "-"),
+                                    "${key.name}\n(${key.contractCount.toInt()})"),
                             value.map((element) {
                               return StickyRow(
                                   order: element.order,

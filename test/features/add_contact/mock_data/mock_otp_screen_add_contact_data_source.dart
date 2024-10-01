@@ -116,8 +116,8 @@ class MockRegenerateOtpApi extends Mock implements RegenerateOtpApi {
 class MockRegenerateOtpApiFailure extends Mock implements RegenerateOtpApi {
   @override
   Future<re_generate_otp_model.RegenerateOtpResponseModel>
-  requestReGenerateOtpCall(
-      {required RegenerateOtpRequestModel? reGenerateOtpRequestModel}) {
+      requestReGenerateOtpCall(
+          {required RegenerateOtpRequestModel? reGenerateOtpRequestModel}) {
     return Future.value(RegenerateOtpResponseModel(
         status: "failuer", data: re_generate_otp_model.Data(success: "false")));
   }

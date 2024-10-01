@@ -12,7 +12,7 @@ enum MyCalendarScreenStatus {
   none,
 }
 
-class MyCalendarDataState extends Equatable {
+final class MyCalendarDataState extends Equatable {
   MyCalendarDataState(
       {required this.toggleCalendarFormat,
       required this.currentCalendarFormat,

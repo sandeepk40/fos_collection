@@ -46,7 +46,7 @@ class HomeCollectionActivityDetailsWidget extends StatelessWidget {
             final item = myCollectionSummaryWidgetList[index];
             return HomeCollectionActivityDetailsItem(
               title: mapToSubTitle(context, item.type),
-              count: getMetricDataValue(context,item),
+              count: getMetricDataValue(context, item),
             );
           },
           itemCount: myCollectionSummaryWidgetList.length,

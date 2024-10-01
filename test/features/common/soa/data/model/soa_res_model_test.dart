@@ -13,7 +13,6 @@ void main() {
           afcRate: "5.0",
         ),
         errorCode: "0",
-        errorResponse: null,
       );
       final json = model.toJson();
       expect(json, isA<Map>());

@@ -12,7 +12,7 @@ enum ACHMandateStatus {
   none,
 }
 
-class ACHMandateState extends Equatable {
+final class ACHMandateState extends Equatable {
   final ACHMandateStatus status;
   final List<String> achMandateList;
   final String selectedAchValue;

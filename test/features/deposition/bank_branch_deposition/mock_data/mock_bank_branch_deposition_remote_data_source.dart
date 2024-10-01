@@ -137,7 +137,7 @@ class MockUnDepositedPaymentsDbDataSource extends Mock
 final position = Position(
     longitude: -122.406417,
     latitude: 37.785834,
-    timestamp: null,
+    timestamp: DateTime.now(),
     accuracy: 0.0,
     altitude: 0.0,
     altitudeAccuracy: 0.0,

@@ -31,18 +31,9 @@ class QuickUtilitiesHeader extends StatelessWidget {
 
 class QuickUtilitiesDetails extends StatelessWidget {
   final bool isSuperVisor;
-
-  QuickUtilitiesDetails(
-      {super.key,
-      required this.onPressedTile,
-      this.isOnline = true,
-      bool? isSuperVisor})
-      : isSuperVisor = isSuperVisor ?? false;
-
   final Function(QuickUtilMenu menu) onPressedTile;
-  bool isOnline;
-
-  List<QuickUtilitiesModel> menuList = [
+  final bool isOnline;
+  final List<QuickUtilitiesModel> menuList = [
     QuickUtilitiesModel(
       menu: QuickUtilMenu.account,
     ),
@@ -53,6 +44,13 @@ class QuickUtilitiesDetails extends StatelessWidget {
       menu: QuickUtilMenu.calendar,
     ),
   ];
+
+  QuickUtilitiesDetails(
+      {super.key,
+      required this.onPressedTile,
+      this.isOnline = true,
+      bool? isSuperVisor})
+      : isSuperVisor = isSuperVisor ?? false;
 
   @override
   Widget build(BuildContext context) {

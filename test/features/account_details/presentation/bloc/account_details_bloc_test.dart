@@ -256,8 +256,10 @@ void main() {
 
   Set<int> askedPermissions = {};
   void setupPermissions(Map<int, int> permissions) {
-    MethodChannel("flutter.baseflow.com/permissions/methods")
-        .setMockMethodCallHandler((MethodCall methodCall) async {
+    final methodsChannel =
+        MethodChannel("flutter.baseflow.com/permissions/methods");
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(methodsChannel, (methodCall) async {
       switch (methodCall.method) {
         case "requestPermissions":
           return permissions;
@@ -271,12 +273,15 @@ void main() {
           }
           return PermissionStatus.permanentlyDenied.index;
       }
+      return null;
     });
   }
 
   void setupBluetoothConnection() {
-    MethodChannel("flutter_bluetooth_vt97_printer_plugin")
-        .setMockMethodCallHandler((MethodCall methodCall) async {
+    final printerChannel =
+        MethodChannel("flutter_bluetooth_vt97_printer_plugin");
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(printerChannel, (methodCall) async {
       if (methodCall.method == "openDeviceConnection") {
         return ""; // set initial values here if desired
       }
@@ -288,16 +293,22 @@ void main() {
   }
 
   void checkNetwork() {
-    MethodChannel("dev.fluttercommunity.plus/connectivity")
-        .setMockMethodCallHandler((MethodCall methodCall) async {
+    final connectivityChannel =
+        MethodChannel("dev.fluttercommunity.plus/connectivity");
+
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(connectivityChannel, (methodCall) async {
       if (methodCall.method == "isConnected") {
         return true; // set initial values here if desired
       }
       return null;
     });
 
-    MethodChannel("dev.fluttercommunity.plus/NetworkConnectivityInfo")
-        .setMockMethodCallHandler((MethodCall methodCall) async {
+    final networkConnectivityInfoChannel =
+        MethodChannel("dev.fluttercommunity.plus/NetworkConnectivityInfo");
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(networkConnectivityInfoChannel,
+            (methodCall) async {
       if (methodCall.method == "isConnected") {
         return true; // set initial values here if desired
       }
@@ -306,8 +317,9 @@ void main() {
   }
 
   void launchUri() {
-    MethodChannel("plugins.flutter.io/url_launcher")
-        .setMockMethodCallHandler((MethodCall methodCall) async {
+    final urlLauncherChannel = MethodChannel("plugins.flutter.io/url_launcher");
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(urlLauncherChannel, (methodCall) async {
       if (methodCall.method == "launchUrl") {
         return true; // set initial values here if desired
       }
@@ -316,8 +328,9 @@ void main() {
   }
 
   void locationPluginMethod() {
-    MethodChannel("flutter.baseflow.com/geolocator")
-        .setMockMethodCallHandler((MethodCall methodCall) async {
+    final gelocatorChannel = MethodChannel("flutter.baseflow.com/geolocator");
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(gelocatorChannel, (methodCall) async {
       if (methodCall.method == "getCurrentPosition") {
         return true; // set initial values here if desired
       }

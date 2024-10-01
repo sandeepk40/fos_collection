@@ -20,14 +20,13 @@ import "components/view_pay_in_slip_card_widget.dart";
 
 class ViewPayInSlipScreen extends StatelessWidget {
   ViewPayInSlipType? selectedFilter;
-  ViewPayInSlipActions? viewPayInSlipActions;
+  final ViewPayInSlipActions? viewPayInSlipActions;
 
   ViewPayInSlipScreen({
     Key? key,
     ViewPayInSlipActions? actions,
-  }) : super(key: key) {
-    viewPayInSlipActions = actions ?? ViewPayInSlipActions();
-  }
+  })  : viewPayInSlipActions = actions ?? ViewPayInSlipActions(),
+        super(key: key);
 
   @override
   Widget build(BuildContext context) {

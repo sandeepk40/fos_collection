@@ -1,9 +1,8 @@
 part of "disposition_history_details_bloc.dart";
 
-@immutable
-abstract class PtpMomHistoryDetailsEvent {}
+sealed class PtpMomHistoryDetailsEvent {}
 
-class IntialDataHistoryDetailsEvent extends PtpMomHistoryDetailsEvent {
+final class IntialDataHistoryDetailsEvent extends PtpMomHistoryDetailsEvent {
   final String hpaNumber;
   final String refrenceNumber;
 
@@ -11,7 +10,7 @@ class IntialDataHistoryDetailsEvent extends PtpMomHistoryDetailsEvent {
       {this.hpaNumber = "", this.refrenceNumber = ""});
 }
 
-class AttachmentDownloadApiEvent extends PtpMomHistoryDetailsEvent {
+final class AttachmentDownloadApiEvent extends PtpMomHistoryDetailsEvent {
   final String documentVersionId;
   final FileType fileType;
   final String fileName;
@@ -22,7 +21,8 @@ class AttachmentDownloadApiEvent extends PtpMomHistoryDetailsEvent {
       required this.fileName});
 }
 
-class DispositionHistoryDetailsApiEvent extends PtpMomHistoryDetailsEvent {
+final class DispositionHistoryDetailsApiEvent
+    extends PtpMomHistoryDetailsEvent {
   final String hpaNumber;
   final String refrenceNumber;
 

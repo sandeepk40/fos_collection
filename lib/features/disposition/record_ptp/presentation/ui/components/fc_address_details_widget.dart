@@ -4,7 +4,6 @@ import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/fonts/app_fonts.dart";
 import "package:flutter/material.dart";
-import "../../../../../../core/constants/app_strings.dart";
 import "../../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../common/account/domain/entities/contact_address_entity.dart";
 

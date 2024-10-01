@@ -38,14 +38,13 @@ class RiskTypeWidget extends StatelessWidget {
                     const TextSpan(text: " "),
                     TextSpan(
                       text: title,
-                      style: AppFonts.georamaMedium12
-                          .copyWith(color: color),
+                      style: AppFonts.georamaMedium12.copyWith(color: color),
                     ),
                   ],
                 ),
               ),
         isCCReferred
-            ?  OfferTagWidget(
+            ? OfferTagWidget(
                 text: context.allocatedAccountLocalization.ccReferredText,
                 statusFillColor: AppColor.primary_black,
                 isLeftClip: true,

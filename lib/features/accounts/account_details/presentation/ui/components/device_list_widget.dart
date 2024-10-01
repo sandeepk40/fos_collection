@@ -5,12 +5,11 @@ import "package:flutter_blue_plus/flutter_blue_plus.dart";
 import "package:flutter/material.dart";
 
 class DeviceListWidget extends StatelessWidget {
-  Function(String, String, BuildContext) onDeviceSelected;
-  List<BluetoothDevice> deviceList;
+  final Function(String, String, BuildContext) onDeviceSelected;
+  final List<BluetoothDevice> deviceList;
+
   DeviceListWidget(
       {super.key, required this.deviceList, required this.onDeviceSelected});
-
-  List<Map<String, Object>> list = [];
 
   @override
   Widget build(BuildContext context) {
@@ -22,17 +21,17 @@ class DeviceListWidget extends StatelessWidget {
             child: Row(
               children: [
                 Expanded(
-                    child: Center(
-                        child: Text(
-                  key: Key("filter_and_sort_key"),
-                  //key: Key(kFilterAndSort),
-                  "Select Printer",
-                  style: AppFonts.georamaSemiBold20,
-                ))),
+                  child: Center(
+                    child: Text(
+                      key: Key("filter_and_sort_key"),
+                      //key: Key(kFilterAndSort),
+                      "Select Printer",
+                      style: AppFonts.georamaSemiBold20,
+                    ),
+                  ),
+                ),
                 IconButton(
-                  onPressed: () {
-                    Navigator.pop(context);
-                  },
+                  onPressed: () => Navigator.pop(context),
                   icon: const Icon(
                     Icons.close,
                     color: AppColors.primaryBlack,

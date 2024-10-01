@@ -15,7 +15,6 @@ import "package:network/utils/connectivity_info.dart";
 import "../../../../core/constants/app_constants.dart";
 import "../../../../core/constants/app_strings.dart";
 import "../../../../core/utils/location_helper.dart";
-import "../../../../core/utils/network_helper.dart";
 import "../../../../network/network_service.dart";
 import "../../data/datasource/srp_api.dart";
 import "../../data/repository_impl/srp_repository_impl.dart";

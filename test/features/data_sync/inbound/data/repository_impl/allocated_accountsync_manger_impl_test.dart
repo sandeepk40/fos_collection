@@ -1,8 +1,5 @@
-import "dart:typed_data";
-
 import "package:database/collection/data_sync/allocated_accountsync_db_source_impl.dart";
 import "package:fos_collection/core/constants/app_constants.dart";
-import "package:fos_collection/core/utils/date_time_helper.dart";
 import "package:fos_collection/features/common/user/domain/entities/user_info_entity.dart";
 import "package:fos_collection/features/common/user/domain/repository/user_info_repository.dart";
 import "package:fos_collection/features/data_sync/inbound/domain/entities/account_last_sync_details_entity.dart";

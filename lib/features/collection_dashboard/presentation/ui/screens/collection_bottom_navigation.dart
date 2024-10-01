@@ -10,7 +10,6 @@ import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/fonts/app_fonts.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
-import "../../../../../core/components/custom_loading_indicator.dart";
 import "../../../../../core/components/section_container.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
@@ -476,11 +475,8 @@ class _CollectionBottomNavigationViewState
     return showDialog(
       context: buildContext,
       builder: (BuildContext context) {
-        return WillPopScope(
-          onWillPop: () async {
-            // Prevent back button popup is shown
-            return false;
-          },
+        return PopScope(
+          onPopInvoked: (didPop) => false,
           child: CustomDialogBoxWidget(
             image: AppAsset.withdraw_prompt,
             title: context.collectionCommonLocalization.accessDisabled,

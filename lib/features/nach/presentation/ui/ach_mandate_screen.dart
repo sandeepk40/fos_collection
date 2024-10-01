@@ -11,7 +11,6 @@ import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "../../../accounts/account_details/domain/entities/contact_address_entity.dart";
 import "../../../add_contact/add_number/presentation/ui/screens/add_contact_screen.dart";
-import "../../../common/account/domain/entities/contact_address_entity.dart";
 import "../../../helpdesk/raise_ticket/presentation/ui/raise_a_ticket_screen.dart";
 import "components/nach_status_dialog_widget.dart";
 import "scan_nach_screen.dart";
@@ -53,7 +52,7 @@ class ACHMandateScreen extends StatelessWidget {
             loanAccountNumber: loanAccountNumber,
             bankAccountNumber: bankAccountNumber)),
       child: ACHMandateView(
-        listContactNumber: listContactNumber ?? [],
+        listContactNumber: listContactNumber,
         listContactAddresses: listAddresses ?? [],
       ),
     );

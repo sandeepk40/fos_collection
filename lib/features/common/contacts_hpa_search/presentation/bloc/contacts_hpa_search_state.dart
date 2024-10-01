@@ -1,11 +1,11 @@
-part of 'contacts_hpa_search_bloc.dart';
+part of "contacts_hpa_search_bloc.dart";
 
 @immutable
 abstract class AddAddressSearchState {}
 
 enum AddAddressSearchStatus { loading, loaded, initial }
 
-class AddAddressSearchDataState extends AddAddressSearchState {
+final class AddAddressSearchDataState extends AddAddressSearchState {
   bool? noRecordFound;
   String? searchedHpaNumber;
   bool? loading;
@@ -24,14 +24,4 @@ class AddAddressSearchDataState extends AddAddressSearchState {
     required this.hpaSearchStatus,
     this.userInfoEntity,
   });
-
-  @override
-  List<Object?> get props => [
-        allocatedAccountEntity,
-        noRecordFound,
-        showMessage,
-        searchedHpaNumber,
-        userInfoEntity,
-        stateCounter,
-      ];
 }

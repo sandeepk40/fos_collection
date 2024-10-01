@@ -38,7 +38,7 @@ class PaymentHistoryWidget extends StatelessWidget {
       this.onPennyDropYesButtonTapped});
 
   final PaymentHistoryEntity? paymentHistoryEntity;
-  Function(PaymentHistoryItemEntity, PaymentHistoryEntity) printData;
+  final Function(PaymentHistoryItemEntity, PaymentHistoryEntity) printData;
   final bool isOffline;
   final BorrowerDetailsEntity? borrowerDetailsEntity;
   final List<CoBorrowerEntity>? coBorrowerEntity;

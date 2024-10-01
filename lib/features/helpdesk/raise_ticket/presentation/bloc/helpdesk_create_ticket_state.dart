@@ -8,7 +8,7 @@ enum HelpDeskCreateTicketStatus {
   none,
 }
 
-class HelpDeskLoadedState extends Equatable {
+final class HelpDeskLoadedState extends Equatable {
   HelpDeskLoadedState copyWith({
     final HelpDeskCreateTicketStatus? status,
     final RaiseATicketData? data,

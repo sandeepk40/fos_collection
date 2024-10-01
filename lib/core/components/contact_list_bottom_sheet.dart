@@ -20,6 +20,8 @@ class ContactListBottomSheet extends StatelessWidget {
 
   final List<ContactNumberEntity>? contactNumberListEntity;
   final Function(String? selectContact)? onCallButtonTap;
+
+  // TODO: Refactor class variable
   String? selectedContactNumber;
   @override
   Widget build(BuildContext context) {
@@ -92,6 +94,7 @@ class GetContactListWidget extends StatelessWidget {
   final List<ContactNumberEntity>? contactNumberListEntity;
   final Function(String? selectOneContact)? selectContactFromList;
   late ValueNotifier<String>? selectedContactNumberNotifier;
+  // TODO: Refactor class variable
   String? id;
 
   @override
@@ -172,7 +175,7 @@ class GetCallNowButtonWidget extends StatelessWidget {
           borderColor: kLightGreyColor,
           label: context.allocatedAccountLocalization.callNowText,
           style: TextStyle(color: context.getColor(AppColor.primary_white)),
-          backgroundColor: MaterialStateColor.resolveWith(
+          backgroundColor: WidgetStateColor.resolveWith(
               (states) => context.getColor(AppColor.primary_black)),
           onPressed: () {
             onCallButtonTap!();

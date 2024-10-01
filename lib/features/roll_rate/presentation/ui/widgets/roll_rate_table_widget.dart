@@ -8,7 +8,7 @@ import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../domain/entities/roll_rate_entity.dart";
 
 class RollRateTableWidget extends StatelessWidget {
-  List<RollRateEntity> tableData;
+  final List<RollRateEntity> tableData;
 
   RollRateTableWidget({required this.tableData});
 

@@ -1,4 +1,3 @@
-
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/features/add_contact/add_number/domain/entities/add_contact_entity.dart";
 import "package:fos_collection/features/add_contact/add_number/presentation/bloc/add_contact_bloc.dart";
@@ -28,7 +27,8 @@ void main() {
 
       expect(newState.status, equals(AddContactStatus.success));
       expect(newState.alert, equals(AddContactAlert.noValidNumber));
-      expect(newState.toastMessage, equals(AddContactToastMessage.noRecordFound));
+      expect(
+          newState.toastMessage, equals(AddContactToastMessage.noRecordFound));
       expect(newState.isShowLoader, equals(false));
       expect(newState.isNumberDuplicate, equals(true));
       expect(newState.isSearched, equals(false));

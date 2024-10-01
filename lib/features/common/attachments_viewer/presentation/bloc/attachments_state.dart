@@ -1,11 +1,11 @@
-part of 'attachments_bloc.dart';
+part of "attachments_bloc.dart";
 
 enum AttachmentsDataStateStatus {
   fileCreated,
   none,
 }
 
-class AttachmentsDataState extends Equatable {
+final class AttachmentsDataState extends Equatable {
   final AttachmentsDataStateStatus? status;
   final String? filePath;
   final String? filename;

@@ -1,6 +1,5 @@
 import "package:equatable/equatable.dart";
 
-import "../../../../data_sync/outbound/data/models/record_ptp_request_mapper.dart";
 import "sub_address_code_value_entity.dart";
 
 class AddAddressEntity extends Equatable {

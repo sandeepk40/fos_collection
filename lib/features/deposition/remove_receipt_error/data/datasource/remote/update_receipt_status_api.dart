@@ -12,6 +12,6 @@ abstract class UpdateReceiptStatusApi {
   @POST("payment/update-receipt-status")
   Future<UpdateReceiptStatusResponseModel> updateReceiptStatusApiService(
       {@Body()
-          required UpdateReceiptStatusRequestModel
-              updateReceiptStatusRequestModel});
+      required UpdateReceiptStatusRequestModel
+          updateReceiptStatusRequestModel});
 }

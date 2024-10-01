@@ -1,7 +1,6 @@
 part of "hpa_search_bloc.dart";
 
-@immutable
-abstract class HpaSearchState extends Equatable {}
+sealed class HpaSearchState extends Equatable {}
 
 enum HpaSearchStatus { loading, loaded, initial, isOffline }
 
@@ -10,11 +9,10 @@ enum HpaSearchListener {
   lowBatteryLevelDanger,
 }
 
-class HpaSearchDataState extends HpaSearchState {
+final class HpaSearchDataState extends HpaSearchState {
   final int? stateCounter;
   final bool? noRecordFound;
   final String? searchedHpaNumber;
-  // final bool? loading;
   final String? showMessage;
   final AllocatedAccountEntity? allocatedAccountEntity;
   final HpaSearchStatus hpaSearchStatus;

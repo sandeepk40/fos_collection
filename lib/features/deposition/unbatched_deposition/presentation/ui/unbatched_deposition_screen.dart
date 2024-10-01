@@ -592,8 +592,11 @@ class UnBatchedDepositionScreen extends StatelessWidget {
                                                         totalAmountSelectedReceipts:
                                                             totalAmountSelectedReceipts);
                                               } else {
-                                                _onConfirmClick(receiptsList,
-                                                    selectedFilter, context);
+                                                if (state.isButtonEnable ==
+                                                    true) {
+                                                  _onConfirmClick(receiptsList,
+                                                      selectedFilter, context);
+                                                }
                                               }
                                             },
                                           ),

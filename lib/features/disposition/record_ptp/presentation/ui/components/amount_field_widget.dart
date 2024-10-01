@@ -31,10 +31,12 @@ class AmountFieldWidget extends StatelessWidget {
           : "",
       onChanged: (value) {
         double? selectedValue = double.tryParse(value.replaceAll(",", ""));
-        context.read<RecordPtpBloc>().add(RecordPtpFieldChangeEvent(
-              selectField: RecordPtpFieldSelect.amount,
-              amount: selectedValue,
-            ));
+        context.read<RecordPtpBloc>().add(
+              RecordPtpFieldChangeEvent(
+                selectField: RecordPtpFieldSelect.amount,
+                amount: selectedValue,
+              ),
+            );
       },
     );
   }

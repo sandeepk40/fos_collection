@@ -49,8 +49,7 @@ class HeaderTitleWidget extends StatelessWidget {
         Visibility(
           visible: trailingIconData != null,
           child: RawMaterialButton(
-            materialTapTargetSize:
-            MaterialTapTargetSize.shrinkWrap,
+            materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
             onPressed: onGoActionTapped,
             shape: const CircleBorder(),
             constraints: const BoxConstraints.tightFor(

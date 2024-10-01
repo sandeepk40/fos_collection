@@ -7,8 +7,6 @@ import "package:network/utils/connectivity_info.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/entity/contact_number_entity.dart";
 import "../../../../../core/utils/device_Info_helper.dart";
-import "../../../../common/account/data/repository_imp/allocated_accounts_repository_impl.dart";
-import "../../../../common/account/domain/entities/allocated_account_request_entity.dart";
 import "../../../../common/account/domain/repositories/allocated_accounts_repository.dart";
 import "../../data/repository_imp/generate_otp_repository_impl.dart";
 import "../../domain/entities/add_contact_entity.dart";
@@ -21,19 +19,15 @@ part "add_contact_state.dart";
 
 class AddContactBloc extends Bloc<AddContactEvent, AddContactDataState> {
   int count = 0;
-  final NetworkConnectivityInfo _connectivityInfo;
+
   final GenerateOtpRepository _generateOtpRepository;
-  final AllocatedAccountsRepository _allocatedAccountsRepository;
 
   AddContactBloc(
       {NetworkConnectivityInfo? connectivityInfo,
       GenerateOtpRepository? generateOtpRepository,
       AllocatedAccountsRepository? allocatedAccountsRepository})
-      : _connectivityInfo = connectivityInfo ?? NetworkConnectivityInfo(),
-        _generateOtpRepository =
+      : _generateOtpRepository =
             generateOtpRepository ?? GenerateOtpRepositoryImpl(),
-        _allocatedAccountsRepository =
-            allocatedAccountsRepository ?? AllocatedAccountsRepositoryImpl(),
         super(AddContactDataState(status: AddContactStatus.none)) {
     on<OnNumberUpdated>(_eventOnUpdateNumber);
     on<OnVerifyEvent>(_verifyContactEvent);

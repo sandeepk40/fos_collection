@@ -1,7 +1,6 @@
 import "package:dls/assets/app_asset.dart";
 import "package:dls/assets/app_asset_context_extension.dart";
 import "package:dls/assets/constants.dart";
-import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_colors.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
@@ -18,6 +17,15 @@ import "../../../../../disposition/record_ptp/presentation/ui/components/image_c
 import "../../../domain/entities/bank_branch_ack_pis_entity.dart";
 
 class AddAckPisWidget extends StatelessWidget {
+  final int index;
+  final AckPisEntity? ackPisEntity;
+  final Function(int)? deleteCardAction;
+  final Function(int)? deleteServerImageAction;
+  final Function(XFile) onAckPisSelection;
+  final Function onAckPisDelete;
+  final bool deleteCardButtonRequired;
+  final bool isMandatory;
+
   AddAckPisWidget({
     super.key,
     required this.index,
@@ -29,14 +37,6 @@ class AddAckPisWidget extends StatelessWidget {
     this.deleteCardButtonRequired = true,
     this.isMandatory = true,
   });
-  int index;
-  AckPisEntity? ackPisEntity;
-  Function(int)? deleteCardAction;
-  Function(int)? deleteServerImageAction;
-  Function(XFile) onAckPisSelection;
-  Function onAckPisDelete;
-  bool deleteCardButtonRequired;
-  bool isMandatory;
 
   @override
   Widget build(BuildContext context) {

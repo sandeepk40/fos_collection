@@ -21,7 +21,10 @@ class RecordPtpMomFieldWidget extends StatelessWidget {
   final Function() onAddNumber;
 
   RecordPtpMomFieldWidget(
-      {Key? key, required this.state,required this.onAddNumber, this.isAllocatedUser = false})
+      {Key? key,
+      required this.state,
+      required this.onAddNumber,
+      this.isAllocatedUser = false})
       : super(key: key);
 
   @override

@@ -1,6 +1,6 @@
 import "../../nach_constants.dart";
 
-class ACHMandateRequestModel {
+final class ACHMandateRequestModel {
   ACHMandateRequestModel();
 
   static Map<String, dynamic> toJson(

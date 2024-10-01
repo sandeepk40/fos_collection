@@ -116,7 +116,11 @@ class CollectPaymentBloc
 
   FutureOr<void> _onCheckAllDeniedRestriction(SubmitCollectPaymentEvent event,
       Emitter<CollectPaymentDataState> emit) async {
-    emit(state.copyWith(key: UniqueKey(), showLoader: true, showMessage: ""));
+    emit(state.copyWith(
+        key: UniqueKey(),
+        showLoader: true,
+        isSubmitEnable: false,
+        showMessage: ""));
     await systemStatusManager.requestAllRestrictions();
     final deniedRestrictions =
         systemStatusManager.permanentlyDeniedMandatoryRestrictions();
@@ -124,6 +128,7 @@ class CollectPaymentBloc
       emit(state.copyWith(
         key: UniqueKey(),
         showLoader: false,
+        isSubmitEnable: true,
         showMessage: "",
         restriction: deniedRestrictions,
       ));
@@ -137,6 +142,7 @@ class CollectPaymentBloc
     emit(state.copyWith(
         key: UniqueKey(),
         showLoader: false,
+        isSubmitEnable: true,
         showMessage: "",
         succesAlert: false));
   }
@@ -190,7 +196,7 @@ class CollectPaymentBloc
       AddressEntity? addressEntity = paymentEntity
           .recordPtpEntity.allocatedAccountEntity?.addressEntity
           ?.firstWhereOrNull(
-              (element) => (element.primaryBorrowerAddressType == KPermanent));
+              (element) => (element.primaryBorrowerAddressType == kPermanent));
       paymentEntity.customerState = addressEntity?.state;
     }
 
@@ -202,6 +208,7 @@ class CollectPaymentBloc
         emit(state.copyWith(
             key: UniqueKey(),
             showLoader: false,
+            isSubmitEnable: true,
             showMessage: "",
             showDynamicQrCode: true));
       }
@@ -216,6 +223,7 @@ class CollectPaymentBloc
         emit(state.copyWith(
             key: UniqueKey(),
             showLoader: false,
+            isSubmitEnable: true,
             succesAlert: false,
             allowedAmount: (MasterConfig.dataConfig.kDailyCashCollectionLimit -
                     (paymentEntity.recordPtpEntity.totalConsumedLimit ?? 0))
@@ -266,6 +274,7 @@ class CollectPaymentBloc
     emit(state.copyWith(
         key: UniqueKey(),
         showLoader: false,
+        isSubmitEnable: true,
         succesAlert: true,
         showMessage: ""));
   }
@@ -294,6 +303,7 @@ class CollectPaymentBloc
     emit(state.copyWith(
         key: UniqueKey(),
         showLoader: false,
+        isSubmitEnable: true,
         succesAlert: false,
         showMessage: ""));
   }
@@ -304,6 +314,7 @@ class CollectPaymentBloc
     emit(state.copyWith(
         key: UniqueKey(),
         showLoader: false,
+        isSubmitEnable: true,
         succesAlert: true,
         showMessage: ""));
   }
@@ -553,7 +564,8 @@ class CollectPaymentBloc
         listCollectionPaymentFieldError.add(collectionPaymentFieldError);
       }
 
-      if ((paymentEntity.accountHolderName?.isEmpty ?? true) || !CommonUtils.isAlphaNumeric(paymentEntity.accountHolderName ?? "")) {
+      if ((paymentEntity.accountHolderName?.isEmpty ?? true) ||
+          !CommonUtils.isAlphaNumeric(paymentEntity.accountHolderName ?? "")) {
         isDataValid = false;
       }
       if (paymentEntity.accountNumber?.isEmpty ?? true) {
@@ -574,17 +586,21 @@ class CollectPaymentBloc
 
       if (paymentEntity.recordPtpEntity.selectSubDispositionEntity!.name
           .contains(kCheque)) {
-        if ((paymentEntity.chequeNumber?.isEmpty ?? true)|| !CommonUtils.isAlphaNumeric(paymentEntity.chequeNumber ?? "")) {
+        if ((paymentEntity.chequeNumber?.isEmpty ?? true) ||
+            !CommonUtils.isAlphaNumeric(paymentEntity.chequeNumber ?? "")) {
           isDataValid = false;
         }
       } else if (paymentEntity.recordPtpEntity.selectSubDispositionEntity!.name
           .contains(kDD)) {
-        if ((paymentEntity.ddNumber?.isEmpty ?? true) || !CommonUtils.isAlphaNumeric(paymentEntity.ddNumber ?? "")) {
+        if ((paymentEntity.ddNumber?.isEmpty ?? true) ||
+            !CommonUtils.isAlphaNumeric(paymentEntity.ddNumber ?? "")) {
           isDataValid = false;
         }
       }
 
-      if (paymentEntity.ifsc != null && paymentEntity.ifsc!.length < 11 && !CommonUtils.isAlphaNumeric(paymentEntity.ifsc ?? "" )) {
+      if (paymentEntity.ifsc != null &&
+          paymentEntity.ifsc!.length < 11 &&
+          !CommonUtils.isAlphaNumeric(paymentEntity.ifsc ?? "")) {
         isValidIfsc = false;
         paymentEntity.bankName = "";
         paymentEntity.branchName = "";

@@ -358,7 +358,7 @@ class RecordPtpEntity with EquatableMixin {
           allocatedAccountEntity?.customerName?.trim();
     } else if (allocatedAccountEntity?.accountName != null) {
       data[RecordPtpRequestMapper.customerName] =
-          allocatedAccountEntity?.accountName?.trim();
+          allocatedAccountEntity?.accountName.trim();
     }
 
     data[RecordPtpRequestMapper.allocatedUser] = userId;
@@ -424,7 +424,7 @@ class RecordPtpEntity with EquatableMixin {
       case RecordPtpWhichForm.followupCall:
         if (allocatedAccountEntity?.lineOfBusiness == kBFE) {
           data[RecordPtpRequestMapper.followUpDate] =
-              calenderDate?.replaceAll('/', '-');
+              calenderDate?.replaceAll("/", "-");
         } else {
           data[RecordPtpRequestMapper.followUpDate] =
               DateTimeHelper.changeDateFormatRecordPtp(date);
@@ -475,7 +475,7 @@ class RecordPtpEntity with EquatableMixin {
         data[RecordPtpRequestMapper.address] = contactFullAddress;
         if (allocatedAccountEntity?.lineOfBusiness == kBFE) {
           data[RecordPtpRequestMapper.followUpDate] =
-              calenderDate?.replaceAll('/', '-');
+              calenderDate?.replaceAll("/", "-");
         } else {
           data[RecordPtpRequestMapper.followUpDate] =
               DateTimeHelper.changeDateFormatRecordPtp(date);

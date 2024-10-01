@@ -23,11 +23,10 @@ import "../../bloc/home/home_screen_bloc.dart";
 import "home_screen_search_actions.dart";
 
 class HomeScreenSearch extends StatelessWidget {
-  HomeScreenSearch({super.key, HomeScreenSearchActions? actions}) {
-    homeScreenSearchActions = actions ?? HomeScreenSearchActions();
-  }
+  final HomeScreenSearchActions? homeScreenSearchActions;
 
-  HomeScreenSearchActions? homeScreenSearchActions;
+  HomeScreenSearch({super.key, HomeScreenSearchActions? actions})
+      : homeScreenSearchActions = actions ?? HomeScreenSearchActions();
 
   @override
   Widget build(BuildContext context) {
@@ -158,7 +157,7 @@ class HomeScreenSearch extends StatelessWidget {
 class AccountsListSearchWidget extends StatelessWidget {
   final List<AllocatedAccountEntity> listAccounts;
   final Key? accountListKey;
-  HomeScreenSearchActions? actions;
+  final HomeScreenSearchActions? actions;
 
   AccountsListSearchWidget(
       {required this.listAccounts,

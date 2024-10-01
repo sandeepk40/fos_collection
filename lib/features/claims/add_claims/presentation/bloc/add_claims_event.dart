@@ -1,13 +1,12 @@
 part of "add_claims_bloc.dart";
 
-@immutable
-abstract class AddClaimsEvent {}
+sealed class AddClaimsEvent {}
 
-class InitAddClaimsPageEvent extends AddClaimsEvent {}
+final class InitAddClaimsPageEvent extends AddClaimsEvent {}
 
-class SubmitClaimsEvent extends AddClaimsEvent {}
+final class SubmitClaimsEvent extends AddClaimsEvent {}
 
-class updateModeOfTravelEvent extends AddClaimsEvent {
+final class updateModeOfTravelEvent extends AddClaimsEvent {
   final String modeOfTravel;
 
   updateModeOfTravelEvent({required this.modeOfTravel});
@@ -15,7 +14,7 @@ class updateModeOfTravelEvent extends AddClaimsEvent {
   List<Object?> get props => [modeOfTravel];
 }
 
-class updateVisitPurposeEvent extends AddClaimsEvent {
+final class updateVisitPurposeEvent extends AddClaimsEvent {
   final String visitPurpose;
 
   updateVisitPurposeEvent({required this.visitPurpose});
@@ -23,7 +22,7 @@ class updateVisitPurposeEvent extends AddClaimsEvent {
   List<Object?> get props => [visitPurpose];
 }
 
-class updatePurposeEvent extends AddClaimsEvent {
+final class updatePurposeEvent extends AddClaimsEvent {
   final String purpose;
   final int index;
   updatePurposeEvent({required this.purpose, required this.index});
@@ -31,7 +30,7 @@ class updatePurposeEvent extends AddClaimsEvent {
   List<Object?> get props => [purpose, index];
 }
 
-class updateApplicationIdEvent extends AddClaimsEvent {
+final class updateApplicationIdEvent extends AddClaimsEvent {
   final String? applicationID;
 
   updateApplicationIdEvent({this.applicationID});
@@ -39,7 +38,7 @@ class updateApplicationIdEvent extends AddClaimsEvent {
   List<Object?> get props => [applicationID];
 }
 
-class updateCustomerNameEvent extends AddClaimsEvent {
+final class updateCustomerNameEvent extends AddClaimsEvent {
   final String customerName;
 
   updateCustomerNameEvent({required this.customerName});
@@ -47,7 +46,7 @@ class updateCustomerNameEvent extends AddClaimsEvent {
   List<Object?> get props => [customerName];
 }
 
-class updateSubPurposeEvent extends AddClaimsEvent {
+final class updateSubPurposeEvent extends AddClaimsEvent {
   final String subPurpose;
   final int index;
 

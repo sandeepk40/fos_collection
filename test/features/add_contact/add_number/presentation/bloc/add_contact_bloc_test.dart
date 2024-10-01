@@ -1,15 +1,8 @@
 import "package:flutter_test/flutter_test.dart";
-import "package:fos_collection/core/entity/contact_number_entity.dart";
 import "package:fos_collection/features/add_contact/add_number/data/repository_imp/generate_otp_repository_impl.dart";
-import "package:fos_collection/features/add_contact/add_number/domain/entities/add_contact_entity.dart";
-import "package:fos_collection/features/add_contact/add_number/domain/entities/generate_otp_entity.dart";
-import "package:fos_collection/features/add_contact/add_number/domain/repositories/generate_otp_repository.dart";
 import "package:fos_collection/features/add_contact/add_number/presentation/bloc/add_contact_bloc.dart";
 import "package:fos_collection/features/common/account/data/repository_imp/allocated_accounts_repository_impl.dart";
-import "package:fos_collection/features/common/account/domain/entities/allocated_account_entity.dart";
 import "package:mocktail/mocktail.dart";
-import "package:network/endpoints/common/error_response.dart";
-import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
 
 class MockGenerateOtpRepository extends Mock
@@ -30,13 +23,13 @@ class MockNetworkConnectivityInfo extends Mock
 }*/
 
 void main() {
-  List<ContactNumberEntity> singleContactNumberEntity = [
-    ContactNumberEntity(
-        isInvalidContactNumber: false,
-        phoneNumber: "8368771983",
-        type: "PRIMARYMOBILENO",
-        id: 129)
-  ];
+  // List<ContactNumberEntity> singleContactNumberEntity = [
+  //   ContactNumberEntity(
+  //       isInvalidContactNumber: false,
+  //       phoneNumber: "8368771983",
+  //       type: "PRIMARYMOBILENO",
+  //       id: 129)
+  // ];
   group("AddContactBloc", () {
     late AddContactBloc addContactBloc;
     late MockGenerateOtpRepository mockGenerateOtpRepository;
@@ -44,9 +37,9 @@ void main() {
     late MockNetworkConnectivityInfo mockNetworkConnectivityInfo;
     //late MockIpAddress mockIpAddress;
 
-    List<AllocatedAccountEntity> getAllocatedAccounts() {
-      return [AllocatedAccountEntity(), AllocatedAccountEntity()];
-    }
+    // List<AllocatedAccountEntity> getAllocatedAccounts() {
+    //   return [AllocatedAccountEntity(), AllocatedAccountEntity()];
+    // }
 
     setUp(() {
       mockGenerateOtpRepository = MockGenerateOtpRepository();

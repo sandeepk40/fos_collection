@@ -3,7 +3,6 @@ import "package:network/endpoints/common/error_response.dart";
 import "package:network/utils/connectivity_info.dart";
 
 import "../../../../core/collection_enums.dart";
-import "../../../../core/constants/app_constants.dart";
 import "../../../../core/constants/app_strings.dart";
 import "../../../../core/entity/contact_number_entity.dart";
 import "../../../../core/extensions/enum_extensions.dart";

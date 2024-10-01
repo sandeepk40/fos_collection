@@ -1,29 +1,25 @@
 part of "bank_branch_deposition_bloc.dart";
 
-@immutable
-abstract class BankBranchDepositionEvent {}
+sealed class BankBranchDepositionEvent {}
 
-class SelectPlaceOfDepositEvent extends BankBranchDepositionEvent {
+final class SelectPlaceOfDepositEvent extends BankBranchDepositionEvent {
   final PlaceOfDepositType placeOfDepositType;
 
   SelectPlaceOfDepositEvent(this.placeOfDepositType);
 }
 
-class GetInitialDetailsEvent extends BankBranchDepositionEvent {
+final class GetInitialDetailsEvent extends BankBranchDepositionEvent {
   final BankBranchDepositionEntity bankBranchDepositionEntity;
   GetInitialDetailsEvent({required this.bankBranchDepositionEntity});
-
-  // @override
-  // List<Object?> get props => [bankBranchDepositionEntity];
 }
 
-class SearchBankBranchAndCode extends BankBranchDepositionEvent {
+final class SearchBankBranchAndCode extends BankBranchDepositionEvent {
   final String searchString;
 
   SearchBankBranchAndCode(this.searchString);
 }
 
-class SelectAcknowledgmentSlipEvent extends BankBranchDepositionEvent {
+final class SelectAcknowledgmentSlipEvent extends BankBranchDepositionEvent {
   final XFile? selectedAcknowledgmentSlipImage;
   final String? acknowledgementSlipName;
   final int index;
@@ -32,36 +28,37 @@ class SelectAcknowledgmentSlipEvent extends BankBranchDepositionEvent {
       {this.selectedAcknowledgmentSlipImage, this.acknowledgementSlipName});
 }
 
-class SelectBankBranchAndCodeEvent extends BankBranchDepositionEvent {
+final class SelectBankBranchAndCodeEvent extends BankBranchDepositionEvent {
   final int? index;
 
   SelectBankBranchAndCodeEvent(this.index);
 }
 
-class SelectBankAccountEvent extends BankBranchDepositionEvent {
+final class SelectBankAccountEvent extends BankBranchDepositionEvent {
   final MappedBankDetailEntity? selectedBankDetailEntity;
   SelectBankAccountEvent(this.selectedBankDetailEntity);
 }
 
-class ClearBankBranchAndCodeEvent extends BankBranchDepositionEvent {}
+final class ClearBankBranchAndCodeEvent extends BankBranchDepositionEvent {}
 
-class SubmitBankBranchDepositionEvent extends BankBranchDepositionEvent {}
+final class SubmitBankBranchDepositionEvent extends BankBranchDepositionEvent {}
 
-class GetBankListMappedToUserEvent extends BankBranchDepositionEvent {}
+final class GetBankListMappedToUserEvent extends BankBranchDepositionEvent {}
 
-class GetMMFSLBranchesEvent extends BankBranchDepositionEvent {}
+final class GetMMFSLBranchesEvent extends BankBranchDepositionEvent {}
 
-class GetLocationDetailsEvent extends BankBranchDepositionEvent {}
+final class GetLocationDetailsEvent extends BankBranchDepositionEvent {}
 
-class AddBankBranchAckPisWidgetEvent extends BankBranchDepositionEvent {}
+final class AddBankBranchAckPisWidgetEvent extends BankBranchDepositionEvent {}
 
-class DeleteBankBranchAckPisWidgetEvent extends BankBranchDepositionEvent {
+final class DeleteBankBranchAckPisWidgetEvent
+    extends BankBranchDepositionEvent {
   final int index;
 
   DeleteBankBranchAckPisWidgetEvent(this.index);
 }
 
-class DeleteServerImageEvent extends BankBranchDepositionEvent {
+final class DeleteServerImageEvent extends BankBranchDepositionEvent {
   final int index;
 
   DeleteServerImageEvent(this.index);

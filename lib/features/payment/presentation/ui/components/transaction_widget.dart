@@ -1,14 +1,15 @@
+import "package:collection/collection.dart";
 import "package:dls/assets/constants.dart";
 import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/fonts/app_fonts.dart";
-import "package:collection/collection.dart";
 import "package:dls/widgets/drop_down/drop_down_menu_widget.dart";
 import "package:dls/widgets/text_field/outlined_text_field_widget_v2.dart";
 import "package:flutter/material.dart";
 import "package:flutter/services.dart";
 import "package:localization/localization.dart";
+
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
@@ -18,15 +19,18 @@ import "../../../../widgets/custom_dialog_box_widget.dart";
 import "../../../domain/entities/transaction_type_entity.dart";
 
 class TransactionWidget extends StatelessWidget {
-  late List<TransactionTypeData> transactionList;
-  Function onValueChanged;
-  Function(TransactionTypeData) onDeletePressed;
-  Function(TransactionTypeData) onAddPressed;
-  String accountType;
-  String subDispostion;
-  RecordPtpEntity? recordPtpEntity;
-  List<TransactionTypeData> list = CommonUtils.getAutoFinTransactionList();
-  List<TransactionTypeData> finOneList = CommonUtils.getFinOneTransactionList();
+  final List<TransactionTypeData> transactionList;
+  final Function onValueChanged;
+  final Function(TransactionTypeData) onDeletePressed;
+  final Function(TransactionTypeData) onAddPressed;
+  final String accountType;
+  final String subDispostion;
+  final RecordPtpEntity? recordPtpEntity;
+  final List<TransactionTypeData> list =
+      CommonUtils.getAutoFinTransactionList();
+  final List<TransactionTypeData> finOneList =
+      CommonUtils.getFinOneTransactionList();
+
   TransactionWidget(
       {super.key,
       required this.accountType,
@@ -149,15 +153,15 @@ class TransactionWidget extends StatelessWidget {
 }
 
 class _TransactionRow extends StatefulWidget {
-  TransactionTypeData transactionTypeEntity;
-  Function onValueChanged;
-  Function(TransactionTypeData) onDeletePressed;
-  List<TransactionTypeData> list;
-  List<TransactionTypeData> insurancelist;
-  String subDispostion;
-  RecordPtpEntity? recordPtpEntity;
-  int index;
-  bool isEditable;
+  final TransactionTypeData transactionTypeEntity;
+  final Function onValueChanged;
+  final Function(TransactionTypeData) onDeletePressed;
+  final List<TransactionTypeData> list;
+  final List<TransactionTypeData> insurancelist;
+  final String subDispostion;
+  final RecordPtpEntity? recordPtpEntity;
+  final int index;
+  final bool isEditable;
 
   _TransactionRow(
       {required this.index,
@@ -180,6 +184,16 @@ class _TransactionRowState extends State<_TransactionRow> {
   @override
   void initState() {
     super.initState();
+    initializeAmountController();
+  }
+
+  @override
+  void dispose() {
+    amountController.dispose();
+    super.dispose();
+  }
+
+  void initializeAmountController() {
     amountController = TextEditingController();
     amountController.text = "0";
     amountController.addListener(() {
@@ -189,10 +203,13 @@ class _TransactionRowState extends State<_TransactionRow> {
     });
   }
 
-  @override
-  void dispose() {
-    amountController.dispose();
-    super.dispose();
+  List<String> getTransactionDropdownList(List value) {
+   if (value.isNotEmpty && value.contains(kAIC)) {
+      value[value.indexWhere((element) => element == kAIC)] = kPenalCharges;
+      return value.cast<String>();
+    } else {
+      return value.cast<String>();
+    }
   }
 
   @override
@@ -265,10 +282,14 @@ class _TransactionRowState extends State<_TransactionRow> {
             selectedItem: widget.transactionTypeEntity.name,
             errorIcon: FOSIcons.error_icon,
             errorText: kRequiredFieldMsg,
-            dropdownItems: widget.list.map((e) => e.name).toList(),
+            dropdownItems: getTransactionDropdownList(
+                widget.list.map((e) => e.name).toList()),
             width: CommonUtils.getDropDownWidth(context),
             onSelected: (String value) {
               setState(() {
+                if (value == kPenalCharges) {
+                  value = kAIC;
+                }
                 TransactionTypeData? temp = widget.insurancelist
                     .firstWhereOrNull((e) => e.name.contains(value));
                 if (temp != null) {
@@ -332,8 +353,9 @@ class _TransactionRowState extends State<_TransactionRow> {
             (widget.transactionTypeEntity.transactionErrorMessage?.isNotEmpty ??
                 false) &&
             (widget.transactionTypeEntity.name == kTravelDebt),
-        helperText:
-            (widget.transactionTypeEntity.name == kTravelDebt) ? widget.transactionTypeEntity.transactionErrorMessage ?? "" : "",
+        helperText: (widget.transactionTypeEntity.name == kTravelDebt)
+            ? widget.transactionTypeEntity.transactionErrorMessage ?? ""
+            : "",
       ),
       SizedBox(
         height: Constants.kSize80,

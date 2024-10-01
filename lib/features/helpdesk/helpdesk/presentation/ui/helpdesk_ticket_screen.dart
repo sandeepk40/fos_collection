@@ -159,7 +159,7 @@ class _HelpDeskViewState extends State<HelpDeskView> {
                                 indicatorColor:
                                     context.getColor(AppColor.secondary_blue),
                                 overlayColor:
-                                    MaterialStateProperty.resolveWith<Color>(
+                                    WidgetStateProperty.resolveWith<Color>(
                                   (states) => Colors.transparent,
                                 ),
                                 tabs: [

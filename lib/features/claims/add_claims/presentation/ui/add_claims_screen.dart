@@ -52,6 +52,13 @@ class _AddClaimsViewState extends State<AddClaimsView> {
   }
 
   @override
+  void dispose() {
+    _customerNameController.dispose();
+    _applicationIdController.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
       key: AddClaimsWidgetKeys.scaffold,
@@ -345,10 +352,8 @@ class _AddClaimsViewState extends State<AddClaimsView> {
     showDialog(
       context: context,
       builder: (BuildContext context) {
-        return WillPopScope(
-          onWillPop: () async {
-            return false;
-          },
+        return PopScope(
+          onPopInvoked: (didPop) => false,
           child: DialogBoxWidget(
             image: AppAsset.circular_loader,
             title: "",
@@ -405,7 +410,6 @@ class _AddClaimsViewState extends State<AddClaimsView> {
           },
         );
       },
-      barrierDismissible: true,
     );
   }
 }

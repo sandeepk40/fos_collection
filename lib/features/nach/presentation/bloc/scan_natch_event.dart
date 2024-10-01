@@ -1,14 +1,13 @@
 part of "scan_natch_bloc.dart";
 
-@immutable
-abstract class ScanNatchEvent extends Equatable {}
+sealed class ScanNatchEvent extends Equatable {}
 
-class ScanNatchInitialEvent extends ScanNatchEvent {
+final class ScanNatchInitialEvent extends ScanNatchEvent {
   @override
   List<Object?> get props => [];
 }
 
-class ScanNatchUploadBankStatementEvent extends ScanNatchEvent {
+final class ScanNatchUploadBankStatementEvent extends ScanNatchEvent {
   final List<XFile> selectedBankStatementFile;
 
   ScanNatchUploadBankStatementEvent(this.selectedBankStatementFile);
@@ -17,7 +16,7 @@ class ScanNatchUploadBankStatementEvent extends ScanNatchEvent {
   List<Object?> get props => [selectedBankStatementFile];
 }
 
-class ScanNatchUploadNachEvent extends ScanNatchEvent {
+final class ScanNatchUploadNachEvent extends ScanNatchEvent {
   final List<XFile> selectedNachFormFile;
 
   ScanNatchUploadNachEvent(this.selectedNachFormFile);
@@ -26,12 +25,12 @@ class ScanNatchUploadNachEvent extends ScanNatchEvent {
   List<Object?> get props => [selectedNachFormFile];
 }
 
-class ScanNatchDeleteNachEvent extends ScanNatchEvent {
+final class ScanNatchDeleteNachEvent extends ScanNatchEvent {
   @override
   List<Object?> get props => [];
 }
 
-class ScanNatchDeleteBankStatementEvent extends ScanNatchEvent {
+final class ScanNatchDeleteBankStatementEvent extends ScanNatchEvent {
   @override
   List<Object?> get props => [];
 }

@@ -9,7 +9,7 @@ enum BankBranchDepositionStateStatus {
   failure,
 }
 
-class BankBranchDepositionState extends Equatable {
+final class BankBranchDepositionState extends Equatable {
   final Key? key;
   final BankBranchDepositionStateStatus? depositionState;
   final BankBranchDepositionEntity? bankBranchDepositionEntity;

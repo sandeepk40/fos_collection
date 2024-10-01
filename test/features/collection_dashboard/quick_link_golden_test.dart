@@ -9,24 +9,21 @@ void main() {
   late GoldenBuilder builder;
 
   setUp(
-        () => {builder = GoldenBuilder.grid(columns: 1, widthToHeightRatio: 1)},
+    () => {builder = GoldenBuilder.grid(columns: 1, widthToHeightRatio: 1)},
   );
 
   testGoldens(
     "Quick Link",
-        (tester) async {
+    (tester) async {
       builder
         ..addScenario(
             "Home - Quick Link",
             Container(
                 width: 450,
                 height: 200,
-                child:QuickUtilitiesDetails(
-                  onPressedTile: (index) {
-                  },
-                )
-            )
-        );
+                child: QuickUtilitiesDetails(
+                  onPressedTile: (index) {},
+                )));
       await tester.pumpWidgetBuilder(builder.build(),
           wrapper: collectionMaterialWidgetWrapper());
       await screenMatchesGolden(tester, "home_quick_link_golden");

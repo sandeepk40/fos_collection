@@ -16,7 +16,6 @@ import "package:fos_collection/features/common/components/contact_numbers_widget
 import "package:fos_collection/features/disposition/record_ptp/data/repository_impl/record_ptp_repository_manager_impl.dart";
 import "package:fos_collection/features/disposition/record_ptp/presentation/bloc/payment_link_bloc.dart";
 import "package:fos_collection/features/disposition/record_ptp/presentation/bloc/payment_link_event.dart";
-import "package:fos_collection/features/disposition/record_ptp/presentation/ui/components/fc_contact_details_widget.dart";
 import "package:fos_collection/features/disposition/record_ptp/presentation/ui/payment_link_screen.dart";
 import "package:mocktail/mocktail.dart";
 import "package:network/repository/models/result.dart";

@@ -69,9 +69,8 @@ class CustomerDetailsWidget extends StatelessWidget {
           ),
           GridView.count(
             shrinkWrap: true,
-            crossAxisCount: 4,
-            crossAxisSpacing: 2.0,
-            mainAxisSpacing: 4.0,
+            crossAxisCount: 3,
+            childAspectRatio: 11 / 9,
             children: List.generate(
                 accountDetailsEntity.customerDetailsEntity
                         ?.contactActionItemModelList?.length ??
@@ -209,7 +208,6 @@ class CustomerDetailsWidget extends StatelessWidget {
 
       case AlertType.linkedLoans:
         return status ? FOSIcons.error_icon : null;
-      case AlertType.repossessStatus:
       case AlertType.none:
         return null;
     }

@@ -275,8 +275,8 @@ class MyTeamsDetailsScreenView extends StatelessWidget {
                                         syncStatus: state.data.syncStatus,
                                       )
                             : EmptyResultsWidget(
-                          syncStatus: state.data.syncStatus,
-                        ),
+                                syncStatus: state.data.syncStatus,
+                              ),
                       ),
                     ],
                   ),

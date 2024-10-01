@@ -3,8 +3,6 @@ import "package:dls/fonts/app_fonts.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "../../../../../../core/collection_enums.dart";
-import "../../../../../../core/constants/app_constants.dart";
-import "../../../../../common/attachments_viewer/attachment_view_screen.dart";
 
 import "../../../../../helpdesk/helpdesk/helpdesk_constants.dart";
 import "../../../domain/entities/disposition_history_field_entity.dart";
@@ -12,9 +10,9 @@ import "../../bloc/disposition_history_details_bloc.dart";
 import "attachment_widget.dart";
 
 class DispositionHistoryDetailsFieldWidget extends StatelessWidget {
-  List<DispositionHistoryFieldEntity>? attachments;
-  String? fieldValue;
-  String fieldKey;
+  final List<DispositionHistoryFieldEntity>? attachments;
+  final String? fieldValue;
+  final String fieldKey;
 
   DispositionHistoryDetailsFieldWidget(
       {Key? key, this.attachments, required this.fieldKey, this.fieldValue})

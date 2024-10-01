@@ -1,10 +1,10 @@
 part of "record_ptp_bloc.dart";
 
-abstract class RecordPtpEvent extends Equatable {
+sealed class RecordPtpEvent extends Equatable {
   const RecordPtpEvent();
 }
 
-class RecordPtpHpaSearchEvent extends RecordPtpEvent {
+final class RecordPtpHpaSearchEvent extends RecordPtpEvent {
   final AccountDetailsRequestModel? accountDetailsRequestModel;
 
   const RecordPtpHpaSearchEvent({this.accountDetailsRequestModel});
@@ -13,7 +13,7 @@ class RecordPtpHpaSearchEvent extends RecordPtpEvent {
   List<Object?> get props => [accountDetailsRequestModel];
 }
 
-class GetAllocatedAccountEvent extends RecordPtpEvent {
+final class GetAllocatedAccountEvent extends RecordPtpEvent {
   final AllocatedAccountDataEntity? allocatedAccountDataEntity;
   final bool? isSendPaymentLinkStatus;
   final bool? isCollectPaymentStatus;
@@ -38,7 +38,7 @@ class GetAllocatedAccountEvent extends RecordPtpEvent {
       ];
 }
 
-class RecordPtpFieldChangeEvent extends RecordPtpEvent {
+final class RecordPtpFieldChangeEvent extends RecordPtpEvent {
   final RecordPtpFieldSelect? selectField;
   final String? selectModeOfContact;
   final ConfigurationsDataCommonEntity? selectPersonContactedEntity;
@@ -136,16 +136,16 @@ class RecordPtpFieldChangeEvent extends RecordPtpEvent {
       ];
 }
 
-class UpdateAddContactAddressEvent extends RecordPtpEvent {
-  bool isAllocatedUser;
+final class UpdateAddContactAddressEvent extends RecordPtpEvent {
+  final bool isAllocatedUser;
 
   UpdateAddContactAddressEvent({required this.isAllocatedUser});
 
   @override
-  List<Object?> get props => [];
+  List<Object?> get props => [isAllocatedUser];
 }
 
-class RecordPtpFieldSubmitEvent extends RecordPtpEvent {
+final class RecordPtpFieldSubmitEvent extends RecordPtpEvent {
   final String? hpaNumber;
   const RecordPtpFieldSubmitEvent({
     this.hpaNumber,
@@ -154,17 +154,17 @@ class RecordPtpFieldSubmitEvent extends RecordPtpEvent {
   List<Object?> get props => [hpaNumber];
 }
 
-class RecordPtpFieldSkipEvent extends RecordPtpEvent {
+final class RecordPtpFieldSkipEvent extends RecordPtpEvent {
   @override
   List<Object?> get props => [];
 }
 
-class RecordPtpFieldConfirmEvent extends RecordPtpEvent {
+final class RecordPtpFieldConfirmEvent extends RecordPtpEvent {
   @override
   List<Object?> get props => [];
 }
 
-class RecordPtpCollectPaymentProceedEvent extends RecordPtpEvent {
+final class RecordPtpCollectPaymentProceedEvent extends RecordPtpEvent {
   @override
   List<Object?> get props => [];
 }

@@ -9,7 +9,7 @@ enum RemoveErrorReceiptsStatus {
   none,
 }
 
-class RemoveErrorReceiptsState extends Equatable {
+final class RemoveErrorReceiptsState extends Equatable {
   RemoveErrorReceiptsState copyWith(
       {Key? key,
       final RemoveErrorReceiptsStatus? removeErrorReceiptsStatus,

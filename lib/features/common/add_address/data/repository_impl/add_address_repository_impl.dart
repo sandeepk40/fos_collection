@@ -280,8 +280,7 @@ class AddAddressRepositoryImpl extends AddAddressRepository {
               is Success<CustomerContactDetailsEntity>) {
             List<ContactAddressListDB> contactAddressListDB =
                 customerContactDetailsResult.data.customerAddresses
-                        ?.map((e) => ContactAddressListDB(
-                            (e.addressId ?? 0) as int,
+                        ?.map((e) => ContactAddressListDB((e.addressId ?? 0),
                             primaryBorrowerAddressType: e.addressType,
                             addressLine1: e.addressLine1,
                             addressLine2: e.addressLine2,

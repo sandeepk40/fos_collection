@@ -16,9 +16,7 @@ abstract class TicketDetailApi {
 
   @PUT("helpdesk/ticket/{ticket}")
   Future<TicketDetailUpdateResponseModel> updateTicketDetail(
-      {@Path("ticket")
-          required String? ticketId,
+      {@Path("ticket") required String? ticketId,
       @Body()
-          required TicketDetailUpdateRequestModel
-              ticketDetailUpdateRequestModel});
+      required TicketDetailUpdateRequestModel ticketDetailUpdateRequestModel});
 }

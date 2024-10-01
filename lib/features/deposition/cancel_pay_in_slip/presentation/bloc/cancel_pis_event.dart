@@ -1,26 +1,26 @@
 part of "cancel_pis_bloc.dart";
 
-abstract class CancelPISEvent extends Equatable {
+sealed class CancelPISEvent extends Equatable {
   const CancelPISEvent();
   @override
   List<Object> get props => [];
 }
 
-class GetPISListEvent extends CancelPISEvent {
+final class GetPISListEvent extends CancelPISEvent {
   const GetPISListEvent();
 }
 
-class SelectAllPISEvent extends CancelPISEvent {
+final class SelectAllPISEvent extends CancelPISEvent {
   final bool? selectAllValue;
   const SelectAllPISEvent({this.selectAllValue});
 }
 
-class SelectManuallyPISEvent extends CancelPISEvent {
+final class SelectManuallyPISEvent extends CancelPISEvent {
   final bool? selectedValue;
   final int index;
   const SelectManuallyPISEvent({this.selectedValue, required this.index});
 }
 
-class CancelPISButtonClickEvent extends CancelPISEvent {
+final class CancelPISButtonClickEvent extends CancelPISEvent {
   const CancelPISButtonClickEvent();
 }

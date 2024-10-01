@@ -7,17 +7,13 @@ enum AddContactStatus {
   none,
 }
 
-enum AddContactToastMessage {
-  noInternet,
-  failure,
-  noRecordFound
-}
+enum AddContactToastMessage { noInternet, failure, noRecordFound }
 
 enum AddContactAlert {
   noValidNumber,
 }
 
-class AddContactDataState extends Equatable {
+final class AddContactDataState extends Equatable {
   AddContactDataState copyWith({
     final AddContactStatus? status,
     final AddContactEntity? data,
@@ -60,6 +56,14 @@ class AddContactDataState extends Equatable {
     this.isSearched,
   });
   @override
-  List<Object?> get props =>
-      [data, key, alert, toastMessage, status, isShowLoader, isNumberDuplicate,isSearched];
+  List<Object?> get props => [
+        data,
+        key,
+        alert,
+        toastMessage,
+        status,
+        isShowLoader,
+        isNumberDuplicate,
+        isSearched
+      ];
 }

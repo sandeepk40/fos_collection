@@ -57,7 +57,7 @@ class BankAccountWidget extends StatelessWidget {
                   children: [
                     if (!hideCheckBoxSelection) ...[
                       Radio<String>(
-                        fillColor: MaterialStateColor.resolveWith(
+                        fillColor: WidgetStateColor.resolveWith(
                             (states) => radioButtonColor()),
                         value:
                             selectBankAccountEntity?.accountNumber.toString() ??

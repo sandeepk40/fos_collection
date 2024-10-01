@@ -63,7 +63,7 @@ class AccountDetailsAlert extends Equatable {
   List<Object?> get props => [image, title, description, isPopToPrevious];
 }
 
-class AccountDetailsDataState extends Equatable {
+final class AccountDetailsDataState extends Equatable {
   AccountDetailsDataState(
       {this.callerId,
       this.status = AccountDetailStatus.none,
@@ -152,7 +152,7 @@ class AccountDetailsDataState extends Equatable {
     int? stateCounter,
     double? latitude,
     double? longitude,
-    bool isPrinterConnected = false,
+    bool? isPrinterConnected,
     List<Uint8List>? legalHistoryDocs,
     List<Uint8List>? legalHistoryPDFDocs,
     String? docSubType,
@@ -166,40 +166,39 @@ class AccountDetailsDataState extends Equatable {
     AccountDetailsListener? accountDetailsListener,
   }) {
     return AccountDetailsDataState(
-      callerId: callerId ?? this.callerId,
-      status: status ?? this.status,
-      hpaNumber: hpaNumber ?? this.hpaNumber,
-      key: key ?? this.key,
-      hasMultipleContactNumbers:
-          hasMultipleContactNumbers ?? this.hasMultipleContactNumbers,
-      contactNumberListEntity:
-          contactNumberListEntity ?? this.contactNumberListEntity,
-      accountDetailsEntity: accountDetailsEntity ?? this.accountDetailsEntity,
-      accountDetailsAlert: accountDetailsAlert ?? this.accountDetailsAlert,
-      receiptEntity: receiptEntity ?? this.receiptEntity,
-      customerNumber: customerNumber ?? this.customerNumber,
-      actionType: actionType ?? this.actionType,
-      errorMessage: errorMessage ?? this.errorMessage,
-      callStatusEntity: callStatusEntity ?? this.callStatusEntity,
-      stateCounter: stateCounter ?? this.stateCounter,
-      latitude: latitude ?? this.latitude,
-      longitude: longitude ?? this.longitude,
-      isPrinterConnected: isPrinterConnected,
-      legalHistoryDocs: legalHistoryDocs ?? this.legalHistoryDocs,
-      legalHistoryPDFDocs: legalHistoryPDFDocs ?? this.legalHistoryPDFDocs,
-      docSubType: docSubType ?? this.docSubType,
-      docType: docType ?? this.docType,
-      statCardData: statCardData ?? this.statCardData,
-      fileName: fileName ?? this.fileName,
-      tryAgainButtonCount: tryAgainButtonCount ?? this.tryAgainButtonCount,
-      nameMatchResponseEntity:
-          nameMatchResponseEntity ?? this.nameMatchResponseEntity,
-      alerts: alerts ?? this.alerts,
-      isAlertListExpanded: isAlertListExpanded ?? this.isAlertListExpanded,
-      accountDetailsListener: accountDetailsListener ?? null,
-      isAddContact: isAddContact ?? this.isAddContact,
-      isAddAddress: isAddAddress ?? this.isAddAddress
-    );
+        callerId: callerId ?? this.callerId,
+        status: status ?? this.status,
+        hpaNumber: hpaNumber ?? this.hpaNumber,
+        key: key ?? this.key,
+        hasMultipleContactNumbers:
+            hasMultipleContactNumbers ?? this.hasMultipleContactNumbers,
+        contactNumberListEntity:
+            contactNumberListEntity ?? this.contactNumberListEntity,
+        accountDetailsEntity: accountDetailsEntity ?? this.accountDetailsEntity,
+        accountDetailsAlert: accountDetailsAlert ?? this.accountDetailsAlert,
+        receiptEntity: receiptEntity ?? this.receiptEntity,
+        customerNumber: customerNumber ?? this.customerNumber,
+        actionType: actionType ?? this.actionType,
+        errorMessage: errorMessage ?? this.errorMessage,
+        callStatusEntity: callStatusEntity ?? this.callStatusEntity,
+        stateCounter: stateCounter ?? this.stateCounter,
+        latitude: latitude ?? this.latitude,
+        longitude: longitude ?? this.longitude,
+        isPrinterConnected: isPrinterConnected ?? this.isPrinterConnected,
+        legalHistoryDocs: legalHistoryDocs ?? this.legalHistoryDocs,
+        legalHistoryPDFDocs: legalHistoryPDFDocs ?? this.legalHistoryPDFDocs,
+        docSubType: docSubType ?? this.docSubType,
+        docType: docType ?? this.docType,
+        statCardData: statCardData ?? this.statCardData,
+        fileName: fileName ?? this.fileName,
+        tryAgainButtonCount: tryAgainButtonCount ?? this.tryAgainButtonCount,
+        nameMatchResponseEntity:
+            nameMatchResponseEntity ?? this.nameMatchResponseEntity,
+        alerts: alerts ?? this.alerts,
+        isAlertListExpanded: isAlertListExpanded ?? this.isAlertListExpanded,
+        accountDetailsListener: accountDetailsListener ?? null,
+        isAddContact: isAddContact ?? this.isAddContact,
+        isAddAddress: isAddAddress ?? this.isAddAddress);
   }
 
   @override

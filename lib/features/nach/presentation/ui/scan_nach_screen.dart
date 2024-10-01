@@ -191,7 +191,6 @@ class ScanNatchView extends StatelessWidget {
                                       .allocatedAccountLocalization
                                       .yourScanProcessHasBeenInitiatedUpdatedDays);
                             },
-                            barrierDismissible: true,
                           );
 
                           /*showDialog(context: context, builder: (context){

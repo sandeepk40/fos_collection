@@ -1,6 +1,7 @@
 import "package:database/collection/data_sync/tables/allocated_account_db.dart";
 import "package:database/user/user_account_database_connector.dart";
-import "package:database/user/user_account_database_connectorImpl.dart";
+import "package:database/user/user_account_database_connector_impl.dart";
+
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../network/network_service.dart";

@@ -11,14 +11,15 @@ enum AllocatedAccountsStatus {
   none,
 }
 
-abstract class AllocatedAccountsState extends Equatable {
+sealed class AllocatedAccountsState extends Equatable {
   const AllocatedAccountsState();
 
   @override
   List<Object?> get props => <Object?>[];
 }
 
-class AllocatedAccountsWithFilterDataState extends AllocatedAccountsState {
+final class AllocatedAccountsWithFilterDataState
+    extends AllocatedAccountsState {
   const AllocatedAccountsWithFilterDataState({
     this.listAccounts = const [],
     this.filterListWithSelectedItems = const [],

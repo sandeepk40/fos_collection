@@ -21,6 +21,7 @@ class AddressListBottomSheet extends StatelessWidget {
 
   final List<ContactAddressEntity>? contactAddressListEntity;
   final Function(String? selectedAddress)? onNavigateButtonTap;
+  // TODO: Refactor class variable
   String? selectedContactAddress;
   final bool? isEnable;
   final bool isShowLinkedLoan;
@@ -131,6 +132,7 @@ class AddressListWidget extends StatelessWidget {
   final List<ContactAddressEntity>? contactAddressListEntity;
   final Function(String? selectOneContact)? selectContactFromList;
   late ValueNotifier<String>? selectedcontactAddressNotifier;
+  // TODO: Refactor class variable
   String? id;
   final bool? isEnable;
   final bool isShowLinkedLoan;
@@ -251,7 +253,7 @@ class NavigateButtonWidget extends StatelessWidget {
               color: context.getColor((isEnable ?? false)
                   ? AppColor.primary_white
                   : AppColor.primary_background_light_grey)),
-          backgroundColor: MaterialStateColor.resolveWith((states) =>
+          backgroundColor: WidgetStateColor.resolveWith((states) =>
               context.getColor((isEnable ?? false)
                   ? AppColor.primary_red
                   : AppColor.primary_light_grey1)),

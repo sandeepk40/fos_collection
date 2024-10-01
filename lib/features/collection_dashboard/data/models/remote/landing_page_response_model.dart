@@ -110,7 +110,6 @@ class CollectionSummary {
   num? cashInHandFtd;
   ActivityDetails? activityDetails;
 
-
   factory CollectionSummary.fromJson(Map<String, dynamic> json) =>
       _$CollectionSummaryFromJson(json);
 

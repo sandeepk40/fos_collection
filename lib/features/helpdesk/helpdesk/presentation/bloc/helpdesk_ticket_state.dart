@@ -1,7 +1,6 @@
 part of "helpdesk_ticket_bloc.dart";
 
-@immutable
-abstract class HelpdeskTicketState extends Equatable {
+sealed class HelpdeskTicketState extends Equatable {
   const HelpdeskTicketState();
 
   @override
@@ -17,8 +16,7 @@ enum HelpdeskTicketStateStatus {
   none,
 }
 
-// ignore: must_be_immutable
-class GetUserTicketDataState extends HelpdeskTicketState {
+final class GetUserTicketDataState extends HelpdeskTicketState {
   List<HelpdeskTicketData>? listHelpdeskTicketOpen;
   List<HelpdeskTicketData>? listHelpdeskTicketResolved;
   final HelpdeskTicketStateStatus status;

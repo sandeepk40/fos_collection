@@ -9,7 +9,6 @@ import "package:golden_toolkit/golden_toolkit.dart";
 import "../../../../common/testable_widget_wrapper.dart";
 
 void main() {
-
   MasterConfig.paymentDropdown.autoFinTransactionList = [
     NestedConfigDropdown(value: "Installment amount"),
     NestedConfigDropdown(value: "AIC"),

@@ -3,7 +3,7 @@ abstract class OutboundSyncEvent {
 }
 
 abstract class MediaUploadOutboundSyncEvent {
-  Future<bool> execute({required String id,required String recordType});
+  Future<bool> execute({required String id, required String recordType});
 }
 
 abstract class PtpOutboundSyncEvent implements OutboundSyncEvent {}
@@ -11,4 +11,3 @@ abstract class PtpOutboundSyncEvent implements OutboundSyncEvent {}
 abstract class PaymentOutboundSyncEvent implements OutboundSyncEvent {}
 
 abstract class PostEventOutboundSyncEvent implements OutboundSyncEvent {}
-

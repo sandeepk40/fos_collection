@@ -1,23 +1,17 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_test/flutter_test.dart';
+import "package:flutter/material.dart";
+import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/features/widgets/offline_widget.dart";
 import "package:storage/storage_manager.dart";
 
 import "../common/testable_widget_wrapper.dart";
 
-
 void main() {
-
-
   Widget buildAddressWidget({String? contactAddressText}) {
     return OfflineWidget(
-        subTitle: "Test off line",
-        localStorage: Storage.secureManager);
+        subTitle: "Test off line", localStorage: Storage.secureManager);
   }
 
-  testWidgets('Test off line test', (tester) async {
-
-
+  testWidgets("Test off line test", (tester) async {
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: buildAddressWidget(),
     );

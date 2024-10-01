@@ -4,7 +4,6 @@ part "helpdesk_create_ticket_response_model.g.dart";
 
 @JsonSerializable()
 class HelpdeskCreateTicketResponseModel {
-
   @JsonKey(name: "status", defaultValue: "")
   late String? status;
 
@@ -25,7 +24,7 @@ class HelpdeskCreateTicketResponseModel {
   });
 
   factory HelpdeskCreateTicketResponseModel.fromJson(
-      Map<String, dynamic> json) =>
+          Map<String, dynamic> json) =>
       _$HelpdeskCreateTicketResponseModelFromJson(json);
 
   Map<String, dynamic> toJson() =>
@@ -38,9 +37,8 @@ class HelpdeskCreateTicketData {
   ServiceRequest? serviceRequest;
 
   HelpdeskCreateTicketData({
-     this.serviceRequest,
+    this.serviceRequest,
   });
-
 
   factory HelpdeskCreateTicketData.fromJson(Map<String, dynamic> json) =>
       _$HelpdeskCreateTicketDataFromJson(json);
@@ -54,9 +52,8 @@ class ServiceRequest {
   int? id;
 
   ServiceRequest({
-     this.id,
+    this.id,
   });
-
 
   factory ServiceRequest.fromJson(Map<String, dynamic> json) =>
       _$ServiceRequestFromJson(json);

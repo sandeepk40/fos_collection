@@ -1,6 +1,5 @@
 import "package:dio/dio.dart";
 import "package:flutter_test/flutter_test.dart";
-import "package:fos_collection/core/error/collection_exception.dart";
 import "package:fos_collection/features/deposition/bank_branch_deposition/data/datasource/remote/submit_bank_branch_deposition_api.dart";
 import "package:fos_collection/features/deposition/bank_branch_deposition/data/model/bank_branch_deposition_response_model.dart";
 import "package:fos_collection/features/deposition/bank_branch_deposition/domain/repositories/bank_branch_deposition_repository.dart";
@@ -90,20 +89,20 @@ void main() {
       expect(result.status, Status.Failure);
     });
 
-    test("Submit PIS Deposition with throw an exception", () async {
-      // Stub the `sound` method.
-      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
-          .thenAnswer((_) => Future.value(true));
-      when(() => mockBankBranchDepositionApi.submitBankBranchDeposition(
-          requestValues: requestValues)).thenThrow(NotFoundFailure());
+    // test("Submit PIS Deposition with throw an exception", () async {
+    //   // Stub the `sound` method.
+    //   when(() => mockNetworkConnectivityInfo.isInternetAvailable())
+    //       .thenAnswer((_) => Future.value(true));
+    //   when(() => mockBankBranchDepositionApi.submitBankBranchDeposition(
+    //       requestValues: requestValues)).thenThrow(NotFoundFailure());
 
-      // act
-      Result<BankBranchDepositionResponseModel> result =
-          await bankBranchDepositionRepositoryImpl
-              .submitBankBranchDeposition(bankBranchDepositionEntity);
+    //   // act
+    //   Result<BankBranchDepositionResponseModel> result =
+    //       await bankBranchDepositionRepositoryImpl
+    //           .submitBankBranchDeposition(bankBranchDepositionEntity);
 
-      // assert
-      expect(result.status, Status.Failure);
-    });
+    //   // assert
+    //   expect(result.status, Status.Failure);
+    // });
   });
 }

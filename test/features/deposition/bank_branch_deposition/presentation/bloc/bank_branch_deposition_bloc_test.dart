@@ -34,7 +34,7 @@ void main() {
   late MockUserBankListRepository mockUserBankListRepository;
   late MockMMFSLBranchListRepository mockMMFSLBranchListRepository;
   late MockUnDepositedPaymentsRepository mockUnDepositedPaymentsRepository;
-  late MockUserRepository mockUserRepository;
+  // late MockUserRepository mockUserRepository;
   late MockUserLocationDbDataSourceImpl mockUserLocationDbDataSourceImpl;
 
   setUp(() => {
@@ -44,7 +44,7 @@ void main() {
         mockMMFSLBranchListRepository = MockMMFSLBranchListRepository(),
         mockUserBankListRepository = MockUserBankListRepository(),
         mockUnDepositedPaymentsRepository = MockUnDepositedPaymentsRepository(),
-        mockUserRepository = MockUserRepository(),
+        // mockUserRepository = MockUserRepository(),
         mockUserLocationDbDataSourceImpl = MockUserLocationDbDataSourceImpl(),
         bankBranchDepositionBloc = BankBranchDepositionBloc(
             bankBranchDepositionRepository: mockBankBranchDepositionRepository,

@@ -1,19 +1,18 @@
-import 'dart:async';
+import "dart:async";
 
-import 'package:bloc/bloc.dart';
+import "package:bloc/bloc.dart";
 import "package:equatable/equatable.dart";
 import "package:flutter/material.dart";
 import "package:geolocator/geolocator.dart";
 import "package:google_maps_flutter/google_maps_flutter.dart";
-import 'package:geocoding/geocoding.dart';
-import 'package:meta/meta.dart';
+import "package:geocoding/geocoding.dart";
 
-import '../../../../../core/utils/common_utils.dart';
+import "../../../../../core/utils/common_utils.dart";
 import "../../domain/entities/locate_map_address.dart";
 
-part '../../../locate_map/presentation/bloc/locate_on_map_event.dart';
+part "../../../locate_map/presentation/bloc/locate_on_map_event.dart";
 
-part 'locate_on_map_state.dart';
+part "locate_on_map_state.dart";
 
 class LocateOnMapBloc extends Bloc<LocateOnMapEvent, LocateOnMapDataState> {
   final GeocodingPlatform? geocodingPlatform;

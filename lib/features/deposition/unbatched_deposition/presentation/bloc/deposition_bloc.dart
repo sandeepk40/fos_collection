@@ -101,6 +101,8 @@ class DepositionBloc extends Bloc<DepositionEvent, DepositionDataState> {
   FutureOr<void> _onCheckAllDeniedRestriction(
       ConfirmDepositionUnBatchedPaymentsEvent event,
       Emitter<DepositionDataState> emit) async {
+    emit(state.copyWith(
+        depositionState: DepositionStatus.initial, isButtonEnable: false));
     await systemStatusManager.requestAllRestrictions();
     final deniedRestrictions =
         systemStatusManager.permanentlyDeniedMandatoryRestrictions();
@@ -108,6 +110,7 @@ class DepositionBloc extends Bloc<DepositionEvent, DepositionDataState> {
       emit(state.copyWith(
           depositionState: DepositionStatus.permissionCheck,
           restriction: deniedRestrictions,
+          isButtonEnable: true,
           key: UniqueKey()));
     } else {
       await _confirmDepositionUnBatchedPaymentsEvent(event, emit);
@@ -160,6 +163,7 @@ class DepositionBloc extends Bloc<DepositionEvent, DepositionDataState> {
   void _handleDepositionFailure(
       Emitter<DepositionDataState> emit, Fail failure) {
     emit(state.copyWith(
+        isButtonEnable: true,
         depositionState: DepositionStatus.failure,
         errorMessage: failure.errorMessage ?? ""));
   }
@@ -170,6 +174,7 @@ class DepositionBloc extends Bloc<DepositionEvent, DepositionDataState> {
   ) {
     emit(state.copyWith(
         depositionState: DepositionStatus.unBatchedSuccess,
+        isButtonEnable: true,
         unBatchedPaymentEntity: depositionUnBatchedPaymentEntity,
         rejectedPisDetailsEntity: depositionEntity?.rejectedPisDetailsEntity,
         navigateTo: depositionEntity?.navigateTo));
@@ -191,9 +196,6 @@ class DepositionBloc extends Bloc<DepositionEvent, DepositionDataState> {
   FutureOr<void> _confirmDepositionUnBatchedPaymentsEvent(
       ConfirmDepositionUnBatchedPaymentsEvent event,
       Emitter<DepositionDataState> emit) async {
-    emit(state.copyWith(
-      depositionState: DepositionStatus.initial,
-    ));
     CommonUtils.getCurrentPosition().then((position) {
       if (position != null) {
         userLocationDbDataSourceImpl.storeUserLocationData(
@@ -207,6 +209,7 @@ class DepositionBloc extends Bloc<DepositionEvent, DepositionDataState> {
     if (result is Success<CreatePayInSlipEntity>) {
       createPayInSlipEntity = result.data;
       emit(state.copyWith(
+          isButtonEnable: true,
           depositionState: DepositionStatus.createPayInSlipSuccess,
           createPayInSlipEntity: createPayInSlipEntity));
     } else if (result is Fail) {
@@ -218,9 +221,8 @@ class DepositionBloc extends Bloc<DepositionEvent, DepositionDataState> {
       FromRectifyClickEvent event, Emitter<DepositionDataState> emit) {
     RectifyPisEntity? rectifyPisEntity = event.rectifyPisEntity;
     emit(state.copyWith(
-      depositionState: DepositionStatus.initial,
-      rejectedPisDetailsEntity: event.pisDetailsEntity
-    ));
+        depositionState: DepositionStatus.initial,
+        rejectedPisDetailsEntity: event.pisDetailsEntity));
     int totalRejectedReceipts = 0;
     for (PISDetailsEntity item
         in rectifyPisEntity?.pisDetailsEntityList ?? []) {

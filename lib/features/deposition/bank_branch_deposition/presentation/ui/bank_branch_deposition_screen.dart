@@ -65,13 +65,12 @@ class BankBranchDepositionView extends StatefulWidget {
 }
 
 class _BankBranchDepositionViewState extends State<BankBranchDepositionView> {
-  TextEditingController mmfslBranchTextEditingController =
-      TextEditingController();
+  late TextEditingController mmfslBranchTextEditingController;
 
   @override
   void initState() {
     super.initState();
-    // TODO: implement initState
+    mmfslBranchTextEditingController = TextEditingController();
     context.read<BankBranchDepositionBloc>().add(GetInitialDetailsEvent(
         bankBranchDepositionEntity: widget.bankBranchDepositionEntity));
     context.read<BankBranchDepositionBloc>().add(GetLocationDetailsEvent());
@@ -168,7 +167,6 @@ class _BankBranchDepositionViewState extends State<BankBranchDepositionView> {
                     title: _getSuccessMessage(state),
                   );
                 },
-                barrierDismissible: true,
               );
             } else if (state.depositionState ==
                     BankBranchDepositionStateStatus.permissionCheck &&

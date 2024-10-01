@@ -27,11 +27,7 @@ UserInfoEntity userInfoEntity = UserInfoEntity(
     branchCode: "HO",
     emailId: "AGARWALLA.ROHIT@MAHINDRA.COM",
     mobileNo: "9678006780",
-    userRole: UserRole.businessAndCollections,
-    userType: UserType.blm,
-    userAccessType: UserAccessType.fieldExecutive,
     reporteesList: [reportee]);
-
 
 class MockPerformanceDetailsSuccessApi extends Mock
     implements PerformanceDetailsApi {

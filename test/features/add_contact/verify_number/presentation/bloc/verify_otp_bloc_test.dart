@@ -6,7 +6,6 @@ import "package:fos_collection/features/add_contact/add_number/data/repository_i
 import "package:fos_collection/features/add_contact/verify_number/data/repository_imp/re_generate_otp_repository_impl.dart";
 import "package:fos_collection/features/add_contact/verify_number/data/repository_imp/verify_otp_repository_impl.dart";
 import "package:fos_collection/features/add_contact/verify_number/presentation/bloc/verify_otp_bloc.dart";
-import "package:fos_collection/features/common/account/domain/entities/allocated_account_entity.dart";
 import "package:fos_collection/features/common/add_address/data/repository_impl/add_address_repository_impl.dart";
 import "package:mocktail/mocktail.dart";
 import "package:network/utils/connectivity_info.dart";
@@ -41,9 +40,9 @@ void main() {
     late MockAddAddressRepository mockAddAddressRepository;
     late MockGenerateOtpRepository mockGenerateOtpRepository;
 
-    List<AllocatedAccountEntity> getAllocatedAccounts() {
-      return [AllocatedAccountEntity(), AllocatedAccountEntity()];
-    }
+    // List<AllocatedAccountEntity> getAllocatedAccounts() {
+    //   return [AllocatedAccountEntity(), AllocatedAccountEntity()];
+    // }
 
     setUp(() {
       mockVerifyOtpRepository = MockVerifyOtpRepository();

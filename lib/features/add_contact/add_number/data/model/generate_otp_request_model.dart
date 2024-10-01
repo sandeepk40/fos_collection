@@ -13,7 +13,7 @@ class GenerateOtpRequestModel with EquatableMixin {
 
   GenerateOtpRequestModel({
     required this.ipaddress,
-     this.email,
+    this.email,
     required this.mobile,
   });
 

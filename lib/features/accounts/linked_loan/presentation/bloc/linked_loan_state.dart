@@ -13,7 +13,7 @@ enum LinkedLoanStatus {
   none,
 }
 
-class LinkedLoanState extends Equatable {
+final class LinkedLoanState extends Equatable {
   final LinkedLoanStatus status;
   final List<CategoryEntity> filterListWithSelectedItems;
   final List<SubCategoryEntity> chipsList;

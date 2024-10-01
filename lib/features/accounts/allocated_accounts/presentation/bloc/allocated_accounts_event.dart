@@ -1,31 +1,30 @@
 part of "allocated_accounts_bloc.dart";
 
-abstract class AllocatedAccountsEvent extends Equatable {
+sealed class AllocatedAccountsEvent extends Equatable {
   const AllocatedAccountsEvent();
-
   @override
   List<Object> get props => [];
 }
 
-class LoadMoreAllocatedAccountsEvent extends AllocatedAccountsEvent {}
+final class LoadMoreAllocatedAccountsEvent extends AllocatedAccountsEvent {}
 
-class GetAllocatedAccountsEvent extends AllocatedAccountsEvent {
+final class GetAllocatedAccountsEvent extends AllocatedAccountsEvent {
   const GetAllocatedAccountsEvent({this.hpaNumbers = "", this.selectedFilter});
   final String hpaNumbers;
   final FilterType? selectedFilter;
 }
 
-class OnSearchWidgetTapEvent extends AllocatedAccountsEvent {
+final class OnSearchWidgetTapEvent extends AllocatedAccountsEvent {
   final bool? isSearchWidgetEnabled;
   const OnSearchWidgetTapEvent({this.isSearchWidgetEnabled});
 }
 
-class OnSearchIconTapEvent extends AllocatedAccountsEvent {
+final class OnSearchIconTapEvent extends AllocatedAccountsEvent {
   final String? searchText;
   const OnSearchIconTapEvent({this.searchText});
 }
 
-class UpdateDataOnApplyFilterEvent extends AllocatedAccountsEvent {
+final class UpdateDataOnApplyFilterEvent extends AllocatedAccountsEvent {
   final List<CategoryEntity> filterData;
   const UpdateDataOnApplyFilterEvent(this.filterData);
 
@@ -33,12 +32,11 @@ class UpdateDataOnApplyFilterEvent extends AllocatedAccountsEvent {
   List<Object> get props => [filterData];
 }
 
-class UpdateSelectedCollectionChipEvent extends AllocatedAccountsEvent {
+final class UpdateSelectedCollectionChipEvent extends AllocatedAccountsEvent {
   final SubCategoryEntity selectedCollectionChip;
   const UpdateSelectedCollectionChipEvent(this.selectedCollectionChip);
-
   @override
   List<Object> get props => [selectedCollectionChip];
 }
 
-class FilterRefreshEvent extends AllocatedAccountsEvent {}
+final class FilterRefreshEvent extends AllocatedAccountsEvent {}

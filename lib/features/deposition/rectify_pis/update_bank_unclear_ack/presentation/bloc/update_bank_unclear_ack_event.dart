@@ -1,16 +1,13 @@
 part of "update_bank_unclear_ack_bloc.dart";
 
-abstract class UpdateBankUnclearAckEvent {}
+sealed class UpdateBankUnclearAckEvent {}
 
-class GetInitialDetailsEvent extends UpdateBankUnclearAckEvent {
+final class GetInitialDetailsEvent extends UpdateBankUnclearAckEvent {
   final BankBranchDepositionEntity bankBranchDepositionEntity;
   GetInitialDetailsEvent({required this.bankBranchDepositionEntity});
-
-  @override
-  List<Object?> get props => [bankBranchDepositionEntity];
 }
 
-class SelectAcknowledgmentSlipEvent extends UpdateBankUnclearAckEvent {
+final class SelectAcknowledgmentSlipEvent extends UpdateBankUnclearAckEvent {
   final XFile? selectedAcknowledgmentSlipImage;
   final int index;
   SelectAcknowledgmentSlipEvent(
@@ -19,9 +16,9 @@ class SelectAcknowledgmentSlipEvent extends UpdateBankUnclearAckEvent {
   });
 }
 
-class SubmitBankBranchDepositionEvent extends UpdateBankUnclearAckEvent {}
+final class SubmitBankBranchDepositionEvent extends UpdateBankUnclearAckEvent {}
 
-class DeleteServerImageEvent extends UpdateBankUnclearAckEvent {
+final class DeleteServerImageEvent extends UpdateBankUnclearAckEvent {
   final int index;
   DeleteServerImageEvent(this.index);
 }

@@ -30,16 +30,19 @@ class CustomerDetailsEntity {
           iconData: FOSIcons.phone_icon,
           label: kCall,
           contactActionItemType: ContactActionItemType.call),
-      ContactActionItemEntity(
-          iconData: FOSIcons.whatsapp_icon,
-          label: kWhatsapp,
-          //isEnabled: !isOffline,
-          contactActionItemType: ContactActionItemType.whatsApp),
-      ContactActionItemEntity(
-          iconData: FOSIcons.sms,
-          label: kSms,
-          //isEnabled: !isOffline,
-          contactActionItemType: ContactActionItemType.sms),
+
+      /// TODO:
+      /// COL-3699 disable Whatsapp & SMS Icon
+      // ContactActionItemEntity(
+      //     iconData: FOSIcons.whatsapp_icon,
+      //     label: kWhatsapp,
+      //     //isEnabled: !isOffline,
+      //     contactActionItemType: ContactActionItemType.whatsApp),
+      // ContactActionItemEntity(
+      //     iconData: FOSIcons.sms,
+      //     label: kSms,
+      //     //isEnabled: !isOffline,
+      //     contactActionItemType: ContactActionItemType.sms),
       ContactActionItemEntity(
           iconData: FOSIcons.navigation,
           label: kLocation,

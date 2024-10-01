@@ -10,18 +10,18 @@ void main() {
   late GoldenBuilder builder;
 
   setUp(
-        () => {builder = GoldenBuilder.grid(columns: 1, widthToHeightRatio: 1)},
+    () => {builder = GoldenBuilder.grid(columns: 1, widthToHeightRatio: 1)},
   );
 
   List<XFile> files = [];
-  var file1 =XFile("",name: "",mimeType: kPDFMime);
-  var file2 =XFile("",name: "",mimeType: kTIFFMime);
+  var file1 = XFile("", name: "", mimeType: kPDFMime);
+  var file2 = XFile("", name: "", mimeType: kTIFFMime);
   files.add(file1);
   files.add(file2);
 
   testGoldens(
     "Media Widget",
-        (tester) async {
+    (tester) async {
       builder
         ..addScenario(
           "Media Widget with PDF and TIFF Mime data",
@@ -29,7 +29,7 @@ void main() {
             child: SizedBox(
               height: 450,
               width: 320,
-              child: MediaWidget(onDeleted: (values,files){},files),
+              child: MediaWidget(onDeleted: (values, files) {}, files),
             ),
           ),
         );

@@ -1,9 +1,8 @@
 part of "my_calendar_bloc.dart";
 
-@immutable
-abstract class MyCalendarEvent {}
+sealed class MyCalendarEvent {}
 
-class ChangeCalendarFormat extends MyCalendarEvent {
+final class ChangeCalendarFormat extends MyCalendarEvent {
   CalendarFormat? currentCalendarFormat;
   CalendarFormat? toggleCalendarFormat;
   bool isToggleCalendar;
@@ -23,15 +22,15 @@ class ChangeCalendarFormat extends MyCalendarEvent {
   });
 }
 
-class IntialHeatIntensityApiEvent extends MyCalendarEvent {
+final class IntialHeatIntensityApiEvent extends MyCalendarEvent {
   ReporteeEntity? selectedReporteeDetailsEntity;
 
   IntialHeatIntensityApiEvent({this.selectedReporteeDetailsEntity});
 }
 
-class ChangedCalendarMonthEvent extends MyCalendarEvent {}
+final class ChangedCalendarMonthEvent extends MyCalendarEvent {}
 
-class ActivitiesCalendarApiEvent extends MyCalendarEvent {
+final class ActivitiesCalendarApiEvent extends MyCalendarEvent {
   DateTime? startDate;
   DateTime? endDate;
   CalendarFormat? currentCalendarFormat;
@@ -45,7 +44,7 @@ class ActivitiesCalendarApiEvent extends MyCalendarEvent {
   });
 }
 
-class AllocatedAccountsApiEvent extends MyCalendarEvent {
+final class AllocatedAccountsApiEvent extends MyCalendarEvent {
   DateTime? date;
   CalendarFormat? currentCalendarFormat;
   CalendarFormat? toggleCalendarFormat;

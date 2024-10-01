@@ -55,5 +55,6 @@ class ReceiptNumberResponseDataDetail {
   factory ReceiptNumberResponseDataDetail.fromJson(Map<String, dynamic> json) =>
       _$ReceiptNumberResponseDataDetailFromJson(json);
 
-  Map<String, dynamic> toJson() => _$ReceiptNumberResponseDataDetailToJson(this);
+  Map<String, dynamic> toJson() =>
+      _$ReceiptNumberResponseDataDetailToJson(this);
 }

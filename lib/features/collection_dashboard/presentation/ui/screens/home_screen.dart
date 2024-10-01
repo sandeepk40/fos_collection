@@ -1,7 +1,6 @@
 import "dart:io";
 
 import "package:appcheck/appcheck.dart";
-import "package:config/config.dart";
 import "package:dls/assets/app_asset.dart";
 import "package:dls/assets/constants.dart";
 import "package:dls/colors/app_colors.dart";
@@ -130,12 +129,13 @@ class _HomeScreenViewState extends State<HomeScreenView> {
                   .then((app) async {
                 const platform = MethodChannel("SMS_CHANNEL");
                 platform
-                    .invokeMethod<List<int>>('getDemonAppVersionCode')
+                    .invokeMethod<List<int>>("getDemonAppVersionCode")
                     .then((value) async {
                   int currentDaemonAppVersion = (value?.elementAt(0) ?? 0);
                   int smsGranted = (value?.elementAt(1) ?? 0);
                   int requiredDemonAppVersion = state.demonAppVersion ?? 0;
-                  if (currentDaemonAppVersion < requiredDemonAppVersion || smsGranted < 1) {
+                  if (currentDaemonAppVersion < requiredDemonAppVersion ||
+                      smsGranted < 1) {
                     await _openDeamonAppErrorScreen(context);
                   }
                 });
@@ -220,7 +220,7 @@ class _HomeScreenViewState extends State<HomeScreenView> {
         SliverAppBar(
           expandedHeight: homeScreenEntity == null
               ? Constants.kSize50
-              : (homeScreenEntity.isSuperVisor ?? false
+              : (homeScreenEntity.isSuperVisor
                   ? Constants.kSize50
                   : Constants.kSize150),
           backgroundColor: AppColors.primaryBlack,
@@ -229,7 +229,7 @@ class _HomeScreenViewState extends State<HomeScreenView> {
             child: Text(
               homeScreenEntity == null
                   ? ""
-                  : (homeScreenEntity.isSuperVisor ?? false
+                  : (homeScreenEntity.isSuperVisor
                       ? context
                           .collectionCommonLocalization.collectionsDashboardText
                       : context.collectionCommonLocalization
@@ -239,7 +239,7 @@ class _HomeScreenViewState extends State<HomeScreenView> {
           ),
           flexibleSpace: homeScreenEntity == null
               ? null
-              : (homeScreenEntity.isSuperVisor ?? false
+              : (homeScreenEntity.isSuperVisor
                   ? null
                   : HomeHeaderWidget(
                       isSuperVisor: homeScreenEntity.isSuperVisor,
@@ -352,9 +352,9 @@ class _HomeScreenViewState extends State<HomeScreenView> {
                                             case MyTaskType.is3PlusBrokenPTP:
                                             case MyTaskType.ffContracts:
                                             case MyTaskType
-                                                .is30Plus6MOBContracts:
+                                                  .is30Plus6MOBContracts:
                                             case MyTaskType
-                                                .lastPlusCurrentMonthUnpaid:
+                                                  .lastPlusCurrentMonthUnpaid:
                                             case MyTaskType.ageing1FF:
                                             case MyTaskType.ageing3FF:
                                             case MyTaskType.stage3Contracts:
@@ -619,19 +619,13 @@ class _HomeScreenViewState extends State<HomeScreenView> {
   }
 
   Future _openDeamonAppErrorScreen(BuildContext buildContext) async {
-    FirebaseCrashlytics.instance.recordError(
-        Exception(
-            "Demon App not installed for ${UserSessionInfo().userInfoEntity.name}: ${CommonUtils.getEmpCodeLastFourCharacters()}"),
-        null,
-        fatal: true);
+    FirebaseCrashlytics.instance.log(
+        "Demon App not installed for  ${UserSessionInfo().userInfoEntity.name}: ${CommonUtils.getEmpCodeLastFourCharacters()}");
     return showDialog(
       context: buildContext,
       builder: (BuildContext context) {
-        return WillPopScope(
-          onWillPop: () async {
-            // Prevent back button popup is shown
-            return false;
-          },
+        return PopScope(
+          onPopInvoked: (didPop) => false,
           child: CustomDialogBoxWidget(
             image: AppAsset.technical_error,
             title: context.collectionCommonLocalization.deamonAppErrorTitle,

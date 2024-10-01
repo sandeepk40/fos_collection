@@ -3,8 +3,6 @@ import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:flutter/material.dart";
 import "package:fnc/notification_center.dart";
-import "package:fnc/notification_centre_keys.dart";
-import "package:localization/localization.dart";
 
 import "../../../core/extensions/collection_localization_extension.dart";
 import "../../widgets/custom_dialog_box_widget.dart";
@@ -32,11 +30,8 @@ class BatteryStatusDialogHelper {
     return showDialog(
       context: buildContext,
       builder: (BuildContext context) {
-        return WillPopScope(
-          onWillPop: () async {
-            // Prevent back button popup is shown
-            return false;
-          },
+        return PopScope(
+          onPopInvoked: (didPop) => false,
           child: CustomDialogBoxWidget(
             image: AppAsset.withdraw_prompt,
             title: titleText,

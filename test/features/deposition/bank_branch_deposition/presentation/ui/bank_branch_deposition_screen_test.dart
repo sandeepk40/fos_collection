@@ -1,4 +1,3 @@
-import "package:database/collection/user_location/tables/user_location_data.dart";
 import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
@@ -489,13 +488,13 @@ void main() {
 
     expect(bankBranchDepositionBloc.state.isSubmitEnable, true);
 
-    InkWell InkWellButton() => find
+    InkWell inkWellButton() => find
         .byKey(BankBranchDepositionWidgetKeys.addAckCardWidget)
         .evaluate()
         .first
         .widget as InkWell;
 
-    InkWellButton().onTap!();
+    inkWellButton().onTap!();
     await tester.pumpAndSettle();
 
     // Again Select the image

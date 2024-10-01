@@ -60,15 +60,4 @@ class SubDispositionDataOfflineModelEntity with EquatableMixin {
         autoFollowupUnpaid,
         enableSupervisorFlag,
       ];
-
-// SubDispositionDataOfflineModelEntity copyWith() {
-//   return SubDispositionDataOfflineModelEntity(
-//       name,
-//       actionCode,
-//       contactMode,
-//       autoFollowupDays,
-//       autoFollowupMonthEnd,
-//       autoFollowupUnpaid,
-//       enableSupervisorFlag);
-// }
 }

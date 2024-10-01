@@ -19,13 +19,14 @@ import "../bloc/cancel_pis_bloc.dart";
 import "cancel_pay_in_slip_actions.dart";
 
 class CancelPayInSlipScreen extends StatelessWidget {
-  CancelPayInSlipActions? cancelPayInSlipActions;
+  final CancelPayInSlipActions? cancelPayInSlipActions;
+
   CancelPayInSlipScreen({
     Key? key,
     CancelPayInSlipActions? actions,
-  }) : super(key: key) {
-    cancelPayInSlipActions = actions ?? CancelPayInSlipActions();
-  }
+  })  : cancelPayInSlipActions = actions ?? CancelPayInSlipActions(),
+        super(key: key);
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -89,7 +90,8 @@ class CancelPayInSlipScreen extends StatelessWidget {
                           children: [
                             Row(children: [
                               Checkbox(
-                                key: CancelPayInSlipWidgetKeys.selectAllCheckbox,
+                                key:
+                                    CancelPayInSlipWidgetKeys.selectAllCheckbox,
                                 value: state.isSelectAll,
                                 activeColor:
                                     context.getColor(AppColor.secondary_blue),
@@ -116,8 +118,8 @@ class CancelPayInSlipScreen extends StatelessWidget {
                                         CrossAxisAlignment.start,
                                     children: [
                                       Checkbox(
-                                        value: state
-                                            .payInSlips![index].isSelected,
+                                        value:
+                                            state.payInSlips![index].isSelected,
                                         activeColor: context
                                             .getColor(AppColor.secondary_blue),
                                         onChanged: (selectedValue) {
@@ -134,8 +136,8 @@ class CancelPayInSlipScreen extends StatelessWidget {
                                           showHorizontalMargin: false,
                                           onTapCard: () {
                                             cancelPayInSlipActions
-                                                ?.onPayInSlipCardTap(state
-                                                    .payInSlips![index]);
+                                                ?.onPayInSlipCardTap(
+                                                    state.payInSlips![index]);
                                           },
                                         ),
                                       ),
@@ -149,12 +151,12 @@ class CancelPayInSlipScreen extends StatelessWidget {
                                   left: Constants.kPadding12,
                                   bottom: Constants.kPadding20),
                               child: FilledButtonWidget(
-                                onButtonPress: (state.enableCancelPisButton ??
-                                        false)
-                                    ? () {
-                                        _showConfirmationDialog(context);
-                                      }
-                                    : null,
+                                onButtonPress:
+                                    (state.enableCancelPisButton ?? false)
+                                        ? () {
+                                            _showConfirmationDialog(context);
+                                          }
+                                        : null,
                                 title: context
                                     .dispositionAndDepositionLocalization
                                     .cancelPayInSlipText,

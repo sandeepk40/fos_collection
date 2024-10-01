@@ -4,7 +4,6 @@ import "package:retrofit/retrofit.dart";
 import "../../model/notifications_response_model.dart";
 part "notifications_api.g.dart";
 
-
 @RestApi()
 abstract class NotificationsApi {
   factory NotificationsApi(Dio dio) = _NotificationsApi;

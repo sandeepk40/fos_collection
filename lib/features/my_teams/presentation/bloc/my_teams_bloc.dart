@@ -48,10 +48,10 @@ class MyTeamsScreenBloc extends Bloc<MyTeamsEvent, MyTeamsState> {
         userInfoEntity.userRole ?? UserRole.none,
         userInfoEntity.userAccessType ?? UserAccessType.fieldExecutive);
     if (result is Success<MyTeamsData?>) {
-      final defaultTabSelected =  result.data?.myTeamsData.firstOrNull?.type ?? CollectionSummaryType.undefined;
-      final selectedItem = await _filterData(
-          result.data?.myTeamsData,
-          defaultTabSelected);
+      final defaultTabSelected = result.data?.myTeamsData.firstOrNull?.type ??
+          CollectionSummaryType.undefined;
+      final selectedItem =
+          await _filterData(result.data?.myTeamsData, defaultTabSelected);
       emit(state.copyWith(
           teamsData: result.data,
           status: MyTeamsStatus.success,

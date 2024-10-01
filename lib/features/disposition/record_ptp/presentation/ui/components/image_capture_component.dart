@@ -130,7 +130,6 @@ class ImageCaptureWidget extends StatelessWidget {
     String? result = await showModalBottomSheet(
         context: context,
         isScrollControlled: true,
-        isDismissible: true,
         shape: const RoundedRectangleBorder(
           borderRadius:
               BorderRadius.vertical(top: Radius.circular(Constants.kPadding14)),

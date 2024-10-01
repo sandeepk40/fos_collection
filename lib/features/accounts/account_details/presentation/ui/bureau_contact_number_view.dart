@@ -32,7 +32,8 @@ class BureauContactNumberView extends StatelessWidget {
             FOSIcons.back_icon,
             size: Constants.kSize16,
             color: context.getColor(AppColor.primary_dark_grey),
-            semanticLabel: context.collectionCommonLocalization.backButtonLabelText,
+            semanticLabel:
+                context.collectionCommonLocalization.backButtonLabelText,
           ),
           onPressed: () {
             Navigator.pop(context);

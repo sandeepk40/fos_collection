@@ -8,12 +8,11 @@ import "package:dls/widgets/buttons/filled_buttons/filled_button_widget.dart";
 import "package:dls/widgets/image_view/image_view_widget.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
-import 'package:fos_collection/features/common/locate_map/presentation/bloc/locate_on_map_bloc.dart';
+import "../bloc/locate_on_map_bloc.dart";
 import "package:google_maps_flutter/google_maps_flutter.dart";
-import '../../../../../core/extensions/collection_localization_extension.dart';
-import '../../../add_address/add_address_widget_keys.dart';
+import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../locate_on_map_widget_keys.dart";
-import 'locate_on_map_screen_actions.dart';
+import "locate_on_map_screen_actions.dart";
 
 class LocateOnMapScreen extends StatelessWidget {
   const LocateOnMapScreen({

@@ -21,7 +21,7 @@ class CollectionDashboard extends StatelessWidget {
       this.appBuildNumber,
       this.userName = "",
       this.onCollectionToggleCallback,
-        this.userRole,
+      this.userRole,
       required this.onLogout})
       : super(key: key);
 

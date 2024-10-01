@@ -20,7 +20,7 @@ extension ToBitDescription on Widget {
         waitToRender: waitToRender,
         logicalSize: logicalSize,
         imageSize: imageSize);
-    return BitmapDescriptor.fromBytes(pngBytes);
+    return BitmapDescriptor.bytes(pngBytes);
   }
 }
 
@@ -42,10 +42,11 @@ Future<Uint8List> createImageFromWidget(Widget widget,
   // assert(logicalSize.aspectRatio == imageSize.aspectRatio);
 
   final RenderView renderView = RenderView(
-    window: view,
+    view: view,
     child: RenderPositionedBox(child: repaintBoundary),
     configuration: ViewConfiguration(
-      size: logicalSize,
+      physicalConstraints: BoxConstraints.tight(logicalSize),
+      logicalConstraints: BoxConstraints.tight(logicalSize),
     ),
   );
 

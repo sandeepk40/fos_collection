@@ -8,12 +8,10 @@ import "package:network/utils/connectivity_info.dart";
 
 import "../../../../../core/collection_enums.dart";
 import "../../../../../network/network_service.dart";
-import '../../../history_details/data/datasource/remote/attachment_download_api.dart';
 import "../../data/datasource/remote/disposition_history_api.dart";
-import '../../../history_details/data/repository_impl/attachment_download_repository_impl.dart';
 import "../../data/repository_impl/disposition_history_repository_impl.dart";
 import "../../domain/entities/disposition_history_entity.dart";
-import '../../../history_details/domain/repositories/attachment_download_repository.dart';
+import "../../../history_details/domain/repositories/attachment_download_repository.dart";
 import "../../domain/repositories/disposition_history_repository.dart";
 
 part "disposition_history_event.dart";

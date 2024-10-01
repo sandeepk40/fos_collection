@@ -9,7 +9,7 @@ enum RollRateStatus {
   none,
 }
 
-class RollRateState extends Equatable {
+final class RollRateState extends Equatable {
   final RollRateStatus status;
   final String errorMessage;
   final String selectedFilter;

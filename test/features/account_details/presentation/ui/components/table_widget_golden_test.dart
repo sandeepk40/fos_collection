@@ -65,8 +65,10 @@ void main() {
             Expanded(child: table_widget.TableWidget(keyValueHash: tableData1)))
         ..addScenario("Table with custom row text color",
             Expanded(child: table_widget.TableWidget(keyValueHash: tableData2)))
-        ..addScenario("Table with hyperlink row text",
-            Expanded(child: table_widget.TableWidget(keyValueHash: tableData3)));
+        ..addScenario(
+            "Table with hyperlink row text",
+            Expanded(
+                child: table_widget.TableWidget(keyValueHash: tableData3)));
 
       await tester.pumpWidgetBuilder(builder.build(),
           wrapper: materialAppWrapper(

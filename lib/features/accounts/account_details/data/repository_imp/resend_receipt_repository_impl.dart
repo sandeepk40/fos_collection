@@ -25,17 +25,17 @@ class ResendReceiptRepositoryImpl extends ResendReceiptRepository {
   @override
   Future<Result<bool>> resendReceipt(
       {String? hpaNumber,
-        String? receiptEmail,
-        String? clusterId,
-        PaymentHistoryItemEntity? paymentItemEntity}) async {
+      String? receiptEmail,
+      String? clusterId,
+      PaymentHistoryItemEntity? paymentItemEntity}) async {
     if (!await networkInfo.isInternetAvailable()) {
       return Result.failure(ErrorResponse(kFail, []));
     }
     try {
       ResendReceiptResponseModel response =
-      await _resendReceiptApi.resendReceipt(
-          requestValues: ResendReceiptRequestMapper.toJson(
-              paymentItemEntity, hpaNumber, receiptEmail,clusterId));
+          await _resendReceiptApi.resendReceipt(
+              requestValues: ResendReceiptRequestMapper.toJson(
+                  paymentItemEntity, hpaNumber, receiptEmail, clusterId));
       switch (checkResponseStatus(response.status.toLowerCase())) {
         case APIStatus.success:
           return Result.success(true);

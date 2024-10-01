@@ -36,7 +36,8 @@ void main() {
                 ]));
       await tester.pumpWidgetBuilder(builder.build(),
           wrapper: collectionMaterialWidgetWrapper());
-      await screenMatchesGolden(tester, "receipts_with_error_group_widget_golden_test");
+      await screenMatchesGolden(
+          tester, "receipts_with_error_group_widget_golden_test");
     },
   );
 }

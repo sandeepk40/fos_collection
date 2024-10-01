@@ -1,9 +1,10 @@
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/features/common/soa/component/bloc/soa_event.dart";
+
 class ConcreteSOAEvent extends SOAEvent {
   const ConcreteSOAEvent(); // Constructor for the concrete subclass
-
 }
+
 void main() {
   group("SOAEvent Tests", () {
     test("GetSOADetailsEvent equality", () {
@@ -31,7 +32,7 @@ void main() {
       expect(event.props, equals([]));
     });
     test("GetSOADetailsEvent with null values", () {
-      final event = GetSOADetailsEvent(contractNo: null, empCode: null);
+      final event = GetSOADetailsEvent();
       expect(event.props, equals([null, null]));
     });
     test("GetSOADetailsEvent with different order of properties", () {

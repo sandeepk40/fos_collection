@@ -24,8 +24,7 @@ class PerformanceDetailsResponseModel {
     this.errorResponse,
   });
 
-  factory PerformanceDetailsResponseModel.fromJson(
-          Map<String, dynamic> json) =>
+  factory PerformanceDetailsResponseModel.fromJson(Map<String, dynamic> json) =>
       _$PerformanceDetailsResponseModelFromJson(json);
 
   Map<String, dynamic> toJson() =>
@@ -34,24 +33,16 @@ class PerformanceDetailsResponseModel {
 
 @JsonSerializable()
 class PerformanceData {
-  @JsonKey(name: "reporteePerformanceData",defaultValue: [])
+  @JsonKey(name: "reporteePerformanceData", defaultValue: [])
   late List<Map<String, dynamic>>? reporteesPerformanceList;
 
   @JsonKey(name: "totalContactCount", defaultValue: 0)
   late int? totalContactCount;
 
-  PerformanceData({
-    this.reporteesPerformanceList,
-    this.totalContactCount
-  });
+  PerformanceData({this.reporteesPerformanceList, this.totalContactCount});
 
-  factory PerformanceData.fromJson(
-      Map<String, dynamic> json) =>
+  factory PerformanceData.fromJson(Map<String, dynamic> json) =>
       _$PerformanceDataFromJson(json);
 
-  Map<String, dynamic> toJson() =>
-      _$PerformanceDataToJson(this);
+  Map<String, dynamic> toJson() => _$PerformanceDataToJson(this);
 }
-
-
-

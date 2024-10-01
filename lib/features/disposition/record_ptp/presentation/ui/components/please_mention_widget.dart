@@ -9,8 +9,9 @@ import "../../bloc/record_ptp_bloc.dart";
 import "textarea_with_character_count.dart";
 
 class PleaseMentionWidget extends StatelessWidget {
+  final String? mentionText;
+
   PleaseMentionWidget({super.key, this.mentionText});
-  String? mentionText;
 
   @override
   Widget build(BuildContext context) {

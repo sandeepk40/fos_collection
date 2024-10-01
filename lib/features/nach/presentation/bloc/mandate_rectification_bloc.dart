@@ -18,18 +18,17 @@ class MandateRectificationBloc
     emit(state.copyWith(
         bankAccountListEntity: SelectBankAccountListEntity(accountList: [
       SelectBankAccountEntity(
-        customerType: "Co-borrower",
-        ifscCode: "HDFC67543",
-        bankName: "SBI",
-        accountNumber: "1234567890123457",
-        accountHolderName: "Bala",
-        accountType: "Current",
-        isRegistered: true,
-        accountStatus: "Rejected",
-        nameMatchedPercent: "",
-        bankAccountDetailsId: 0,
-        updatedAtContract: true
-      )
+          customerType: "Co-borrower",
+          ifscCode: "HDFC67543",
+          bankName: "SBI",
+          accountNumber: "1234567890123457",
+          accountHolderName: "Bala",
+          accountType: "Current",
+          isRegistered: true,
+          accountStatus: "Rejected",
+          nameMatchedPercent: "",
+          bankAccountDetailsId: 0,
+          updatedAtContract: true)
     ])));
   }
 }

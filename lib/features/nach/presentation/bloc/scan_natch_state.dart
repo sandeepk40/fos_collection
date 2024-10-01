@@ -8,7 +8,7 @@ enum ScanNatchStatus {
   none,
 }
 
-class ScanNatchState extends Equatable {
+final class ScanNatchState extends Equatable {
   final List<XFile> selectedBankStatementFile;
   final List<XFile> selectedNachFormFile;
 
@@ -34,8 +34,3 @@ class ScanNatchState extends Equatable {
         selectedNachFormFile,
       ];
 }
-//
-// @immutable
-// abstract class ScanNatchState {}
-//
-// class ScanNatchInitial extends ScanNatchState {}

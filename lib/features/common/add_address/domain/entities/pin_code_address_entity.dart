@@ -1,5 +1,5 @@
 import "package:equatable/equatable.dart";
-import "package:fos_collection/features/common/add_address/domain/entities/sub_address_code_value_entity.dart";
+import "sub_address_code_value_entity.dart";
 
 class PinCodeAddressEnity extends Equatable {
   List<SubAddressCodeValueEntity>? talukas;

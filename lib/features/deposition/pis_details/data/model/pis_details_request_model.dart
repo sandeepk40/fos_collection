@@ -1,4 +1,4 @@
-class PISDetailsRequestModel {
+final class PISDetailsRequestModel {
   final String payInSlipNo;
 
   PISDetailsRequestModel({

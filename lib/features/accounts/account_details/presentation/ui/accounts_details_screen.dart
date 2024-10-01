@@ -10,7 +10,6 @@ import "package:dls/widgets/cards/deferred_card/kebab_menu_button.dart";
 import "package:dls/widgets/dialog_box/dialog_box_widget.dart";
 import "package:dls/widgets/image_view/image_view_widget.dart";
 import "package:flutter/material.dart";
-import "package:flutter/scheduler.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:flutter_blue_plus/flutter_blue_plus.dart";
 import "package:localization/localization.dart";
@@ -35,7 +34,6 @@ import "../../../../common/components/contact_number_list_widget.dart";
 import "../../../../common/cloud_telephony/bloc/cloud_telephony_bloc.dart";
 import "../../../../common/services/domain/repository/battery_manager.dart";
 import "../../../../common/utils/battery_status_dialog_helper.dart";
-import "../../../../disposition/record_ptp/presentation/ui/record_ptp_screen.dart";
 import "../../../../nach/domain/entities/nach_enums.dart";
 import "../../../../nach/domain/entities/verify_account_status_response_entity.dart";
 import "../../../../helpdesk/raise_ticket/presentation/ui/raise_a_ticket_screen.dart";
@@ -302,82 +300,84 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                 return BlocBuilder<AccountDetailsBloc, AccountDetailsDataState>(
                   builder: (context, state) {
                     return kebabMenuButton(
-                        key: GlobalKey(),
-                        menuOptions: [
-                          MenuOptionModel(
-                              menuType: MenuOptions.raiseATicket,
-                              isEnabled: true,
-                              index: 0),
-                          MenuOptionModel(
-                              menuType: MenuOptions.addContactNumber,
-                              isEnabled: (state.isAddContact ?? false) &&
-                                  (snapshot.data ?? false),
-                              index: 1),
-                          MenuOptionModel(
-                              menuType: MenuOptions.addAddress,
-                              isEnabled: (state.isAddAddress ?? false) &&
-                                  (snapshot.data ?? false),
-                              index: 2),
-                        ],
-                        popList: [],
-                        onItemSelected: (onItemSelected) {
-                          switch (onItemSelected) {
-                            case 0:
-                              {
-                                collectionGlobalNavigatorKey.currentState?.push(
-                                    MaterialPageRoute(builder: (context) {
-                                  return RaiseATicketScreen();
-                                }));
-                              }
+                      key: GlobalKey(),
+                      menuOptions: [
+                        MenuOptionModel(
+                            menuType: MenuOptions.raiseATicket,
+                            isEnabled: true,
+                            index: 0),
+                        MenuOptionModel(
+                            menuType: MenuOptions.addContactNumber,
+                            isEnabled: (state.isAddContact ?? false) &&
+                                (snapshot.data ?? false),
+                            index: 1),
+                        MenuOptionModel(
+                            menuType: MenuOptions.addAddress,
+                            isEnabled: (state.isAddAddress ?? false) &&
+                                (snapshot.data ?? false),
+                            index: 2),
+                      ],
+                      popList: [],
+                      onItemSelected: (onItemSelected) {
+                        switch (onItemSelected) {
+                          case 0:
+                            {
+                              collectionGlobalNavigatorKey.currentState
+                                  ?.push(MaterialPageRoute(builder: (context) {
+                                return RaiseATicketScreen();
+                              }));
+                            }
+                            break;
+                          case 1:
+                            {
+                              _navigateToAddNewContactScreen(state: state);
                               break;
-                            case 1:
-                              {
-                                _navigateToAddNewContactScreen(state: state);
-                                break;
-                              }
-                            case 2:
-                              {
-                                collectionGlobalNavigatorKey.currentState?.push(
-                                    MaterialPageRoute(builder: (buildContext) {
-                                  return AddAddressScreen(
-                                    addressType: CommonUtils
-                                        .getAddressTypeNotAddedAccountDetails(
-                                            state
-                                                .accountDetailsEntity
-                                                ?.borrowerDetailsEntity
-                                                ?.contactAddress),
-                                    phoneNumber: CommonUtils
-                                        .getPrimaryContactNumberAccountDetails(
-                                            state
-                                                .accountDetailsEntity
-                                                ?.borrowerDetailsEntity
-                                                ?.contactNumbers),
-                                    hpaNumber: widget.hpaNumber,
-                                    clusterId: state
-                                            .accountDetailsEntity
-                                            ?.customerDetailsEntity
-                                            ?.clusterId ??
-                                        "",
-                                    email: widget.customerEmail,
-                                  );
-                                })).then((value) {
+                            }
+                          case 2:
+                            {
+                              collectionGlobalNavigatorKey.currentState?.push(
+                                  MaterialPageRoute(builder: (buildContext) {
+                                return AddAddressScreen(
+                                  addressType: CommonUtils
+                                      .getAddressTypeNotAddedAccountDetails(
+                                          state
+                                              .accountDetailsEntity
+                                              ?.borrowerDetailsEntity
+                                              ?.contactAddress),
+                                  phoneNumber: CommonUtils
+                                      .getPrimaryContactNumberAccountDetails(
+                                          state
+                                              .accountDetailsEntity
+                                              ?.borrowerDetailsEntity
+                                              ?.contactNumbers),
+                                  hpaNumber: widget.hpaNumber,
+                                  clusterId: state.accountDetailsEntity
+                                          ?.customerDetailsEntity?.clusterId ??
+                                      "",
+                                  email: widget.customerEmail,
+                                );
+                              })).then(
+                                (value) {
                                   if (value != null) {
                                     context.read<AccountDetailsBloc>().add(
-                                        GetAccountDetailsEvent(
+                                          GetAccountDetailsEvent(
                                             listContactNumbers:
                                                 widget.listContactNumber,
                                             customerEmail: widget.customerEmail,
                                             accountDetailsRequestModel:
                                                 AccountDetailsRequestModel(
-                                                    hpaNumber:
-                                                        widget.hpaNumber ??
-                                                            "")));
+                                              hpaNumber: widget.hpaNumber,
+                                            ),
+                                          ),
+                                        );
                                   }
-                                });
-                                break;
-                              }
-                          }
-                        });
+                                },
+                              );
+                              break;
+                            }
+                        }
+                      },
+                    );
                   },
                 );
               },
@@ -477,10 +477,11 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                         } else if (state.status ==
                             AccountDetailStatus.showBottomSheet) {
                           performActionOnClick(
-                            state.actionType,
-                            context,
-                            widget.hpaNumber,
-                            state.accountDetailsEntity?.allocatedToCurrentUser,
+                            actionItemType: state.actionType,
+                            buildContext: context,
+                            hpaNumber: widget.hpaNumber,
+                            allocatedToCurrentUser: state
+                                .accountDetailsEntity?.allocatedToCurrentUser,
                             listContactNumberEntity:
                                 state.contactNumberListEntity,
                           );
@@ -707,10 +708,11 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                                         break;
                                       case ContactActionItemType.location:
                                         performActionOnClick(
-                                            actionType,
-                                            context,
-                                            widget.hpaNumber,
-                                            state.accountDetailsEntity
+                                            actionItemType: actionType,
+                                            buildContext: context,
+                                            hpaNumber: widget.hpaNumber,
+                                            allocatedToCurrentUser: state
+                                                .accountDetailsEntity
                                                 ?.allocatedToCurrentUser,
                                             contactAddressListEntity: state
                                                 .accountDetailsEntity
@@ -722,34 +724,38 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                                         break;
                                       case ContactActionItemType.viewStatCard:
                                         performActionOnClick(
-                                            actionType,
-                                            context,
-                                            widget.hpaNumber,
-                                            state.accountDetailsEntity
+                                            actionItemType: actionType,
+                                            buildContext: context,
+                                            hpaNumber: widget.hpaNumber,
+                                            allocatedToCurrentUser: state
+                                                .accountDetailsEntity
                                                 ?.allocatedToCurrentUser);
                                         break;
                                       case ContactActionItemType.recordPTPMOM:
                                         performActionOnClick(
-                                            actionType,
-                                            context,
-                                            widget.hpaNumber,
-                                            state.accountDetailsEntity
+                                            actionItemType: actionType,
+                                            buildContext: context,
+                                            hpaNumber: widget.hpaNumber,
+                                            allocatedToCurrentUser: state
+                                                .accountDetailsEntity
                                                 ?.allocatedToCurrentUser);
                                         break;
                                       case ContactActionItemType.collectPayment:
                                         performActionOnClick(
-                                            actionType,
-                                            context,
-                                            widget.hpaNumber,
-                                            state.accountDetailsEntity!
+                                            actionItemType: actionType,
+                                            buildContext: context,
+                                            hpaNumber: widget.hpaNumber,
+                                            allocatedToCurrentUser: state
+                                                .accountDetailsEntity!
                                                 .allocatedToCurrentUser);
                                         break;
                                       case ContactActionItemType.paymentLink:
                                         performActionOnClick(
-                                            actionType,
-                                            context,
-                                            widget.hpaNumber,
-                                            state.accountDetailsEntity
+                                            actionItemType: actionType,
+                                            buildContext: context,
+                                            hpaNumber: widget.hpaNumber,
+                                            allocatedToCurrentUser: state
+                                                .accountDetailsEntity
                                                 ?.allocatedToCurrentUser);
                                         break;
                                       default:
@@ -1075,7 +1081,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
             listContactNumbers: widget.listContactNumber,
             customerEmail: widget.customerEmail,
             accountDetailsRequestModel:
-                AccountDetailsRequestModel(hpaNumber: widget.hpaNumber ?? "")));
+                AccountDetailsRequestModel(hpaNumber: widget.hpaNumber)));
       }
     });
   }
@@ -1105,11 +1111,11 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
   }
 
   Future<dynamic>? performActionOnClick(
-      ContactActionItemType? actionItemType,
-      BuildContext buildContext,
-      String? hpaNumber,
-      bool? allocatedToCurrentUser,
-      {List<ContactNumberEntity>? listContactNumberEntity,
+      {required ContactActionItemType? actionItemType,
+      required BuildContext buildContext,
+      required String? hpaNumber,
+      required bool? allocatedToCurrentUser,
+      List<ContactNumberEntity>? listContactNumberEntity,
       List<ContactAddressEntity>? contactAddressListEntity,
       bool? isOffline}) {
     switch (actionItemType) {

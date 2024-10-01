@@ -21,6 +21,7 @@ class LinkedLoanCardWidget extends StatelessWidget {
   final LinkedLoanItemEntity linkedLoanItem;
   final Function(Offset, LinkedLoanItemEntity)? onInfoIconTap;
   final Function()? onTapLinkedLoanCard;
+  final GlobalKey infoKey = GlobalKey();
 
   LinkedLoanCardWidget(
       {super.key,
@@ -28,8 +29,6 @@ class LinkedLoanCardWidget extends StatelessWidget {
       this.onInfoIconTap,
       required this.accountDetailsEntity,
       this.onTapLinkedLoanCard});
-
-  GlobalKey infoKey = GlobalKey();
 
   @override
   Widget build(BuildContext context) {

@@ -7,13 +7,14 @@ import "package:fos_collection/features/accounts/account_filter/data/repository_
 import "package:fos_collection/features/accounts/account_filter/domain/repositories/allocated_accounts_filters_repository.dart";
 import "package:mocktail/mocktail.dart";
 
-import "../../../allocated_accounts/presentation/bloc/allocated_accounts_bloc_test.dart";
+class MockFiltersDataSource extends Mock
+    implements AllocatedAccountsFiltersRemoteDataSource {}
 
-class MockFiltersDataSource extends Mock implements AllocatedAccountsFiltersRemoteDataSource {}
+class MockFiltersDbDataSource extends Mock
+    implements AllocatedAccountsFiltersDbDataSource {}
 
-class MockFiltersDbDataSource extends Mock implements AllocatedAccountsFiltersDbDataSource {}
-
-class MockFilterRepository extends Mock implements AllocatedAccountsFiltersRepository {}
+class MockFilterRepository extends Mock
+    implements AllocatedAccountsFiltersRepository {}
 
 void main() {
   late MockFiltersDataSource mockFiltersDataSource;
@@ -25,12 +26,11 @@ void main() {
     mockFiltersDataSource = MockFiltersDataSource();
     mockFiltersDbDataSource = MockFiltersDbDataSource();
     mockFilterRepository = MockFilterRepository();
-    filterRepositoryImpl =
-        AllocatedAccountsFiltersRepositoryImpl(mockFiltersDataSource, mockFiltersDbDataSource);
+    filterRepositoryImpl = AllocatedAccountsFiltersRepositoryImpl(
+        mockFiltersDataSource, mockFiltersDbDataSource);
   });
 
-  List<AllocatedAccountsFilterDB> listMasterAllocatedAccountsFilterDB =
-      [];
+  List<AllocatedAccountsFilterDB> listMasterAllocatedAccountsFilterDB = [];
   AllocatedAccountsFilterDB masterAllocatedAccountsFilterDB =
       AllocatedAccountsFilterDB("", "", false, 0);
   listMasterAllocatedAccountsFilterDB.add(masterAllocatedAccountsFilterDB);
@@ -78,8 +78,7 @@ void main() {
       when(() => mockFilterRepository.fetchFilterData())
           .thenAnswer((_) => Future.value(getListMainCategories()));
 
-      when(() => mockFiltersDbDataSource.fetchFilters())
-          .thenAnswer((_) => []);
+      when(() => mockFiltersDbDataSource.fetchFilters()).thenAnswer((_) => []);
 
       when(() => mockFiltersDataSource.fetchFilterMap())
           .thenAnswer((_) => Future.value(getListMainCategories()));
@@ -89,6 +88,5 @@ void main() {
       final result = await filterRepositoryImpl.fetchFilterData();
       expect(result.isNotEmpty, getListMainCategories().isNotEmpty);
     });
-
   });
 }

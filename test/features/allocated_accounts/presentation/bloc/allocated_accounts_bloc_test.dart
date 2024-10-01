@@ -81,7 +81,7 @@ void init() {
         order: 1)
   ];
   when(() => mockUserInfoRepository.getUserInfo()).thenAnswer(
-        (_) => Future.value(UserInfoEntity(
+    (_) => Future.value(UserInfoEntity(
         name: userInfoEntity.name,
         branchCode: userInfoEntity.branchCode,
         designationCode: userInfoEntity.designationCode,

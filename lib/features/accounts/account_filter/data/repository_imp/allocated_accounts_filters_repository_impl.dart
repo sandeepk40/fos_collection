@@ -5,7 +5,8 @@ import "package:database/collection/data_sync/allocated_accounts_filters_db_data
 import "../datasource/remote/allocated_accounts_filters_remote_datasource.dart";
 import "package:database/collection/data_sync/tables/allocated_accounts_filters_db.dart";
 
-class AllocatedAccountsFiltersRepositoryImpl extends AllocatedAccountsFiltersRepository {
+class AllocatedAccountsFiltersRepositoryImpl
+    extends AllocatedAccountsFiltersRepository {
   final AllocatedAccountsFiltersRemoteDataSource dataSource;
   final AllocatedAccountsFiltersDbDataSource dbDataSource;
 
@@ -45,8 +46,7 @@ class AllocatedAccountsFiltersRepositoryImpl extends AllocatedAccountsFiltersRep
         .toList();
   }
 
-  List<CategoryEntity> dbMapToModel(
-      List<AllocatedAccountsFilterDB> dbModels) {
+  List<CategoryEntity> dbMapToModel(List<AllocatedAccountsFilterDB> dbModels) {
     return dbModels
         .map((e) => CategoryEntity(
               type: e.type,

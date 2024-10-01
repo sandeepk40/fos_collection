@@ -208,7 +208,6 @@ class CustomerDetailsWidget extends StatelessWidget {
 
       case AlertType.linkedLoans:
         return status ? FOSIcons.error_icon : null;
-      case AlertType.repossessStatus:
       case AlertType.none:
         return null;
     }

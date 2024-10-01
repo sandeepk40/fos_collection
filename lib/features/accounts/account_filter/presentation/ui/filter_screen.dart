@@ -61,7 +61,7 @@ class FilterScreen extends StatelessWidget {
                   height: Constants.kPadding48,
                   child: Row(
                     children: [
-                       Expanded(
+                      Expanded(
                           child: Center(
                               child: Text(
                         key: Key("filter_and_sort_key"),
@@ -97,73 +97,70 @@ class FilterScreen extends StatelessWidget {
                             )))
                     : Expanded(
                         child: Row(
-                          children: [
-                            Container(
-                              //left main filter container
-                              color: AppColors.primaryBackgroundGrey,
-                              width: Constants.kSize152,
-                              child: ListView.builder(
-                                itemCount: state.filterList.length,
-                                itemBuilder: (context, index) {
-                                  return FilterMainTileItem(
-                                    filterItem: state.filterList[index],
-                                    isSelected:
-                                        state.currentSelectedFilterIndex ==
-                                            index,
-                                    onSelect: () {
+                        children: [
+                          Container(
+                            //left main filter container
+                            color: AppColors.primaryBackgroundGrey,
+                            width: Constants.kSize152,
+                            child: ListView.builder(
+                              itemCount: state.filterList.length,
+                              itemBuilder: (context, index) {
+                                return FilterMainTileItem(
+                                  filterItem: state.filterList[index],
+                                  isSelected:
+                                      state.currentSelectedFilterIndex == index,
+                                  onSelect: () {
+                                    context
+                                        .read<AllocatedAccountsFilterBloc>()
+                                        .add(UpdateSelectedCategoryEvent(
+                                            selectedFilter:
+                                                state.filterList[index],
+                                            selectedIndex: index));
+                                  },
+                                );
+                              },
+                            ),
+                          ),
+                          const SizedBox(
+                            width: Constants.kSize1_2,
+                            height: double.infinity,
+                            child: DecoratedBox(
+                              decoration: BoxDecoration(color: Colors.grey),
+                            ),
+                          ),
+                          Expanded(
+                              // Right sublist container
+                              child: state
+                                          .filterList[
+                                              state.currentSelectedFilterIndex]
+                                          .viewType ==
+                                      AllocatedAccountsConstants
+                                          .kSortOptionViewTypeIndex
+                                  ? RadioButtonView(
+                                      state
+                                          .filterList[
+                                              state.currentSelectedFilterIndex]
+                                          .subCategories, (values) {
                                       context
                                           .read<AllocatedAccountsFilterBloc>()
-                                          .add(UpdateSelectedCategoryEvent(
-                                              selectedFilter:
-                                                  state.filterList[index],
-                                              selectedIndex: index));
-                                    },
-                                  );
-                                },
-                              ),
-                            ),
-                            const SizedBox(
-                              width: Constants.kSize1_2,
-                              height: double.infinity,
-                              child: DecoratedBox(
-                                decoration: BoxDecoration(color: Colors.grey),
-                              ),
-                            ),
-                            Expanded(
-                                // Right sublist container
-                                child: state
-                                            .filterList[state
-                                                .currentSelectedFilterIndex]
-                                            .viewType ==
-                                        AllocatedAccountsConstants
-                                            .kSortOptionViewTypeIndex
-                                    ? RadioButtonView(
-                                        state
-                                            .filterList[state
-                                                .currentSelectedFilterIndex]
-                                            .subCategories, (values) {
+                                          .add(UpdateSelectedSubCategoryEvent(
+                                            selectedFilter: values,
+                                          ));
+                                    })
+                                  : CheckBoxItem(
+                                      subFilterCategory: state
+                                          .filterList[
+                                              state.currentSelectedFilterIndex]
+                                          .subCategories,
+                                      onSubCategorySelected: (values) {
                                         context
                                             .read<AllocatedAccountsFilterBloc>()
                                             .add(UpdateSelectedSubCategoryEvent(
                                               selectedFilter: values,
                                             ));
-                                      })
-                                    : CheckBoxItem(
-                                        subFilterCategory: state
-                                            .filterList[state
-                                                .currentSelectedFilterIndex]
-                                            .subCategories,
-                                        onSubCategorySelected: (values) {
-                                          context
-                                              .read<
-                                                  AllocatedAccountsFilterBloc>()
-                                              .add(
-                                                  UpdateSelectedSubCategoryEvent(
-                                                selectedFilter: values,
-                                              ));
-                                        })),
-                          ],
-                        )),
+                                      })),
+                        ],
+                      )),
                 FilterBottomView(
                   applyFilters: () {
                     _applyFilter(context, state.filterList);
@@ -175,7 +172,8 @@ class FilterScreen extends StatelessWidget {
                   },
                   disabled: checkClearAllEnabled(state),
                   strApply: context.allocatedAccountLocalization.applyText,
-                  strClearAll: context.allocatedAccountLocalization.clearAllText,
+                  strClearAll:
+                      context.allocatedAccountLocalization.clearAllText,
                 ),
               ],
             ),
@@ -187,7 +185,8 @@ class FilterScreen extends StatelessWidget {
   }
 
   bool checkClearAllEnabled(FilterDataState filterDataState) {
-    bool anySubCategorySelected = filterDataState.filterList.any((category) => category.filterSelectedCount > 0);
+    bool anySubCategorySelected = filterDataState.filterList
+        .any((category) => category.filterSelectedCount > 0);
     return !anySubCategorySelected;
   }
 

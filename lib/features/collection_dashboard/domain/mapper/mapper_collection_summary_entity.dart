@@ -59,10 +59,10 @@ class MapperCollectionSummaryEntity {
                         ""),
             CollectionSummaryActivityEntity(
                 type: CollectionSummaryActivityType.employeesLoggedIn,
-                value: item?.activityDetails?.employeesLoggedInFtd?.toString() ??
-                    "")
+                value:
+                    item?.activityDetails?.employeesLoggedInFtd?.toString() ??
+                        "")
           ]),
-
       CollectionSummaryEntity(
           type: CollectionSummaryType.mtd,
           collectionSummaryMetrics: [

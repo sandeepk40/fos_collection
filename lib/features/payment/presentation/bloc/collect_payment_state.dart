@@ -1,6 +1,6 @@
 part of "collect_payment_bloc.dart";
 
-class CollectPaymentDataState {
+final class CollectPaymentDataState {
   CollectionPaymentEntity? paymentEntity;
   Key? key;
   bool? isSubmitEnable;
@@ -65,21 +65,4 @@ class CollectPaymentDataState {
       this.ptpMomState = RecordPtpStateStatus.initial,
       this.restriction,
       this.isSubmitEnable = false});
-
-  // @override
-  // List<Object?> get props => [
-  //       key,
-  //       paymentEntity,
-  //       listCollectionPaymentFieldError,
-  //       showLoader,
-  //       showInfoView,
-  //       showDynamicQrCode,
-  //       succesAlert,
-  //       showClusterLimitError,
-  //       allowedAmount,
-  //       showLoader,
-  //       showMessage,
-  //       restriction,
-  //       ptpMomState,
-  //     ];
 }

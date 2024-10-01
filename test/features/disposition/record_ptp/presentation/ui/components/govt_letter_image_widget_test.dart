@@ -8,12 +8,12 @@ void main() {
   late GoldenBuilder builder;
 
   setUp(
-        () => {builder = GoldenBuilder.grid(columns: 1, widthToHeightRatio: 1)},
+    () => {builder = GoldenBuilder.grid(columns: 1, widthToHeightRatio: 1)},
   );
 
   testGoldens(
     "Record PTP Govt Letter Image Widget",
-        (tester) async {
+    (tester) async {
       builder
         ..addScenario(
           "Govt Letter Image Widget",

@@ -1,9 +1,8 @@
 part of "dynamic_qr_code_bloc.dart";
 
-@immutable
-abstract class DynamicQrCodeEvent extends Equatable {}
+sealed class DynamicQrCodeEvent extends Equatable {}
 
-class DynamicQrCodeDataEvent extends DynamicQrCodeEvent {
+final class DynamicQrCodeDataEvent extends DynamicQrCodeEvent {
   String hpaNumber = "";
   String mobileNumber = "";
   String amount = "";
@@ -17,7 +16,7 @@ class DynamicQrCodeDataEvent extends DynamicQrCodeEvent {
   List<Object?> get props => [hpaNumber, mobileNumber, amount];
 }
 
-class PaymentFailureEvent extends DynamicQrCodeEvent {
+final class PaymentFailureEvent extends DynamicQrCodeEvent {
   PaymentFailureEvent();
 
   @override

@@ -1,4 +1,3 @@
-import "package:dls/theme/app_theme.dart";
 import "package:flutter/material.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/features/common/account/domain/entities/contact_address_entity.dart";
@@ -23,7 +22,7 @@ void main() {
       primaryBorrowerAddressType: "home",
       addressLine1: "206-jainagar",
       addressLine2: "patna",
-      addressLine3: '',
+      addressLine3: "",
       city: "uttar pradesh",
       state: "azamgarh",
       isAddressValid: true,
@@ -35,7 +34,7 @@ void main() {
       primaryBorrowerAddressType: "Primary address",
       addressLine1: "206-patna",
       addressLine2: "raipur",
-      addressLine3: 'jp nagar',
+      addressLine3: "jp nagar",
       city: "uttar pradesh",
       state: "azamgarh",
       isAddressValid: true,

@@ -11,7 +11,6 @@ void main() {
           allocatedAccounts: [],
           totalCount: 0,
         ),
-        errorCode: "",
         errorResponse: ErrorResponse("FOS21001", ["Error message"]),
       );
       final json = model.toJson();
@@ -42,8 +41,6 @@ void main() {
           allocatedAccounts: [],
           totalCount: 0,
         ),
-        errorCode: "",
-        errorResponse: null,
       );
       expect(model.status, equals("success"));
       expect(model.data!.allocatedAccounts, equals([]));

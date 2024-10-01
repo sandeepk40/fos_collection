@@ -130,7 +130,7 @@ class VerifyOtpBloc extends Bloc<VerifyOtpEvent, VerifyOtpDataState> {
               isShowLoader: false,
               isApiCall: false,
               isOtpResend: false,
-              alert: VerifyOtpAlert.OTPPrimaryVerified));
+              alert: VerifyOtpAlert.otpPrimaryVerified));
         }
       } else {
         if (result.data.message == otpExpired) {
@@ -138,13 +138,13 @@ class VerifyOtpBloc extends Bloc<VerifyOtpEvent, VerifyOtpDataState> {
               key: generateCounter(),
               isShowLoader: false,
               isApiCall: false,
-              alert: VerifyOtpAlert.OTPExpired));
+              alert: VerifyOtpAlert.otpExpired));
         } else {
           emit(state.copyWith(
               key: generateCounter(),
               isShowLoader: false,
               isApiCall: false,
-              alert: VerifyOtpAlert.OTPPrimaryFailed));
+              alert: VerifyOtpAlert.otpPrimaryFailed));
         }
       }
     } else if (result is Fail) {

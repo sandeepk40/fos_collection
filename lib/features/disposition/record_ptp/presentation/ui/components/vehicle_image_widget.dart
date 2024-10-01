@@ -19,8 +19,10 @@ class VehicleImageWidget extends StatelessWidget {
       padding: const EdgeInsets.all(Constants.kPadding20),
       child: ImageCaptureWidget(
         title: context.dispositionAndDepositionLocalization.vehicleImageText,
-        subTitle: context.dispositionAndDepositionLocalization.captureAdditionalVehicleImagesText,
-        toolTiptext: context.dispositionAndDepositionLocalization.vehicleTooltipText,
+        subTitle: context.dispositionAndDepositionLocalization
+            .captureAdditionalVehicleImagesText,
+        toolTiptext:
+            context.dispositionAndDepositionLocalization.vehicleTooltipText,
         isCameraOnly:
             state.recordPtpEntity?.selectModeOfContact == kVisit ? true : false,
         imageList: state.recordPtpEntity?.selectedVehicleImages ?? [],

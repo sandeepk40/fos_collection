@@ -1,9 +1,7 @@
 import "dart:async";
 import "package:bloc/bloc.dart";
 import "package:equatable/equatable.dart";
-import "package:flutter/cupertino.dart";
 import "package:image_picker/image_picker.dart";
-import "package:meta/meta.dart";
 part "scan_natch_event.dart";
 part "scan_natch_state.dart";
 

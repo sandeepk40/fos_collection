@@ -19,21 +19,21 @@ class CustomRadioButton extends StatefulWidget {
   final Widget? subTitleWidget;
   final String? captionText;
 
-  const CustomRadioButton({
-    Key? key,
-    this.label,
-    this.actualValue,
-    this.fontSize,
-    this.group,
-    this.onPressed,
-    this.radioColor,
-    this.textColor,
-    this.isSubtitleVisible = false,
-    this.showMainContract = false,
-    this.isMainContact,
-    this.subTitleWidget,
-    this.captionText
-  }) : super(key: key);
+  const CustomRadioButton(
+      {Key? key,
+      this.label,
+      this.actualValue,
+      this.fontSize,
+      this.group,
+      this.onPressed,
+      this.radioColor,
+      this.textColor,
+      this.isSubtitleVisible = false,
+      this.showMainContract = false,
+      this.isMainContact,
+      this.subTitleWidget,
+      this.captionText})
+      : super(key: key);
 
   @override
   State<CustomRadioButton> createState() => CustomRadioButtonState();
@@ -72,8 +72,7 @@ class CustomRadioButtonState extends State<CustomRadioButton> {
         child: widget.subTitleWidget ?? IgnorePointer(),
       ),
       leading: Radio<String>(
-        fillColor:
-            MaterialStateColor.resolveWith((states) => widget.radioColor!),
+        fillColor: WidgetStateColor.resolveWith((states) => widget.radioColor!),
         value: widget.actualValue!,
         groupValue: widget.group!,
         onChanged: (value) {

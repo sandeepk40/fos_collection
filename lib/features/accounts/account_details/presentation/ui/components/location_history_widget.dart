@@ -101,7 +101,9 @@ class LocationHistoryWidget extends StatelessWidget {
       if (await canLaunchUrl(Uri.parse(url))) {
         await launchUrl(Uri.parse(url));
       } else {
-        _noNavigationAppDialogPopup(context);
+        if (context.mounted) {
+          _noNavigationAppDialogPopup(context);
+        }
       }
     } else {
       urlAppleMaps = "$kAppleMapsUrl$lat,$lng";
@@ -111,7 +113,9 @@ class LocationHistoryWidget extends StatelessWidget {
       } else if (await canLaunchUrl(Uri.parse(urlAppleMaps))) {
         await launchUrl(Uri.parse(urlAppleMaps));
       } else {
-        _noNavigationAppDialogPopup(context);
+        if (context.mounted) {
+          _noNavigationAppDialogPopup(context);
+        }
       }
     }
   }

@@ -10,7 +10,12 @@ void main() {
   late GoldenBuilder builder;
 
   setUp(
-    () => {builder = GoldenBuilder.grid(columns: 3, widthToHeightRatio: 0.5,)},
+    () => {
+      builder = GoldenBuilder.grid(
+        columns: 3,
+        widthToHeightRatio: 0.5,
+      )
+    },
   );
 
   testGoldens(
@@ -101,7 +106,7 @@ void main() {
 
   testGoldens(
     "Address List BottomSheet With Single Address",
-        (tester) async {
+    (tester) async {
       builder
         ..addScenario(
             "Address List With With Single Address",

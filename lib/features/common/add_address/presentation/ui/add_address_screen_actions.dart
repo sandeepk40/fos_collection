@@ -5,17 +5,13 @@ import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 
 import "../../../../../core/constants/app_constants.dart";
-import "../../../../../core/entity/contact_number_entity.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
-import "../../../../../core/utils/common_utils.dart";
 import "../../../../helpdesk/raise_ticket/presentation/ui/raise_a_ticket_screen.dart";
 import "../../../../widgets/custom_dialog_box_widget.dart";
-import "../../../account/domain/entities/contact_address_entity.dart";
 import "../../../locate_map/domain/entities/locate_map_address.dart";
 import "../../domain/entities/add_address_enums.dart";
 import "../bloc/add_address_bloc.dart";
-import '../../../locate_map/presentation/ui/locate_on_map_screen.dart';
-import "add_address_screen.dart";
+import "../../../locate_map/presentation/ui/locate_on_map_screen.dart";
 
 class AddAddressScreenActions {
   AddAddressScreenActions();

@@ -18,12 +18,14 @@ import "home_collection_summary_item.dart";
 
 class HomeCollectionSummaryWidget extends StatelessWidget {
   final List<CollectionSummaryEntity> myCollectionSummary;
-  bool isSuperVisor;
+  final bool isSuperVisor;
   final bool isOnline;
   final SyncStatus syncStatus;
   final DateTime? lastSynced;
   final void Function()? onGoActionTapped;
   final void Function()? onRefreshTapped;
+  late ValueNotifier<CollectionSummaryEntity> selectedCollectionSummaryNotifier;
+  CollectionSummaryEntity? collectionSummaryEntity;
 
   HomeCollectionSummaryWidget({
     required this.myCollectionSummary,
@@ -35,9 +37,6 @@ class HomeCollectionSummaryWidget extends StatelessWidget {
     this.lastSynced,
   })  : isSuperVisor = isSuperVisor ?? false,
         syncStatus = status ?? SyncStatus.none;
-
-  late ValueNotifier<CollectionSummaryEntity> selectedCollectionSummaryNotifier;
-  CollectionSummaryEntity? collectionSummaryEntity;
 
   @override
   Widget build(BuildContext context) {

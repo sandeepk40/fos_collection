@@ -1,5 +1,5 @@
 import "package:database/user/user_account_database_connector.dart";
-import "package:database/user/user_account_database_connectorImpl.dart";
+import "package:database/user/user_account_database_connector_impl.dart";
 import "package:dio/dio.dart";
 import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:database/collection/data_sync/allocated_accountsync_db_source_impl.dart";
@@ -21,7 +21,6 @@ import "package:fos_collection/features/accounts/account_details/presentation/ui
 import "package:fos_collection/features/accounts/account_details/presentation/ui/components/address_list_bottom_sheet.dart";
 import "package:fos_collection/features/accounts/account_details/presentation/ui/components/contact_action_item_widget.dart";
 import "package:fos_collection/features/accounts/account_details/presentation/ui/components/no_contact_number_found_bottomsheet.dart";
-import "package:fos_collection/features/accounts/account_details/presentation/ui/components/payment_history_widget.dart";
 import "package:fos_collection/features/common/account/data/repository_imp/allocated_accounts_repository_impl.dart";
 import "package:fos_collection/features/common/cloud_telephony/widget/call_widget.dart";
 import "package:fos_collection/features/common/latlong/domain/repositories/lat_long_repository.dart";
@@ -36,7 +35,6 @@ import "package:fos_collection/features/common/account/data/repository_imp/call_
 import "package:fos_collection/features/common/account/data/repository_imp/online_call_repository_impl.dart";
 import "package:fos_collection/features/common/cloud_telephony/bloc/cloud_telephony_bloc.dart";
 import "package:fos_collection/features/common/services/domain/repository/battery_manager.dart";
-import "package:fos_collection/features/common/user/domain/repository/user_info_repository.dart";
 import "package:fos_collection/features/common/user/user_info_imports.dart";
 import "package:fos_collection/features/common/user_location/data/local/user_location_db_data_source.dart";
 import "package:fos_collection/features/nach/domain/repository/penny_drop_repository.dart";
@@ -679,7 +677,7 @@ void main() async {
     await tester.pump();
     expect(find.byType(AccountDetailsAccordionsWidget, skipOffstage: false),
         findsOneWidget);
-    expect(find.byType(WillPopScope), findsOneWidget);
+    expect(find.byType(PopScope), findsOneWidget);
 
     final title = find.text("Low battery (<= 20%)!");
     expect(title, findsOneWidget);
@@ -737,7 +735,7 @@ void main() async {
     await tester.pump();
     expect(find.byType(AccountDetailsAccordionsWidget, skipOffstage: false),
         findsOneWidget);
-    expect(find.byType(WillPopScope), findsOneWidget);
+    expect(find.byType(PopScope), findsOneWidget);
     // final dialog = find.descendant(
     //     of: find.byType(WillPopScope),
     //     matching: find.byType(CustomDialogBoxWidget));

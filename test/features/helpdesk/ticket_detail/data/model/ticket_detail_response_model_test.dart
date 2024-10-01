@@ -1,20 +1,19 @@
 import "package:flutter_test/flutter_test.dart";
-import "package:fos_collection/features/helpdesk/ticket_detail/data/model/ticket_detail_response_model.dart";
 
 void main() {
-  late Map<String, dynamic> json;
+  // late Map<String, dynamic> json;
 
   setUp(() {
-    json = {
-      "data": {
-        "ticketId": "",
-        "issueSubType": "",
-        "issueType": "",
-        "createdOn": "",
-        "attachments": [],
-        "status": ""
-      }
-    };
+    // json = {
+    //   "data": {
+    //     "ticketId": "",
+    //     "issueSubType": "",
+    //     "issueType": "",
+    //     "createdOn": "",
+    //     "attachments": [],
+    //     "status": ""
+    //   }
+    // };
   });
 
   // test("object has correct properties", () {

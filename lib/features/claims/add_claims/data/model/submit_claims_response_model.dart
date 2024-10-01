@@ -4,7 +4,6 @@ part "submit_claims_response_model.g.dart";
 
 @JsonSerializable()
 class SubmitClaimsResponseModel {
-
   @JsonKey(name: "status", defaultValue: "")
   late String? status;
 
@@ -24,10 +23,8 @@ class SubmitClaimsResponseModel {
     this.errorResponse,
   });
 
-  factory SubmitClaimsResponseModel.fromJson(
-      Map<String, dynamic> json) =>
+  factory SubmitClaimsResponseModel.fromJson(Map<String, dynamic> json) =>
       _$SubmitClaimsResponseModelFromJson(json);
 
-  Map<String, dynamic> toJson() =>
-      _$SubmitClaimsResponseModelToJson(this);
+  Map<String, dynamic> toJson() => _$SubmitClaimsResponseModelToJson(this);
 }

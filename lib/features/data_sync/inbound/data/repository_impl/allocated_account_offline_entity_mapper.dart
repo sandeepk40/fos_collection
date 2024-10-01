@@ -3,7 +3,6 @@ import "package:database/collection/data_sync/tables/allocated_account_db.dart";
 import "package:realm/realm.dart";
 
 import "../../../../../core/collection_enums.dart";
-import "../../../../../core/utils/date_time_helper.dart";
 import "../../../../../core/utils/functions_utils.dart";
 import "../../../../accounts/account_details/data/model/payment_history_response_model.dart";
 import "../models/allocated_account_offline_resp.dart";

@@ -1,5 +1,4 @@
 import "package:database/collection/data_sync/allocated_accountsync_db_source_impl.dart";
-import "package:clock/clock.dart";
 import "package:firebase_crashlytics/firebase_crashlytics.dart";
 import "package:flutter/cupertino.dart";
 import "package:network/repository/models/result.dart";

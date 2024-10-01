@@ -1,7 +1,6 @@
 import "package:screen_protector/screen_protector.dart";
 
 class SecureScreenHelper {
-
   static SecureScreenHelper? _instance;
 
   SecureScreenHelper._internal();
@@ -13,11 +12,11 @@ class SecureScreenHelper {
     return _instance!;
   }
 
-  void enable(){
+  void enable() {
     ScreenProtector.preventScreenshotOn();
   }
 
-  void disable(){
+  void disable() {
     ScreenProtector.preventScreenshotOff();
   }
 }

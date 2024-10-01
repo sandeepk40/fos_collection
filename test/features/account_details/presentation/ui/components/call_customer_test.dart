@@ -7,31 +7,29 @@ import "package:flutter_test/flutter_test.dart";
 import "package:mocktail/mocktail.dart";
 import "package:network/utils/connectivity_info.dart";
 
-class CallCustomerScenario{
+class CallCustomerScenario {
   int checkForSingleContact(BorrowerDetailsEntity? borrowerDetailsEntity) {
     int isSingleContact = 0;
-    if(borrowerDetailsEntity!.mobileNumber.toString().isEmpty){
+    if (borrowerDetailsEntity!.mobileNumber.toString().isEmpty) {
       isSingleContact++;
     }
-    if(borrowerDetailsEntity.altMobileNumber.toString().isEmpty){
+    if (borrowerDetailsEntity.altMobileNumber.toString().isEmpty) {
       isSingleContact++;
     }
     return isSingleContact;
   }
 
-  bool validMobilenumber(String number){
-    try{
-        int.parse(number.replaceAll("+", ""));
-        return true;
-    }on Exception catch(_){
-     return  false;
+  bool validMobilenumber(String number) {
+    try {
+      int.parse(number.replaceAll("+", ""));
+      return true;
+    } on Exception catch (_) {
+      return false;
     }
   }
 }
 
-
-class MockCallCustomer extends Mock  implements CallCustomerScenario{
-}
+class MockCallCustomer extends Mock implements CallCustomerScenario {}
 
 class MockNetworkConnectivityInfo extends Mock
     implements NetworkConnectivityInfo {}
@@ -42,12 +40,10 @@ void main() {
   late MockNetworkConnectivityInfo mockNetworkConnectivityInfo;
 
   setUp(() => {
-    mockNetworkConnectivityInfo = MockNetworkConnectivityInfo(),
-  });
-
+        mockNetworkConnectivityInfo = MockNetworkConnectivityInfo(),
+      });
 
   group("Call Customer", () {
-
     AccountDetailsEntity accountDetailsEntity = AccountDetailsEntity(
       isOffline: false,
       customerDetailsEntity: CustomerDetailsEntity(
@@ -162,7 +158,6 @@ void main() {
       guarantorEntity: [],
     );
 
-
     test("Network Status when connected", () async {
       // Stub the `sound` method.
       when(() => mockNetworkConnectivityInfo.isInternetAvailable())
@@ -181,44 +176,58 @@ void main() {
       expect(result, equals(false));
     });
 
-    test("SingleContact", () async{
+    test("SingleContact", () async {
       dynamic mocked = MockCallCustomer();
-      when(() =>  mocked.checkForSingleContact(accountDetailsEntity.borrowerDetailsEntity)).thenAnswer((_)=>1);
-      final result = await mocked.checkForSingleContact(accountDetailsEntity.borrowerDetailsEntity);
+      when(() => mocked.checkForSingleContact(
+          accountDetailsEntity.borrowerDetailsEntity)).thenAnswer((_) => 1);
+      final result = await mocked
+          .checkForSingleContact(accountDetailsEntity.borrowerDetailsEntity);
       expect(result, 1);
     });
 
-    test("MultipleContact", () async{
+    test("MultipleContact", () async {
       dynamic mocked = MockCallCustomer();
-      when(() =>  mocked.checkForSingleContact(accountDetailsEntity1.borrowerDetailsEntity)).thenAnswer((_)=>2);
-      final result = await mocked.checkForSingleContact(accountDetailsEntity1.borrowerDetailsEntity);
+      when(() => mocked.checkForSingleContact(
+          accountDetailsEntity1.borrowerDetailsEntity)).thenAnswer((_) => 2);
+      final result = await mocked
+          .checkForSingleContact(accountDetailsEntity1.borrowerDetailsEntity);
       expect(result, 2);
     });
-    test("Vaild Mobile Number", () async{
+    test("Vaild Mobile Number", () async {
       dynamic mocked = MockCallCustomer();
-      when(() =>  mocked.validMobilenumber(accountDetailsEntity.borrowerDetailsEntity?.mobileNumber)).thenAnswer((_)=>true);
-      final result = await mocked.validMobilenumber(accountDetailsEntity1.borrowerDetailsEntity?.mobileNumber);
+      when(() => mocked.validMobilenumber(
+              accountDetailsEntity.borrowerDetailsEntity?.mobileNumber))
+          .thenAnswer((_) => true);
+      final result = await mocked.validMobilenumber(
+          accountDetailsEntity1.borrowerDetailsEntity?.mobileNumber);
       expect(result, true);
     });
-    test("Vaild Alt Mobile Number", () async{
+    test("Vaild Alt Mobile Number", () async {
       dynamic mocked = MockCallCustomer();
-      when(() =>  mocked.validMobilenumber(accountDetailsEntity1.borrowerDetailsEntity?.altMobileNumber)).thenAnswer((_)=>true);
-      final result = await mocked.validMobilenumber(accountDetailsEntity1.borrowerDetailsEntity?.altMobileNumber);
+      when(() => mocked.validMobilenumber(
+              accountDetailsEntity1.borrowerDetailsEntity?.altMobileNumber))
+          .thenAnswer((_) => true);
+      final result = await mocked.validMobilenumber(
+          accountDetailsEntity1.borrowerDetailsEntity?.altMobileNumber);
       expect(result, true);
     });
-    test("InVaild Mobile Number", () async{
+    test("InVaild Mobile Number", () async {
       dynamic mocked = MockCallCustomer();
-      when(() =>  mocked.validMobilenumber(accountDetailsEntity2.borrowerDetailsEntity?.mobileNumber)).thenAnswer((_)=>false);
-      final result = await mocked.validMobilenumber(accountDetailsEntity2.borrowerDetailsEntity?.mobileNumber);
+      when(() => mocked.validMobilenumber(
+              accountDetailsEntity2.borrowerDetailsEntity?.mobileNumber))
+          .thenAnswer((_) => false);
+      final result = await mocked.validMobilenumber(
+          accountDetailsEntity2.borrowerDetailsEntity?.mobileNumber);
       expect(result, false);
     });
-    test("InVaild Alt Mobile Number", () async{
+    test("InVaild Alt Mobile Number", () async {
       dynamic mocked = MockCallCustomer();
-      when(() =>  mocked.validMobilenumber(accountDetailsEntity.borrowerDetailsEntity?.altMobileNumber)).thenAnswer((_)=>false);
-      final result = await mocked.validMobilenumber(accountDetailsEntity.borrowerDetailsEntity?.altMobileNumber);
+      when(() => mocked.validMobilenumber(
+              accountDetailsEntity.borrowerDetailsEntity?.altMobileNumber))
+          .thenAnswer((_) => false);
+      final result = await mocked.validMobilenumber(
+          accountDetailsEntity.borrowerDetailsEntity?.altMobileNumber);
       expect(result, false);
     });
   });
-
-
 }

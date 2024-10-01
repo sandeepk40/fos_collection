@@ -32,7 +32,8 @@ class PISDetailsRepositoryImpl extends PISDetailsRepository {
           payInSlipNo: pisDetailsRequestModel.payInSlipNo);
       switch (checkResponseStatus(response.status.toLowerCase())) {
         case APIStatus.success:
-          return Result.success(DepositionEntityMapper.mapPISDetailsEntity(response.pisDetailsData));
+          return Result.success(DepositionEntityMapper.mapPISDetailsEntity(
+              response.pisDetailsData));
         case APIStatus.failure:
           return Result.failure(response.errorResponse);
       }
@@ -40,5 +41,4 @@ class PISDetailsRepositoryImpl extends PISDetailsRepository {
       return Result.apiFailure(e);
     }
   }
-
 }

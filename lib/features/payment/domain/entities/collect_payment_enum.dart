@@ -1,5 +1,4 @@
-
-enum CollectPaymentEnum{
+enum CollectPaymentEnum {
   denominationList,
   transactionList,
   accountHolderName,
@@ -8,6 +7,8 @@ enum CollectPaymentEnum{
   ddChequeNumber,
   calenderDate,
   totalTransactionAmount,
-  ifsc, contact,
+  ifsc,
+  contact,
 }
+
 enum CollectPaymentStateStatus { initial, updateField, loading }

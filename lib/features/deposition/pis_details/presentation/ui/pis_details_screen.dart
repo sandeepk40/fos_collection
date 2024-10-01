@@ -35,9 +35,11 @@ import "pis_details_actions.dart";
 
 class PISDetailsScreen extends StatelessWidget {
   final ViewPayInSlipEntity? viewPayInSlipEntity;
-  bool isRejectedPIS;
-  bool showRectifyPage;
-  bool isFromNotification;
+  final bool isRejectedPIS;
+  final bool showRectifyPage;
+  final bool isFromNotification;
+  final PISDetailsActions? pisDetailsActions;
+
   PISDetailsScreen(
       {super.key,
       this.viewPayInSlipEntity,
@@ -45,10 +47,8 @@ class PISDetailsScreen extends StatelessWidget {
       this.showRectifyPage = false,
       PISDetailsActions? actions,
       this.isFromNotification = false})
-      : super() {
-    pisDetailsActions = actions ?? PISDetailsActions();
-  }
-  PISDetailsActions? pisDetailsActions;
+      : pisDetailsActions = actions ?? PISDetailsActions(),
+        super();
 
   @override
   Widget build(BuildContext context) {
@@ -485,7 +485,6 @@ class PISDetailsScreen extends StatelessWidget {
             topRight: Radius.circular(Constants.kSize10)),
       ),
       isScrollControlled: true,
-      useSafeArea: false,
       context: mainContext ?? pisDetailScreenContext,
       builder: (updateBankUnclearAckContext) {
         return UpdateBankUnclearAckWidget(
@@ -633,7 +632,6 @@ class PISDetailsScreen extends StatelessWidget {
           title: title,
         );
       },
-      barrierDismissible: true,
     );
   }
 }

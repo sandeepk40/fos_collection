@@ -11,6 +11,6 @@ class TransactionTypeData {
       this.children,
       required this.code,
       required this.value,
-        this.selectedChildName,
+      this.selectedChildName,
       this.transactionErrorMessage});
 }

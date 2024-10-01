@@ -279,7 +279,6 @@ class _RecordPtpViewState extends State<RecordPtpView> {
               state.unDepositedPaymentsErrMsg!.isNotEmpty) {
             showDialog(
               context: collectionGlobalNavigatorKey.currentContext!,
-              barrierDismissible: true,
               builder: (context) {
                 if (state.recordPtpEntity?.isOffline ?? false) {
                   return CustomDialogBoxWidget(

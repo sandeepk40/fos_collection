@@ -19,7 +19,7 @@ class ReposteesBottomSheetWidget extends StatelessWidget {
 
   final List<ReporteeEntity> reportees;
   ReporteeEntity? selectedReportee;
-  Function(ReporteeEntity?)? viewCalendar;
+  final Function(ReporteeEntity?)? viewCalendar;
 
   @override
   Widget build(BuildContext context) {

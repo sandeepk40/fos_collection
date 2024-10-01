@@ -20,14 +20,12 @@ class CustomerCardAlertListItemWidget extends StatelessWidget {
   final double? textBottomPadding;
   final double? width;
   final bool showInfoWindow;
-  Function(AlertType)? onClickAlert;
-  AccountDetailsAlertEntity? alertEntity;
+  final Function(AlertType)? onClickAlert;
+  final AccountDetailsAlertEntity? alertEntity;
   final Color? prefixIconColor;
   final Color? sufixIconColor;
   final IconData? prefixIcon;
   final IconData? suffixIcon;
-  String? infoWindowTitleKey;
-  String? infoWindowTitleValue;
   final String? userMessageTitle;
   final String? userMessageInfo;
 
@@ -220,6 +218,7 @@ class CustomerCardAlertListItemWidget extends StatelessWidget {
       case AlertType.aicPendingStatus:
         return "${context.allocatedAccountLocalization.penalChargesPending}";
     }
+    return null;
   }
 
   String? _getBubbleMessage(

@@ -2,12 +2,8 @@ import "package:flutter/material.dart";
 import "package:flutter/services.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/features/claims/add_claims/presentation/bloc/add_claims_bloc.dart";
-import "package:fos_collection/features/data_sync/inbound/data/repository_impl/claims_config_master_data_respository_impl.dart";
-import "package:fos_collection/features/data_sync/inbound/domain/repository/claims_config_master_data_repository.dart";
 import "package:bloc_test/bloc_test.dart" as bloc_test;
 import "package:mocktail/mocktail.dart";
-
-import "../bloc/add_claims_bloc_test.dart";
 
 class AddClaimsBlocMock extends bloc_test
     .MockBloc<AddClaimsEvent, AddClaimsPageState> implements AddClaimsBloc {}
@@ -17,17 +13,18 @@ class MockNavigatorObserver extends Mock implements NavigatorObserver {}
 class MockBuildContext extends Mock implements BuildContext {}
 
 void main() {
-  late MockAddClaimsRepository mockAddClaimsRepository;
-  late AddClaimsBloc addClaimsBloc;
-  late MockClaimsConfigApi mockClaimsConfigApi;
-  late MockSystemStatusManager mockSystemStatusManager;
-  late MockClaimsConfigMasterDataDBSource mockClaimsConfigMasterDataDBSource;
-  late MockNetworkConnectivityInfo mockNetworkConnectivityInfo;
-  late ClaimsConfigMasterDataRepository claimsConfigMasterDataRepository;
+  // late MockAddClaimsRepository mockAddClaimsRepository;
+  // late AddClaimsBloc addClaimsBloc;
+  // late MockClaimsConfigApi mockClaimsConfigApi;
+  // late MockSystemStatusManager mockSystemStatusManager;
+  // late MockClaimsConfigMasterDataDBSource mockClaimsConfigMasterDataDBSource;
+  // late MockNetworkConnectivityInfo mockNetworkConnectivityInfo;
+  // late ClaimsConfigMasterDataRepository claimsConfigMasterDataRepository;
 
   void locationPluginMethod() {
-    MethodChannel("flutter.baseflow.com/geolocator")
-        .setMockMethodCallHandler((MethodCall methodCall) async {
+    final geolocatorChannel = MethodChannel("flutter.baseflow.com/geolocator");
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(geolocatorChannel, (methodCall) async {
       if (methodCall.method == "getCurrentPosition") {
         return true; // set initial values here if desired
       }
@@ -36,8 +33,10 @@ void main() {
   }
 
   void checkNetwork() {
-    MethodChannel("dev.fluttercommunity.plus/connectivity")
-        .setMockMethodCallHandler((MethodCall methodCall) async {
+    final connectivityChannel =
+        MethodChannel("dev.fluttercommunity.plus/connectivity");
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(connectivityChannel, (methodCall) async {
       if (methodCall.method == "isConnected") {
         return true; // set initial values here if desired
       }
@@ -47,24 +46,24 @@ void main() {
 
   setUp(
     () => {
-      mockAddClaimsRepository = MockAddClaimsRepository(),
-      mockClaimsConfigApi = MockClaimsConfigApi(),
-      mockSystemStatusManager = MockSystemStatusManager(),
-      mockNetworkConnectivityInfo = MockNetworkConnectivityInfo(),
-      mockClaimsConfigMasterDataDBSource = MockClaimsConfigMasterDataDBSource(),
-      claimsConfigMasterDataRepository = ClaimsConfigMasterDataRepositoryImpl(
-        claimsConfigDataApi: mockClaimsConfigApi,
-        claimsConfigMasterDataDBSource: mockClaimsConfigMasterDataDBSource,
-        connectivityInfo: mockNetworkConnectivityInfo,
-      ),
+      // mockAddClaimsRepository = MockAddClaimsRepository(),
+      // mockClaimsConfigApi = MockClaimsConfigApi(),
+      // mockSystemStatusManager = MockSystemStatusManager(),
+      // mockNetworkConnectivityInfo = MockNetworkConnectivityInfo(),
+      // mockClaimsConfigMasterDataDBSource = MockClaimsConfigMasterDataDBSource(),
+      // claimsConfigMasterDataRepository = ClaimsConfigMasterDataRepositoryImpl(
+      //   claimsConfigDataApi: mockClaimsConfigApi,
+      //   claimsConfigMasterDataDBSource: mockClaimsConfigMasterDataDBSource,
+      //   connectivityInfo: mockNetworkConnectivityInfo,
+      // ),
       locationPluginMethod(),
       checkNetwork(),
-      mockClaimsConfigMasterDataDBSource = MockClaimsConfigMasterDataDBSource(),
-      addClaimsBloc = AddClaimsBloc(
-        addClaimsRepository: mockAddClaimsRepository,
-        systemStatusManager: mockSystemStatusManager,
-        claimsConfigMasterDataRepository: claimsConfigMasterDataRepository,
-      )
+      // mockClaimsConfigMasterDataDBSource = MockClaimsConfigMasterDataDBSource(),
+      // addClaimsBloc = AddClaimsBloc(
+      //   addClaimsRepository: mockAddClaimsRepository,
+      //   systemStatusManager: mockSystemStatusManager,
+      //   claimsConfigMasterDataRepository: claimsConfigMasterDataRepository,
+      // )
     },
   );
 

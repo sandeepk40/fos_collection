@@ -26,8 +26,9 @@ class CancelPISRepositoryImpl extends CancelPISRepository {
       return Result.failure(ErrorResponse("", [noInternetConnection]));
     }
     try {
-      CancelPayInSlipResponseModel response = await _cancelPISApi
-          .cancelPayInSlipService(cancelPayInSlipRequestModel: cancelPayInSlipRequestModel);
+      CancelPayInSlipResponseModel response =
+          await _cancelPISApi.cancelPayInSlipService(
+              cancelPayInSlipRequestModel: cancelPayInSlipRequestModel);
       switch (checkResponseStatus(response.status.toLowerCase())) {
         case APIStatus.success:
           return Result.success(CancelPISEntity(

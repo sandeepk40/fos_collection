@@ -23,7 +23,7 @@ enum SelectBankAccountStatus {
   none,
 }
 
-class SelectBankAccountState extends Equatable {
+final class SelectBankAccountState extends Equatable {
   final Key? key;
   final SelectBankAccountStatus status;
   final String errorMessage;

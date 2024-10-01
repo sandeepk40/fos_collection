@@ -15,6 +15,7 @@ import "../../common/testable_widget_wrapper.dart";
 
 final onlineCallResponse = json.decode(
     '''{"status":"success","data":{"message":"Call successfully placed","status":"success","call_id":"501b9e18-33fc-4bbc-a92b-443bd2ca4cad"}}''');
+
 class MockHomeScreenSearchActions extends Mock
     implements HomeScreenSearchActions {
   @override
@@ -41,17 +42,20 @@ class MockHomeScreenSearchActions extends Mock
     collectionGlobalNavigatorKey.currentState?.pop();
   }
 }
+
 class MockNetworkConnectivityInfo extends Mock
     implements NetworkConnectivityInfo {
   @override
   Future<bool> isConnected() async {
     return true;
   }
+
   @override
   Future<bool> isInternetAvailable() async {
     return true;
   }
 }
+
 class MockOnlineCallApi extends Mock implements OnlineCallApi {
   @override
   Future<OnlineCallResponseModel> requestOnlineCall(
@@ -60,6 +64,7 @@ class MockOnlineCallApi extends Mock implements OnlineCallApi {
     return Future.value(value);
   }
 }
+
 class MockCallStatusCompletedApi extends Mock implements CallStatusApi {
   @override
   Future<CallStatusResponseModel> getCallStatus({String? callerId}) async {

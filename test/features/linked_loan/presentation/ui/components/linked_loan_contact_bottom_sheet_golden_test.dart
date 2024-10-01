@@ -22,11 +22,14 @@ void main() {
     contactNumberListEntity.add(ContactNumberEntity(
         phoneNumber: primaryContact,
         type: kPrimaryNumber,
-        isInvalidContactNumber: isContactNumberValid,contactIndex:1,isMainContact: true));
+        isInvalidContactNumber: isContactNumberValid,
+        contactIndex: 1,
+        isMainContact: true));
     contactNumberListEntity.add(ContactNumberEntity(
         phoneNumber: altContact,
         type: "Alternate contact no.",
-        isInvalidContactNumber: isContactNumberValid,contactIndex:1));
+        isInvalidContactNumber: isContactNumberValid,
+        contactIndex: 1));
     return contactNumberListEntity;
   }
 

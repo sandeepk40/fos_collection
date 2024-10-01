@@ -1,8 +1,7 @@
 import "package:image_picker/image_picker.dart";
 import "package:equatable/equatable.dart";
 
-// ignore: must_be_immutable
-class TicketDetailAdditionalData extends Equatable {
+final class TicketDetailAdditionalData extends Equatable {
   late String comments;
   late String ticketId;
   late bool isExpanded;

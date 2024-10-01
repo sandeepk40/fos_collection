@@ -1,6 +1,6 @@
 part of "record_ptp_bloc.dart";
 
-class RecordPtpDataState extends Equatable {
+final class RecordPtpDataState extends Equatable {
   RecordPtpDataState({
     this.ptpMomState = RecordPtpStateStatus.initial,
     this.recordPtpEntity,

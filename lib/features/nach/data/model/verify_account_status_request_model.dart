@@ -1,7 +1,7 @@
 import "../../domain/entities/verify_account_status_request_entity.dart";
 import "../../nach_constants.dart";
 
-class VerifyAccountStatusRequestModel {
+final class VerifyAccountStatusRequestModel {
   VerifyAccountStatusRequestModel();
 
   static Map<String, dynamic> toJson(

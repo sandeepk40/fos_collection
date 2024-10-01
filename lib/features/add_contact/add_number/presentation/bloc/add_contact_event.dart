@@ -1,11 +1,11 @@
 part of "add_contact_bloc.dart";
 
-abstract class AddContactEvent extends Equatable {
+sealed class AddContactEvent extends Equatable {
   const AddContactEvent();
 }
 
-class OnVerifyEvent extends AddContactEvent {
-  List<ContactNumberEntity>? contactNumberList;
+final class OnVerifyEvent extends AddContactEvent {
+  final List<ContactNumberEntity>? contactNumberList;
 
   OnVerifyEvent({this.contactNumberList});
 
@@ -13,8 +13,8 @@ class OnVerifyEvent extends AddContactEvent {
   List<Object?> get props => [contactNumberList];
 }
 
-class OnNumberUpdated extends AddContactEvent {
-  String? number;
+final class OnNumberUpdated extends AddContactEvent {
+  final String? number;
 
   OnNumberUpdated({this.number});
 

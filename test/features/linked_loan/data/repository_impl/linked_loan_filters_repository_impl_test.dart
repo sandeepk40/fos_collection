@@ -32,7 +32,6 @@ void main() {
       });
 
   group("LinkedLoan Filter Result", () {
-
     test("Linked Loan Filter API when Network is connected", () async {
       // Stub the `sound` method.
       when(() => mockNetworkConnectivityInfo.isInternetAvailable())
@@ -42,7 +41,7 @@ void main() {
           .thenAnswer((_) => Future.value(responseModel));*/
       // act
       Result<List<CategoryEntity>> result =
-      await linkedLoanFilterRepositoryImpl.fetchLinkedLoansFilterData();
+          await linkedLoanFilterRepositoryImpl.fetchLinkedLoansFilterData();
       //Assert
       expect(result.status, Status.Success);
     });
@@ -56,10 +55,9 @@ void main() {
           .thenAnswer((_) => Future.value(responseModel));*/
       // act
       Result<List<CategoryEntity>> result =
-      await linkedLoanFilterRepositoryImpl.fetchLinkedLoansFilterData();
+          await linkedLoanFilterRepositoryImpl.fetchLinkedLoansFilterData();
       //Assert
       expect(result.status, Status.Failure);
     });
-
   });
 }

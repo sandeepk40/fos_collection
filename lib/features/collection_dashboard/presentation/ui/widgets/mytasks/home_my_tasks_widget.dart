@@ -37,8 +37,8 @@ class HomeMyTasksWidget extends StatelessWidget {
                 itemCount: myTasksEntityList.length,
                 itemBuilder: (context, index) {
                   return HomeMyTasksItem(
-                    myTaskEntity:myTasksEntityList[index],
-                    index:index,
+                    myTaskEntity: myTasksEntityList[index],
+                    index: index,
                     constraints: constraints,
                     onItemSelected: (taskType) {
                       onItemSelected(taskType);
@@ -52,5 +52,4 @@ class HomeMyTasksWidget extends StatelessWidget {
       },
     );
   }
-
 }

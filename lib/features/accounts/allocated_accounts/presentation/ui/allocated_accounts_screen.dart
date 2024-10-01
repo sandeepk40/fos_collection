@@ -80,13 +80,14 @@ class AllocatedAccountsView extends StatefulWidget {
 }
 
 class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
-  final ScrollController _scrollController = ScrollController();
+  late ScrollController _scrollController;
   TimerService? timerService;
   String searchText = "";
 
   @override
   void initState() {
     super.initState();
+    _scrollController = ScrollController();
     context.read<AllocatedAccountsBloc>().add(GetAllocatedAccountsEvent(
         hpaNumbers: widget.hpaNumbers, selectedFilter: widget.selectedFilter));
     _scrollController.addListener(_loadMoreData);

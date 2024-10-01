@@ -20,11 +20,11 @@ import "../../../common/components/deposition_card_widget.dart";
 import "../bloc/report_error_on_receipt_bloc.dart";
 
 class ReportErrorOnReceiptScreen extends StatelessWidget {
+  final ReportErrOnReceiptActions? reportErrOnReceiptActions;
+
   ReportErrorOnReceiptScreen({Key? key, ReportErrOnReceiptActions? actions})
-      : super(key: key) {
-    reportErrOnReceiptActions = actions ?? ReportErrOnReceiptActions();
-  }
-  ReportErrOnReceiptActions? reportErrOnReceiptActions;
+      : reportErrOnReceiptActions = actions ?? ReportErrOnReceiptActions(),
+        super(key: key);
 
   @override
   Widget build(BuildContext context) {

@@ -88,23 +88,23 @@ class AddAdressView extends StatefulWidget {
 }
 
 class _AddAdressViewState extends State<AddAdressView> {
-  TextEditingController? textEditingControllerCity;
-  TextEditingController? textEditingControllerTaluka;
-  TextEditingController? textEditingControllerDistrict;
-  TextEditingController? textEditingControllerState;
-  TextEditingController? textEditingControllerAddressLine1;
-  TextEditingController? textEditingControllerAddressLine2;
-  TextEditingController? textEditingControllerAddressLine3;
+  late TextEditingController textEditingControllerCity;
+  late TextEditingController textEditingControllerTaluka;
+  late TextEditingController textEditingControllerDistrict;
+  late TextEditingController textEditingControllerState;
+  late TextEditingController textEditingControllerAddressLine1;
+  late TextEditingController textEditingControllerAddressLine2;
+  late TextEditingController textEditingControllerAddressLine3;
 
   @override
   void dispose() {
-    textEditingControllerCity?.dispose();
-    textEditingControllerTaluka?.dispose();
-    textEditingControllerDistrict?.dispose();
-    textEditingControllerState?.dispose();
-    textEditingControllerAddressLine1?.dispose();
-    textEditingControllerAddressLine2?.dispose();
-    textEditingControllerAddressLine3?.dispose();
+    textEditingControllerCity.dispose();
+    textEditingControllerTaluka.dispose();
+    textEditingControllerDistrict.dispose();
+    textEditingControllerState.dispose();
+    textEditingControllerAddressLine1.dispose();
+    textEditingControllerAddressLine2.dispose();
+    textEditingControllerAddressLine3.dispose();
     super.dispose();
   }
 
@@ -121,23 +121,23 @@ class _AddAdressViewState extends State<AddAdressView> {
   }
 
   void addListenerFormFields(BuildContext context) {
-    textEditingControllerAddressLine1?.addListener(() {
+    textEditingControllerAddressLine1.addListener(() {
       widget.addAddressScreenActions?.updateFieldValueEvent(
-          textEditingControllerAddressLine1?.text ?? "",
+          textEditingControllerAddressLine1.text,
           context,
           AddAddressFields.addressLine1);
     });
 
-    textEditingControllerAddressLine2?.addListener(() {
+    textEditingControllerAddressLine2.addListener(() {
       widget.addAddressScreenActions?.updateFieldValueEvent(
-          textEditingControllerAddressLine2?.text ?? "",
+          textEditingControllerAddressLine2.text,
           context,
           AddAddressFields.addressLine2);
     });
 
-    textEditingControllerAddressLine3?.addListener(() {
+    textEditingControllerAddressLine3.addListener(() {
       widget.addAddressScreenActions?.updateFieldValueEvent(
-          textEditingControllerAddressLine3?.text ?? "",
+          textEditingControllerAddressLine3.text,
           context,
           AddAddressFields.addressLine3);
     });
@@ -224,21 +224,20 @@ class _AddAdressViewState extends State<AddAdressView> {
           }
         },
         builder: (context, state) {
-          textEditingControllerCity?.text =
+          textEditingControllerCity.text =
               state.addAddressEntity?.cityVillage ?? "";
-          textEditingControllerState?.text =
-              state.addAddressEntity?.state ?? "";
-          textEditingControllerTaluka?.text =
+          textEditingControllerState.text = state.addAddressEntity?.state ?? "";
+          textEditingControllerTaluka.text =
               state.addAddressEntity?.taluka ?? "";
-          textEditingControllerDistrict?.text =
+          textEditingControllerDistrict.text =
               state.addAddressEntity?.district ?? "";
 
           if (state.addAddressStatus == AddAddressStatus.locateFromMap) {
-            textEditingControllerAddressLine1?.text =
+            textEditingControllerAddressLine1.text =
                 state.addAddressEntity?.addressLine1 ?? "";
-            textEditingControllerAddressLine2?.text =
+            textEditingControllerAddressLine2.text =
                 state.addAddressEntity?.addressLine2 ?? "";
-            textEditingControllerAddressLine3?.text =
+            textEditingControllerAddressLine3.text =
                 state.addAddressEntity?.addressLine3 ?? "";
           }
 
@@ -303,11 +302,11 @@ class _AddAdressViewState extends State<AddAdressView> {
                                 labelText: context
                                     .collectionCommonLocalization.addressLine1,
                                 textEditingController:
-                                    textEditingControllerAddressLine1 ??
-                                        TextEditingController(),
+                                    textEditingControllerAddressLine1,
                                 isMandatory: true,
                                 inputFormatters: [
-                                  FilteringTextInputFormatter.allow(RegExp(kAlphaNumericSpaceRegXText))
+                                  FilteringTextInputFormatter.allow(
+                                      RegExp(kAlphaNumericSpaceRegXText))
                                 ],
                               ),
                               OutlinedTextFieldWidgetV2(
@@ -318,11 +317,11 @@ class _AddAdressViewState extends State<AddAdressView> {
                                 labelText: context
                                     .collectionCommonLocalization.addressLine2,
                                 textEditingController:
-                                    textEditingControllerAddressLine2 ??
-                                        TextEditingController(),
+                                    textEditingControllerAddressLine2,
                                 isMandatory: true,
                                 inputFormatters: [
-                                  FilteringTextInputFormatter.allow(RegExp(kAlphaNumericSpaceRegXText))
+                                  FilteringTextInputFormatter.allow(
+                                      RegExp(kAlphaNumericSpaceRegXText))
                                 ],
                               ),
                               OutlinedTextFieldWidgetV2(
@@ -333,10 +332,10 @@ class _AddAdressViewState extends State<AddAdressView> {
                                 labelText: context
                                     .collectionCommonLocalization.addressLine3,
                                 textEditingController:
-                                    textEditingControllerAddressLine3 ??
-                                        TextEditingController(),
+                                    textEditingControllerAddressLine3,
                                 inputFormatters: [
-                                  FilteringTextInputFormatter.allow(RegExp(kAlphaNumericSpaceRegXText))
+                                  FilteringTextInputFormatter.allow(
+                                      RegExp(kAlphaNumericSpaceRegXText))
                                 ],
                               ),
                               DropDownSearchableWidget(
@@ -461,8 +460,7 @@ class _AddAdressViewState extends State<AddAdressView> {
                                 labelText: context
                                     .collectionCommonLocalization.district,
                                 textEditingController:
-                                    textEditingControllerDistrict ??
-                                        TextEditingController(),
+                                    textEditingControllerDistrict,
                               ),
                               OutlinedTextFieldWidgetV2(
                                 isMandatory: true,
@@ -471,8 +469,7 @@ class _AddAdressViewState extends State<AddAdressView> {
                                 labelText:
                                     context.collectionCommonLocalization.state,
                                 textEditingController:
-                                    textEditingControllerState ??
-                                        TextEditingController(),
+                                    textEditingControllerState,
                               ),
                             ],
                           ),

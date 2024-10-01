@@ -1,17 +1,17 @@
 part of "verify_otp_bloc.dart";
 
-abstract class VerifyOtpEvent extends Equatable {
+sealed class VerifyOtpEvent extends Equatable {
   const VerifyOtpEvent();
 }
 
-class OnOtpStartTimer extends VerifyOtpEvent {
+final class OnOtpStartTimer extends VerifyOtpEvent {
   OnOtpStartTimer();
 
   @override
   List<Object?> get props => [];
 }
 
-class OnResendOtp extends VerifyOtpEvent {
+final class OnResendOtp extends VerifyOtpEvent {
   final String mobileNumber;
 
   OnResendOtp(this.mobileNumber);
@@ -20,7 +20,7 @@ class OnResendOtp extends VerifyOtpEvent {
   List<Object?> get props => [mobileNumber];
 }
 
-class AlternateNumberOtpGenerateEvent extends VerifyOtpEvent {
+final class AlternateNumberOtpGenerateEvent extends VerifyOtpEvent {
   final String mobileNumber;
 
   AlternateNumberOtpGenerateEvent(this.mobileNumber);
@@ -29,7 +29,7 @@ class AlternateNumberOtpGenerateEvent extends VerifyOtpEvent {
   List<Object?> get props => [mobileNumber];
 }
 
-class OnVerifyOtpForPrimaryNo extends VerifyOtpEvent {
+final class OnVerifyOtpForPrimaryNo extends VerifyOtpEvent {
   final String pin;
   final String mobileNumber;
   final String hpaNumber;
@@ -43,7 +43,7 @@ class OnVerifyOtpForPrimaryNo extends VerifyOtpEvent {
   List<Object?> get props => [pin, mobileNumber];
 }
 
-class TimerTicked extends VerifyOtpEvent {
+final class TimerTicked extends VerifyOtpEvent {
   TimerTicked();
 
   @override

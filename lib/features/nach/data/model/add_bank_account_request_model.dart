@@ -1,7 +1,7 @@
 import "../../domain/entities/add_bank_account_entity.dart";
 import "../../nach_constants.dart";
 
-class AddBankAccountRequestModel {
+final class AddBankAccountRequestModel {
   AddBankAccountRequestModel();
 
   static Map<String, dynamic> toJson(

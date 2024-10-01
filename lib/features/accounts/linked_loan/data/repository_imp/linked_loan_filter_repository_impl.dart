@@ -3,7 +3,6 @@ import "package:network/endpoints/common/error_response.dart";
 import "package:network/utils/connectivity_info.dart";
 
 import "../../../../../core/constants/app_strings.dart";
-import "../../../../../network/network_service.dart";
 import "package:network/repository/models/result.dart";
 
 import "../../domain/repositories/linked_loan_filter_repository.dart";
@@ -12,17 +11,17 @@ import "../model/linked_loan_filter_json_data.dart";
 import "../model/linked_loan_filter_response_model.dart";
 
 class LinkedLoanFilterRepositoryImpl extends LinkedLoanFilterRepository {
-  late final LinkedLoanFilterApi _linkedLoanFilterApi;
+  // late final LinkedLoanFilterApi _linkedLoanFilterApi;
   final NetworkConnectivityInfo networkInfo;
 
   LinkedLoanFilterRepositoryImpl({
     required this.networkInfo,
     LinkedLoanFilterApi? linkedLoanFilterApi,
   }) {
-    _linkedLoanFilterApi = linkedLoanFilterApi ??
-        LinkedLoanFilterApi(
-          CollectionNetworkClient().dio,
-        );
+    // _linkedLoanFilterApi = linkedLoanFilterApi ??
+    //     LinkedLoanFilterApi(
+    //       CollectionNetworkClient().dio,
+    //     );
   }
 
   @override

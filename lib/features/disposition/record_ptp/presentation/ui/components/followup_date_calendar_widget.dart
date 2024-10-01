@@ -13,7 +13,8 @@ class FollowUpDateCalenderWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return OutlinedTextFieldDatePickerWidget(
-      title: context.dispositionAndDepositionLocalization.selectFollowUpDateText,
+      title:
+          context.dispositionAndDepositionLocalization.selectFollowUpDateText,
       subtitle: context.dispositionAndDepositionLocalization.subtitleText,
       isMandatory: true,
       isEditable: true,

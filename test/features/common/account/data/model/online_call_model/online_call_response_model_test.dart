@@ -28,8 +28,7 @@ void main() {
     test("Constructor", () {
       final model = OnlineCallResponseModel(
           status: "success",
-          data: Data(message: "Hello", status: "OK", callId: "123"),
-          errorResponse: null);
+          data: Data(message: "Hello", status: "OK", callId: "123"));
       expect(model.status, equals("success"));
       expect(model.data!.message, equals("Hello"));
       expect(model.data!.status, equals("OK"));

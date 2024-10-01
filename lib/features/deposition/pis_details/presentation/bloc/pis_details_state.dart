@@ -5,7 +5,7 @@ import "../../domain/entities/pis_details_entity.dart";
 
 enum PISDetailsStatus { initial, success, failure, rectifyPis }
 
-class PISDetailsState extends Equatable {
+final class PISDetailsState extends Equatable {
   PISDetailsState copyWith({
     Key? key,
     final PISDetailsStatus? pisDetailsState,
@@ -32,6 +32,7 @@ class PISDetailsState extends Equatable {
   final PISDetailsEntity? pisDetailsEntity;
   final RectifyPisEntity? rectifyPisEntity;
   final String? errorMessage;
+
   @override
   List<Object?> get props =>
       [key, pisDetailsState, pisDetailsEntity, errorMessage, rectifyPisEntity];

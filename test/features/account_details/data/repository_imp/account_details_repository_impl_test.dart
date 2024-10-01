@@ -1,6 +1,6 @@
 import "package:database/collection/data_sync/tables/allocated_account_db.dart";
 import "package:database/user/user_account_database_connector.dart";
-import "package:database/user/user_account_database_connectorImpl.dart";
+import "package:database/user/user_account_database_connector_impl.dart";
 import "package:dio/dio.dart";
 import "package:fos_collection/core/constants/app_strings.dart";
 import "package:flutter_test/flutter_test.dart";

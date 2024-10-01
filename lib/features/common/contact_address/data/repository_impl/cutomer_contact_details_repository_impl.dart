@@ -1,7 +1,6 @@
 import "package:network/endpoints/common/error_response.dart";
 import "package:network/utils/connectivity_info.dart";
 
-import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../network/network_service.dart";
 import "../../domain/entities/customer_contact_details_entity.dart";
@@ -24,7 +23,7 @@ class CustomerContactDetailsRepositoryImpl
 
   @override
   Future<Result<CustomerContactDetailsEntity>>? getCustomerContactDetails(
-      String hpaNumber,String type) async {
+      String hpaNumber, String type) async {
     if (await networkInfo.isConnected() == false) {
       return Result.failure(ErrorResponse("", [noInternetConnection]));
     }

@@ -9,12 +9,13 @@ import "../../../domain/entities/record_ptp_enums.dart";
 import "../../bloc/record_ptp_bloc.dart";
 
 class SuperVisorVisitWidget extends StatelessWidget {
+  final bool? selectedSupervisorVisitStatus;
+  final AppColor appColor;
+
   SuperVisorVisitWidget(
       {super.key,
       required this.selectedSupervisorVisitStatus,
       this.appColor = AppColor.secondary_blue});
-  bool? selectedSupervisorVisitStatus;
-  AppColor appColor;
 
   @override
   Widget build(BuildContext context) {
@@ -23,10 +24,12 @@ class SuperVisorVisitWidget extends StatelessWidget {
         value: selectedSupervisorVisitStatus ?? false,
         activeColor: context.getColor(appColor),
         onChanged: (selectedValue) {
-          context.read<RecordPtpBloc>().add(RecordPtpFieldChangeEvent(
-                selectField: RecordPtpFieldSelect.supervisorVisit,
-                isSupervisorVisit: selectedValue,
-              ));
+          context.read<RecordPtpBloc>().add(
+                RecordPtpFieldChangeEvent(
+                  selectField: RecordPtpFieldSelect.supervisorVisit,
+                  isSupervisorVisit: selectedValue,
+                ),
+              );
         },
       ),
       title: Text(

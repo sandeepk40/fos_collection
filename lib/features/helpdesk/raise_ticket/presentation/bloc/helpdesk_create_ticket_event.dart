@@ -1,18 +1,17 @@
 part of "helpdesk_create_ticket_bloc.dart";
 
-@immutable
-abstract class HelpDeskEvent extends Equatable {
+sealed class HelpDeskEvent extends Equatable {
   const HelpDeskEvent();
 }
 
-class GetInitialValues extends HelpDeskEvent {
+final class GetInitialValues extends HelpDeskEvent {
   GetInitialValues();
 
   @override
   List<Object?> get props => [];
 }
 
-class OnSelectedIssue extends HelpDeskEvent {
+final class OnSelectedIssue extends HelpDeskEvent {
   final int selectedIndex;
   final String selectedIssue;
 
@@ -23,7 +22,7 @@ class OnSelectedIssue extends HelpDeskEvent {
   List<Object?> get props => [selectedIssue, selectedIndex];
 }
 
-class OnCommentUpdated extends HelpDeskEvent {
+final class OnCommentUpdated extends HelpDeskEvent {
   final String comments;
 
   const OnCommentUpdated({required this.comments});
@@ -32,7 +31,7 @@ class OnCommentUpdated extends HelpDeskEvent {
   List<Object?> get props => [comments];
 }
 
-class OnSelectedSubIssue extends HelpDeskEvent {
+final class OnSelectedSubIssue extends HelpDeskEvent {
   final String selectedSubIssue;
 
   const OnSelectedSubIssue({required this.selectedSubIssue});
@@ -41,7 +40,7 @@ class OnSelectedSubIssue extends HelpDeskEvent {
   List<Object?> get props => [selectedSubIssue];
 }
 
-class UpdateMediaList extends HelpDeskEvent {
+final class UpdateMediaList extends HelpDeskEvent {
   final List<XFile> fileList;
 
   const UpdateMediaList({required this.fileList});
@@ -50,7 +49,7 @@ class UpdateMediaList extends HelpDeskEvent {
   List<Object?> get props => [fileList];
 }
 
-class OnMediaItemRemoved extends HelpDeskEvent {
+final class OnMediaItemRemoved extends HelpDeskEvent {
   final int index;
   final List<XFile> fileList;
 
@@ -60,14 +59,14 @@ class OnMediaItemRemoved extends HelpDeskEvent {
   List<Object?> get props => [index, fileList];
 }
 
-class OnSubmitEvent extends HelpDeskEvent {
+final class OnSubmitEvent extends HelpDeskEvent {
   OnSubmitEvent();
 
   @override
   List<Object?> get props => [];
 }
 
-class ResetDataEvent extends HelpDeskEvent {
+final class ResetDataEvent extends HelpDeskEvent {
   ResetDataEvent();
 
   @override

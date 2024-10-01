@@ -156,10 +156,6 @@ class UnReadNotificationCardWidget extends StatelessWidget {
 
       case kCCReferredNotificationType:
         return "${context.collectionCommonLocalization.ccNotificationBodyPrefix} $count ${context.collectionCommonLocalization.ccNotificationBodySuffix}";
-
-      case kCCReferredNotificationType:
-        return "${context.collectionCommonLocalization.ccNotificationBodyPrefix} $count ${context.collectionCommonLocalization.ccNotificationBodySuffix}";
-
       case kHelpdeskNotificationType:
         return "${context.collectionCommonLocalization.helpdeskNotificationSubtitlePrefix} ${notificationEntity.ticketid} ${context.collectionCommonLocalization.helpdeskNotificationSubtitleSuffix}";
 

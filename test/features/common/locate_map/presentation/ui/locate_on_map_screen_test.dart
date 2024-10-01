@@ -17,16 +17,21 @@ class MockNavigatorObserver extends Mock implements NavigatorObserver {}
 class MockBuildContext extends Mock implements BuildContext {}
 
 void checkNetwork() {
-  MethodChannel("dev.fluttercommunity.plus/connectivity")
-      .setMockMethodCallHandler((MethodCall methodCall) async {
+  final connectivityChannel =
+      MethodChannel("dev.fluttercommunity.plus/connectivity");
+
+  TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+      .setMockMethodCallHandler(connectivityChannel, (methodCall) async {
     if (methodCall.method == "isConnected") {
       return true; // set initial values here if desired
     }
     return "isConnected";
   });
-
-  MethodChannel("dev.fluttercommunity.plus/NetworkConnectivityInfo")
-      .setMockMethodCallHandler((MethodCall methodCall) async {
+  final networkConnectivityInfoChannel =
+      MethodChannel("dev.fluttercommunity.plus/NetworkConnectivityInfo");
+  TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+      .setMockMethodCallHandler(networkConnectivityInfoChannel,
+          (methodCall) async {
     if (methodCall.method == "isConnected") {
       return true; // set initial values here if desired
     }
@@ -35,8 +40,10 @@ void checkNetwork() {
 }
 
 void geoCodingMocking() {
-  MethodChannel("flutter.baseflow.com/geocoding", StandardMethodCodec())
-      .setMockMethodCallHandler((MethodCall methodCall) async {
+  final gecodingChannel =
+      MethodChannel("flutter.baseflow.com/geocoding", StandardMethodCodec());
+  TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+      .setMockMethodCallHandler(gecodingChannel, (methodCall) async {
     return null;
   });
 }

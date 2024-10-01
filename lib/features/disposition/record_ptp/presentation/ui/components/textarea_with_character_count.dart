@@ -34,6 +34,7 @@ class TextAreaWithCharacterCountWidgetState
     extends State<TextAreaWithCharacterCountWidget> {
   int count = 0;
   late TextEditingController textEditingController;
+
   @override
   void initState() {
     super.initState();

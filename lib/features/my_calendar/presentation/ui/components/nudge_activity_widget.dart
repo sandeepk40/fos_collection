@@ -4,13 +4,13 @@ import "package:dls/fonts/app_fonts.dart";
 import "package:flutter/material.dart";
 
 class NudgeActivityWidget extends StatelessWidget {
-  Color nudgeTextColor;
-  Color nudgeBackground;
-  String nudgeText;
-  bool roundedTop;
-  bool roundedBottom;
-  double? height;
-  double? paddingTop;
+  final Color nudgeTextColor;
+  final Color nudgeBackground;
+  final String nudgeText;
+  final bool roundedTop;
+  final bool roundedBottom;
+  final double? height;
+  final double? paddingTop;
 
   NudgeActivityWidget({
     Key? key,

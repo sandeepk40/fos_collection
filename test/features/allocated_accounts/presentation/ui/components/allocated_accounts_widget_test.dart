@@ -63,7 +63,7 @@ class MockAllocatedAccountsWithContactListDbSource extends Mock
                 invalidContactNumber: false,
                 isMobileNo: false),
             ContactNumberListDB(ObjectId(),
-                primaryBorrowerContactNumberId:4216,
+                primaryBorrowerContactNumberId: 4216,
                 primaryBorrowerContactNumberType: "PRIMARYMOBILENO",
                 contactNumber: "9619803979",
                 invalidContactNumber: false,
@@ -118,9 +118,7 @@ void main() async {
         filterApi, mockFiltersDbDataSource);
     mockUserInfoRepository = MockUserInfoRepository();
     userSessionInfo = UserSessionInfo();
-    userSessionInfo.userInfoEntity = UserInfoEntity(
-        mobileNo: "9876543211"
-    );
+    userSessionInfo.userInfoEntity = UserInfoEntity(mobileNo: "9876543211");
 
     when(() => mockUserInfoRepository.getUserInfo()).thenAnswer(
       (_) => Future.value(UserInfoEntity(
@@ -915,8 +913,6 @@ void main() async {
   testWidgets(
       "AllocatedAccount - Cloud Telephony - Multiple Contact - show bottom sheet",
       (WidgetTester tester) async {
-
-
     final MockAllocatedAccountSuccessApiWithMultipleContacts
         mockAllocatedAccountSuccessApiWithMultipleContacts =
         MockAllocatedAccountSuccessApiWithMultipleContacts();
@@ -1069,7 +1065,6 @@ void main() async {
   testWidgets(
       "AllocatedAccount - Cloud Telephony - Multiple Contact-Call Started-Call Completed ",
       (WidgetTester tester) async {
-
     final MockAllocatedAccountSuccessApiWithMultipleContacts
         mockAllocatedAccountSuccessApiWithMultipleContacts =
         MockAllocatedAccountSuccessApiWithMultipleContacts();
@@ -1168,8 +1163,6 @@ void main() async {
   testWidgets(
       "AllocatedAccount - Cloud Telephony - Multiple Contact-Call Not Connected ",
       (WidgetTester tester) async {
-
-
     final MockAllocatedAccountSuccessApiWithMultipleContacts
         mockAllocatedAccountSuccessApiWithMultipleContacts =
         MockAllocatedAccountSuccessApiWithMultipleContacts();
@@ -1269,8 +1262,6 @@ void main() async {
   testWidgets(
       "AllocatedAccount - Cloud Telephony - Multiple Contact-Call Failure ",
       (WidgetTester tester) async {
-
-
     final MockAllocatedAccountSuccessApiWithMultipleContacts
         mockAllocatedAccountSuccessApiWithMultipleContacts =
         MockAllocatedAccountSuccessApiWithMultipleContacts();
@@ -1369,8 +1360,6 @@ void main() async {
   testWidgets(
       "AllocatedAccount - Cloud Telephony - single Contact-Call Failure ",
       (WidgetTester tester) async {
-
-
     final MockAllocatedAccountSuccessApiWithSingleContact
         mockAllocatedAccountSuccessApiWithSingleContacts =
         MockAllocatedAccountSuccessApiWithSingleContact();

@@ -26,7 +26,7 @@ enum CollectionDashboardAlert {
   lockUser,
 }
 
-class CollectionDashboardDataState extends CollectionDashboardState {
+final class CollectionDashboardDataState extends CollectionDashboardState {
   CollectionDashboardDataState copyWith(
       {Key? key,
       int? tabIndex,

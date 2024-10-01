@@ -2,7 +2,7 @@ part of "dynamic_qr_code_bloc.dart";
 
 enum DynamicQrCodeStatus { initial, loaded, loading }
 
-class DynamicQrCodeDataState extends Equatable {
+final class DynamicQrCodeDataState extends Equatable {
   DynamicQrCodeDataState(
       {this.hpaNumber,
       this.mobileNumber,

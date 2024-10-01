@@ -25,13 +25,13 @@ import "component/un_read_notification_widget.dart";
 import "notification_listing_screen_actions.dart";
 
 class NotificationListingScreen extends StatelessWidget {
-  NotificationListingScreenActions? notificationListingScreenActions;
+  final NotificationListingScreenActions? notificationListingScreenActions;
+
   NotificationListingScreen(
       {super.key,
-      NotificationListingScreenActions? notificationListingScreenActions}) {
-    this.notificationListingScreenActions =
-        notificationListingScreenActions ?? NotificationListingScreenActions();
-  }
+      NotificationListingScreenActions? notificationListingScreenActions})
+      : notificationListingScreenActions = notificationListingScreenActions ??
+            NotificationListingScreenActions();
 
   @override
   Widget build(BuildContext context) {

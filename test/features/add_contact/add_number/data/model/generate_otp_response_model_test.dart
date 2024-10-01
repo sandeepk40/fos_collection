@@ -1,7 +1,6 @@
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/features/add_contact/add_number/data/model/generate_otp_response_model.dart";
 
-
 void main() {
   group("GenerateOtpResponseModel", () {
     test("Constructor should initialize correctly", () {
@@ -21,8 +20,6 @@ void main() {
       expect(generateOtpResponse.data, data);
       expect(generateOtpResponse.errorResponse, isNull);
     });
-
-
 
     test("fromJson() should return a GenerateOtpResponseModel instance", () {
       final json = {
@@ -45,8 +42,6 @@ void main() {
       expect(generateOtpResponse.data?.result?.statusMessage, "Message");
       expect(generateOtpResponse.errorResponse, isNull);
     });
-
-
 
     test("Equality comparison should work correctly", () {
       final data = Data(
@@ -71,7 +66,7 @@ void main() {
         data: data,
       );
 
-      expect(generateOtpResponse1==generateOtpResponse2,isFalse);
+      expect(generateOtpResponse1 == generateOtpResponse2, isFalse);
       expect(generateOtpResponse1 == generateOtpResponse3, isFalse);
     });
   });

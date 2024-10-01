@@ -1,10 +1,10 @@
 part of "collection_dashboard_bloc.dart";
 
-abstract class CollectionDashboardEvent extends Equatable {
+sealed class CollectionDashboardEvent extends Equatable {
   const CollectionDashboardEvent();
 }
 
-class TabChangeEvent extends CollectionDashboardEvent {
+final class TabChangeEvent extends CollectionDashboardEvent {
   final int? tabIndex;
   final bool? isOffline;
   final DepositionChipFilterType? depositionChipFilterType;
@@ -20,17 +20,17 @@ class TabChangeEvent extends CollectionDashboardEvent {
   List<Object?> get props => [tabIndex, isOffline, depositionNavigatePage];
 }
 
-class StartAccountSyncEvent extends CollectionDashboardEvent {
+final class StartAccountSyncEvent extends CollectionDashboardEvent {
   @override
   List<Object?> get props => [];
 }
 
-class UploadDebugEvent extends CollectionDashboardEvent {
+final class UploadDebugEvent extends CollectionDashboardEvent {
   @override
   List<Object?> get props => [];
 }
 
-class FetchNotificationEvent extends CollectionDashboardEvent {
+final class FetchNotificationEvent extends CollectionDashboardEvent {
   const FetchNotificationEvent();
   @override
   List<Object?> get props => [];

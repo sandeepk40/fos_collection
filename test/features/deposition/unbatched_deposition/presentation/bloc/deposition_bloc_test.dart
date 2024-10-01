@@ -59,8 +59,9 @@ class MockSystemStatusManager extends Mock implements SystemStatusManagerImpl {}
 class MockBatteryManager extends Mock implements BatteryManager {}
 
 void locationPluginMethod() {
-  MethodChannel("flutter.baseflow.com/geolocator")
-      .setMockMethodCallHandler((MethodCall methodCall) async {
+  final geolocatorChannel = MethodChannel("flutter.baseflow.com/geolocator");
+  TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+      .setMockMethodCallHandler(geolocatorChannel, (methodCall) async {
     if (methodCall.method == "getCurrentPosition") {
       return true; // set initial values here if desired
     }

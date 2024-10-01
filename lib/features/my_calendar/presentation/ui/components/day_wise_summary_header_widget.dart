@@ -9,10 +9,10 @@ import "package:flutter/material.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
 
 class DayWiseSummaryHeaderWidget extends StatelessWidget {
-  String ptpCount;
-  String cycleDueCount;
-  String followUpCount;
-  String totalCount;
+  final String ptpCount;
+  final String cycleDueCount;
+  final String followUpCount;
+  final String totalCount;
 
   DayWiseSummaryHeaderWidget(
       {Key? key,
@@ -147,9 +147,9 @@ class DayWiseSummaryHeaderWidget extends StatelessWidget {
 }
 
 class KeyValueHeader extends StatelessWidget {
-  String headerKey;
-  String headerValue;
-  bool? isAlignStart;
+  final String headerKey;
+  final String headerValue;
+  final bool? isAlignStart;
 
   KeyValueHeader(
       {Key? key,

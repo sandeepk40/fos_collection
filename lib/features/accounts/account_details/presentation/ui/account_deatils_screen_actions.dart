@@ -40,8 +40,8 @@ class AccountDetailsScreenActions {
     return collectionGlobalNavigatorKey.currentState
         ?.push(MaterialPageRoute(builder: (context) {
       return RecordPtpPage(
-        hpaNumber: hpaNumber ?? "",
-        isAllocatedUser: allocatedToCurrentUser ?? true,
+        hpaNumber: hpaNumber,
+        isAllocatedUser: allocatedToCurrentUser,
         isCollectPaymentStatus: true,
       );
     }));
@@ -55,7 +55,7 @@ class AccountDetailsScreenActions {
     return collectionGlobalNavigatorKey.currentState
         ?.push(MaterialPageRoute(builder: (context) {
       return RecordPtpPage(
-        hpaNumber: hpaNumber ?? "",
+        hpaNumber: hpaNumber,
         isAllocatedUser: allocatedToCurrentUser,
         isSendPaymentLinkStatus: true,
       );

@@ -12,6 +12,6 @@ class Fraction {
 
   @override
   String toString() {
-    return '$numerator/$denominator';
+    return "$numerator/$denominator";
   }
 }

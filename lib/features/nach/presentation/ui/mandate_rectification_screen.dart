@@ -41,8 +41,7 @@ class MandateRectificationScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (context) =>
-      MandateRectificationBloc()
-        ..add(MandateRectificationInitialEvent()),
+          MandateRectificationBloc()..add(MandateRectificationInitialEvent()),
       child: MandateRectificationView(
         listContactAddresses: listContactAddresses,
         borrowerCoBorrowersMap: borrowerCoBorrowersMap,
@@ -87,10 +86,7 @@ class MandateRectificationView extends StatelessWidget {
           appBar: AppBarFullScreenWidget(
             titleWidget: Text(
               context.allocatedAccountLocalization.mandateRectification,
-              style: Theme
-                  .of(context)
-                  .textTheme
-                  .titleMedium,
+              style: Theme.of(context).textTheme.titleMedium,
             ),
             centerTitle: false,
             automaticallyImplyLeading: false,
@@ -118,7 +114,7 @@ class MandateRectificationView extends StatelessWidget {
                 size: Constants.kSize16,
                 color: context.getColor(AppColor.primary_dark_grey),
                 semanticLabel:
-                context.collectionCommonLocalization.backButtonLabelText,
+                    context.collectionCommonLocalization.backButtonLabelText,
               ),
               onPressed: () {
                 Navigator.pop(context);
@@ -128,68 +124,66 @@ class MandateRectificationView extends StatelessWidget {
           body: Column(
             children: [
               isBankAccountListNotEmpty(
-                  state.bankAccountListEntity?.accountList)
+                      state.bankAccountListEntity?.accountList)
                   ? Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Padding(
-                      padding: const EdgeInsets.only(
-                          top: Constants.kPadding20,
-                          left: Constants.kPadding16,
-                          right: Constants.kPadding16),
-                      child: ListView.builder(
-                        shrinkWrap: true,
-                        itemBuilder: (context, index) {
-                          SelectBankAccountEntity? entity = state
-                              .bankAccountListEntity?.accountList[index];
-                          return BankAccountWidget(
-                            hideCheckBoxSelection: true,
-                            selectBankAccountEntity: entity,
-                          );
-                        },
-                        itemCount: state
-                            .bankAccountListEntity?.accountList.length,
-                      ),
-                    ),
-                    Container(
-                      padding: const EdgeInsets.only(
-                          left: Constants.kPadding20,
-                          right: Constants.kPadding20),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(
-                            context.allocatedAccountLocalization.reason,
-                            style: Theme
-                                .of(context)
-                                .textTheme
-                                .displayMedium
-                                ?.copyWith(
-                                color: context.getColor(
-                                    AppColor.primary_black)),
+                          Padding(
+                            padding: const EdgeInsets.only(
+                                top: Constants.kPadding20,
+                                left: Constants.kPadding16,
+                                right: Constants.kPadding16),
+                            child: ListView.builder(
+                              shrinkWrap: true,
+                              itemBuilder: (context, index) {
+                                SelectBankAccountEntity? entity = state
+                                    .bankAccountListEntity?.accountList[index];
+                                return BankAccountWidget(
+                                  hideCheckBoxSelection: true,
+                                  selectBankAccountEntity: entity,
+                                );
+                              },
+                              itemCount: state
+                                  .bankAccountListEntity?.accountList.length,
+                            ),
                           ),
-                          SizedBox(height: Constants.kSize4),
-                          Text(
-                            context.allocatedAccountLocalization
-                                .signatureMismatched,
-                            style: Theme
-                                .of(context)
-                                .textTheme
-                                .bodyMedium
-                                ?.copyWith(
-                                color: context.getColor(
-                                    AppColor.primary_dark_grey)),
-                          ),
+                          Container(
+                            padding: const EdgeInsets.only(
+                                left: Constants.kPadding20,
+                                right: Constants.kPadding20),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  context.allocatedAccountLocalization.reason,
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .displayMedium
+                                      ?.copyWith(
+                                          color: context.getColor(
+                                              AppColor.primary_black)),
+                                ),
+                                SizedBox(height: Constants.kSize4),
+                                Text(
+                                  context.allocatedAccountLocalization
+                                      .signatureMismatched,
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .bodyMedium
+                                      ?.copyWith(
+                                          color: context.getColor(
+                                              AppColor.primary_dark_grey)),
+                                ),
+                              ],
+                            ),
+                          )
                         ],
                       ),
                     )
-                  ],
-                ),
-              )
                   : Expanded(
-                child: NoDataFoundWidget(),
-              ),
+                      child: NoDataFoundWidget(),
+                    ),
               Container(
                 padding: EdgeInsets.all(Constants.kPadding16),
                 decoration: BoxDecoration(

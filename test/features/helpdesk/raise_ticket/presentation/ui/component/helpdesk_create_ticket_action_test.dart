@@ -43,8 +43,8 @@ void main() {
 
     final RaiseTicketHelpDeskBloc helpdeskCreateTicketBloc =
         RaiseTicketHelpDeskBloc(
-            helpdeskRepository: helpdeskRepositoryImpl,
-           );
+      helpdeskRepository: helpdeskRepositoryImpl,
+    );
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<RaiseTicketHelpDeskBloc>(

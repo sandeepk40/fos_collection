@@ -5,7 +5,6 @@ import "package:dls/fonts/app_fonts.dart";
 import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
 import "package:dls/widgets/cards/deferred_card/kebab_menu_button.dart";
 import "package:dls/widgets/image_view/image_view_widget.dart";
-import "package:flutter/cupertino.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 
@@ -43,13 +42,13 @@ class ContactsHpaSearchScreen extends StatelessWidget {
 }
 
 class ContactsHpaSearchView extends StatefulWidget {
+  final ContactsHpaSearchScreenActions? contactsHpaSearchScreenActions;
+  final ContactsHpaSearchType contactsHpaSearchType;
+
   ContactsHpaSearchView(
       {Key? key,
       this.contactsHpaSearchScreenActions,
       required this.contactsHpaSearchType});
-
-  final ContactsHpaSearchScreenActions? contactsHpaSearchScreenActions;
-  ContactsHpaSearchType contactsHpaSearchType;
 
   @override
   State<ContactsHpaSearchView> createState() => _AddAddressSearchHpaViewState();

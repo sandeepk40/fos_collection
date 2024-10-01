@@ -1,7 +1,6 @@
 import "package:fos_collection/features/common/collection_summary/domain/sync_status.dart";
 import "package:test/test.dart";
 
-
 void main() {
   group("SyncStatus Enum", () {
     test("Check SyncStatus values", () {

@@ -6,7 +6,7 @@ enum DispositionHistoryDetailsStatus {
   ptpMomHistoryDetailsFailure
 }
 
-class DispositionHistoryDetailsDataState extends Equatable {
+final class DispositionHistoryDetailsDataState extends Equatable {
   DispositionHistoryDetailsDataState copyWith({
     Key? key,
     String? errorMessage,

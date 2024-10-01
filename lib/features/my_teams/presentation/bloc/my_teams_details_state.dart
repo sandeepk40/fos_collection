@@ -12,7 +12,7 @@ enum MyTeamsStatus {
   none,
 }
 
-class MyTeamsState extends Equatable {
+final class MyTeamsState extends Equatable {
   final MyTeamsStatus status;
   final String errorMessage;
   final MyTeamsData data;

@@ -13,7 +13,7 @@ enum FETrackingStatus {
   none,
 }
 
-class FETrackingState extends Equatable {
+final class FETrackingState extends Equatable {
   FETrackingState({
     this.status = FETrackingStatus.none,
     this.trackingDataEntity,

@@ -27,8 +27,6 @@ import "package:fos_collection/features/common/account/data/repository_imp/onlin
 import "package:fos_collection/features/common/cloud_telephony/bloc/cloud_telephony_bloc.dart";
 import "package:fos_collection/features/common/latlong/data/repository_imp/lat_long_repository_impl.dart";
 import "package:fos_collection/features/common/user/data/datasource/remote/user_info_api.dart";
-import "package:fos_collection/features/common/user/data/repository_impl/user_info_repository_impl.dart";
-import "package:fos_collection/features/common/user/domain/repository/user_info_repository.dart";
 import "package:mocktail/mocktail.dart";
 
 import "../../../common/testable_widget_wrapper.dart";
@@ -57,7 +55,7 @@ void main() {
   late LinkedLoanRepositoryImpl linkedLoanRepositoryImpl;
   late LatLongRepositoryImpl latLongRepositoryImpl;
   late LinkedLoanExecutiveRepositoryImpl linkedLoanExecutiveRepositoryImpl;
-  late UserInfoRepository userInfoRepository;
+  // late UserInfoRepository userInfoRepository;
   late MockNavigatorObserver mockNavigatorObserver;
   final CloudTelephonyBloc cloudTelephonyBloc = CloudTelephonyBloc(
       onlineCallRepo: OnlineCallRepositoryImpl(
@@ -75,10 +73,10 @@ void main() {
     latLongRepositoryImpl = LatLongRepositoryImpl(
         networkInfo: MockNetworkConnectivityInfo(),
         latLongApi: MockLatLongApi());
-    userInfoRepository = UserInfoRepositoryImpl(
-        userAccountDatabaseConnector: MockUserInfoDataDBSource(),
-        networkInfo: MockNetworkConnectivityInfo(),
-        userInfoApi: MockUserInfoApi(MockDio()));
+    // userInfoRepository = UserInfoRepositoryImpl(
+    //     userAccountDatabaseConnector: MockUserInfoDataDBSource(),
+    //     networkInfo: MockNetworkConnectivityInfo(),
+    //     userInfoApi: MockUserInfoApi(MockDio()));
   });
 
   testWidgets("Linked Loan Screen with Tap on Search",

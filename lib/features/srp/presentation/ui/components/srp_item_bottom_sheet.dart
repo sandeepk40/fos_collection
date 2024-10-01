@@ -16,13 +16,13 @@ import "../../../srp_constants.dart";
 import "../../bloc/srp_bloc.dart";
 
 class SRPItemBottomSheet extends StatefulWidget {
-  int selectedSrpIndex;
+  final int selectedSrpIndex;
   final SRPDetailsEntity srpDetailsEntity;
   final int totalAccounts;
-  bool isSwipeUp;
-  int activePage;
-  Function(LatLng) onNavigateTap;
-  Function(SRPAccountsListEntity) onAccountCardTap;
+  final bool isSwipeUp;
+  final int activePage;
+  final Function(LatLng) onNavigateTap;
+  final Function(SRPAccountsListEntity) onAccountCardTap;
 
   SRPItemBottomSheet({
     super.key,
@@ -248,6 +248,7 @@ class _SRPItemBottomSheetState extends State<SRPItemBottomSheet> {
                                               },
                                             );
                                           }
+                                          return null;
                                         },
                                       ),
                                     ),

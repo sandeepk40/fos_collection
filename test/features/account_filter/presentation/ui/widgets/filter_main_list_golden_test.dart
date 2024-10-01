@@ -12,9 +12,9 @@ void main() {
     () => {builder = GoldenBuilder.grid(columns: 2, widthToHeightRatio: 1)},
   );
 
-  Widget mainFilterCard(
-      {bool isSelected = false,
-      }) {
+  Widget mainFilterCard({
+    bool isSelected = false,
+  }) {
     List<SubCategoryEntity> items = [
       SubCategoryEntity(name: "High"),
       SubCategoryEntity(name: "Medium"),
@@ -22,9 +22,19 @@ void main() {
     ];
 
     List<CategoryEntity>? listOfFilter = [
-      CategoryEntity(name: "Collection Status",type:"CollectionStatus",subCategories: items,  viewType: 0, order: 0, isSelected: true)
+      CategoryEntity(
+          name: "Collection Status",
+          type: "CollectionStatus",
+          subCategories: items,
+          viewType: 0,
+          order: 0,
+          isSelected: true)
     ];
-    return FilterMainTileItem(isSelected: isSelected,onSelect: (){},filterItem: listOfFilter.first,);
+    return FilterMainTileItem(
+      isSelected: isSelected,
+      onSelect: () {},
+      filterItem: listOfFilter.first,
+    );
   }
 
   testGoldens(
@@ -34,14 +44,12 @@ void main() {
         ..addScenario(
           "Filter Main Listing Card selected",
           mainFilterCard(
-              isSelected: true,
-             ),
+            isSelected: true,
+          ),
         )
         ..addScenario(
           "Filter Main Listing Card not selected",
-            mainFilterCard(
-
-            ),
+          mainFilterCard(),
         );
       await tester.pumpWidgetBuilder(builder.build(),
           wrapper: materialAppWrapper(
@@ -51,5 +59,4 @@ void main() {
       await screenMatchesGolden(tester, "filter_main_list_golden_test_npc");
     },
   );
-
 }

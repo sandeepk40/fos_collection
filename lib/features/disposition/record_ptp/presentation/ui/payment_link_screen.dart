@@ -35,10 +35,27 @@ import "../bloc/payment_link_event.dart";
 import "../bloc/payment_link_state.dart";
 import "../bloc/record_ptp_bloc.dart";
 
-class PaymentLinkScreen extends StatelessWidget {
+class PaymentLinkScreen extends StatefulWidget {
   PaymentLinkScreen({super.key});
 
-  TextEditingController overdueAmountController = TextEditingController();
+  @override
+  State<PaymentLinkScreen> createState() => _PaymentLinkScreenState();
+}
+
+class _PaymentLinkScreenState extends State<PaymentLinkScreen> {
+  late TextEditingController overdueAmountController;
+
+  @override
+  void initState() {
+    super.initState();
+    overdueAmountController = TextEditingController();
+  }
+
+  @override
+  void dispose() {
+    super.dispose();
+    overdueAmountController.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -71,10 +88,11 @@ class PaymentLinkScreen extends StatelessWidget {
                 switch (onItemSelected) {
                   case 0:
                     {
-                      collectionGlobalNavigatorKey.currentState
-                          ?.push(MaterialPageRoute(builder: (context) {
-                        return RaiseATicketScreen();
-                      }));
+                      collectionGlobalNavigatorKey.currentState?.push(
+                        MaterialPageRoute(
+                          builder: (context) => RaiseATicketScreen(),
+                        ),
+                      );
                     }
                 }
               }),
@@ -367,7 +385,7 @@ class PaymentLinkScreen extends StatelessWidget {
 }
 
 class OverDueDetailWidget extends StatelessWidget {
-  RecordPtpEntity? recordPtpEntity;
+  final RecordPtpEntity? recordPtpEntity;
 
   OverDueDetailWidget({super.key, required this.recordPtpEntity});
 

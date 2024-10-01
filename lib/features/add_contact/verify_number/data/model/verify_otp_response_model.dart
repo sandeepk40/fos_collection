@@ -3,8 +3,6 @@ import "package:network/endpoints/common/error_response.dart";
 
 part "verify_otp_response_model.g.dart";
 
-
-
 @JsonSerializable()
 class VerifyOtpResponseModel {
   @JsonKey(name: "status")
@@ -14,13 +12,10 @@ class VerifyOtpResponseModel {
   @JsonKey(name: "errorResponse")
   ErrorResponse? errorResponse;
 
-  VerifyOtpResponseModel({
-    required this.status,
-     this.data,
-    this.errorResponse
-  });
+  VerifyOtpResponseModel({required this.status, this.data, this.errorResponse});
 
-  factory VerifyOtpResponseModel.fromJson(Map<String, dynamic> json) => _$VerifyOtpResponseModelFromJson(json);
+  factory VerifyOtpResponseModel.fromJson(Map<String, dynamic> json) =>
+      _$VerifyOtpResponseModelFromJson(json);
 
   Map<String, dynamic> toJson() => _$VerifyOtpResponseModelToJson(this);
 }
@@ -37,10 +32,10 @@ class Data {
   Result? result;
 
   Data({
-     this.success,
-     this.statusCode,
-     this.message,
-     this.result,
+    this.success,
+    this.statusCode,
+    this.message,
+    this.result,
   });
 
   factory Data.fromJson(Map<String, dynamic> json) => _$DataFromJson(json);
@@ -54,7 +49,7 @@ class Result {
   String? statusMessage;
 
   Result({
-     this.statusMessage,
+    this.statusMessage,
   });
 
   factory Result.fromJson(Map<String, dynamic> json) => _$ResultFromJson(json);

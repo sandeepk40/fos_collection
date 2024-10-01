@@ -46,7 +46,8 @@ class AddContactRequestModel {
     this.hpaNo,
   });
 
-  factory AddContactRequestModel.fromJson(Map<String, dynamic> json) => _$AddContactRequestModelFromJson(json);
+  factory AddContactRequestModel.fromJson(Map<String, dynamic> json) =>
+      _$AddContactRequestModelFromJson(json);
 
   Map<String, dynamic> toJson() => _$AddContactRequestModelToJson(this);
 }

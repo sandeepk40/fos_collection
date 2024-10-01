@@ -16,7 +16,7 @@ enum DepositionListener {
   lowBatteryLevelDanger,
 }
 
-class DepositionDataState extends Equatable {
+final class DepositionDataState extends Equatable {
   DepositionDataState copyWith({
     Key? key,
     final DepositionStatus? depositionState,

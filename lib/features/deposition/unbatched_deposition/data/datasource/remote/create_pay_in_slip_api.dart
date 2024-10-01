@@ -12,5 +12,5 @@ abstract class CreatePayInSlipApi {
   @POST("payment/v2/payinslip/create")
   Future<CreatePayInSlipResponseModel> createPayInSlipService(
       {@Body()
-          required CreatePayInSlipRequestModel createPayInSlipRequestModel});
+      required CreatePayInSlipRequestModel createPayInSlipRequestModel});
 }

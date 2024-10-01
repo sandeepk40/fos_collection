@@ -88,8 +88,8 @@ class _TextFieldSearchState extends State<CustomerSearchDropDownWidget> {
   bool loading = false;
   static const itemHeight = 55;
   bool? itemsFound;
-  ScrollController _scrollController = ScrollController();
-  TextEditingController controller = TextEditingController();
+  late ScrollController _scrollController;
+  late TextEditingController controller;
   late ValueNotifier<bool> isShowSearchIcon;
   bool _wasEmpty = false;
   final double sizeHeight = 50;
@@ -162,6 +162,8 @@ class _TextFieldSearchState extends State<CustomerSearchDropDownWidget> {
   @override
   void initState() {
     super.initState();
+    _scrollController = ScrollController();
+    controller = TextEditingController();
     isShowSearchIcon = ValueNotifier<bool>(true);
 
     if (widget.scrollbarDecoration?.controller != null) {
@@ -204,6 +206,13 @@ class _TextFieldSearchState extends State<CustomerSearchDropDownWidget> {
         }
       }
     });
+  }
+
+  @override
+  void dispose() {
+    controller.dispose();
+    _scrollController.dispose();
+    super.dispose();
   }
 
   ListView _listViewBuilder(buildcontext) {

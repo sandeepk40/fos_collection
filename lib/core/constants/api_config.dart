@@ -1,7 +1,6 @@
 const getMasterFiltersUrl = "master/api/v1/filter-data";
 
 class CollectionAppConfig {
-
   static const String getMethod = "GET";
   static const String postMethod = "POST";
   static const String contentType = "Content-Type";

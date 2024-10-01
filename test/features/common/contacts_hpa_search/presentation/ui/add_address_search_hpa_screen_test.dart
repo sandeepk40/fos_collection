@@ -20,16 +20,22 @@ class MockNavigatorObserver extends Mock implements NavigatorObserver {}
 class MockBuildContext extends Mock implements BuildContext {}
 
 void checkNetwork() {
-  MethodChannel("dev.fluttercommunity.plus/connectivity")
-      .setMockMethodCallHandler((MethodCall methodCall) async {
+  final connectivityChannel =
+      MethodChannel("dev.fluttercommunity.plus/connectivity");
+
+  TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+      .setMockMethodCallHandler(connectivityChannel, (methodCall) async {
     if (methodCall.method == "isConnected") {
       return true; // set initial values here if desired
     }
     return "isConnected";
   });
 
-  MethodChannel("dev.fluttercommunity.plus/NetworkConnectivityInfo")
-      .setMockMethodCallHandler((MethodCall methodCall) async {
+  final networkConnectivityInfoChannel =
+      MethodChannel("dev.fluttercommunity.plus/NetworkConnectivityInfo");
+  TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+      .setMockMethodCallHandler(networkConnectivityInfoChannel,
+          (methodCall) async {
     if (methodCall.method == "isConnected") {
       return true; // set initial values here if desired
     }
@@ -61,10 +67,9 @@ void main() {
             dbSource: mockAllocatedAccountSyncDBSource,
             accountListingDbDataSource: mockAllocatedAccountsDbSource);
 
-
     final ContactsHpaSearchBloc addAddressBloc = ContactsHpaSearchBloc(
-        allocatedAccountsRepository: accountsRepositoryImpl,
-        );
+      allocatedAccountsRepository: accountsRepositoryImpl,
+    );
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<ContactsHpaSearchBloc>(
@@ -83,24 +88,23 @@ void main() {
   });
 
   testWidgets("Add Address Search Hpa Number", (WidgetTester tester) async {
-    final MockAllocatedAccountApi mockAllocatedAccountSuccessApi =
-        MockAllocatedAccountApi();
-    final MockAllocatedAccountsDbSource mockAllocatedAccountsDbSource =
-        MockAllocatedAccountsDbSource();
-    final MockAllocatedAccountSyncDBSource mockAllocatedAccountSyncDBSource =
-        MockAllocatedAccountSyncDBSource();
+    // final MockAllocatedAccountApi mockAllocatedAccountSuccessApi =
+    //     MockAllocatedAccountApi();
+    // final MockAllocatedAccountsDbSource mockAllocatedAccountsDbSource =
+    //     MockAllocatedAccountsDbSource();
+    // final MockAllocatedAccountSyncDBSource mockAllocatedAccountSyncDBSource =
+    //     MockAllocatedAccountSyncDBSource();
 
-    final AllocatedAccountsRepository accountsRepositoryImpl =
-        AllocatedAccountsRepositoryImpl(
-            networkInfo: MockNetworkConnectivityAddressSearch(),
-            allocatedAccountApi: mockAllocatedAccountSuccessApi,
-            dbSource: mockAllocatedAccountSyncDBSource,
-            accountListingDbDataSource: mockAllocatedAccountsDbSource);
-
+    // final AllocatedAccountsRepository accountsRepositoryImpl =
+    //     AllocatedAccountsRepositoryImpl(
+    //         networkInfo: MockNetworkConnectivityAddressSearch(),
+    //         allocatedAccountApi: mockAllocatedAccountSuccessApi,
+    //         dbSource: mockAllocatedAccountSyncDBSource,
+    //         accountListingDbDataSource: mockAllocatedAccountsDbSource);
 
     final ContactsHpaSearchBloc addAddressBloc = ContactsHpaSearchBloc(
-        allocatedAccountsRepository: MockAllocatedAccountsRepository(),
-        );
+      allocatedAccountsRepository: MockAllocatedAccountsRepository(),
+    );
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<ContactsHpaSearchBloc>(
@@ -124,25 +128,24 @@ void main() {
 
   testWidgets("Add Address Search Screen No Data Found",
       (WidgetTester tester) async {
-    final MockAllocatedAccountApiNoDataFound
-        mockAllocatedAccountApiNoDataFound =
-        MockAllocatedAccountApiNoDataFound();
-    final MockAllocatedAccountsDbSource mockAllocatedAccountsDbSource =
-        MockAllocatedAccountsDbSource();
-    final MockAllocatedAccountSyncDBSource mockAllocatedAccountSyncDBSource =
-        MockAllocatedAccountSyncDBSource();
+    // final MockAllocatedAccountApiNoDataFound
+    //     mockAllocatedAccountApiNoDataFound =
+    //     MockAllocatedAccountApiNoDataFound();
+    // final MockAllocatedAccountsDbSource mockAllocatedAccountsDbSource =
+    //     MockAllocatedAccountsDbSource();
+    // final MockAllocatedAccountSyncDBSource mockAllocatedAccountSyncDBSource =
+    //     MockAllocatedAccountSyncDBSource();
 
-    final AllocatedAccountsRepository accountsRepositoryImpl =
-        AllocatedAccountsRepositoryImpl(
-            networkInfo: MockNetworkConnectivityAddressSearch(),
-            allocatedAccountApi: mockAllocatedAccountApiNoDataFound,
-            dbSource: mockAllocatedAccountSyncDBSource,
-            accountListingDbDataSource: mockAllocatedAccountsDbSource);
-
+    // final AllocatedAccountsRepository accountsRepositoryImpl =
+    //     AllocatedAccountsRepositoryImpl(
+    //         networkInfo: MockNetworkConnectivityAddressSearch(),
+    //         allocatedAccountApi: mockAllocatedAccountApiNoDataFound,
+    //         dbSource: mockAllocatedAccountSyncDBSource,
+    //         accountListingDbDataSource: mockAllocatedAccountsDbSource);
 
     final ContactsHpaSearchBloc addAddressBloc = ContactsHpaSearchBloc(
-        allocatedAccountsRepository: MockAllocatedAccountsRepository(),
-        );
+      allocatedAccountsRepository: MockAllocatedAccountsRepository(),
+    );
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<ContactsHpaSearchBloc>(
@@ -167,24 +170,23 @@ void main() {
 
   testWidgets("Add Address Search Screen Api Failure",
       (WidgetTester tester) async {
-    final MockAllocatedAccountApiFailure mockAllocatedAccountApiFailure =
-        MockAllocatedAccountApiFailure();
-    final MockAllocatedAccountsDbSource mockAllocatedAccountsDbSource =
-        MockAllocatedAccountsDbSource();
-    final MockAllocatedAccountSyncDBSource mockAllocatedAccountSyncDBSource =
-        MockAllocatedAccountSyncDBSource();
+    // final MockAllocatedAccountApiFailure mockAllocatedAccountApiFailure =
+    //     MockAllocatedAccountApiFailure();
+    // final MockAllocatedAccountsDbSource mockAllocatedAccountsDbSource =
+    //     MockAllocatedAccountsDbSource();
+    // final MockAllocatedAccountSyncDBSource mockAllocatedAccountSyncDBSource =
+    //     MockAllocatedAccountSyncDBSource();
 
-    final AllocatedAccountsRepository accountsRepositoryImpl =
-        AllocatedAccountsRepositoryImpl(
-            networkInfo: MockNetworkConnectivityAddressSearch(),
-            allocatedAccountApi: mockAllocatedAccountApiFailure,
-            dbSource: mockAllocatedAccountSyncDBSource,
-            accountListingDbDataSource: mockAllocatedAccountsDbSource);
-
+    // final AllocatedAccountsRepository accountsRepositoryImpl =
+    //     AllocatedAccountsRepositoryImpl(
+    //         networkInfo: MockNetworkConnectivityAddressSearch(),
+    //         allocatedAccountApi: mockAllocatedAccountApiFailure,
+    //         dbSource: mockAllocatedAccountSyncDBSource,
+    //         accountListingDbDataSource: mockAllocatedAccountsDbSource);
 
     final ContactsHpaSearchBloc addAddressBloc = ContactsHpaSearchBloc(
-        allocatedAccountsRepository: MockAllocatedAccountsRepositoryFailure(),
-        );
+      allocatedAccountsRepository: MockAllocatedAccountsRepositoryFailure(),
+    );
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<ContactsHpaSearchBloc>(
@@ -207,10 +209,9 @@ void main() {
   });
 
   testWidgets("Hpa Search Success Succes", (WidgetTester tester) async {
-
     final ContactsHpaSearchBloc addAddressBloc = ContactsHpaSearchBloc(
-        allocatedAccountsRepository: MockAllocatedAccountsRepositorySuccess(),
-        );
+      allocatedAccountsRepository: MockAllocatedAccountsRepositorySuccess(),
+    );
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<ContactsHpaSearchBloc>(
@@ -232,10 +233,9 @@ void main() {
   });
 
   testWidgets("On Press Back Button", (WidgetTester tester) async {
-
     final ContactsHpaSearchBloc addAddressBloc = ContactsHpaSearchBloc(
-        allocatedAccountsRepository: MockAllocatedAccountsRepositorySuccess(),
-        );
+      allocatedAccountsRepository: MockAllocatedAccountsRepositorySuccess(),
+    );
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<ContactsHpaSearchBloc>(

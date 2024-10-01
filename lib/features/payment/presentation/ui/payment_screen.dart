@@ -33,8 +33,8 @@ import "../../../common/account/domain/entities/allocated_account_entity.dart";
 import "../../../common/cloud_telephony/bloc/cloud_telephony_bloc.dart";
 
 class PaymentScreen extends StatelessWidget {
-  AllocatedAccountEntity allocatedAccountEntity;
-  PaymentScreenActions? paymentScreenActions;
+  final AllocatedAccountEntity allocatedAccountEntity;
+  final PaymentScreenActions? paymentScreenActions;
   final bool isSupervisor;
   PaymentScreen(
       {required this.allocatedAccountEntity,
@@ -55,8 +55,8 @@ class PaymentScreen extends StatelessWidget {
 }
 
 class PaymentScreenView extends StatelessWidget {
-  AllocatedAccountEntity allocatedAccountEntity;
-  PaymentScreenActions? paymentScreenActions;
+  final AllocatedAccountEntity allocatedAccountEntity;
+  final PaymentScreenActions? paymentScreenActions;
   TimerService? timerService;
   final bool isSupervisor;
 

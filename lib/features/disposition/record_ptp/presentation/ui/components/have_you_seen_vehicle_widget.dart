@@ -34,7 +34,8 @@ class HaveYouSeenVehicleWidget extends StatelessWidget {
           height: Constants.kPadding30,
         ),
         ModeOfContactWidget(
-          title: context.dispositionAndDepositionLocalization.haveYouSeenTheVehicleText,
+          title: context
+              .dispositionAndDepositionLocalization.haveYouSeenTheVehicleText,
           titleTextStyle: AppFonts.georamaRegular14,
           isMandatory: true,
           radioOptions: [kYes, kNo],

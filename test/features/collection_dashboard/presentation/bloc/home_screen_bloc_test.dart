@@ -3,15 +3,12 @@ import "package:flutter/services.dart";
 import "package:fos_collection/core/collection_enums.dart";
 import "package:fos_collection/core/extensions/enum_extensions.dart";
 import "package:fos_collection/features/accounts/allocated_accounts/allocated_accounts_constants.dart";
-import "package:fos_collection/features/collection_dashboard/domain/entities/home_screen_entity.dart";
 import "package:fos_collection/features/collection_dashboard/domain/repository/dashboard_repository.dart";
 import "package:fos_collection/features/collection_dashboard/presentation/bloc/home/home_screen_bloc.dart";
 import "package:fos_collection/features/common/account/domain/entities/allocated_account_entity.dart";
 import "package:fos_collection/features/common/account/domain/repositories/allocated_accounts_repository.dart";
 import "package:fos_collection/features/common/account/utils/allocated_accounts_utils.dart";
 import "package:fos_collection/features/common/collection_summary/domain/repo/collection_summary_repo.dart";
-import "package:fos_collection/features/common/collection_summary/domain/sync_status.dart";
-import "package:fos_collection/features/common/services/domain/entity/remote_config_entity.dart";
 import "package:fos_collection/features/common/services/domain/repository/remote_config_repository.dart";
 import "package:fos_collection/features/common/user/domain/entities/user_info_entity.dart";
 import "package:fos_collection/features/common/user/domain/repository/user_info_repository.dart";
@@ -72,8 +69,9 @@ void init() {
 
 void main() {
   void launchUri({required bool canLaunch}) {
-    MethodChannel("plugins.flutter.io/url_launcher")
-        .setMockMethodCallHandler((MethodCall methodCall) async {
+    final urlLauncherChannel = MethodChannel("plugins.flutter.io/url_launcher");
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(urlLauncherChannel, (methodCall) async {
       if (methodCall.method == "canLaunch") {
         return Future.value(canLaunch); // set initial values here if desired
       }
@@ -91,7 +89,7 @@ void main() {
     homeScreenBloc.close();
   });
 
-  String empId = "24004088";
+  // String empId = "24004088";
   List<UserInfoEntity> listUserInfoEntity = [];
   UserInfoEntity userInfoEntity = UserInfoEntity(
       name: "Swapnil",

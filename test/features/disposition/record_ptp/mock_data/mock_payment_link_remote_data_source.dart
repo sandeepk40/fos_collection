@@ -15,9 +15,7 @@ class MockSystemStatusManager extends Mock implements SystemStatusManager {
 }
 
 class MockAllocatedAccountSyncDBSourceImpl extends Mock
-    implements AllocatedAccountSyncDBSourceImpl {
-
-}
+    implements AllocatedAccountSyncDBSourceImpl {}
 
 class MockSystemStatusErrorManager extends Mock implements SystemStatusManager {
   @override
@@ -30,4 +28,3 @@ class MockSystemStatusErrorManager extends Mock implements SystemStatusManager {
     return [RestrictionType.gps];
   }
 }
-

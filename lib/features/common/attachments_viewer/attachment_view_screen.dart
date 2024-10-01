@@ -7,10 +7,10 @@ import "package:flutter_bloc/flutter_bloc.dart";
 import "../../../core/collection_enums.dart";
 import "../../../core/constants/allocated_accounts_widget_keys.dart";
 import "../../../core/utils/secure_screen_helper.dart";
-import 'presentation/bloc/attachments_bloc.dart';
-import 'presentation/components/image_view_widget.dart';
-import 'presentation/components/pdf_view_widget.dart';
-import 'presentation/components/transparent_image_view_widget.dart';
+import "presentation/bloc/attachments_bloc.dart";
+import "presentation/components/image_view_widget.dart";
+import "presentation/components/pdf_view_widget.dart";
+import "presentation/components/transparent_image_view_widget.dart";
 
 class AttachmentViewerScreen extends StatefulWidget {
   final FileType fileType;

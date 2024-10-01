@@ -23,8 +23,8 @@ import "nudge_activity_widget.dart";
 class CalendarAccountsListWidget extends StatefulWidget {
   final Function(CalendarFormat) onFormatChanged;
   final CalendarFormat calendarFormat;
-  MyCalendarScreenActions? myCalendarScreenActions;
-  MyCalendarDataState state;
+  final MyCalendarScreenActions? myCalendarScreenActions;
+  final MyCalendarDataState state;
 
   CalendarAccountsListWidget(
       {Key? key,

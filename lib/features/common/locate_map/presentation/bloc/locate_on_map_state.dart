@@ -1,4 +1,4 @@
-part of 'locate_on_map_bloc.dart';
+part of "locate_on_map_bloc.dart";
 
 enum LocateOnMapStatus {
   initial,
@@ -8,7 +8,7 @@ enum LocateOnMapStatus {
   none,
 }
 
-class LocateOnMapDataState extends Equatable {
+final class LocateOnMapDataState extends Equatable {
   const LocateOnMapDataState({
     this.locateOnMapStatus,
     this.latLng,

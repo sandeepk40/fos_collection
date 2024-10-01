@@ -21,7 +21,8 @@ class DenominationWidget extends StatelessWidget {
   final Function onValueChanged;
   final Function(String) onDeletePressed;
   final Function(String) onAddPressed;
-  final List<String> list = List<String>.from(CommonUtils.getDenominationList());
+  final List<String> list =
+      List<String>.from(CommonUtils.getDenominationList());
 
   DenominationWidget(
       {super.key,
@@ -140,12 +141,12 @@ class DenominationWidget extends StatelessWidget {
 }
 
 class _DenominationRow extends StatefulWidget {
-  DenominationEntity denominationEntity;
-  Function onValueChanged;
-  Function(String) onDeletePressed;
-  List<String> list;
-  int index;
-  List<String> selectedValues;
+  final DenominationEntity denominationEntity;
+  final Function onValueChanged;
+  final Function(String) onDeletePressed;
+  final List<String> list;
+  final int index;
+  final List<String> selectedValues;
 
   _DenominationRow(
       {super.key,

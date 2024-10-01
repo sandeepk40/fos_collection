@@ -8,7 +8,7 @@ extension DashboardItemFormatExt on DashboardItemFormat {
       case DashboardItemFormat.amount:
         return "₹$value";
       case DashboardItemFormat.none:
-      return "$value";
+        return "$value";
       case DashboardItemFormat.invalid:
         return "$value";
       case DashboardItemFormat.yesOrNo:

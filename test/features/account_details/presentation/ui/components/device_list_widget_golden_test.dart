@@ -1,9 +1,9 @@
- import "package:dls/theme/app_theme.dart";
+import "package:dls/theme/app_theme.dart";
 import "package:flutter/material.dart";
 import "package:flutter_blue_plus/flutter_blue_plus.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/features/accounts/account_details/presentation/ui/components/device_list_widget.dart";
- import "package:golden_toolkit/golden_toolkit.dart";
+import "package:golden_toolkit/golden_toolkit.dart";
 
 void main() {
   late GoldenBuilder builder;
@@ -18,10 +18,11 @@ void main() {
         ..addScenario(
           "show bottom sheet",
           Expanded(
-            child: DeviceListWidget(
-                deviceList: [BluetoothDevice(remoteId: DeviceIdentifier(""),
-                )],
-            onDeviceSelected: (a,b,c){}),
+            child: DeviceListWidget(deviceList: [
+              BluetoothDevice(
+                remoteId: DeviceIdentifier(""),
+              )
+            ], onDeviceSelected: (a, b, c) {}),
           ),
         );
       await tester.pumpWidgetBuilder(builder.build(),

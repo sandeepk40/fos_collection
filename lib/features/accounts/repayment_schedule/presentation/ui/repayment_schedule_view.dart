@@ -19,10 +19,10 @@ import "../bloc/repayment_schedule_bloc.dart";
 
 class RepaymentScheduleScreen extends StatelessWidget {
   final String hpaNumber;
-  String? instalmentType;
-  double? amountFinanced;
-  int? tenure;
-  double? rate;
+  final String? instalmentType;
+  final double? amountFinanced;
+  final int? tenure;
+  final double? rate;
 
   RepaymentScheduleScreen({
     super.key,
@@ -50,10 +50,10 @@ class RepaymentScheduleScreen extends StatelessWidget {
 
 class RepaymentScheduleView extends StatefulWidget {
   final String? hpaNumber;
-  String? instalmentType;
-  double? amountFinanced;
-  int? tenure;
-  double? rate;
+  final String? instalmentType;
+  final double? amountFinanced;
+  final int? tenure;
+  final double? rate;
 
   RepaymentScheduleView({
     super.key,

@@ -1,11 +1,9 @@
 import "package:flutter/material.dart";
-import "package:flutter_bloc/flutter_bloc.dart";
 
 import "../../../../../../core/constants/app_constants.dart";
 import "../../../../../core/collection_enums.dart";
 import "../../../../common/attachments_viewer/attachment_view_screen.dart";
 import "../../../../helpdesk/raise_ticket/presentation/ui/raise_a_ticket_screen.dart";
-import "../bloc/disposition_history_details_bloc.dart";
 
 class DispositionHistoryDetailsActions {
   DispositionHistoryDetailsActions();

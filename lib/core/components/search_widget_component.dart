@@ -36,6 +36,7 @@ class _SearchWidgetState extends State<SearchWidgetComponent> {
   late TextEditingController? searchController;
   late ValueNotifier<bool> isShowSearchIcon;
   late FocusNode _focusNode;
+
   @override
   void initState() {
     super.initState();

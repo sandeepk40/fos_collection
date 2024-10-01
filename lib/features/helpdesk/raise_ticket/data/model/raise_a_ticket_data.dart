@@ -2,7 +2,7 @@ import "package:image_picker/image_picker.dart";
 import "package:equatable/equatable.dart";
 import "helpdesk_issue_data_model.dart";
 
-class RaiseATicketData extends Equatable {
+final class RaiseATicketData extends Equatable {
   List<IssueSubIssueData> issueList = [];
   String selectedIssue = "";
   String comments = "";

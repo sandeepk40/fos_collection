@@ -8,7 +8,7 @@ enum RepaymentScheduleStatus {
   none,
 }
 
-class RepaymentScheduleDataState extends Equatable {
+final class RepaymentScheduleDataState extends Equatable {
   RepaymentScheduleDataState({
     this.status = RepaymentScheduleStatus.none,
     this.errorMessage,

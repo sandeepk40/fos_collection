@@ -11,15 +11,14 @@ class HomeScreenBlocMock
 class MockBuildContext extends Mock implements BuildContext {}
 
 void main() {
- /* Widget makeTestableWidget({Widget? child, required HomeScreenBloc bloc}) {
+  /* Widget makeTestableWidget({Widget? child, required HomeScreenBloc bloc}) {
     return BlocProvider<HomeScreenBloc>(
       create: (context) => bloc,
       child: MaterialApp(home: child),
     );
   }*/
 
-  setUp(() {
-  });
+  setUp(() {});
 
   // testWidgets("renders HomeScreen Initial State", (WidgetTester tester) async {
   //   final page = HomeScreen(onToggleButtonTapped: (val) {
@@ -44,7 +43,6 @@ void main() {
   //       findsOneWidget);
   // });
 
-
   // testWidgets("renders HomeScreen AppBar State", (WidgetTester tester) async {
   //   final page = HomeScreen(onToggleButtonTapped: (val) {
   //     1;
@@ -67,7 +65,6 @@ void main() {
   //   expect(find.byKey(const Key("k_home_screen_app_bar")),
   //       findsOneWidget);
   // });
-
 
   // testWidgets("renders HomeScreen Failure State", (WidgetTester tester) async {
   //   final page = HomeScreen(onToggleButtonTapped: (val) {

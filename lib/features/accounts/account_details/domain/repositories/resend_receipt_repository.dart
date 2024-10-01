@@ -5,6 +5,6 @@ abstract class ResendReceiptRepository {
   Future<Result<dynamic>> resendReceipt(
       {String? hpaNumber,
       String? receiptEmail,
-        String? clusterId,
+      String? clusterId,
       PaymentHistoryItemEntity? paymentItemEntity});
 }

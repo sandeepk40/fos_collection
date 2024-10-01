@@ -27,11 +27,13 @@ class LatLongRepositoryImpl extends LatLongRepository {
       switch (checkResponseStatus(response.status.toLowerCase())) {
         case APIStatus.success:
           if (response.resultData != null &&
-              response.resultData!.results != null && (response.resultData!.results?.isNotEmpty ?? false)) {
+              response.resultData!.results != null &&
+              (response.resultData!.results?.isNotEmpty ?? false)) {
             return Result.success(
                 response.resultData?.results?.first.geometry?.location);
           } else {
-            return Result.failure(ErrorResponse("No Data", ["Location not found."]));
+            return Result.failure(
+                ErrorResponse("No Data", ["Location not found."]));
           }
         case APIStatus.failure:
           return Result.failure(response.errorResponse);

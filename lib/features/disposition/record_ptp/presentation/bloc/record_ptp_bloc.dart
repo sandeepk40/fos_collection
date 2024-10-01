@@ -366,6 +366,8 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
         await getAccountDetailsApi(event.hpaNumber ?? "", emit);
       } else {
         recordPtpMomEntity.allocatedAccountEntity = allocatedAccountEntity;
+        recordPtpMomEntity.isAccountBadDebt =
+            allocatedAccountEntity.contractStatus == kBadDebt;
         _updateUIBasedOnFields(emit, isShowLoader: true);
       }
     } else {

@@ -685,6 +685,14 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                                   onActionTap: (actionType) {
                                     switch (actionType) {
                                       case ContactActionItemType.call:
+                                        {
+                                          context
+                                              .read<CloudTelephonyBloc>()
+                                              .add(DecideOnlineCallEvent(
+                                                  contactNumberEntity:
+                                                      widget.listContactNumber,
+                                                  hpaNumber: widget.hpaNumber));
+                                        }
                                         break;
                                       case ContactActionItemType.whatsApp:
                                         {

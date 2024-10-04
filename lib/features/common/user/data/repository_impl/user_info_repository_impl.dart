@@ -57,7 +57,7 @@ class UserInfoRepositoryImpl extends UserInfoRepository {
       switch (checkResponseStatus(response.status!)) {
         case APIStatus.success:
           UserData? userData = response.data?.userData;
-          List<Reportee> reporteesList = response.data?.reporteesList ?? [];
+                    List<Reportee> reporteesList = response.data?.reporteesList ?? [];
           UserType userType = _getUserType(userData?.verticalCode ?? "BLM");
           String userRole = userType.userStatus.name;
           String verticalCode =
@@ -138,6 +138,7 @@ class UserInfoRepositoryImpl extends UserInfoRepository {
         emailId: userData.email,
         mobileNo: userData.mobileNo,
         userRole: userRole,
+        verticalCode: userData.verticalCode,
         isConsentRequired: userData.isConsentRequired,
         userType: userType,
         userAccessType: userAccessType,

@@ -45,7 +45,6 @@ class _MasterDataConfig {
   String viewSOASuccessFileName = "Success.html";
   String viewSOAContractNotExist = "ContractNotExist.html";
   String viewSOAUnderMaintenance = "ContrLvlMainatInProg.html";
-  int cashDueDayMaxLimit = 2;
   int chequeDdDueDayMaxLimit = 4;
   int offlineUsageLockDays = 2;
   int kAddCommentsMaxLength = 500;

@@ -467,8 +467,8 @@ String kTravelDebtErrorMessage() {
   return "Travel debit limit of ₹${MasterConfig.dataConfig.kTravelDebtExceedLimit} has exceeded";
 }
 
-String kCashDueDayErrorMessage() {
-  return "Since Cash was not deposited within ${MasterConfig.dataConfig.cashDueDayMaxLimit} days, the Cash/Cheque/DD payment is blocked.";
+String kCashDueDayErrorMessage(int cashDueDayMaxLimit) {
+  return "Since Cash was not deposited within $cashDueDayMaxLimit days, the Cash/Cheque/DD payment is blocked.";
 }
 
 String kChequeDdDueDayErrorMessage() {

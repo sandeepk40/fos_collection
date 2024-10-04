@@ -14,6 +14,7 @@ class RemoteConfigEntity with EquatableMixin {
   final String? clientSecret;
   final String? smsNumber;
   final int? demonAppVersion;
+  final int? cashDueDayMaxLimit;
 
   RemoteConfigEntity(
       {this.forceUpdateTitle,
@@ -28,7 +29,8 @@ class RemoteConfigEntity with EquatableMixin {
       this.clientSecret,
       this.smsNumber,
       this.enableDaemonApp,
-      this.demonAppVersion});
+      this.demonAppVersion,
+      this.cashDueDayMaxLimit});
 
   RemoteConfigEntity copyWith(
       {String? forceUpdateTitle,
@@ -43,7 +45,8 @@ class RemoteConfigEntity with EquatableMixin {
       String? clientId,
       String? clientSecret,
       String? smsNumber,
-      int? demonAppVersion}) {
+      int? demonAppVersion,
+      int? cashDueDayMaxLimit}) {
     return RemoteConfigEntity(
         forceUpdateTitle: forceUpdateTitle ?? this.forceUpdateTitle,
         fosAppVersion: fosAppVersion ?? this.fosAppVersion,
@@ -58,7 +61,8 @@ class RemoteConfigEntity with EquatableMixin {
         clientSecret: clientSecret ?? this.clientSecret,
         smsNumber: smsNumber ?? this.smsNumber,
         enableDaemonApp: enableDaemonApp ?? this.enableDaemonApp,
-        demonAppVersion: demonAppVersion ?? this.demonAppVersion);
+        demonAppVersion: demonAppVersion ?? this.demonAppVersion,
+        cashDueDayMaxLimit: cashDueDayMaxLimit ?? this.cashDueDayMaxLimit);
   }
 
   @override
@@ -75,6 +79,7 @@ class RemoteConfigEntity with EquatableMixin {
         clientSecret,
         smsNumber,
         enableDaemonApp,
-        demonAppVersion
+        demonAppVersion,
+        cashDueDayMaxLimit
       ];
 }

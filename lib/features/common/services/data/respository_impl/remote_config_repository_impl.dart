@@ -64,6 +64,8 @@ class RemoteConfigRepositoryImpl extends RemoteConfigRepository {
             remoteConfigValues[RemoteConfigConstants.kDemonAppVersion],
         cashDueDayMaxLimit:
             remoteConfigValues[RemoteConfigConstants.kCashDueDayMaxLimit],
+        chequeDdDueDayMaxLimit:
+            remoteConfigValues[RemoteConfigConstants.kChequeDdDueDayMaxLimit],
       ));
       kOTPExpiryDuration =
           remoteConfigValues[RemoteConfigConstants.kOtpTimeOut];
@@ -103,6 +105,7 @@ class RemoteConfigRepositoryImpl extends RemoteConfigRepository {
       enableDaemonApp: remoteConfigData?.enableDaemonApp,
       demonAppVersion: remoteConfigData?.demonAppVersion?.toInt(),
       cashDueDayMaxLimit: remoteConfigData?.cashDueDayMaxLimit?.toInt(),
+      chequeDdDueDayMaxLimit: remoteConfigData?.chequeDdDueDayMaxLimit?.toInt(),
     );
   }
 }

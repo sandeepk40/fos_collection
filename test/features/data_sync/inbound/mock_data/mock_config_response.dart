@@ -522,15 +522,6 @@ final configRespJsonStringSuccess = '''
       ]
     },
     {
-      "configName": "chequeDdDueDayMaxLimit",
-      "configValues": [
-        {
-          "value": "4",
-          "isChildPresent": false
-        }
-      ]
-    },
-    {
       "configName": "Performance-field-RPV",
       "configValues": [
         {
@@ -2228,15 +2219,6 @@ final configRespJsonStringSuccess = '''
         },
         {
           "value": "npaResolutionPercent~NPA resolution~percent",
-          "isChildPresent": false
-        }
-      ]
-    },
-    {
-      "configName": "cashDueDayMaxLimit",
-      "configValues": [
-        {
-          "value": "2",
           "isChildPresent": false
         }
       ]

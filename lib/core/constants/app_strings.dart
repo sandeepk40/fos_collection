@@ -471,8 +471,8 @@ String kCashDueDayErrorMessage(int cashDueDayMaxLimit) {
   return "Since Cash was not deposited within $cashDueDayMaxLimit days, the Cash/Cheque/DD payment is blocked.";
 }
 
-String kChequeDdDueDayErrorMessage() {
-  return 'Since Cheques/DDs were not deposited within ${MasterConfig.dataConfig.chequeDdDueDayMaxLimit} days, the "Cash/Cheque/DD" payment is blocked.';
+String kChequeDdDueDayErrorMessage(int chequeDdDueDayMaxLimit) {
+  return 'Since Cheques/DDs were not deposited within $chequeDdDueDayMaxLimit days, the "Cash/Cheque/DD" payment is blocked.';
 }
 
 String kDailyCashLimitCollectPaymentErrorMessage() {

@@ -1497,6 +1497,10 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
         ((await remoteConfigRepository.getRemoteConfigData())
                 .cashDueDayMaxLimit ??
             2);
+    int chequeDdDueDayMaxLimit =
+        ((await remoteConfigRepository.getRemoteConfigData())
+                .cashDueDayMaxLimit ??
+            4);
 
     cashUnDepositedPayments = unDepositedPaymentsListEntity
         .where((element) =>
@@ -1526,7 +1530,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     }
     if (chequeDdOldestReceiptDate != null &&
         chequeDdOldestReceiptDate.difference(DateTime.now()).inDays.abs() >
-            MasterConfig.dataConfig.chequeDdDueDayMaxLimit) {
+            chequeDdDueDayMaxLimit) {
       showChequeDdErrMsg = true;
     }
     if (showCashErrMsg && showChequeDdErrMsg) {
@@ -1534,7 +1538,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     } else if (showCashErrMsg) {
       errorMessage = kCashDueDayErrorMessage(cashDueDayMaxLimit);
     } else if (showChequeDdErrMsg) {
-      errorMessage = kChequeDdDueDayErrorMessage();
+      errorMessage = kChequeDdDueDayErrorMessage(chequeDdDueDayMaxLimit);
     }
     return errorMessage;
   }

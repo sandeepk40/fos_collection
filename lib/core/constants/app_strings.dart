@@ -456,16 +456,23 @@ const String kTotalOverDueAmountErrorMessage =
     "Total received amount cannot be lesser than total transaction amount";
 const String kTravelDebt = "Travel debt";
 
+const String kCashLowerCase = "cash";
+const String kChequeLowerCase = "cheque";
+const String kDDLowerCase = "dd";
+const String kDymamicQRLowerCase = "dynamic qr";
+
+const String kBadDebt = "Bad Debt";
+
 String kTravelDebtErrorMessage() {
   return "Travel debit limit of ₹${MasterConfig.dataConfig.kTravelDebtExceedLimit} has exceeded";
 }
 
-String kCashDueDayErrorMessage() {
-  return "Since Cash was not deposited within ${MasterConfig.dataConfig.cashDueDayMaxLimit} days, the Cash/Cheque/DD payment is blocked.";
+String kCashDueDayErrorMessage(int cashDueDayMaxLimit) {
+  return "Since Cash was not deposited within $cashDueDayMaxLimit days, the Cash/Cheque/DD payment is blocked.";
 }
 
-String kChequeDdDueDayErrorMessage() {
-  return 'Since Cheques/DDs were not deposited within ${MasterConfig.dataConfig.chequeDdDueDayMaxLimit} days, the "Cash/Cheque/DD" payment is blocked.';
+String kChequeDdDueDayErrorMessage(int chequeDdDueDayMaxLimit) {
+  return 'Since Cheques/DDs were not deposited within $chequeDdDueDayMaxLimit days, the "Cash/Cheque/DD" payment is blocked.';
 }
 
 String kDailyCashLimitCollectPaymentErrorMessage() {

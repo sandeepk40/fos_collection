@@ -14,51 +14,63 @@ class RemoteConfigEntity with EquatableMixin {
   final String? clientSecret;
   final String? smsNumber;
   final int? demonAppVersion;
+  final int? cashDueDayMaxLimit;
+  final int? chequeDdDueDayMaxLimit;
 
-  RemoteConfigEntity(
-      {this.forceUpdateTitle,
-      this.fosAppVersion,
-      this.maintanceTitle,
-      this.refreshCollectionData,
-      this.offlineMode,
-      this.forceUpdate,
-      this.fosAppMaintanceMode,
-      this.enableRootDetection,
-      this.clientId,
-      this.clientSecret,
-      this.smsNumber,
-      this.enableDaemonApp,
-      this.demonAppVersion});
+  RemoteConfigEntity({
+    this.forceUpdateTitle,
+    this.fosAppVersion,
+    this.maintanceTitle,
+    this.refreshCollectionData,
+    this.offlineMode,
+    this.forceUpdate,
+    this.fosAppMaintanceMode,
+    this.enableRootDetection,
+    this.clientId,
+    this.clientSecret,
+    this.smsNumber,
+    this.enableDaemonApp,
+    this.demonAppVersion,
+    this.cashDueDayMaxLimit,
+    this.chequeDdDueDayMaxLimit,
+  });
 
-  RemoteConfigEntity copyWith(
-      {String? forceUpdateTitle,
-      String? fosAppVersion,
-      String? maintanceTitle,
-      bool? refreshCollectionData,
-      bool? offlineMode,
-      bool? forceUpdate,
-      bool? fosAppMaintanceMode,
-      bool? enableRootDetection,
-      bool? enableDaemonApp,
-      String? clientId,
-      String? clientSecret,
-      String? smsNumber,
-      int? demonAppVersion}) {
+  RemoteConfigEntity copyWith({
+    String? forceUpdateTitle,
+    String? fosAppVersion,
+    String? maintanceTitle,
+    bool? refreshCollectionData,
+    bool? offlineMode,
+    bool? forceUpdate,
+    bool? fosAppMaintanceMode,
+    bool? enableRootDetection,
+    bool? enableDaemonApp,
+    String? clientId,
+    String? clientSecret,
+    String? smsNumber,
+    int? demonAppVersion,
+    int? cashDueDayMaxLimit,
+    int? chequeDdDueDayMaxLimit,
+  }) {
     return RemoteConfigEntity(
-        forceUpdateTitle: forceUpdateTitle ?? this.forceUpdateTitle,
-        fosAppVersion: fosAppVersion ?? this.fosAppVersion,
-        maintanceTitle: maintanceTitle ?? this.maintanceTitle,
-        refreshCollectionData:
-            refreshCollectionData ?? this.refreshCollectionData,
-        offlineMode: offlineMode ?? this.offlineMode,
-        forceUpdate: forceUpdate ?? this.forceUpdate,
-        fosAppMaintanceMode: fosAppMaintanceMode ?? this.fosAppMaintanceMode,
-        enableRootDetection: enableRootDetection ?? this.enableRootDetection,
-        clientId: clientId ?? this.clientId,
-        clientSecret: clientSecret ?? this.clientSecret,
-        smsNumber: smsNumber ?? this.smsNumber,
-        enableDaemonApp: enableDaemonApp ?? this.enableDaemonApp,
-        demonAppVersion: demonAppVersion ?? this.demonAppVersion);
+      forceUpdateTitle: forceUpdateTitle ?? this.forceUpdateTitle,
+      fosAppVersion: fosAppVersion ?? this.fosAppVersion,
+      maintanceTitle: maintanceTitle ?? this.maintanceTitle,
+      refreshCollectionData:
+          refreshCollectionData ?? this.refreshCollectionData,
+      offlineMode: offlineMode ?? this.offlineMode,
+      forceUpdate: forceUpdate ?? this.forceUpdate,
+      fosAppMaintanceMode: fosAppMaintanceMode ?? this.fosAppMaintanceMode,
+      enableRootDetection: enableRootDetection ?? this.enableRootDetection,
+      clientId: clientId ?? this.clientId,
+      clientSecret: clientSecret ?? this.clientSecret,
+      smsNumber: smsNumber ?? this.smsNumber,
+      enableDaemonApp: enableDaemonApp ?? this.enableDaemonApp,
+      demonAppVersion: demonAppVersion ?? this.demonAppVersion,
+      cashDueDayMaxLimit: cashDueDayMaxLimit ?? this.cashDueDayMaxLimit,
+      chequeDdDueDayMaxLimit:
+          chequeDdDueDayMaxLimit ?? this.chequeDdDueDayMaxLimit,
+    );
   }
 
   @override
@@ -75,6 +87,8 @@ class RemoteConfigEntity with EquatableMixin {
         clientSecret,
         smsNumber,
         enableDaemonApp,
-        demonAppVersion
+        demonAppVersion,
+        cashDueDayMaxLimit,
+        chequeDdDueDayMaxLimit,
       ];
 }

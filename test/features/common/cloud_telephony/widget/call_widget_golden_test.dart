@@ -36,6 +36,7 @@ void main() async {
                 contactNumberEntity: [
                   ContactNumberEntity(phoneNumber: "1234567890")
                 ],
+                onTap: () {},
                 isCircleCallButton: false,
               ),
             ));

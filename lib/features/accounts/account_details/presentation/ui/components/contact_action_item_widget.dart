@@ -26,13 +26,22 @@ class ContactActionItemWidget extends StatelessWidget {
       required this.contactActionItemType})
       : super(key: key);
 
+  bool isContactNumberAvailable() {
+    if (listContactNumber.isEmpty) {
+      return false;
+    }
+    return listContactNumber.first.phoneNumber?.isNotEmpty ?? false;
+  }
+
   @override
   Widget build(BuildContext context) {
-    return contactActionItemType == ContactActionItemType.call
+    return (contactActionItemType == ContactActionItemType.call) &&
+            (isContactNumberAvailable())
         ? CallWidget(
             contactNumberEntity: listContactNumber,
             hpaNumber: hpaNumber,
             isCircleCallButton: false,
+            onTap: () => onTap(contactActionItemType),
           )
         : InkWell(
             onTap: () => isEnable ? onTap(contactActionItemType) : null,

@@ -7,6 +7,7 @@ class UserInfoEntity with EquatableMixin {
   final String? name;
   final String? designationCode;
   final String? branchCode;
+  final String? verticalCode;
   final String? emailId;
   final String? mobileNo;
   final UserRole? userRole;
@@ -21,6 +22,7 @@ class UserInfoEntity with EquatableMixin {
       this.designationCode,
       this.branchCode,
       this.emailId,
+      this.verticalCode,
       this.isConsentRequired,
       this.mobileNo,
       this.userRole = UserRole.businessAndCollections,
@@ -40,6 +42,7 @@ class UserInfoEntity with EquatableMixin {
       designationCode: designationCode,
       branchCode: branchCode,
       emailId: emailId,
+      verticalCode: verticalCode,
       isConsentRequired: isConsentRequired,
       mobileNo: mobileNo,
       userRole: userRole ?? this.userRole,
@@ -88,6 +91,7 @@ enum UserType {
   chb,
   cnp,
   cbd,
+  cas,
   bdm,
   bpl,
   b2w,

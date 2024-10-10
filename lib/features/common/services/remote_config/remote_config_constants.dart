@@ -14,4 +14,6 @@ class RemoteConfigConstants {
   static const String kSmsNumber = "sms_number";
   static const String kEnableDaemonApp = "enable_daemon_app";
   static const String kDemonAppVersion = "demon_AppVersion";
+  static const String kCashDueDayMaxLimit = "cash_due_day_max_limit";
+  static const String kChequeDdDueDayMaxLimit = "cheque_dd_due_day_max_limit";
 }

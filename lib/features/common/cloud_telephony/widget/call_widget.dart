@@ -13,6 +13,7 @@ class CallWidget extends StatelessWidget {
     super.key,
     required this.contactNumberEntity,
     required this.hpaNumber,
+    required this.onTap,
     this.isCircleCallButton = true,
     this.isPositionRequired = true,
   });
@@ -20,6 +21,7 @@ class CallWidget extends StatelessWidget {
   final String hpaNumber;
   final bool isCircleCallButton;
   final bool isPositionRequired;
+  final void Function()? onTap;
 
   bool isContactNumberAvailable() {
     if (contactNumberEntity.isEmpty) {
@@ -40,14 +42,8 @@ class CallWidget extends StatelessWidget {
             : _getCircularCallButtonWidget(context)
         : InkWell(
             key: ValueKey("CustomerDetails_Call_Action"),
-            onTap: isContactNumberAvailable()
-                ? () {
-                    context.read<CloudTelephonyBloc>().add(
-                        DecideOnlineCallEvent(
-                            contactNumberEntity: contactNumberEntity,
-                            hpaNumber: hpaNumber));
-                  }
-                : null,
+            onTap: isContactNumberAvailable() ? onTap : null,
+
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: <Widget>[

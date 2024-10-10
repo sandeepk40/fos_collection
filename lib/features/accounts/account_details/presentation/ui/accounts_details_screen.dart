@@ -488,16 +488,21 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                         } else if (state.status ==
                             AccountDetailStatus.legalHistorySuccess) {
                           Navigator.pop(context);
-                          collectionGlobalNavigatorKey.currentState
-                              ?.push(MaterialPageRoute(builder: (context) {
-                            return ViewLegalHistoryScreen(
-                              fileDataList: state.legalHistoryDocs,
-                              pdfFileDataList: state.legalHistoryPDFDocs,
-                              legalHistoryTitle: state.docSubType ??
-                                  context.allocatedAccountLocalization
-                                      .legalHistoryLabelText,
-                            );
-                          }));
+                          collectionGlobalNavigatorKey.currentState?.push(
+                            MaterialPageRoute(
+                              builder: (context) {
+                                return ViewLegalHistoryScreen(
+                                  fileDataList: state.legalHistoryDocs,
+                                  pdfFileDataList: state.legalHistoryPDFDocs,
+                                  legalHistoryTitle: state.docSubType ??
+                                      context.allocatedAccountLocalization
+                                          .legalHistoryLabelText,
+                                );
+                              },
+                            ),
+                          ).then((value) => context
+                              .read<AccountDetailsBloc>()
+                              .add(ResetStateEvent()));
                         } else if (state.status ==
                             AccountDetailStatus.legalHistoryFailure) {
                           Navigator.pop(context);
@@ -680,6 +685,14 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                                   onActionTap: (actionType) {
                                     switch (actionType) {
                                       case ContactActionItemType.call:
+                                        {
+                                          context
+                                              .read<CloudTelephonyBloc>()
+                                              .add(DecideOnlineCallEvent(
+                                                  contactNumberEntity:
+                                                      widget.listContactNumber,
+                                                  hpaNumber: widget.hpaNumber));
+                                        }
                                         break;
                                       case ContactActionItemType.whatsApp:
                                         {

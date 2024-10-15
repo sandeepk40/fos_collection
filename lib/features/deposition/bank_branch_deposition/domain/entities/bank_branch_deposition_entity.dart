@@ -217,9 +217,12 @@ class BankBranchDepositionEntity with EquatableMixin {
   }
 
   bool isEnablePlaceOfDeposit() {
+    final UserInfoEntity userInfoEntity = UserSessionInfo().userInfoEntity;
+
     return (paymentMode == kCheque.toUpperCase() ||
             paymentMode == kDD ||
-            (isCashCollectedOffline ?? false))
+            (isCashCollectedOffline ?? false) ||
+            (userInfoEntity.verticalCode == UserType.cas.name))
         ? false
         : true;
   }

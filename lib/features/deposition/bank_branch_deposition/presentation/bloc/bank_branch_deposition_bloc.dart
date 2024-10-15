@@ -221,13 +221,14 @@ class BankBranchDepositionBloc
   Future<FutureOr<void>> _getInitialDetails(GetInitialDetailsEvent event,
       Emitter<BankBranchDepositionState> emit) async {
     bankBranchDepositionEntity = event.bankBranchDepositionEntity;
+    final UserInfoEntity userInfoEntity = UserSessionInfo().userInfoEntity;
     if (bankBranchDepositionEntity.paymentMode == kDD ||
+        userInfoEntity.verticalCode == UserType.cas.name ||
         bankBranchDepositionEntity.paymentMode == kCheque.toUpperCase()) {
       bankBranchDepositionEntity.placeOfDepositType =
           PlaceOfDepositType.mmfslBranch;
     }
 
-    final UserInfoEntity userInfoEntity = UserSessionInfo().userInfoEntity;
     bankBranchDepositionEntity.executiveBranchCode = userInfoEntity.branchCode;
 
     emit(state.copyWith(

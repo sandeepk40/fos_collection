@@ -50,6 +50,7 @@ class CallWidget extends StatelessWidget {
         : InkWell(
             key: ValueKey("CustomerDetails_Call_Action"),
             onTap: isContactNumberAvailable() ? onTap : null,
+
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: <Widget>[

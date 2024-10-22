@@ -16,6 +16,7 @@ class RemoteConfigEntity with EquatableMixin {
   final int? demonAppVersion;
   final int? cashDueDayMaxLimit;
   final int? chequeDdDueDayMaxLimit;
+  final bool? isAppInaccessible;
 
   RemoteConfigEntity({
     this.forceUpdateTitle,
@@ -33,6 +34,7 @@ class RemoteConfigEntity with EquatableMixin {
     this.demonAppVersion,
     this.cashDueDayMaxLimit,
     this.chequeDdDueDayMaxLimit,
+    this.isAppInaccessible,
   });
 
   RemoteConfigEntity copyWith({
@@ -51,6 +53,7 @@ class RemoteConfigEntity with EquatableMixin {
     int? demonAppVersion,
     int? cashDueDayMaxLimit,
     int? chequeDdDueDayMaxLimit,
+    bool? isAppInaccessible,
   }) {
     return RemoteConfigEntity(
       forceUpdateTitle: forceUpdateTitle ?? this.forceUpdateTitle,
@@ -70,6 +73,7 @@ class RemoteConfigEntity with EquatableMixin {
       cashDueDayMaxLimit: cashDueDayMaxLimit ?? this.cashDueDayMaxLimit,
       chequeDdDueDayMaxLimit:
           chequeDdDueDayMaxLimit ?? this.chequeDdDueDayMaxLimit,
+      isAppInaccessible: isAppInaccessible ?? this.isAppInaccessible,
     );
   }
 
@@ -90,5 +94,6 @@ class RemoteConfigEntity with EquatableMixin {
         demonAppVersion,
         cashDueDayMaxLimit,
         chequeDdDueDayMaxLimit,
+        isAppInaccessible,
       ];
 }

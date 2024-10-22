@@ -16,4 +16,5 @@ class RemoteConfigConstants {
   static const String kDemonAppVersion = "demon_AppVersion";
   static const String kCashDueDayMaxLimit = "cash_due_day_max_limit";
   static const String kChequeDdDueDayMaxLimit = "cheque_dd_due_day_max_limit";
+  static const String kIsAppInaccessible = "is_app_inaccessible";
 }

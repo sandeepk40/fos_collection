@@ -34,9 +34,12 @@ class AllocatedAccountCard extends StatelessWidget {
       required this.riskRatingColor,
       required this.contactNumberEntity,
       this.onTapCard,
+      this.isAllocatedToMyReportee = false,
+      this.isGlobalSearch = false,
       this.is3BrokenPTP = false});
 
   final Function()? onTapCard;
+  final bool? isGlobalSearch;
   final String accountName;
   final String loanAccountNumber;
   final String amount;
@@ -51,6 +54,7 @@ class AllocatedAccountCard extends StatelessWidget {
   final bool is3BrokenPTP;
   final String riskRatingText;
   final Color riskRatingColor;
+  final bool? isAllocatedToMyReportee;
   final List<ContactNumberEntity> contactNumberEntity;
 
   @override
@@ -174,7 +178,7 @@ class AllocatedAccountCard extends StatelessWidget {
           CallWidget(
             contactNumberEntity: contactNumberEntity,
             hpaNumber: loanAccountNumber,
-            onTap: contactNumberEntity.isNotEmpty
+            onTap: isCallOptionEnable()
                 ? () {
                     context.read<CloudTelephonyBloc>().add(
                         DecideOnlineCallEvent(
@@ -186,6 +190,16 @@ class AllocatedAccountCard extends StatelessWidget {
         ],
       ),
     );
+  }
+
+  bool isCallOptionEnable() {
+    if (contactNumberEntity.isEmpty) {
+      return false;
+    }
+    if (isGlobalSearch == true) {
+      return isAllocatedToMyReportee ?? false;
+    }
+    return true;
   }
 
   ShapeDecoration _getCardDecoration(BuildContext context) {

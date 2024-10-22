@@ -30,6 +30,13 @@ class CallWidget extends StatelessWidget {
     return contactNumberEntity.first.phoneNumber?.isNotEmpty ?? false;
   }
 
+  bool isCircularCallColorButtonEnable() {
+    if (onTap == null) {
+      return false;
+    }
+    return isContactNumberAvailable();
+  }
+
   @override
   Widget build(BuildContext context) {
     return isCircleCallButton
@@ -43,7 +50,6 @@ class CallWidget extends StatelessWidget {
         : InkWell(
             key: ValueKey("CustomerDetails_Call_Action"),
             onTap: isContactNumberAvailable() ? onTap : null,
-
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: <Widget>[
@@ -78,7 +84,7 @@ class CallWidget extends StatelessWidget {
         width: Constants.kSize36,
         height: Constants.kSize36,
       ),
-      onPressed: isContactNumberAvailable()
+      onPressed: isCircularCallColorButtonEnable()
           ? () {
               context.read<CloudTelephonyBloc>().add(DecideOnlineCallEvent(
                   contactNumberEntity: contactNumberEntity,
@@ -87,7 +93,7 @@ class CallWidget extends StatelessWidget {
           : null,
       child: Icon(
         FOSIcons.phone_icon,
-        color: isContactNumberAvailable()
+        color: isCircularCallColorButtonEnable()
             ? context.getColor(AppColor.secondary_blue)
             : context.getColor(AppColor.primary_disabled_grey),
         size: Constants.kSize18,

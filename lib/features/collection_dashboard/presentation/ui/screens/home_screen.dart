@@ -26,6 +26,7 @@ import "../../../../accounts/allocated_accounts/filter_enum.dart";
 import "../../../../accounts/allocated_accounts/filter_type.dart";
 import "../../../../accounts/allocated_accounts/presentation/ui/allocated_accounts_actions.dart";
 import "../../../../accounts/allocated_accounts/presentation/ui/allocated_accounts_screen.dart";
+import "../../../../common/cloud_telephony/bloc/cloud_telephony_bloc.dart";
 import "../../../../common/collection_summary/domain/sync_status.dart";
 import "../../../../common/user/domain/entities/user_info_entity.dart";
 import "../../../../fe_tracking/presentation/ui/fe_tracking_screen.dart";
@@ -60,8 +61,15 @@ class HomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: BlocProvider(
-        create: (context) => HomeScreenBloc(),
+      body: MultiBlocProvider(
+        providers: [
+          BlocProvider(
+            create: (context) => HomeScreenBloc(),
+          ),
+          BlocProvider(
+            create: (context) => CloudTelephonyBloc(),
+          ),
+        ],
         child: HomeScreenView(
           onToggleButtonTapped: onToggleButtonTapped,
           onLogout: onLogout,
@@ -159,6 +167,8 @@ class _HomeScreenViewState extends State<HomeScreenView> {
                 return MultiBlocProvider(providers: [
                   BlocProvider.value(
                       value: BlocProvider.of<CollectionDashboardBloc>(context)),
+                  BlocProvider.value(
+                      value: BlocProvider.of<CloudTelephonyBloc>(context)),
                   BlocProvider.value(
                       value: BlocProvider.of<HomeScreenBloc>(context)),
                 ], child: HomeScreenSearch());

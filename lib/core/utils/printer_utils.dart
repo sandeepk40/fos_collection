@@ -30,17 +30,17 @@ class PrinterUtils {
       PaymentReceiptEntity receiptEntity) async {
     fetchDetails(receiptEntity, paymentHistoryItemEntity, 1);
     try {
+      flutterBluetoothVt97PrinterPlugin.printVisiontekData(
+          "  \n  ", kFontBold, kFontSize1, kFontAlignCenter);
+      flutterBluetoothVt97PrinterPlugin.printVisiontekImage("");
       // flutterBluetoothVt97PrinterPlugin.printVisiontekData(
-      //     "  \n  ", kFontBold, kFontSize1, kFontAlignCenter);
-      // flutterBluetoothVt97PrinterPlugin.printVisiontekImage("");
-      flutterBluetoothVt97PrinterPlugin.printVisiontekData(
-          "    ", kFontBold, kFontSize1, kFontAlignCenter);
-      flutterBluetoothVt97PrinterPlugin.printVisiontekData(
-          "    ", kFontBold, kFontSize1, kFontAlignCenter);
-      flutterBluetoothVt97PrinterPlugin.printVisiontekData(
-          kMahindraFINANCE, kFontBold, kFontSize1, kFontAlignCenter);
-      flutterBluetoothVt97PrinterPlugin.printVisiontekData(
-          " ", kFontBold, kFontSize1, kFontAlignCenter);
+      //     "    ", kFontBold, kFontSize1, kFontAlignCenter);
+      // flutterBluetoothVt97PrinterPlugin.printVisiontekData(
+      //     "    ", kFontBold, kFontSize1, kFontAlignCenter);
+      // flutterBluetoothVt97PrinterPlugin.printVisiontekData(
+      //     kMahindraFINANCE, kFontBold, kFontSize1, kFontAlignCenter);
+      // flutterBluetoothVt97PrinterPlugin.printVisiontekData(
+      //     " ", kFontBold, kFontSize1, kFontAlignCenter);
       flutterBluetoothVt97PrinterPlugin.printVisiontekData(
           "$kMahindraFINANCE : $kMahindraNumber ",
           kFontNormal,
@@ -227,12 +227,12 @@ class PrinterUtils {
       PaymentReceiptEntity receiptEntity) async {
     fetchDetails(receiptEntity, paymentHistoryItemEntity, 2);
     try {
-      // String title = "    \n";
-      // flutterBluetoothVt97PrinterPlugin.printEvoluteData(title, kFontSize2);
-      // flutterBluetoothVt97PrinterPlugin.printEvoluteImage("strUrl");
-      // flutterBluetoothVt97PrinterPlugin.printEvoluteData("\n", kFontSize2);
-      String title = "    \n     \n    $kMahindraFINANCE \n";
+      String title = "    \n";
       flutterBluetoothVt97PrinterPlugin.printEvoluteData(title, kFontSize2);
+      flutterBluetoothVt97PrinterPlugin.printEvoluteImage("strUrl");
+      flutterBluetoothVt97PrinterPlugin.printEvoluteData("\n", kFontSize2);
+      // String title = "    \n     \n    $kMahindraFINANCE \n";
+      // flutterBluetoothVt97PrinterPlugin.printEvoluteData(title, kFontSize2);
       flutterBluetoothVt97PrinterPlugin.printEvoluteData(
           "$kMahindraFINANCE : $kMahindraNumber ", kFontSize1);
       flutterBluetoothVt97PrinterPlugin.printEvoluteData(

@@ -1,18 +1,21 @@
 import "dart:collection";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/entity/contact_number_entity.dart";
+import "../abstract_entities/borrower_information_abstract_entity.dart";
 import "contact_address_entity.dart";
 import "../../presentation/ui/components/table_widget.dart";
 
-class GuarantorEntity {
+class GuarantorEntity  extends BorrowerInformationEntity{
   String? firstName;
   String? lastName;
   String? middleName;
   ContactAddressEntity? permanentAddress;
   ContactAddressEntity? currentAddress;
+  @override
   String? mobileNumber;
   String? title;
   List<ContactAddressEntity>? contactAddresses;
+  @override
   List<ContactNumberEntity>? contactNumbers;
 
   GuarantorEntity(

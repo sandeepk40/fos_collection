@@ -2,6 +2,8 @@ import "package:dls/assets/constants.dart";
 import "package:dls/colors/app_colors.dart";
 import "package:flutter/material.dart";
 import "../../../../../../core/entity/contact_number_entity.dart";
+import "../../../../../../core/utils/common_utils.dart";
+import "../../../../../../core/utils/user_session_info.dart";
 
 class BureauContactNumberWidget extends StatelessWidget {
   final List<ContactNumberEntity>? contactNumberEntity;
@@ -24,7 +26,7 @@ class BureauContactNumberWidget extends StatelessWidget {
                     style: Theme.of(context).textTheme.titleSmall,
                   ),
                   trailing: Text(
-                    "${contactNumberEntity?[index].phoneNumber}",
+                    getMobileNumber(index: index),
                     style: Theme.of(context).textTheme.bodySmall,
                   ),
                 ),
@@ -36,5 +38,13 @@ class BureauContactNumberWidget extends StatelessWidget {
             );
           }),
     );
+  }
+
+  String getMobileNumber({required int index}) {
+    if (UserSessionInfo().userInfoEntity.isUserHasLimitedAccess) {
+      return CommonUtils.getMaskedNumber(
+          contactNumberEntity?[index].phoneNumber ?? "");
+    }
+    return contactNumberEntity?[index].phoneNumber ?? "";
   }
 }

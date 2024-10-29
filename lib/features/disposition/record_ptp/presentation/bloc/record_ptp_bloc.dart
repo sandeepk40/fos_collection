@@ -354,12 +354,16 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
 
   FutureOr<void> _getAllocatedAccounts(
       GetAllocatedAccountEvent event, Emitter<RecordPtpDataState> emit) async {
+    UserInfoEntity userInfoEntity = UserSessionInfo().userInfoEntity;
+
     recordPtpMomEntity.userId = await storage.getItem(key: userID);
     recordPtpMomEntity.selectAddressEntity = null;
     recordPtpMomEntity.selectContactEntity = null;
     recordPtpMomEntity.isSendPaymentLinkStatus = event.isSendPaymentLinkStatus;
     recordPtpMomEntity.isCollectPaymentStatus = event.isCollectPaymentStatus;
     recordPtpMomEntity.isAllocatedUser = event.isAllocatedUser;
+    recordPtpMomEntity.isUserHasLimitedAccess =
+        UserSessionInfo().userInfoEntity.isUserHasLimitedAccess;
     if (event.isAllocatedUser) {
       AllocatedAccountEntity? allocatedAccountEntity =
           allocatedAccountsRepository
@@ -380,7 +384,6 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
       emit(state.copyWith(showLoader: true));
       await getAccountDetailsApi(event.hpaNumber ?? "", emit);
     }
-    UserInfoEntity userInfoEntity = UserSessionInfo().userInfoEntity;
     await Future.wait([
       _getMasterData(emit),
       _checkLinkedLoan(event, emit),
@@ -584,17 +587,19 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
       isIndividual: accountDetailsEntity.borrowerDetailsEntity?.isIndividual,
       entityName: accountDetailsEntity.borrowerDetailsEntity?.entityName,
       loanAccountBranchCode: accountDetailsEntity.loanAccountBranchCode ?? "",
-      contactNumberList:
-          accountDetailsEntity.borrowerDetailsEntity?.contactNumbers
-              ?.map(
-                (e) => ContactNumberEntity(
-                  id: e.id,
-                  type: e.type,
-                  isInvalidContactNumber: e.isInvalidContactNumber ?? true,
-                  phoneNumber: e.phoneNumber,
-                ),
-              )
-              .toList(),
+      contactNumberList: getContactNumber(
+          contactNumberEntity: accountDetailsEntity
+                  .borrowerDetailsEntity?.contactNumbers
+                  ?.map(
+                    (e) => ContactNumberEntity(
+                      id: e.id,
+                      type: e.type,
+                      isInvalidContactNumber: e.isInvalidContactNumber ?? true,
+                      phoneNumber: e.phoneNumber,
+                    ),
+                  )
+                  .toList() ??
+              []),
       addressEntity: accountDetailsEntity.borrowerDetailsEntity?.contactAddress
           ?.map(
             (e) => AddressEntity(
@@ -611,6 +616,19 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
           )
           .toList(),
     );
+  }
+
+  List<ContactNumberEntity> getContactNumber(
+      {required List<ContactNumberEntity> contactNumberEntity}) {
+    if (UserSessionInfo().userInfoEntity.isUserHasLimitedAccess) {
+      if (contactNumberEntity.isNotEmpty) {
+        for (var value in contactNumberEntity) {
+          value.isMobileMasked =
+              UserSessionInfo().userInfoEntity.isUserHasLimitedAccess;
+        }
+      }
+    }
+    return contactNumberEntity;
   }
 
   FutureOr<void> _getFieldChange(
@@ -1474,7 +1492,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
   FutureOr<void> _restrictNonDigitalPayment(emit) async {
     if (unDepositedPaymentsListEntity.isNotEmpty) {
       String errMsg = await _getRestrictionMsg(unDepositedPaymentsListEntity);
-      if (errMsg.isNotEmpty) {
+      if (errMsg.isEmpty) {
         emit(state.copyWith(
             unDepositedPaymentsErrMsg: errMsg,
             showLoader: false,

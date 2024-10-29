@@ -3,6 +3,7 @@ import "dart:convert";
 import "dart:io";
 import "dart:typed_data";
 import "package:flutter/material.dart";
+import "../../features/accounts/allocated_accounts/allocated_accounts_constants.dart";
 import "user_session_info.dart";
 import "package:geolocator/geolocator.dart";
 import "package:network/utils/connectivity_info.dart";
@@ -738,6 +739,24 @@ class CommonUtils {
         .split(" ")
         .map((word) => capitalizeFirstLetter(word))
         .join(" ");
+  }
+
+  static String getMaskedNumber(String mobileNo) {
+    if (RegExp(AllocatedAccountsConstants.kMobileNumberRegXText)
+        .hasMatch(mobileNo)) {
+      return "$kMaskingString${mobileNo.substring(6)}";
+    }
+    return mobileNo;
+  }
+
+  static List<ContactNumberEntity> getContactListMaskedMobileNumber(
+      {required List<ContactNumberEntity> contactNumberEntity}) {
+    if (contactNumberEntity.isNotEmpty) {
+      for (var value in contactNumberEntity) {
+        value.phoneNumber = getMaskedNumber(value.phoneNumber ?? "");
+      }
+    }
+    return contactNumberEntity;
   }
 
   static String getEmpCodeLastFourCharacters() {

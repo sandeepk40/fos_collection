@@ -178,7 +178,7 @@ class AllocatedAccountCard extends StatelessWidget {
           CallWidget(
             contactNumberEntity: contactNumberEntity,
             hpaNumber: loanAccountNumber,
-            onTap: contactNumberEntity.isNotEmpty
+            onTap: isCallOptionEnable()
                 ? () {
                     context.read<CloudTelephonyBloc>().add(
                         DecideOnlineCallEvent(

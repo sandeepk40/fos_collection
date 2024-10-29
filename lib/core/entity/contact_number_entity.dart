@@ -10,11 +10,13 @@ class ContactNumberEntity extends Equatable {
   bool? isMobileNo;
   bool? isMainContact;
   int? contactIndex;
+  bool? isMobileMasked;
 
   ContactNumberEntity(
       {this.id,
       this.phoneNumber,
       this.type,
+      this.isMobileMasked,
       this.isInvalidContactNumber,
       this.isMobileNo,
       this.isMainContact,
@@ -25,6 +27,7 @@ class ContactNumberEntity extends Equatable {
         id: id,
         phoneNumber: phoneNumber,
         type: type,
+        isMobileMasked: isMobileMasked,
         isInvalidContactNumber: isInvalidContactNumber,
         isMobileNo: isMobileNo,
         isMainContact: isMainContact,
@@ -49,6 +52,7 @@ class ContactNumberEntity extends Equatable {
         type,
         isInvalidContactNumber,
         isMobileNo,
-        isMainContact
+        isMainContact,
+        isMobileMasked
       ];
 }

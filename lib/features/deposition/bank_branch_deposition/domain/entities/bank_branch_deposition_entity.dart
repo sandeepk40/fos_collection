@@ -198,6 +198,7 @@ class BankBranchDepositionEntity with EquatableMixin {
     final UserInfoEntity userInfoEntity = UserSessionInfo().userInfoEntity;
     if (paymentMode == kCheque.toUpperCase() ||
         paymentMode == kDD ||
+        userInfoEntity.isUserHasLimitedAccess ||
         (isCashCollectedOffline ?? false) ||
         (userInfoEntity.verticalCode == UserType.cas.name)) {
       return [kMMFSLBranch];
@@ -221,6 +222,7 @@ class BankBranchDepositionEntity with EquatableMixin {
 
     return (paymentMode == kCheque.toUpperCase() ||
             paymentMode == kDD ||
+            userInfoEntity.isUserHasLimitedAccess ||
             (isCashCollectedOffline ?? false) ||
             (userInfoEntity.verticalCode == UserType.cas.name))
         ? false

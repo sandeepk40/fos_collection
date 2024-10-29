@@ -26,6 +26,7 @@ import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../core/extensions/context_extensions.dart";
 import "../../../../../core/utils/common_utils.dart";
 import "../../../../../core/utils/timer_service.dart";
+import "../../../../../core/utils/user_session_info.dart";
 import "../../../../add_contact/add_number/presentation/ui/screens/add_contact_screen.dart";
 import "../../../../common/account/domain/entities/contact_address_entity.dart";
 import "../../../../common/add_address/presentation/ui/add_address_screen.dart";
@@ -778,6 +779,11 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                                   onAlertTap: (alertType) {
                                     switch (alertType) {
                                       case AlertType.linkedLoans:
+                                        if (UserSessionInfo()
+                                            .userInfoEntity
+                                            .isUserHasLimitedAccess) {
+                                          return;
+                                        }
                                         _openLinkedLoansPage(
                                             state.accountDetailsEntity);
                                         break;

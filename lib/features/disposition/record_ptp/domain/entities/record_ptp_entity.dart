@@ -85,6 +85,7 @@ class RecordPtpEntity with EquatableMixin {
       this.isSupervisor,
       this.allowLinkedLoanDisposition,
       this.linkedLoanCount,
+      this.isUserHasLimitedAccess = false,
       this.consumedLimitType = ConsumedLimitType.withInLimit});
 
   AllocatedAccountEntity? allocatedAccountEntity;
@@ -157,9 +158,11 @@ class RecordPtpEntity with EquatableMixin {
   bool? allowLinkedLoanDisposition;
   int? linkedLoanCount;
   ConsumedLimitType consumedLimitType;
+  bool? isUserHasLimitedAccess;
 
   @override
   List<Object?> get props => [
+        isUserHasLimitedAccess,
         modeOfContact,
         selectModeOfContact,
         personContactedEntities,

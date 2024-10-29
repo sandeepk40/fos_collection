@@ -418,6 +418,10 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                                             onSelected: (_) {}),
                                       ),
                                       ContactNumbersWidget(
+                                        isContactNumberMasked: state
+                                            .paymentEntity
+                                            ?.recordPtpEntity
+                                            .isUserHasLimitedAccess,
                                         isContactVisible:
                                             state.addContact ?? false,
                                         hintText: kMobileNumber,

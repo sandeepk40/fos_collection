@@ -63,6 +63,9 @@ class UserInfoEntity with EquatableMixin {
     }
   }
 
+  bool get isUserHasLimitedAccess =>
+      UserLimitedAccessVerticals.isUserVerticalHasLimitedAccess(verticalCode);
+
   @override
   List<Object?> get props => [
         empCode,
@@ -97,7 +100,26 @@ enum UserType {
   b2w,
   rpv,
   rcv3,
-  rtl
+  rtl,
+  ccc,
 }
 
 enum UserRole { businessAndCollections, collections, noAccess, none }
+
+enum UserLimitedAccessVerticals {
+  ccc("ccc");
+
+  const UserLimitedAccessVerticals(this.name);
+
+  static bool isUserVerticalHasLimitedAccess(String? value) {
+    for (UserLimitedAccessVerticals verticals
+        in UserLimitedAccessVerticals.values) {
+      if (verticals.name == value) {
+        return true;
+      }
+    }
+    return false; //by default
+  }
+
+  final String name;
+}

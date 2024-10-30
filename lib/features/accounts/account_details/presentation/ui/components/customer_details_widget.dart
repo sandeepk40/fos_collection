@@ -146,11 +146,8 @@ class CustomerDetailsWidget extends StatelessWidget {
                 itemBuilder: (BuildContext context, int index) {
                   return CustomerCardAlertListItemWidget(
                       alertEntity: accountDetailsEntity.alerts![index],
-                      isEnable: (index == 0)
-                          ? UserSessionInfo()
-                              .userInfoEntity
-                              .isUserHasLimitedAccess
-                          : false,
+                      isEnable: isAlertEnable(
+                          alertsList: accountDetailsEntity.alerts![index]),
                       showInfoWindow: _showInfo(
                           accountDetailsEntity.alerts![index].alertType),
                       prefixIcon: _prefixIcon(
@@ -190,6 +187,13 @@ class CustomerDetailsWidget extends StatelessWidget {
         ],
       ),
     );
+  }
+
+  bool isAlertEnable({required AccountDetailsAlertEntity alertsList}) {
+    return (alertsList.alertType == AlertType.linkedLoans &&
+            accountDetailsEntity.isUserHasLimitedAccess == true)
+        ? false
+        : true;
   }
 
   bool _showInfo(AlertType alertType) {

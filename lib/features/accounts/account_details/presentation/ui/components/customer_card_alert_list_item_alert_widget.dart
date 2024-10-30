@@ -134,7 +134,7 @@ class CustomerCardAlertListItemWidget extends StatelessWidget {
                 ),
               ),
               color: context.getColor(
-                isEnable == false
+                (isEnable ?? false)
                     ? AppColor.secondary_light_blue2
                     : AppColor.primary_background_grey,
               ),
@@ -166,9 +166,9 @@ class CustomerCardAlertListItemWidget extends StatelessWidget {
                       key: key,
                       suffixIcon,
                       size: Constants.kSize16,
-                      color: isEnable == false
-                          ? context.getColor(AppColor.secondary_blue)
-                          : context.getColor(AppColor.primary_dark_grey)),
+                      color: context.getColor((isEnable ?? false)
+                          ? AppColor.secondary_blue
+                          : AppColor.primary_dark_grey)),
                 ],
               ),
             ),

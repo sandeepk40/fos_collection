@@ -349,6 +349,8 @@ class AccountDetailsBloc
       AccountDetailsListener? accountDetailsListener,
       bool? paymentHistoryExpand = false}) {
     AccountDetailsEntity accountDetailsEntity = accEntity;
+    accountDetailsEntity.isUserHasLimitedAccess =
+        UserSessionInfo().userInfoEntity.isUserHasLimitedAccess;
     accountDetailsEntity.borrowerDetailsEntity = checkBorrowerLimitedAccess(
         borrowerDetailsEntity: accountDetailsEntity.borrowerDetailsEntity);
     accountDetailsEntity.coBorrowerEntity =

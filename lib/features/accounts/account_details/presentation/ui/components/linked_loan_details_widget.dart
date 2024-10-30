@@ -35,14 +35,16 @@ class LinkedLoanDetailsWidget extends StatelessWidget {
                         children: <TextSpan>[
                           TextSpan(
                               recognizer: TapGestureRecognizer()
-                                ..onTap = () {
-                                  if (accountDetailsEntity
-                                          .getLinkedLoanDetailsCount() >
-                                      1) {
-                                    _openOtherLoanDetails(accountDetailsEntity);
-                                  }
-                                  ;
-                                },
+                                ..onTap = isLinkedLoanDisable()
+                                    ? null
+                                    : () {
+                                        if (accountDetailsEntity
+                                                .getLinkedLoanDetailsCount() >
+                                            1) {
+                                          _openOtherLoanDetails(
+                                              accountDetailsEntity);
+                                        }
+                                      },
                               text:
                                   "${accountDetailsEntity.customerDetailsEntity?.clusterId} (${accountDetailsEntity.getLinkedLoanDetailsCount()})",
                               style: TextStyle(
@@ -64,6 +66,10 @@ class LinkedLoanDetailsWidget extends StatelessWidget {
             ),
           )
         : const NoDataFoundWidget();
+  }
+
+  bool isLinkedLoanDisable() {
+    return accountDetailsEntity.isUserHasLimitedAccess ?? false;
   }
 
   Future<void> _openOtherLoanDetails(

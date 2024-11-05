@@ -57,18 +57,20 @@ class UserInfoRepositoryImpl extends UserInfoRepository {
       switch (checkResponseStatus(response.status!)) {
         case APIStatus.success:
           UserData? userData = response.data?.userData;
-          List<Reportee> reporteesList = response.data?.reporteesList ?? [];
+                    List<Reportee> reporteesList = response.data?.reporteesList ?? [];
           UserType userType = _getUserType(userData?.verticalCode ?? "BLM");
           String userRole = userType.userStatus.name;
-          await _setUserVerticalCodeInSecureStorage(
-              verticalCode: userType.name.toLowerCase());
+          String verticalCode =
+              userData?.verticalCode?.toLowerCase() ?? UserType.blm.name;
+          await _setUserVerticalCodeInSecureStorage(verticalCode: verticalCode);
           String userAccessType = response.data?.reporteesList?.isEmpty ?? true
               ? UserAccessType.fieldExecutive.name
               : UserAccessType.abmOrACM.name;
+          await _setUserVerticalCodeInSecureStorage(verticalCode: verticalCode);
           final userProfileData =
               await _userAccountDatabaseConnector.updateUserProfileData(
                   sub: userData?.empCode ?? "",
-                  verticalCode: userType.name.toLowerCase(),
+                  verticalCode: verticalCode,
                   userRole: userRole,
                   isConsentRequired: userData?.isConsentRequired ?? true,
                   mobileNo: userData?.mobileNo ?? "",
@@ -144,9 +146,9 @@ class UserInfoRepositoryImpl extends UserInfoRepository {
   }
 
   UserType _getUserType(String typeOfUser) {
-    return UserType.values.firstWhere(
-        (element) => element.name == typeOfUser.toLowerCase(),
-        orElse: () => UserType.blm);
+    var userType = UserType.values
+        .firstWhere((element) => element.name == typeOfUser.toLowerCase());
+    return userType;
   }
 
   List<Reportee> dbMapToModel(List<ReporteeModel> dbModels) {

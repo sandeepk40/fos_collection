@@ -7,6 +7,7 @@ import "package:database/user/user_account_database_connector_impl.dart";
 import "package:equatable/equatable.dart";
 import "package:flutter/foundation.dart";
 import "package:flutter/material.dart";
+import "package:flutter/services.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:network/utils/connectivity_info.dart";
 import "package:storage/assets/local_storage_constants.dart";
@@ -18,6 +19,7 @@ import "../../../../core/constants/app_constants.dart";
 import "../../../../core/constants/app_strings.dart";
 import "package:database/collection/data_sync/ptp_mom_master_data_db_source_impl.dart";
 import "../../../../core/utils/user_session_info.dart";
+import "../../../../core/utils/worker.dart";
 import "../../../common/master_config.dart";
 import "../../../common/services/data/respository_impl/remote_config_repository_impl.dart";
 import "../../../common/services/domain/repository/remote_config_repository.dart";
@@ -153,10 +155,10 @@ class CollectionDashboardBloc
     isolateOutboundSyncManager.executeOutbound();
     await Future.wait([
       configMasterDataRepository.fetchMasterConfigData(),
-      accountSyncManager.startAccountSync(),
       ptpmomMasterDataRepository.fetchPtpMomMasterData(),
       ptpmomMasterDataRepository.getReceiptNumbers()
     ]);
+    unawaited(accountSyncManager.startAccountSync());
     emit(state.copyWith(status: CollectionDashboardStatus.loaded));
   }
 

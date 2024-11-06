@@ -296,21 +296,21 @@ class _HomeScreenViewState extends State<HomeScreenView> {
                         builder: (context, snapshot) {
                           if (snapshot.connectionState ==
                               ConnectionState.waiting) {
-                            return const SizedBox();
+                            return const SizedBox.shrink();
                           } else if (snapshot.hasError) {
-                            return const SizedBox();
+                            return const SizedBox.shrink();
                           } else {
                             return snapshot.requireData
-                                ? const SizedBox()
+                                ? const SizedBox.shrink()
                                 : OfflineWidget(
                                     localStorage: Storage.localManager);
                           }
                         },
                       ),
-                      if (state.showWidgetLoader == true)
-                        SizedBox(height: Constants.kSize50),
+                      if (state.showWidgetLoader == true) SizedBox.shrink(),
+                      // SizedBox(height: Constants.kSize50),
                       state.showWidgetLoader == true
-                          ? Center(child: CustomLoadingIndicator())
+                          ? SizedBox.shrink()
                           : Padding(
                               padding: const EdgeInsets.symmetric(
                                   horizontal: Constants.kPadding20,
@@ -429,8 +429,9 @@ class _HomeScreenViewState extends State<HomeScreenView> {
                                 ],
                               ),
                             ),
-                      if (state.showWidgetLoader == true)
-                        SizedBox(height: Constants.kSize50),
+                      if (state.showWidgetLoader == true) SizedBox.shrink(),
+
+                      // SizedBox(height: Constants.kSize50),
                       Padding(
                         padding: const EdgeInsets.symmetric(
                             horizontal: Constants.kPadding20,

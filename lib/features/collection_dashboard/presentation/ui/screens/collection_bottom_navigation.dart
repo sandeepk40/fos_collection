@@ -58,6 +58,7 @@ class _CollectionBottomNavigationViewState
   @override
   void initState() {
     super.initState();
+
     context.read<CollectionDashboardBloc>().add(TabChangeEvent(tabIndex: 0));
     context.read<CollectionDashboardBloc>().add(StartAccountSyncEvent());
 

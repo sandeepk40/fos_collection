@@ -122,15 +122,12 @@ class PrinterUtils {
           "    ", kFontBold, kFontSize1, kFontAlignCenter);
 
       ///second print
-      // flutterBluetoothVt97PrinterPlugin.printVisiontekData(
-      //     "  \n  ", kFontBold, kFontSize1, kFontAlignCenter);
-      // flutterBluetoothVt97PrinterPlugin.printVisiontekImage("");
       flutterBluetoothVt97PrinterPlugin.printVisiontekData(
           "    ", kFontBold, kFontSize1, kFontAlignCenter);
       flutterBluetoothVt97PrinterPlugin.printVisiontekData(
-          "    ", kFontBold, kFontSize1, kFontAlignCenter);
-      flutterBluetoothVt97PrinterPlugin.printVisiontekData(
-          kMahindraFINANCE, kFontBold, kFontSize1, kFontAlignCenter);
+          "  \n  ", kFontBold, kFontSize1, kFontAlignCenter);
+      flutterBluetoothVt97PrinterPlugin.printVisiontekImage("");
+
       flutterBluetoothVt97PrinterPlugin.printVisiontekData(
           " ", kFontBold, kFontSize1, kFontAlignCenter);
       flutterBluetoothVt97PrinterPlugin.printVisiontekData(
@@ -285,10 +282,9 @@ class PrinterUtils {
       flutterBluetoothVt97PrinterPlugin.printEvoluteData("    ", kFontSize1);
 
       ///second print
-      // flutterBluetoothVt97PrinterPlugin.printEvoluteData(title, kFontSize2);
-      // flutterBluetoothVt97PrinterPlugin.printEvoluteImage("strUrl");
-      // flutterBluetoothVt97PrinterPlugin.printEvoluteData("\n", kFontSize2);
       flutterBluetoothVt97PrinterPlugin.printEvoluteData(title, kFontSize2);
+      flutterBluetoothVt97PrinterPlugin.printEvoluteImage("strUrl");
+      flutterBluetoothVt97PrinterPlugin.printEvoluteData("\n", kFontSize2);
       flutterBluetoothVt97PrinterPlugin.printEvoluteData(
           kDuplicateAccount, kFontSize1);
       flutterBluetoothVt97PrinterPlugin.printEvoluteData(

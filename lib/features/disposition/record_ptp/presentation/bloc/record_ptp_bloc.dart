@@ -1492,7 +1492,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
   FutureOr<void> _restrictNonDigitalPayment(emit) async {
     if (unDepositedPaymentsListEntity.isNotEmpty) {
       String errMsg = await _getRestrictionMsg(unDepositedPaymentsListEntity);
-      if (errMsg.isEmpty) {
+      if (errMsg.isNotEmpty) {
         emit(state.copyWith(
             unDepositedPaymentsErrMsg: errMsg,
             showLoader: false,

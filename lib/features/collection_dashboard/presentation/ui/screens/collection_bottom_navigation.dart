@@ -80,7 +80,7 @@ class _CollectionBottomNavigationViewState
         bool isOnline = state.isOffline;
         if (state.status == CollectionDashboardStatus.appInaccessible) {
           collectionGlobalNavigatorKey.currentState
-              ?.push(MaterialPageRoute(builder: (context) {
+              ?.pushReplacement(MaterialPageRoute(builder: (context) {
             return AppInaccessibleScreen();
           }));
         }
@@ -116,7 +116,7 @@ class _CollectionBottomNavigationViewState
       builder: (context, state) {
         bool isOnline = state.isOffline;
         return Stack(
-          children: state.status != CollectionDashboardStatus.appInaccessible &&
+          children: state.status != CollectionDashboardStatus.appInaccessible ||
                   state.status != CollectionDashboardStatus.initial
               ? [
                   Scaffold(

@@ -37,6 +37,7 @@ class _AppInaccessibleScreenState extends State<AppInaccessibleScreen> {
           onPopInvoked: (didPop) async {
             return Future.value(false);
           },
+          canPop: false,
           child: DialogBoxWidget(
             image: AppAsset.technical_error,
             title: "App Inaccessible",

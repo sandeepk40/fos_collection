@@ -587,19 +587,17 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
       isIndividual: accountDetailsEntity.borrowerDetailsEntity?.isIndividual,
       entityName: accountDetailsEntity.borrowerDetailsEntity?.entityName,
       loanAccountBranchCode: accountDetailsEntity.loanAccountBranchCode ?? "",
-      contactNumberList: getContactNumber(
-          contactNumberEntity: accountDetailsEntity
-                  .borrowerDetailsEntity?.contactNumbers
-                  ?.map(
-                    (e) => ContactNumberEntity(
-                      id: e.id,
-                      type: e.type,
-                      isInvalidContactNumber: e.isInvalidContactNumber ?? true,
-                      phoneNumber: e.phoneNumber,
-                    ),
-                  )
-                  .toList() ??
-              []),
+      contactNumberList:
+          accountDetailsEntity.borrowerDetailsEntity?.contactNumbers
+              ?.map(
+                (e) => ContactNumberEntity(
+                  id: e.id,
+                  type: e.type,
+                  isInvalidContactNumber: e.isInvalidContactNumber ?? true,
+                  phoneNumber: e.phoneNumber,
+                ),
+              )
+              .toList(),
       addressEntity: accountDetailsEntity.borrowerDetailsEntity?.contactAddress
           ?.map(
             (e) => AddressEntity(

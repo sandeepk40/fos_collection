@@ -27,6 +27,20 @@ class ContactNumbersWidget extends StatelessWidget {
   final bool? isContactVisible;
   final bool? isContactNumberMasked;
 
+  List<ContactNumberEntity>? getContactNumber(
+      {required List<ContactNumberEntity> contactNumberList}) {
+    if (contactNumberList.isEmpty) {
+      return contactNumberList;
+    }
+    if (isContactNumberMasked == true) {
+      for (var value in contactNumberList) {
+        value.isMobileMasked = true;
+      }
+    }
+    return contactNumberList;
+  }
+
+
   @override
   Widget build(BuildContext context) {
     return BottomSheetDropDownWidget(
@@ -40,8 +54,11 @@ class ContactNumbersWidget extends StatelessWidget {
           hintText ?? context.collectionCommonLocalization.selectAContactText,
       isMandatoryField: true,
       openBottomSheet: () {
-        _showBottomSheetContact(context, contactNumberList ?? [],
-            showAddContact ?? false, isContactVisible ?? false);
+       _showBottomSheetContact(
+            context,
+            getContactNumber(contactNumberList: contactNumberList ?? []),
+            showAddContact ?? false,
+            isContactVisible ?? false);
       },
     );
   }

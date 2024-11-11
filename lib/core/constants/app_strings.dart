@@ -461,7 +461,13 @@ const String kChequeLowerCase = "cheque";
 const String kDDLowerCase = "dd";
 const String kDymamicQRLowerCase = "dynamic qr";
 
+const String kCashDisposalLossLowerCase = "cash - dl";
+const String kChequeDisposalLossLowerCase = "cheque - dl";
+const String kDDDisposalLossLowerCase = "dd - dl";
+const String kDynamicQRDisposalLossLowerCase = "dynamic qr - dl";
+
 const String kBadDebt = "Bad Debt";
+const String kDisposal = "Disposal";
 
 String kTravelDebtErrorMessage() {
   return "Travel debit limit of ₹${MasterConfig.dataConfig.kTravelDebtExceedLimit} has exceeded";

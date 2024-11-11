@@ -102,6 +102,7 @@ enum UserType {
   rcv3,
   rtl,
   ccc,
+  lrm,
 }
 
 enum UserRole { businessAndCollections, collections, noAccess, none }

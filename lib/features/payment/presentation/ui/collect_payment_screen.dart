@@ -547,6 +547,7 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                                                     ?.transactionList,
                                               ));
                                         },
+                                        userInfoEntity: state.userInfoEntity,
                                       ),
                                       state
                                                   .paymentEntity

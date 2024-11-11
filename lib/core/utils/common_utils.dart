@@ -355,6 +355,60 @@ class CommonUtils {
     return [];
   }
 
+  static List<TransactionTypeData> getAutoFinTransactionListForDisposalLoss(
+      {required String transactionMode}) {
+    switch (transactionMode) {
+      case kCash:
+        return MasterConfig
+            .paymentDropdown.autoFinCashDisposalLossTransactionList
+            .map((e) => TransactionTypeData(
+                name: e.value.trim(),
+                code: 0,
+                children: e.children
+                    ?.map((e) => TransactionTypeData(
+                        name: e.value.trim(), code: 0, children: [], value: 0))
+                    .toList(),
+                value: 0))
+            .toList();
+      case kCheque:
+        return MasterConfig
+            .paymentDropdown.autoFinChequeDisposalLossTransactionList
+            .map((e) => TransactionTypeData(
+                name: e.value.trim(),
+                code: 0,
+                children: e.children
+                    ?.map((e) => TransactionTypeData(
+                        name: e.value.trim(), code: 0, children: [], value: 0))
+                    .toList(),
+                value: 0))
+            .toList();
+      case kDD:
+        return MasterConfig.paymentDropdown.autoFinDDDisposalLossTransactionList
+            .map((e) => TransactionTypeData(
+                name: e.value.trim(),
+                code: 0,
+                children: e.children
+                    ?.map((e) => TransactionTypeData(
+                        name: e.value.trim(), code: 0, children: [], value: 0))
+                    .toList(),
+                value: 0))
+            .toList();
+      case kDynamicQR:
+        return MasterConfig
+            .paymentDropdown.autoFinDynamicQRDisposalLossTransactionList
+            .map((e) => TransactionTypeData(
+                name: e.value.trim(),
+                code: 0,
+                children: e.children
+                    ?.map((e) => TransactionTypeData(
+                        name: e.value.trim(), code: 0, children: [], value: 0))
+                    .toList(),
+                value: 0))
+            .toList();
+    }
+    return [];
+  }
+
   static Future<bool> getNetworkStatus() async {
     return NetworkConnectivityInfo().isInternetAvailable();
   }

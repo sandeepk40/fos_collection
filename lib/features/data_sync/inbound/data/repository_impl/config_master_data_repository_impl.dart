@@ -236,6 +236,35 @@ class ConfigMasterDataRepositoryImpl implements ConfigMasterDataRepository {
             }
           }
           break;
+
+        case "Autofin transactions types - DL":
+          for (var item in item.configValues ?? []) {
+            if ((item.value).toLowerCase() == kCashDisposalLossLowerCase &&
+                item.isChildPresent) {
+              MasterConfig
+                      .paymentDropdown.autoFinCashDisposalLossTransactionList =
+                  getNestDropdownValueList(item.children);
+            } else if ((item.value).toLowerCase() ==
+                    kChequeDisposalLossLowerCase &&
+                item.isChildPresent) {
+              MasterConfig.paymentDropdown
+                      .autoFinChequeDisposalLossTransactionList =
+                  getNestDropdownValueList(item.children);
+            } else if ((item.value).toLowerCase() == kDDDisposalLossLowerCase &&
+                item.isChildPresent) {
+              MasterConfig
+                      .paymentDropdown.autoFinDDDisposalLossTransactionList =
+                  getNestDropdownValueList(item.children);
+            } else if ((item.value).toLowerCase() ==
+                    kDynamicQRDisposalLossLowerCase &&
+                item.isChildPresent) {
+              MasterConfig.paymentDropdown
+                      .autoFinDynamicQRDisposalLossTransactionList =
+                  getNestDropdownValueList(item.children);
+            }
+          }
+          break;
+
         case "kTravelDebtExceedLimit":
           var value = getFirstValue<int>(item.configValues);
           if (value != null) {
@@ -518,6 +547,27 @@ class ConfigMasterDataRepositoryImpl implements ConfigMasterDataRepository {
               screenType: ScreenType.dashboard,
               values: getValues<DashboardDataValueEntity>(item.configValues)));
           break;
+        case "Performance-field-LRM":
+          MasterConfig.dataConfig.dashboardDataEntities.add(DashboardDataEntity(
+              item: DashboardItem.performance,
+              usertype: UserType.lrm,
+              values: getValues<DashboardDataValueEntity>(item.configValues)));
+          break;
+        case "Performance-field-LRM-ABM":
+          MasterConfig.dataConfig.dashboardDataEntities.add(DashboardDataEntity(
+              item: DashboardItem.performance,
+              usertype: UserType.lrm,
+              userMode: UserAccessType.abmOrACM,
+              values: getValues<DashboardDataValueEntity>(item.configValues)));
+          break;
+        case "Performance-field-LRM-ABM-Dashboard":
+          MasterConfig.dataConfig.dashboardDataEntities.add(DashboardDataEntity(
+              userMode: UserAccessType.abmOrACM,
+              item: DashboardItem.performance,
+              usertype: UserType.lrm,
+              screenType: ScreenType.dashboard,
+              values: getValues<DashboardDataValueEntity>(item.configValues)));
+          break;
         case "MyTasks-field-BSO":
           MasterConfig.dataConfig.dashboardDataEntities.add(DashboardDataEntity(
               item: DashboardItem.myTask,
@@ -688,6 +738,19 @@ class ConfigMasterDataRepositoryImpl implements ConfigMasterDataRepository {
               item: DashboardItem.myTask,
               usertype: UserType.rtl,
               userMode: UserAccessType.abmOrACM,
+              values: getValues<DashboardDataValueEntity>(item.configValues)));
+          break;
+        case "MyTasks-field-LRM":
+          MasterConfig.dataConfig.dashboardDataEntities.add(DashboardDataEntity(
+              item: DashboardItem.myTask,
+              usertype: UserType.lrm,
+              values: getValues<DashboardDataValueEntity>(item.configValues)));
+          break;
+        case "MyTasks-field-LRM-ABM":
+          MasterConfig.dataConfig.dashboardDataEntities.add(DashboardDataEntity(
+              userMode: UserAccessType.abmOrACM,
+              item: DashboardItem.myTask,
+              usertype: UserType.lrm,
               values: getValues<DashboardDataValueEntity>(item.configValues)));
           break;
         case "Penny Drop Name Percentage":

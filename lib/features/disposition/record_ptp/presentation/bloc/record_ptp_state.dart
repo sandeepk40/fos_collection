@@ -16,6 +16,7 @@ final class RecordPtpDataState extends Equatable {
     this.unDepositedPaymentsErrMsg,
     this.isAddNumber,
     this.isAddAddress,
+    this.userInfoEntity,
     this.isOffline,
     this.key,
   });
@@ -34,6 +35,7 @@ final class RecordPtpDataState extends Equatable {
   final int? stateCounter;
   final List<RestrictionType>? restriction;
   final bool? isAddNumber;
+  UserInfoEntity? userInfoEntity;
   final bool? isAddAddress;
   final bool? isOffline;
   Key? key;
@@ -53,6 +55,7 @@ final class RecordPtpDataState extends Equatable {
       String? unDepositedPaymentsErrMsg,
       bool? isAddNumber,
       bool? isAddAddress,
+      UserInfoEntity? userInfoEntity,
       bool? isOffline,
       int? stateCounter}) {
     return RecordPtpDataState(
@@ -72,6 +75,7 @@ final class RecordPtpDataState extends Equatable {
       isAddNumber: isAddNumber ?? this.isAddNumber,
       isAddAddress: isAddAddress ?? this.isAddAddress,
       isOffline: isOffline ?? this.isOffline,
+      userInfoEntity: userInfoEntity ?? this.userInfoEntity,
       restriction: restriction ?? null,
     );
   }
@@ -91,6 +95,7 @@ final class RecordPtpDataState extends Equatable {
         isAddNumber,
         isAddAddress,
         isOffline,
+        userInfoEntity,
         submitButtonEnable,
         key,
       ];

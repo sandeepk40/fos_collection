@@ -57,20 +57,27 @@ class UserInfoRepositoryImpl extends UserInfoRepository {
       switch (checkResponseStatus(response.status!)) {
         case APIStatus.success:
           UserData? userData = response.data?.userData;
-                    List<Reportee> reporteesList = response.data?.reporteesList ?? [];
-          UserType userType = _getUserType(userData?.verticalCode ?? "BLM");
-          String userRole = userType.userStatus.name;
+          List<Reportee> reporteesList = response.data?.reporteesList ?? [];
+          String requiredOperationCategory = userData?.operationCategory ?? "";
           String verticalCode =
-              userData?.verticalCode?.toLowerCase() ?? UserType.blm.name;
-          await _setUserVerticalCodeInSecureStorage(verticalCode: verticalCode);
+              (userData?.verticalCode == "" || userData?.verticalCode == "NA")
+                  ? (requiredOperationCategory.isNotEmpty
+                      ? requiredOperationCategory
+                      : "BLM")
+                  : userData?.verticalCode?.toLowerCase() ?? "";
+          UserType userType = _getUserType(verticalCode);
+          String userRole = userType.userStatus.name;
+          
+          await _setUserVerticalCodeInSecureStorage(
+              verticalCode: userType.name.toLowerCase());
           String userAccessType = response.data?.reporteesList?.isEmpty ?? true
               ? UserAccessType.fieldExecutive.name
               : UserAccessType.abmOrACM.name;
-          await _setUserVerticalCodeInSecureStorage(verticalCode: verticalCode);
+          // await _setUserVerticalCodeInSecureStorage(verticalCode: verticalCode);
           final userProfileData =
               await _userAccountDatabaseConnector.updateUserProfileData(
                   sub: userData?.empCode ?? "",
-                  verticalCode: verticalCode,
+                  verticalCode: userType.name.toLowerCase(),
                   userRole: userRole,
                   isConsentRequired: userData?.isConsentRequired ?? true,
                   mobileNo: userData?.mobileNo ?? "",

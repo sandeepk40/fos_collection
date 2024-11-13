@@ -94,6 +94,9 @@ class UserData {
   @JsonKey(name: "isConsentRequired", defaultValue: true)
   late bool? isConsentRequired;
 
+  @JsonKey(name: "operationCategory", defaultValue: "")
+  late String? operationCategory;
+
   UserData(
       {required this.empCode,
       required this.name,
@@ -103,6 +106,7 @@ class UserData {
       required this.mobileNo,
       required this.reportingTo,
       required this.verticalCode,
+      required this.operationCategory,
       required this.isConsentRequired});
 
   factory UserData.fromJson(Map<String, dynamic> json) =>

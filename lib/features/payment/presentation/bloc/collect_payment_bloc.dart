@@ -655,6 +655,20 @@ class CollectPaymentBloc
             !CommonUtils.isAlphaNumeric(paymentEntity.chequeNumber ?? "")) {
           isDataValid = false;
         }
+
+        if (isChequeNumberValid(
+            chequeNumber: paymentEntity.chequeNumber ?? "")) {
+          isDataValid = false;
+          CollectionPaymentFieldError collectionPaymentFieldError =
+              CollectionPaymentFieldError(
+                  errorMessage: (paymentEntity.recordPtpEntity
+                              .allocatedAccountEntity?.accountType ==
+                          kAutofin)
+                      ? kAutoFinInvalidChequeNumberText
+                      : kFinoneInvalidChequeNumberText,
+                  collectPaymentEnum: CollectPaymentEnum.chequeNumber);
+          listCollectionPaymentFieldError.add(collectionPaymentFieldError);
+        }
       } else if (paymentEntity.recordPtpEntity.selectSubDispositionEntity!.name
           .contains(kDD)) {
         if ((paymentEntity.ddNumber?.isEmpty ?? true) ||
@@ -688,6 +702,34 @@ class CollectPaymentBloc
         paymentEntity: paymentEntity,
         listCollectionPaymentFieldError: listCollectionPaymentFieldError,
         isSubmitEnable: isDataValid));
+  }
+
+  bool isChequeNumberEmpty({required String chequeNumber}) {
+    if ((paymentEntity.chequeNumber?.isEmpty ?? true) ||
+        !CommonUtils.isAlphaNumeric(paymentEntity.chequeNumber ?? "")) {
+      return false;
+    }
+    return true;
+  }
+
+  bool isChequeNumberValidForAutoFin({required String chequeNumber}) {
+    return chequeNumber.length > kMaxAutoFinChequeNumberLength;
+  }
+
+  bool isChequeNumberValidForFinone({required String chequeNumber}) {
+    return chequeNumber.length == kMaxFinoneChequeNumberLength;
+  }
+
+  bool isChequeNumberValid({required String chequeNumber}) {
+    if (paymentEntity.recordPtpEntity.allocatedAccountEntity?.accountType ==
+        kAutofin) {
+      return isChequeNumberValidForAutoFin(chequeNumber: chequeNumber);
+    } else if (paymentEntity
+            .recordPtpEntity.allocatedAccountEntity?.accountType ==
+        kFinnone) {
+      return isChequeNumberValidForFinone(chequeNumber: chequeNumber);
+    }
+    return false;
   }
 
   FutureOr<void> _onContactToADD(

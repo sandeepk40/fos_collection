@@ -956,6 +956,18 @@ class _DDChequeInstrumentDetailsWidgetsState
           inputFormatters: [FilteringTextInputFormatter.digitsOnly],
         ),
         OutlinedTextFieldWidgetV2(
+          isError: widget.subDispositionType.contains(kCheque)
+              ? fieldErrorExist(
+                  widget
+                      .collectPaymentDataState.listCollectionPaymentFieldError,
+                  CollectPaymentEnum.chequeNumber)
+              : false,
+          helperText: widget.subDispositionType.contains(kCheque)
+              ? fieldErrorHelperText(
+                  widget
+                      .collectPaymentDataState.listCollectionPaymentFieldError,
+                  CollectPaymentEnum.chequeNumber)
+              : "",
           maxLines: 1,
           labelText: widget.subDispositionType.contains(kCheque)
               ? context.dispositionAndDepositionLocalization.chequeNumberText

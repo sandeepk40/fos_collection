@@ -1547,6 +1547,16 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
           .reduce(
               (current, next) => current.compareTo(next) < 0 ? current : next));
     }
+    if (cashOldestReceiptDate != null &&
+        cashOldestReceiptDate.difference(DateTime.now()).inDays.abs() >
+            cashDueDayMaxLimit) {
+      showCashErrMsg = true;
+    }
+    if (chequeDdOldestReceiptDate != null &&
+        chequeDdOldestReceiptDate.difference(DateTime.now()).inDays.abs() >
+            chequeDdDueDayMaxLimit) {
+      showChequeDdErrMsg = true;
+    }
 
     if (showCashErrMsg && showChequeDdErrMsg) {
       errorMessage = kDueDayErrorMessage;

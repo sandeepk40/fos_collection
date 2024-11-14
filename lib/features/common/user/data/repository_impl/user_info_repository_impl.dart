@@ -46,28 +46,36 @@ class UserInfoRepositoryImpl extends UserInfoRepository {
     }
   }
 
+  String getUserVertical(
+      {required String verticalCode, required String operationCatergory}) {
+    if (operationCatergory.isNotEmpty) {
+      return operationCatergory;
+    }
+    return verticalCode.toLowerCase();
+  }
+
   @override
   Future<Result<UserInfoEntity>> fetchUserInfoData() async {
     if (await networkInfo?.isInternetAvailable() == false) {
       return Result.failure(ErrorResponse("", []));
     }
     try {
-      UserInfoResponseModel response =
+            UserInfoResponseModel response =
           await _userInfoApi.fetchLandingCollectionsData();
       switch (checkResponseStatus(response.status!)) {
         case APIStatus.success:
           UserData? userData = response.data?.userData;
           List<Reportee> reporteesList = response.data?.reporteesList ?? [];
-          String requiredOperationCategory = userData?.operationCategory ?? "";
-          String verticalCode =
-              (userData?.verticalCode == "" || userData?.verticalCode == "NA")
-                  ? (requiredOperationCategory.isNotEmpty
-                      ? requiredOperationCategory
-                      : "BLM")
-                  : userData?.verticalCode?.toLowerCase() ?? "";
+
+          String verticalCode = getUserVertical(
+              verticalCode: userData?.verticalCode == ""
+                  ? UserType.unavailable.name
+                  : userData?.verticalCode ?? UserType.unavailable.name,
+              operationCatergory: userData?.operationCategory ?? "");
+
           UserType userType = _getUserType(verticalCode);
           String userRole = userType.userStatus.name;
-          
+
           await _setUserVerticalCodeInSecureStorage(
               verticalCode: userType.name.toLowerCase());
           String userAccessType = response.data?.reporteesList?.isEmpty ?? true

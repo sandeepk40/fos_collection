@@ -196,9 +196,9 @@ class AllocatedAccountCard extends StatelessWidget {
     if (contactNumberEntity.isEmpty) {
       return false;
     }
-    if (isGlobalSearch == true) {
-      return isAllocatedToMyReportee ?? false;
-    }
+    // if (isGlobalSearch == true) {
+    //   return isAllocatedToMyReportee ?? false;
+    // }
     return true;
   }
 

@@ -127,6 +127,11 @@ class CollectionDashboardBloc
 
   FutureOr<void> _onDataSyncStart(StartAccountSyncEvent event,
       Emitter<CollectionDashboardDataState> emit) async {
+    final userEntity = await userInfoRepository.getUserInfo();
+    if (userEntity.userRole == UserRole.noAccess) {
+      emit(state.copyWith(status: CollectionDashboardStatus.appInaccessible));
+    }
+    
     await remoteConfigRepository.storeRemoteConfigData();
     bool isAppInaccessible =
         (await remoteConfigRepository.getRemoteConfigData())

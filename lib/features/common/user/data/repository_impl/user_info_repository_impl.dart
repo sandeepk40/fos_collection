@@ -46,12 +46,15 @@ class UserInfoRepositoryImpl extends UserInfoRepository {
     }
   }
 
-  String getUserVertical(
+  String getUserVerticalCode(
       {required String verticalCode, required String operationCatergory}) {
-    if (operationCatergory.isNotEmpty) {
-      return operationCatergory;
+    if (verticalCode.isNotEmpty && verticalCode != "NA") {
+      return verticalCode.toLowerCase();
     }
-    return verticalCode.toLowerCase();
+
+    return operationCatergory.toLowerCase() == UserType.cas.name
+        ? UserType.cas.name
+        : UserType.unavailable.name;
   }
 
   @override
@@ -60,17 +63,14 @@ class UserInfoRepositoryImpl extends UserInfoRepository {
       return Result.failure(ErrorResponse("", []));
     }
     try {
-            UserInfoResponseModel response =
+      UserInfoResponseModel response =
           await _userInfoApi.fetchLandingCollectionsData();
       switch (checkResponseStatus(response.status!)) {
         case APIStatus.success:
           UserData? userData = response.data?.userData;
           List<Reportee> reporteesList = response.data?.reporteesList ?? [];
-
-          String verticalCode = getUserVertical(
-              verticalCode: userData?.verticalCode == ""
-                  ? UserType.unavailable.name
-                  : userData?.verticalCode ?? UserType.unavailable.name,
+          String verticalCode = getUserVerticalCode(
+              verticalCode: userData?.verticalCode ?? "",
               operationCatergory: userData?.operationCategory ?? "");
 
           UserType userType = _getUserType(verticalCode);

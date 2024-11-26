@@ -323,7 +323,7 @@ class CollectPaymentBloc
   FutureOr<void> _searchIfscCode(
       SearchIfscCodeEvent event, Emitter<CollectPaymentDataState> emit) async {
     final BankMasterDB? bankMasterDB =
-        await paymentRepository.getBankInBankMasterDb(event.ifscCode);
+    await paymentRepository.getBankInBankMasterDb(event.ifscCode);
     if (bankMasterDB != null) {
       isValidIfsc = true;
       paymentEntity.bankName = bankMasterDB.bankName;
@@ -656,7 +656,7 @@ class CollectPaymentBloc
           isDataValid = false;
         }
 
-        if (isChequeNumberValid(
+        if (!isChequeNumberValid(
             chequeNumber: paymentEntity.chequeNumber ?? "")) {
           isDataValid = false;
           CollectionPaymentFieldError collectionPaymentFieldError =
@@ -713,7 +713,7 @@ class CollectPaymentBloc
   }
 
   bool isChequeNumberValidForAutoFin({required String chequeNumber}) {
-    return chequeNumber.length > kMaxAutoFinChequeNumberLength;
+    return chequeNumber.length <= kMaxAutoFinChequeNumberLength;
   }
 
   bool isChequeNumberValidForFinone({required String chequeNumber}) {

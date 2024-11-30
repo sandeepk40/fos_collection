@@ -1,6 +1,8 @@
 import "package:database/collection/data_sync/allocated_accountsync_db_source_impl.dart";
 import "package:firebase_crashlytics/firebase_crashlytics.dart";
 import "package:flutter/cupertino.dart";
+import "package:flutter/services.dart";
+import "package:fos_collection/core/utils/worker.dart";
 import "package:network/repository/models/result.dart";
 import "package:storage/storage_manager.dart";
 
@@ -138,6 +140,7 @@ class AllocatedAccountSyncManagerImpl implements AllocatedAccountSyncManager {
             pageSize: pageSize,
             userIds: userIds,
             lastServerSyncDateTime: lastSyncServerDateTime);
+
     if (result is Success<AllocatedAccountOfflineDataEntity>) {
       var allocatedAccountsCounts = result.data.allocatedAccountsCounts;
 

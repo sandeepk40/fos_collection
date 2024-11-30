@@ -26,6 +26,7 @@ import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../core/extensions/context_extensions.dart";
 import "../../../../../core/utils/common_utils.dart";
 import "../../../../../core/utils/timer_service.dart";
+import "../../../../../core/utils/user_session_info.dart";
 import "../../../../add_contact/add_number/presentation/ui/screens/add_contact_screen.dart";
 import "../../../../common/account/domain/entities/contact_address_entity.dart";
 import "../../../../common/add_address/presentation/ui/add_address_screen.dart";
@@ -488,16 +489,21 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                         } else if (state.status ==
                             AccountDetailStatus.legalHistorySuccess) {
                           Navigator.pop(context);
-                          collectionGlobalNavigatorKey.currentState
-                              ?.push(MaterialPageRoute(builder: (context) {
-                            return ViewLegalHistoryScreen(
-                              fileDataList: state.legalHistoryDocs,
-                              pdfFileDataList: state.legalHistoryPDFDocs,
-                              legalHistoryTitle: state.docSubType ??
-                                  context.allocatedAccountLocalization
-                                      .legalHistoryLabelText,
-                            );
-                          }));
+                          collectionGlobalNavigatorKey.currentState?.push(
+                            MaterialPageRoute(
+                              builder: (context) {
+                                return ViewLegalHistoryScreen(
+                                  fileDataList: state.legalHistoryDocs,
+                                  pdfFileDataList: state.legalHistoryPDFDocs,
+                                  legalHistoryTitle: state.docSubType ??
+                                      context.allocatedAccountLocalization
+                                          .legalHistoryLabelText,
+                                );
+                              },
+                            ),
+                          ).then((value) => context
+                              .read<AccountDetailsBloc>()
+                              .add(ResetStateEvent()));
                         } else if (state.status ==
                             AccountDetailStatus.legalHistoryFailure) {
                           Navigator.pop(context);
@@ -680,6 +686,14 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                                   onActionTap: (actionType) {
                                     switch (actionType) {
                                       case ContactActionItemType.call:
+                                        {
+                                          context
+                                              .read<CloudTelephonyBloc>()
+                                              .add(DecideOnlineCallEvent(
+                                                  contactNumberEntity:
+                                                      widget.listContactNumber,
+                                                  hpaNumber: widget.hpaNumber));
+                                        }
                                         break;
                                       case ContactActionItemType.whatsApp:
                                         {
@@ -765,6 +779,11 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                                   onAlertTap: (alertType) {
                                     switch (alertType) {
                                       case AlertType.linkedLoans:
+                                        if (UserSessionInfo()
+                                            .userInfoEntity
+                                            .isUserHasLimitedAccess) {
+                                          return;
+                                        }
                                         _openLinkedLoansPage(
                                             state.accountDetailsEntity);
                                         break;

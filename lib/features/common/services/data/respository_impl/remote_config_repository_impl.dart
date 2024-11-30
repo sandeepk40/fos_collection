@@ -62,6 +62,12 @@ class RemoteConfigRepositoryImpl extends RemoteConfigRepository {
             remoteConfigValues[RemoteConfigConstants.kEnableDaemonApp],
         demonAppVersion:
             remoteConfigValues[RemoteConfigConstants.kDemonAppVersion],
+        cashDueDayMaxLimit:
+            remoteConfigValues[RemoteConfigConstants.kCashDueDayMaxLimit],
+        chequeDdDueDayMaxLimit:
+            remoteConfigValues[RemoteConfigConstants.kChequeDdDueDayMaxLimit],
+        isAppInaccessible:
+            remoteConfigValues[RemoteConfigConstants.kIsAppInaccessible],
       ));
       kOTPExpiryDuration =
           remoteConfigValues[RemoteConfigConstants.kOtpTimeOut];
@@ -90,15 +96,19 @@ class RemoteConfigRepositoryImpl extends RemoteConfigRepository {
   RemoteConfigEntity _fetchRemoteConfigData(
       RemoteConfigData? remoteConfigData) {
     return RemoteConfigEntity(
-        refreshCollectionData: remoteConfigData?.refreshCollectionData,
-        fosAppVersion: remoteConfigData?.fosAppVersion,
-        fosAppMaintanceMode: remoteConfigData?.fosAppMaintanceMode,
-        forceUpdateTitle: remoteConfigData?.forceUpdateTitle,
-        enableRootDetection: remoteConfigData?.enableRootDetection,
-        forceUpdate: remoteConfigData?.forceUpdate,
-        maintanceTitle: remoteConfigData?.maintanceTitle,
-        offlineMode: remoteConfigData?.offlineMode,
-        enableDaemonApp: remoteConfigData?.enableDaemonApp,
-        demonAppVersion: remoteConfigData?.demonAppVersion?.toInt());
+      refreshCollectionData: remoteConfigData?.refreshCollectionData,
+      fosAppVersion: remoteConfigData?.fosAppVersion,
+      fosAppMaintanceMode: remoteConfigData?.fosAppMaintanceMode,
+      forceUpdateTitle: remoteConfigData?.forceUpdateTitle,
+      enableRootDetection: remoteConfigData?.enableRootDetection,
+      forceUpdate: remoteConfigData?.forceUpdate,
+      maintanceTitle: remoteConfigData?.maintanceTitle,
+      offlineMode: remoteConfigData?.offlineMode,
+      enableDaemonApp: remoteConfigData?.enableDaemonApp,
+      demonAppVersion: remoteConfigData?.demonAppVersion?.toInt(),
+      cashDueDayMaxLimit: remoteConfigData?.cashDueDayMaxLimit?.toInt(),
+      chequeDdDueDayMaxLimit: remoteConfigData?.chequeDdDueDayMaxLimit?.toInt(),
+      isAppInaccessible: remoteConfigData?.isAppInaccessible,
+    );
   }
 }

@@ -28,6 +28,7 @@ class CustomerCardAlertListItemWidget extends StatelessWidget {
   final IconData? suffixIcon;
   final String? userMessageTitle;
   final String? userMessageInfo;
+  final bool? isEnable;
 
   CustomerCardAlertListItemWidget(
       {this.prefixIcon,
@@ -38,6 +39,7 @@ class CustomerCardAlertListItemWidget extends StatelessWidget {
       this.textRightPadding,
       this.textLeftPadding,
       this.textTopPadding,
+      this.isEnable,
       this.textBottomPadding,
       this.width,
       this.showInfoWindow = false,
@@ -132,7 +134,9 @@ class CustomerCardAlertListItemWidget extends StatelessWidget {
                 ),
               ),
               color: context.getColor(
-                AppColor.secondary_light_blue2,
+                (isEnable ?? false)
+                    ? AppColor.secondary_light_blue2
+                    : AppColor.primary_background_grey,
               ),
             ),
             child: Padding(
@@ -162,7 +166,9 @@ class CustomerCardAlertListItemWidget extends StatelessWidget {
                       key: key,
                       suffixIcon,
                       size: Constants.kSize16,
-                      color: context.getColor(AppColor.secondary_blue)),
+                      color: context.getColor((isEnable ?? false)
+                          ? AppColor.secondary_blue
+                          : AppColor.primary_dark_grey)),
                 ],
               ),
             ),

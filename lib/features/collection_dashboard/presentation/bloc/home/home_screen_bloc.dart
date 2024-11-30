@@ -110,11 +110,18 @@ class HomeScreenBloc extends Bloc<HomeScreenEvent, HomeScreenCompletedState> {
     emit(state.copyWith(status: HomeScreenStatus.searchLoading));
     AllocatedAccountsReqEntity reqEntity = AllocatedAccountsReqEntity();
     reqEntity.searchText = event.searchText?.toUpperCase();
-    reqEntity.globalSearch = true;
+    reqEntity.globalSearch = checkUserLimitedAccess();
     listAccounts.clear();
     await _fetchAllocatedAccounts(emit, reqEntity);
     await _updateHomeScreenData(emit, HomeScreenStatus.success,
         searchText: searchText!, isSearchEnabled: true);
+  }
+
+  bool checkUserLimitedAccess() {
+    if (UserSessionInfo().userInfoEntity.isUserHasLimitedAccess) {
+      return false;
+    }
+    return true;
   }
 
   //Search Started

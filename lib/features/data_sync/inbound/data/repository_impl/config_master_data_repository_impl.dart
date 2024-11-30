@@ -3,6 +3,7 @@ import "dart:developer" as developer;
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
 import "../../../../../core/constants/app_constants.dart";
+import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/extensions/list_extensions.dart";
 import "../../../../../core/utils/date_time_helper.dart";
 import "../../../../../network/network_service.dart";
@@ -138,20 +139,6 @@ class ConfigMasterDataRepositoryImpl implements ConfigMasterDataRepository {
         //   }
         //   break;
 
-        case "cashDueDayMaxLimit":
-          var value = getFirstValue<int>(item.configValues);
-          if (value != null) {
-            MasterConfig.dataConfig.cashDueDayMaxLimit = value;
-          }
-          break;
-
-        case "chequeDdDueDayMaxLimit":
-          var value = getFirstValue<int>(item.configValues);
-          if (value != null) {
-            MasterConfig.dataConfig.chequeDdDueDayMaxLimit = value;
-          }
-          break;
-
         case "offlineUsageLockDays":
           var value = getFirstValue<int>(item.configValues);
           if (value != null) {
@@ -225,6 +212,57 @@ class ConfigMasterDataRepositoryImpl implements ConfigMasterDataRepository {
         case "finOne transactions types":
           MasterConfig.paymentDropdown.finOneTransactionList =
               getNestDropdownValueList(item.configValues);
+          break;
+
+        case "Autofin transactions types - BD":
+          for (var item in item.configValues ?? []) {
+            if ((item.value).toLowerCase() == kCashLowerCase &&
+                item.isChildPresent) {
+              MasterConfig.paymentDropdown.autoFinCashBadDebtTransactioList =
+                  getNestDropdownValueList(item.children);
+            } else if ((item.value).toLowerCase() == kChequeLowerCase &&
+                item.isChildPresent) {
+              MasterConfig.paymentDropdown.autoFinChequeBadDebtTransactioList =
+                  getNestDropdownValueList(item.children);
+            } else if ((item.value).toLowerCase() == kDDLowerCase &&
+                item.isChildPresent) {
+              MasterConfig.paymentDropdown.autoFinDDBadDebtTransactioList =
+                  getNestDropdownValueList(item.children);
+            } else if ((item.value).toLowerCase() == kDymamicQRLowerCase &&
+                item.isChildPresent) {
+              MasterConfig
+                      .paymentDropdown.autoFinDynamicQRBadDebtTransactioList =
+                  getNestDropdownValueList(item.children);
+            }
+          }
+          break;
+
+        case "Autofin transactions types - DL":
+          for (var item in item.configValues ?? []) {
+            if ((item.value).toLowerCase() == kCashDisposalLossLowerCase &&
+                item.isChildPresent) {
+              MasterConfig
+                      .paymentDropdown.autoFinCashDisposalLossTransactionList =
+                  getNestDropdownValueList(item.children);
+            } else if ((item.value).toLowerCase() ==
+                    kChequeDisposalLossLowerCase &&
+                item.isChildPresent) {
+              MasterConfig.paymentDropdown
+                      .autoFinChequeDisposalLossTransactionList =
+                  getNestDropdownValueList(item.children);
+            } else if ((item.value).toLowerCase() == kDDDisposalLossLowerCase &&
+                item.isChildPresent) {
+              MasterConfig
+                      .paymentDropdown.autoFinDDDisposalLossTransactionList =
+                  getNestDropdownValueList(item.children);
+            } else if ((item.value).toLowerCase() ==
+                    kDynamicQRDisposalLossLowerCase &&
+                item.isChildPresent) {
+              MasterConfig.paymentDropdown
+                      .autoFinDynamicQRDisposalLossTransactionList =
+                  getNestDropdownValueList(item.children);
+            }
+          }
           break;
 
         case "kTravelDebtExceedLimit":
@@ -509,6 +547,27 @@ class ConfigMasterDataRepositoryImpl implements ConfigMasterDataRepository {
               screenType: ScreenType.dashboard,
               values: getValues<DashboardDataValueEntity>(item.configValues)));
           break;
+        case "Performance-field-LRM":
+          MasterConfig.dataConfig.dashboardDataEntities.add(DashboardDataEntity(
+              item: DashboardItem.performance,
+              usertype: UserType.lrm,
+              values: getValues<DashboardDataValueEntity>(item.configValues)));
+          break;
+        case "Performance-field-LRM-ABM":
+          MasterConfig.dataConfig.dashboardDataEntities.add(DashboardDataEntity(
+              item: DashboardItem.performance,
+              usertype: UserType.lrm,
+              userMode: UserAccessType.abmOrACM,
+              values: getValues<DashboardDataValueEntity>(item.configValues)));
+          break;
+        case "Performance-field-LRM-ABM-Dashboard":
+          MasterConfig.dataConfig.dashboardDataEntities.add(DashboardDataEntity(
+              userMode: UserAccessType.abmOrACM,
+              item: DashboardItem.performance,
+              usertype: UserType.lrm,
+              screenType: ScreenType.dashboard,
+              values: getValues<DashboardDataValueEntity>(item.configValues)));
+          break;
         case "MyTasks-field-BSO":
           MasterConfig.dataConfig.dashboardDataEntities.add(DashboardDataEntity(
               item: DashboardItem.myTask,
@@ -679,6 +738,19 @@ class ConfigMasterDataRepositoryImpl implements ConfigMasterDataRepository {
               item: DashboardItem.myTask,
               usertype: UserType.rtl,
               userMode: UserAccessType.abmOrACM,
+              values: getValues<DashboardDataValueEntity>(item.configValues)));
+          break;
+        case "MyTasks-field-LRM":
+          MasterConfig.dataConfig.dashboardDataEntities.add(DashboardDataEntity(
+              item: DashboardItem.myTask,
+              usertype: UserType.lrm,
+              values: getValues<DashboardDataValueEntity>(item.configValues)));
+          break;
+        case "MyTasks-field-LRM-ABM":
+          MasterConfig.dataConfig.dashboardDataEntities.add(DashboardDataEntity(
+              userMode: UserAccessType.abmOrACM,
+              item: DashboardItem.myTask,
+              usertype: UserType.lrm,
               values: getValues<DashboardDataValueEntity>(item.configValues)));
           break;
         case "Penny Drop Name Percentage":

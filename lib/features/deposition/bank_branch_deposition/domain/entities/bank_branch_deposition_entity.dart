@@ -3,6 +3,7 @@ import "package:image_picker/image_picker.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/utils/common_utils.dart";
 import "../../../../../core/utils/user_session_info.dart";
+import "../../../../common/user/domain/entities/user_info_entity.dart";
 import "../../data/model/bank_branch_deposition_request_model.dart";
 import "../../../unbatched_deposition/domain/entities/unbatched_payment_entity.dart";
 import "bank_branch_ack_pis_entity.dart";
@@ -194,9 +195,12 @@ class BankBranchDepositionEntity with EquatableMixin {
   }
 
   List<String> getPlaceOfDepositList() {
+    final UserInfoEntity userInfoEntity = UserSessionInfo().userInfoEntity;
     if (paymentMode == kCheque.toUpperCase() ||
         paymentMode == kDD ||
-        (isCashCollectedOffline ?? false)) {
+        userInfoEntity.isUserHasLimitedAccess ||
+        (isCashCollectedOffline ?? false) ||
+        (userInfoEntity.verticalCode == UserType.cas.name)) {
       return [kMMFSLBranch];
     } else {
       return [kBank, kMMFSLBranch];
@@ -214,9 +218,13 @@ class BankBranchDepositionEntity with EquatableMixin {
   }
 
   bool isEnablePlaceOfDeposit() {
+    final UserInfoEntity userInfoEntity = UserSessionInfo().userInfoEntity;
+
     return (paymentMode == kCheque.toUpperCase() ||
             paymentMode == kDD ||
-            (isCashCollectedOffline ?? false))
+            userInfoEntity.isUserHasLimitedAccess ||
+            (isCashCollectedOffline ?? false) ||
+            (userInfoEntity.verticalCode == UserType.cas.name))
         ? false
         : true;
   }

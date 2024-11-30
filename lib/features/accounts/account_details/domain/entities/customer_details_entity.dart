@@ -1,6 +1,8 @@
 import "package:dls/assets/f_o_s_icons_icons.dart";
 import "../../../../../core/collection_enums.dart";
 import "../../../../../core/constants/app_strings.dart";
+import "../../../../../core/utils/user_session_info.dart";
+import "../../../../common/user/user_info_imports.dart";
 import "contact_action_item_entity.dart";
 
 class CustomerDetailsEntity {
@@ -51,7 +53,8 @@ class CustomerDetailsEntity {
       ContactActionItemEntity(
           iconData: FOSIcons.assignment,
           label: kViewStatCard,
-          isEnabled: !isOffline,
+          isEnabled: !isOffline &&
+              !UserSessionInfo().userInfoEntity.isUserHasLimitedAccess,
           contactActionItemType: ContactActionItemType.viewStatCard),
       ContactActionItemEntity(
           iconData: FOSIcons.do_insurance_icon,

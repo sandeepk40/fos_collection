@@ -1,4 +1,6 @@
 import "package:firebase_crashlytics/firebase_crashlytics.dart";
+import "package:flutter/services.dart";
+import "../../../../../core/utils/worker.dart";
 import "package:intl/intl.dart";
 import "package:network/repository/models/result.dart";
 import "../../../../../core/constants/app_constants.dart";
@@ -24,6 +26,7 @@ class AllocatedAccountSyncRepositoryImpl
   final PaymentHistoryApi _paymentHistoryApi;
   final AllocatedAccountSyncDBSource _accountSyncDb;
   final AccountLastSyncApi _accountLastSyncApi;
+  late Worker worker;
 
   AllocatedAccountSyncRepositoryImpl({
     AllocatedAccountSyncApi? accountSyncApi,
@@ -39,9 +42,14 @@ class AllocatedAccountSyncRepositoryImpl
                 buildNumber: databaseSchemaVersion),
         _accountLastSyncApi = accountLastSyncApi ??
             AccountLastSyncApi(CollectionNetworkClient().dio) {
+    init();
     _accountSyncDb.setLogs(logs: (message) {
       FirebaseCrashlytics.instance.log(message);
     });
+  }
+
+  Future<void> init() async {
+    worker = await Worker.spawn();
   }
 
   @override
@@ -56,13 +64,21 @@ class AllocatedAccountSyncRepositoryImpl
       String? dateString = lastSyncDate != null
           ? DateFormat(DateTimeHelper.dateFormatDdMMyyyy).format(lastSyncDate)
           : null;
-      AllocatedAccountOfflineResp response =
-          await _accountSyncApi.fetchAllocatedAccountsForOffline(
-              lastSyncDate: dateString,
-              pageNumber: pageNumber,
-              pageSize: pageSize,
-              isOffline: true,
-              userIds: userIds);
+      // AllocatedAccountOfflineResp response =
+      //     await _accountSyncApi.fetchAllocatedAccountsForOffline(
+      //         lastSyncDate: dateString,
+      //         pageNumber: pageNumber,
+      //         pageSize: pageSize,
+      //         isOffline: true,
+      //         userIds: userIds);
+      RootIsolateToken token = RootIsolateToken.instance!;
+      final response = await worker.makeApiCall({
+        "token": token,
+        "pageNumber": pageNumber,
+        "pageSize": pageSize,
+        "userIds": userIds,
+        "lastSyncDate": dateString,
+      });
       switch (checkResponseStatus(response.status?.toLowerCase() ?? "")) {
         case APIStatus.success:
           // Save into database

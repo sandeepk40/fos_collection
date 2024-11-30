@@ -1,18 +1,21 @@
 import "dart:collection";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/entity/contact_number_entity.dart";
+import "../abstract_entities/borrower_information_abstract_entity.dart";
 import "contact_address_entity.dart";
 import "../../presentation/ui/components/table_widget.dart";
 
-class CoBorrowerEntity {
+class CoBorrowerEntity extends BorrowerInformationEntity {
   String? firstName;
   String? lastName;
   String? middleName;
   ContactAddressEntity? permanentAddress;
   ContactAddressEntity? currentAddress;
+  @override
   String? mobileNumber;
   String? title;
   List<ContactAddressEntity>? contactAddresses;
+  @override
   List<ContactNumberEntity>? contactNumbers;
 
   CoBorrowerEntity(
@@ -70,7 +73,7 @@ class CoBorrowerEntity {
     return ContactAddressEntity();
   }
 
-  String getMobile(List<ContactNumberEntity> contactNumbers, String type) {
+String getMobile(List<ContactNumberEntity> contactNumbers, String type) {
     for (var mobile in contactNumbers) {
       if (mobile.type?.toLowerCase() == type.toLowerCase()) {
         return mobile.phoneNumber ?? "";

@@ -7,6 +7,7 @@ import "../../../../../../core/collection_enums.dart";
 import "../../../../../../core/constants/app_colors.dart";
 import "../../../../../../core/entity/contact_number_entity.dart";
 import "../../../../../../core/extensions/collection_localization_extension.dart";
+import "../../../../../../core/utils/user_session_info.dart";
 import "../../../domain/entities/account_details_alert_entity.dart";
 import "../../../domain/entities/account_details_entity.dart";
 import "contact_action_item_widget.dart";
@@ -145,6 +146,8 @@ class CustomerDetailsWidget extends StatelessWidget {
                 itemBuilder: (BuildContext context, int index) {
                   return CustomerCardAlertListItemWidget(
                       alertEntity: accountDetailsEntity.alerts![index],
+                      isEnable: isAlertEnable(
+                          alertsList: accountDetailsEntity.alerts![index]),
                       showInfoWindow: _showInfo(
                           accountDetailsEntity.alerts![index].alertType),
                       prefixIcon: _prefixIcon(
@@ -184,6 +187,13 @@ class CustomerDetailsWidget extends StatelessWidget {
         ],
       ),
     );
+  }
+
+  bool isAlertEnable({required AccountDetailsAlertEntity alertsList}) {
+    return (alertsList.alertType == AlertType.linkedLoans &&
+            accountDetailsEntity.isUserHasLimitedAccess == true)
+        ? false
+        : true;
   }
 
   bool _showInfo(AlertType alertType) {

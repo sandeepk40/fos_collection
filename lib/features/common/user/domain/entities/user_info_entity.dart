@@ -7,6 +7,7 @@ class UserInfoEntity with EquatableMixin {
   final String? name;
   final String? designationCode;
   final String? branchCode;
+  final String? verticalCode;
   final String? emailId;
   final String? mobileNo;
   final UserRole? userRole;
@@ -21,6 +22,7 @@ class UserInfoEntity with EquatableMixin {
       this.designationCode,
       this.branchCode,
       this.emailId,
+      this.verticalCode,
       this.isConsentRequired,
       this.mobileNo,
       this.userRole = UserRole.businessAndCollections,
@@ -40,6 +42,7 @@ class UserInfoEntity with EquatableMixin {
       designationCode: designationCode,
       branchCode: branchCode,
       emailId: emailId,
+      verticalCode: verticalCode,
       isConsentRequired: isConsentRequired,
       mobileNo: mobileNo,
       userRole: userRole ?? this.userRole,
@@ -59,6 +62,9 @@ class UserInfoEntity with EquatableMixin {
         return false;
     }
   }
+
+  bool get isUserHasLimitedAccess =>
+      UserLimitedAccessVerticals.isUserVerticalHasLimitedAccess(verticalCode);
 
   @override
   List<Object?> get props => [
@@ -88,12 +94,33 @@ enum UserType {
   chb,
   cnp,
   cbd,
+  cas,
   bdm,
   bpl,
   b2w,
   rpv,
   rcv3,
-  rtl
+  rtl,
+  ccc,
+  lrm,
 }
 
 enum UserRole { businessAndCollections, collections, noAccess, none }
+
+enum UserLimitedAccessVerticals {
+  ccc("ccc");
+
+  const UserLimitedAccessVerticals(this.name);
+
+  static bool isUserVerticalHasLimitedAccess(String? value) {
+    for (UserLimitedAccessVerticals verticals
+        in UserLimitedAccessVerticals.values) {
+      if (verticals.name == value) {
+        return true;
+      }
+    }
+    return false; //by default
+  }
+
+  final String name;
+}

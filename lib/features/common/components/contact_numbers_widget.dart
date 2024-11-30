@@ -3,6 +3,7 @@ import "package:flutter/material.dart";
 import "../../../core/components/bottom_sheet_dropdown_widget.dart";
 import "../../../core/entity/contact_number_entity.dart";
 import "../../../core/extensions/collection_localization_extension.dart";
+import "../../../core/extensions/string_extensions.dart";
 import "contact_number_list_widget.dart";
 
 class ContactNumbersWidget extends StatelessWidget {
@@ -14,6 +15,7 @@ class ContactNumbersWidget extends StatelessWidget {
       this.isContactVisible,
       this.onSelectedNewNumber,
       this.hintText,
+      this.isContactNumberMasked,
       this.showAddContact});
 
   final List<ContactNumberEntity>? contactNumberList;
@@ -23,6 +25,21 @@ class ContactNumbersWidget extends StatelessWidget {
   final Function(int selectedIndex) onSelectedContactNumber;
   final Function()? onSelectedNewNumber;
   final bool? isContactVisible;
+  final bool? isContactNumberMasked;
+
+  List<ContactNumberEntity>? getContactNumber(
+      {required List<ContactNumberEntity> contactNumberList}) {
+    if (contactNumberList.isEmpty) {
+      return contactNumberList;
+    }
+    if (isContactNumberMasked == true) {
+      for (var value in contactNumberList) {
+        value.isMobileMasked = true;
+      }
+    }
+    return contactNumberList;
+  }
+
 
   @override
   Widget build(BuildContext context) {
@@ -30,13 +47,18 @@ class ContactNumbersWidget extends StatelessWidget {
       helperText: (contactNumberText?.isNotEmpty ?? false)
           ? hintText ?? context.collectionCommonLocalization.selectAContactText
           : "",
-      valueText: contactNumberText,
+      valueText: (isContactNumberMasked ?? false)
+          ? contactNumberText?.maskContactNumber()
+          : contactNumberText,
       hintText:
           hintText ?? context.collectionCommonLocalization.selectAContactText,
       isMandatoryField: true,
       openBottomSheet: () {
-        _showBottomSheetContact(context, contactNumberList ?? [],
-            showAddContact ?? false, isContactVisible ?? false);
+       _showBottomSheetContact(
+            context,
+            getContactNumber(contactNumberList: contactNumberList ?? []),
+            showAddContact ?? false,
+            isContactVisible ?? false);
       },
     );
   }

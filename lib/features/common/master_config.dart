@@ -29,6 +29,14 @@ class _MasterPaymentDropdown {
   List<String> denominationsList = [];
   List<NestedConfigDropdown> autoFinTransactionList = [];
   List<NestedConfigDropdown> finOneTransactionList = [];
+  List<NestedConfigDropdown> autoFinCashBadDebtTransactioList = [];
+  List<NestedConfigDropdown> autoFinChequeBadDebtTransactioList = [];
+  List<NestedConfigDropdown> autoFinDynamicQRBadDebtTransactioList = [];
+  List<NestedConfigDropdown> autoFinDDBadDebtTransactioList = [];
+  List<NestedConfigDropdown> autoFinCashDisposalLossTransactionList = [];
+  List<NestedConfigDropdown> autoFinChequeDisposalLossTransactionList = [];
+  List<NestedConfigDropdown> autoFinDDDisposalLossTransactionList = [];
+  List<NestedConfigDropdown> autoFinDynamicQRDisposalLossTransactionList = [];
 }
 
 class _MasterDataConfig {
@@ -41,8 +49,6 @@ class _MasterDataConfig {
   String viewSOASuccessFileName = "Success.html";
   String viewSOAContractNotExist = "ContractNotExist.html";
   String viewSOAUnderMaintenance = "ContrLvlMainatInProg.html";
-  int cashDueDayMaxLimit = 2;
-  int chequeDdDueDayMaxLimit = 4;
   int offlineUsageLockDays = 2;
   int kAddCommentsMaxLength = 500;
   int kAddressMaxLength = 500;

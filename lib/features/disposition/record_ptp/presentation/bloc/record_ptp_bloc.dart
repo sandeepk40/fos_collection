@@ -31,6 +31,8 @@ import "../../../../common/account/domain/entities/allocated_account_entity.dart
 import "../../../../common/account/domain/entities/contact_address_entity.dart";
 import "../../../../common/account/domain/repositories/allocated_accounts_repository.dart";
 import "../../../../common/master_config.dart";
+import "../../../../common/services/data/respository_impl/remote_config_repository_impl.dart";
+import "../../../../common/services/domain/repository/remote_config_repository.dart";
 import "../../../../common/user/domain/entities/user_info_entity.dart";
 import "../../../../common/user_location/data/local/user_location_db_data_source.dart";
 import "../../../../data_sync/inbound/data/repository_impl/config_master_data_repository_impl.dart";
@@ -99,10 +101,12 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
   RecordPtpEntity recordPtpMomEntity = RecordPtpEntity();
   List<UnDepositedPaymentsEntity> unDepositedPaymentsListEntity = [];
   PtpMomFieldError? fieldError;
+  UserInfoEntity? userInfoEntity;
   int counter = 0;
   late SystemStatusManager systemStatusManager;
   late ConfigMasterDataRepository configMasterDataRepository;
   late UserLocationDbDataSourceImpl userLocationDbDataSourceImpl;
+  late RemoteConfigRepository remoteConfigRepository;
 
   RecordPtpBloc({
     RecordPtpRepositoryManager? recordPtpMomRepository,
@@ -114,7 +118,10 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     Storage? storage,
     UserLocationDbDataSourceImpl? userLocationDbDataSourceImpl,
     ConfigMasterDataRepository? configMasterDataRepository,
+    RemoteConfigRepository? remoteConfigRepository,
   }) : super(RecordPtpDataState()) {
+    userInfoEntity = UserSessionInfo().userInfoEntity;
+    state.userInfoEntity = userInfoEntity;
     this.allocatedAccountsRepository = allocatedAccountsRepository ??
         AllocatedAccountsRepositoryImpl(
             networkInfo: NetworkConnectivityInfo(),
@@ -173,6 +180,8 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
                     datetimeSettingWrapper: DatetimeSettingWrapper())));
     this.configMasterDataRepository =
         configMasterDataRepository ?? ConfigMasterDataRepositoryImpl();
+    this.remoteConfigRepository =
+        remoteConfigRepository ?? RemoteConfigRepositoryImpl();
     on<RecordPtpFieldChangeEvent>(_getFieldChange);
     on<RecordPtpFieldSubmitEvent>(_onCheckAllDeniedRestriction);
     on<GetAllocatedAccountEvent>(_getAllocatedAccounts);
@@ -348,12 +357,16 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
 
   FutureOr<void> _getAllocatedAccounts(
       GetAllocatedAccountEvent event, Emitter<RecordPtpDataState> emit) async {
+    UserInfoEntity userInfoEntity = UserSessionInfo().userInfoEntity;
+
     recordPtpMomEntity.userId = await storage.getItem(key: userID);
     recordPtpMomEntity.selectAddressEntity = null;
     recordPtpMomEntity.selectContactEntity = null;
     recordPtpMomEntity.isSendPaymentLinkStatus = event.isSendPaymentLinkStatus;
     recordPtpMomEntity.isCollectPaymentStatus = event.isCollectPaymentStatus;
     recordPtpMomEntity.isAllocatedUser = event.isAllocatedUser;
+    recordPtpMomEntity.isUserHasLimitedAccess =
+        UserSessionInfo().userInfoEntity.isUserHasLimitedAccess;
     if (event.isAllocatedUser) {
       AllocatedAccountEntity? allocatedAccountEntity =
           allocatedAccountsRepository
@@ -366,13 +379,16 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
         await getAccountDetailsApi(event.hpaNumber ?? "", emit);
       } else {
         recordPtpMomEntity.allocatedAccountEntity = allocatedAccountEntity;
+        recordPtpMomEntity.isAccountBadDebt =
+            allocatedAccountEntity.contractStatus == kBadDebt;
+        recordPtpMomEntity.isAccountDisposalLoss =
+            allocatedAccountEntity.contractStatus == kDL;
         _updateUIBasedOnFields(emit, isShowLoader: true);
       }
     } else {
       emit(state.copyWith(showLoader: true));
       await getAccountDetailsApi(event.hpaNumber ?? "", emit);
     }
-    UserInfoEntity userInfoEntity = UserSessionInfo().userInfoEntity;
     await Future.wait([
       _getMasterData(emit),
       _checkLinkedLoan(event, emit),
@@ -532,6 +548,11 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
   void handleAccountDetailsSuccess(Emitter<RecordPtpDataState> emit,
       AccountDetailsEntity accountDetailsEntity) {
     recordPtpMomEntity.userId = accountDetailsEntity.allocatedUser;
+    recordPtpMomEntity.isAccountBadDebt =
+        accountDetailsEntity.loanDetailsEntity?.contractStatus == kBadDebt;
+    recordPtpMomEntity.isAccountDisposalLoss =
+        accountDetailsEntity.loanDetailsEntity?.contractStatus == kDL;
+
     recordPtpMomEntity.allocatedAccountEntity =
         _mapToAllocatedAccountEntity(accountDetailsEntity);
     _updateUIBasedOnFields(emit, isShowLoader: true);
@@ -600,6 +621,19 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
           )
           .toList(),
     );
+  }
+
+  List<ContactNumberEntity> getContactNumber(
+      {required List<ContactNumberEntity> contactNumberEntity}) {
+    if (UserSessionInfo().userInfoEntity.isUserHasLimitedAccess) {
+      if (contactNumberEntity.isNotEmpty) {
+        for (var value in contactNumberEntity) {
+          value.isMobileMasked =
+              UserSessionInfo().userInfoEntity.isUserHasLimitedAccess;
+        }
+      }
+    }
+    return contactNumberEntity;
   }
 
   FutureOr<void> _getFieldChange(
@@ -1457,12 +1491,13 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
         showLoader: isShowLoader,
         isAddNumber: _isAddContactNumber(),
         isAddAddress: _isAddAddress(),
+        userInfoEntity: userInfoEntity,
         isOffline: recordPtpMomEntity.isOffline);
   }
 
   FutureOr<void> _restrictNonDigitalPayment(emit) async {
     if (unDepositedPaymentsListEntity.isNotEmpty) {
-      String errMsg = _getRestrictionMsg(unDepositedPaymentsListEntity);
+      String errMsg = await _getRestrictionMsg(unDepositedPaymentsListEntity);
       if (errMsg.isNotEmpty) {
         emit(state.copyWith(
             unDepositedPaymentsErrMsg: errMsg,
@@ -1473,8 +1508,8 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     }
   }
 
-  String _getRestrictionMsg(
-      List<UnDepositedPaymentsEntity> unDepositedPaymentsListEntity) {
+  Future<String> _getRestrictionMsg(
+      List<UnDepositedPaymentsEntity> unDepositedPaymentsListEntity) async {
     List<UnDepositedPaymentsEntity> cashUnDepositedPayments = [];
     List<UnDepositedPaymentsEntity> chequeDdUnDepositedPayments = [];
     DateTime? cashOldestReceiptDate;
@@ -1482,6 +1517,14 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     bool showCashErrMsg = false;
     bool showChequeDdErrMsg = false;
     String errorMessage = "";
+    int cashDueDayMaxLimit =
+        ((await remoteConfigRepository.getRemoteConfigData())
+                .cashDueDayMaxLimit ??
+            2);
+    int chequeDdDueDayMaxLimit =
+        ((await remoteConfigRepository.getRemoteConfigData())
+                .cashDueDayMaxLimit ??
+            4);
 
     cashUnDepositedPayments = unDepositedPaymentsListEntity
         .where((element) =>
@@ -1506,20 +1549,21 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     }
     if (cashOldestReceiptDate != null &&
         cashOldestReceiptDate.difference(DateTime.now()).inDays.abs() >
-            MasterConfig.dataConfig.cashDueDayMaxLimit) {
+            cashDueDayMaxLimit) {
       showCashErrMsg = true;
     }
     if (chequeDdOldestReceiptDate != null &&
         chequeDdOldestReceiptDate.difference(DateTime.now()).inDays.abs() >
-            MasterConfig.dataConfig.chequeDdDueDayMaxLimit) {
+            chequeDdDueDayMaxLimit) {
       showChequeDdErrMsg = true;
     }
+
     if (showCashErrMsg && showChequeDdErrMsg) {
       errorMessage = kDueDayErrorMessage;
     } else if (showCashErrMsg) {
-      errorMessage = kCashDueDayErrorMessage();
+      errorMessage = kCashDueDayErrorMessage(cashDueDayMaxLimit);
     } else if (showChequeDdErrMsg) {
-      errorMessage = kChequeDdDueDayErrorMessage();
+      errorMessage = kChequeDdDueDayErrorMessage(chequeDdDueDayMaxLimit);
     }
     return errorMessage;
   }

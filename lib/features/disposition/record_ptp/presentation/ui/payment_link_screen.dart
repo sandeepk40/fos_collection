@@ -248,6 +248,10 @@ class _PaymentLinkScreenState extends State<PaymentLinkScreen> {
                                       onDropDownSelection: (value) {},
                                     ),
                                     ContactNumbersWidget(
+                                        isContactNumberMasked: state
+                                                .recordPtpEntity
+                                                ?.isUserHasLimitedAccess ??
+                                            false,
                                         isContactVisible:
                                             state.isAddNumber ?? false,
                                         hintText: kMobileNumber,

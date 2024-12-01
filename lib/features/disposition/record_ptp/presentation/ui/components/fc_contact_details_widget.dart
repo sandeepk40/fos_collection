@@ -9,6 +9,7 @@ import "../../../../../../core/collection_enums.dart";
 import "../../../../../../core/constants/app_colors.dart";
 import "../../../../../../core/entity/contact_number_entity.dart";
 import "../../../../../../core/extensions/collection_localization_extension.dart";
+import "../../../../../../core/utils/common_utils.dart";
 
 class FcContactDetailsWidget extends StatelessWidget {
   final ContactNumberEntity contactEntity;
@@ -74,7 +75,10 @@ class FcContactDetailsWidget extends StatelessWidget {
                       ),
                       SizedBox(height: Constants.kSize8),
                       Text(
-                        contactEntity.phoneNumber.toString(),
+                        (contactEntity.isMobileMasked ?? false)
+                            ? CommonUtils.getMaskedNumber(
+                                contactEntity.phoneNumber ?? "")
+                            : contactEntity.phoneNumber.toString(),
                         style: AppFonts.georamaSemiBold16,
                       ),
                       SizedBox(height: Constants.kSize5),

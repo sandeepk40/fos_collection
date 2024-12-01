@@ -13,11 +13,14 @@ extension UserTypeExtension on UserType {
         return UserRole.businessAndCollections;
       case UserType.csb:
       case UserType.chb:
+      case UserType.cas:
       case UserType.cnp:
       case UserType.cbd:
       case UserType.rpv:
       case UserType.rcv3:
       case UserType.rtl:
+      case UserType.ccc:
+      case UserType.lrm:
         return UserRole.collections;
       case UserType.bpl:
       case UserType.b2w:

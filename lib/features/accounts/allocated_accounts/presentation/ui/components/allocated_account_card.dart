@@ -4,11 +4,13 @@ import "package:dls/colors/app_colors.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/fonts/app_fonts.dart";
 import "package:flutter/material.dart";
+import "package:flutter_bloc/flutter_bloc.dart";
 import "../../../../../../core/collection_enums.dart";
 import "../../../../../../core/constants/allocated_accounts_widget_keys.dart";
 import "../../../../../../core/constants/app_colors.dart";
 import "../../../../../../core/entity/contact_number_entity.dart";
 import "../../../../../../core/extensions/collection_localization_extension.dart";
+import "../../../../../common/cloud_telephony/bloc/cloud_telephony_bloc.dart";
 import "../../../../../common/cloud_telephony/widget/call_widget.dart";
 import "../../../../../widgets/key_value_widget.dart";
 import "../../../allocated_accounts_constants.dart";
@@ -32,9 +34,12 @@ class AllocatedAccountCard extends StatelessWidget {
       required this.riskRatingColor,
       required this.contactNumberEntity,
       this.onTapCard,
+      this.isAllocatedToMyReportee = false,
+      this.isGlobalSearch = false,
       this.is3BrokenPTP = false});
 
   final Function()? onTapCard;
+  final bool? isGlobalSearch;
   final String accountName;
   final String loanAccountNumber;
   final String amount;
@@ -49,6 +54,7 @@ class AllocatedAccountCard extends StatelessWidget {
   final bool is3BrokenPTP;
   final String riskRatingText;
   final Color riskRatingColor;
+  final bool? isAllocatedToMyReportee;
   final List<ContactNumberEntity> contactNumberEntity;
 
   @override
@@ -172,10 +178,28 @@ class AllocatedAccountCard extends StatelessWidget {
           CallWidget(
             contactNumberEntity: contactNumberEntity,
             hpaNumber: loanAccountNumber,
+            onTap: isCallOptionEnable()
+                ? () {
+                    context.read<CloudTelephonyBloc>().add(
+                        DecideOnlineCallEvent(
+                            contactNumberEntity: contactNumberEntity,
+                            hpaNumber: loanAccountNumber));
+                  }
+                : null,
           ),
         ],
       ),
     );
+  }
+
+  bool isCallOptionEnable() {
+    if (contactNumberEntity.isEmpty) {
+      return false;
+    }
+    // if (isGlobalSearch == true) {
+    //   return isAllocatedToMyReportee ?? false;
+    // }
+    return true;
   }
 
   ShapeDecoration _getCardDecoration(BuildContext context) {

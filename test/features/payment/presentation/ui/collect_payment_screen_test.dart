@@ -236,6 +236,19 @@ void main() {
     ]),
     NestedConfigDropdown(value: "Travel debt"),
   ];
+  MasterConfig.paymentDropdown.autoFinCashBadDebtTransactioList = [
+    NestedConfigDropdown(value: "Bad Debts - Recovery"),
+    NestedConfigDropdown(value: "Closed Contract Balance"),
+  ];
+  MasterConfig.paymentDropdown.autoFinChequeBadDebtTransactioList = [
+    NestedConfigDropdown(value: "Closed Contract Balance"),
+  ];
+  MasterConfig.paymentDropdown.autoFinDDBadDebtTransactioList = [
+    NestedConfigDropdown(value: "Closed Contract Balance"),
+  ];
+  MasterConfig.paymentDropdown.autoFinDynamicQRBadDebtTransactioList = [
+    NestedConfigDropdown(value: "Installment amount"),
+  ];
 
   setUpAll(() async {
     TestWidgetsFlutterBinding.ensureInitialized();
@@ -328,6 +341,80 @@ void main() {
           ..add(InitialCollectPaymentEvent(
               recordPtpEntity:
                   getRecordPtpEntity(type: kCash, accountType: kAutofin))),
+        child: CollectPaymentScreen(),
+      ),
+    );
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+    expect(find.byKey(CollectPaymentWidgetKeys.scaffold), findsOneWidget);
+
+    collectPaymentBloc
+        .add(getCollectionFieldChangeEvent(CollectPaymentEnum.contact));
+
+    collectPaymentBloc.paymentEntity.transactionList![0].value = 200;
+    collectPaymentBloc.paymentEntity.transactionList![0].selectedChildName =
+        "MLS";
+
+    collectPaymentBloc
+        .add(getCollectionFieldChangeEvent(CollectPaymentEnum.transactionList));
+
+    collectPaymentBloc.paymentEntity.denominationList![0].value = "500";
+    collectPaymentBloc.paymentEntity.denominationList![0].quantity = 1;
+    collectPaymentBloc.paymentEntity.denominationList![0].total = 500;
+
+    collectPaymentBloc.add(
+        getCollectionFieldChangeEvent(CollectPaymentEnum.denominationList));
+
+    collectPaymentBloc.add(SubmitCollectPaymentEvent());
+
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+
+    expect(find.byKey(CollectPaymentWidgetKeys.successAlert).first,
+        findsOneWidget);
+  });
+
+  testWidgets(
+      "renders CollectPaymentDataState State with CASH flow - Account Type AUTOFIN and Contract Type Bad Debt ",
+      (WidgetTester tester) async {
+    final RecordPtpRepositoryManagerImpl recordPtpMomRepositoryImpl =
+        RecordPtpRepositoryManagerImpl(
+      allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSource(),
+      networkInfo: MockNetworkConnectivityInfo(),
+      recordPtpMomApi: MockRecordPtpApi(),
+      dataSource: MockOutboundSyncEventDBSourceImpl(),
+      fileHandler: MockFileHandler(fileSystem: FileSystem()),
+      uploadRepository: MockCloudUploadRepository(),
+      isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
+    );
+
+    final PaymentRepositoryManagerImpl paymentRepositoryImpl =
+        PaymentRepositoryManagerImpl(
+      networkInfo: MockNetworkConnectivityInfo(),
+      recordPtpApi: MockRecordPtpApi(),
+      paymentApi: MockCollectPaymentApi(),
+      masterDatabaseConnector: MockMasterDatabaseConnector(),
+      masterDataRepository: MockPTPMOMMasterDataRepository(),
+      dataSource: MockOutboundSyncEventDBSourceImpl(),
+      fileHandler: MockFileHandler(fileSystem: FileSystem()),
+      accountSyncDb: mockAllocatedAccountSyncDBSource,
+      uploadRepository: MockCloudUploadRepository(),
+      isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
+    );
+    final CollectPaymentBloc collectPaymentBloc = CollectPaymentBloc(
+        recordPtpMomRepository: recordPtpMomRepositoryImpl,
+        paymentRepository: paymentRepositoryImpl,
+        userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
+        allocatedAccountsRepository: MockAllocatedAccountsRepository(),
+        systemStatusManager: MockSystemStatusManager());
+    final TestableWidgetWrapper widget = TestableWidgetWrapper(
+      childWidget: BlocProvider<CollectPaymentBloc>(
+        create: (_) => collectPaymentBloc
+          ..add(InitialCollectPaymentEvent(
+              recordPtpEntity: getRecordPtpBadDebtEntity(
+                  type: kCash, accountType: kAutofin))),
         child: CollectPaymentScreen(),
       ),
     );

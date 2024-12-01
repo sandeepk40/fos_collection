@@ -3,6 +3,7 @@ import "dart:convert";
 import "dart:io";
 import "dart:typed_data";
 import "package:flutter/material.dart";
+import "../../features/accounts/allocated_accounts/allocated_accounts_constants.dart";
 import "user_session_info.dart";
 import "package:geolocator/geolocator.dart";
 import "package:network/utils/connectivity_info.dart";
@@ -300,6 +301,112 @@ class CommonUtils {
                 .toList(),
             value: 0))
         .toList();
+  }
+
+  static List<TransactionTypeData> getAutoFinTransactioBadDebtList(
+      {required String transactionMode}) {
+    switch (transactionMode) {
+      case kCash:
+        return MasterConfig.paymentDropdown.autoFinCashBadDebtTransactioList
+            .map((e) => TransactionTypeData(
+                name: e.value.trim(),
+                code: 0,
+                children: e.children
+                    ?.map((e) => TransactionTypeData(
+                        name: e.value.trim(), code: 0, children: [], value: 0))
+                    .toList(),
+                value: 0))
+            .toList();
+      case kCheque:
+        return MasterConfig.paymentDropdown.autoFinChequeBadDebtTransactioList
+            .map((e) => TransactionTypeData(
+                name: e.value.trim(),
+                code: 0,
+                children: e.children
+                    ?.map((e) => TransactionTypeData(
+                        name: e.value.trim(), code: 0, children: [], value: 0))
+                    .toList(),
+                value: 0))
+            .toList();
+      case kDD:
+        return MasterConfig.paymentDropdown.autoFinDDBadDebtTransactioList
+            .map((e) => TransactionTypeData(
+                name: e.value.trim(),
+                code: 0,
+                children: e.children
+                    ?.map((e) => TransactionTypeData(
+                        name: e.value.trim(), code: 0, children: [], value: 0))
+                    .toList(),
+                value: 0))
+            .toList();
+      case kDynamicQR:
+        return MasterConfig
+            .paymentDropdown.autoFinDynamicQRBadDebtTransactioList
+            .map((e) => TransactionTypeData(
+                name: e.value.trim(),
+                code: 0,
+                children: e.children
+                    ?.map((e) => TransactionTypeData(
+                        name: e.value.trim(), code: 0, children: [], value: 0))
+                    .toList(),
+                value: 0))
+            .toList();
+    }
+    return [];
+  }
+
+  static List<TransactionTypeData> getAutoFinTransactionListForDisposalLoss(
+      {required String transactionMode}) {
+    switch (transactionMode) {
+      case kCash:
+        return MasterConfig
+            .paymentDropdown.autoFinCashDisposalLossTransactionList
+            .map((e) => TransactionTypeData(
+                name: e.value.trim(),
+                code: 0,
+                children: e.children
+                    ?.map((e) => TransactionTypeData(
+                        name: e.value.trim(), code: 0, children: [], value: 0))
+                    .toList(),
+                value: 0))
+            .toList();
+      case kCheque:
+        return MasterConfig
+            .paymentDropdown.autoFinChequeDisposalLossTransactionList
+            .map((e) => TransactionTypeData(
+                name: e.value.trim(),
+                code: 0,
+                children: e.children
+                    ?.map((e) => TransactionTypeData(
+                        name: e.value.trim(), code: 0, children: [], value: 0))
+                    .toList(),
+                value: 0))
+            .toList();
+      case kDD:
+        return MasterConfig.paymentDropdown.autoFinDDDisposalLossTransactionList
+            .map((e) => TransactionTypeData(
+                name: e.value.trim(),
+                code: 0,
+                children: e.children
+                    ?.map((e) => TransactionTypeData(
+                        name: e.value.trim(), code: 0, children: [], value: 0))
+                    .toList(),
+                value: 0))
+            .toList();
+      case kDynamicQR:
+        return MasterConfig
+            .paymentDropdown.autoFinDynamicQRDisposalLossTransactionList
+            .map((e) => TransactionTypeData(
+                name: e.value.trim(),
+                code: 0,
+                children: e.children
+                    ?.map((e) => TransactionTypeData(
+                        name: e.value.trim(), code: 0, children: [], value: 0))
+                    .toList(),
+                value: 0))
+            .toList();
+    }
+    return [];
   }
 
   static Future<bool> getNetworkStatus() async {
@@ -686,6 +793,24 @@ class CommonUtils {
         .split(" ")
         .map((word) => capitalizeFirstLetter(word))
         .join(" ");
+  }
+
+  static String getMaskedNumber(String mobileNo) {
+    if (RegExp(AllocatedAccountsConstants.kMobileNumberRegXText)
+        .hasMatch(mobileNo)) {
+      return "$kMaskingString${mobileNo.substring(6)}";
+    }
+    return mobileNo;
+  }
+
+  static List<ContactNumberEntity> getContactListMaskedMobileNumber(
+      {required List<ContactNumberEntity> contactNumberEntity}) {
+    if (contactNumberEntity.isNotEmpty) {
+      for (var value in contactNumberEntity) {
+        value.phoneNumber = getMaskedNumber(value.phoneNumber ?? "");
+      }
+    }
+    return contactNumberEntity;
   }
 
   static String getEmpCodeLastFourCharacters() {

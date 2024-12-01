@@ -13,6 +13,7 @@ class CallWidget extends StatelessWidget {
     super.key,
     required this.contactNumberEntity,
     required this.hpaNumber,
+    required this.onTap,
     this.isCircleCallButton = true,
     this.isPositionRequired = true,
   });
@@ -20,12 +21,20 @@ class CallWidget extends StatelessWidget {
   final String hpaNumber;
   final bool isCircleCallButton;
   final bool isPositionRequired;
+  final void Function()? onTap;
 
   bool isContactNumberAvailable() {
     if (contactNumberEntity.isEmpty) {
       return false;
     }
     return contactNumberEntity.first.phoneNumber?.isNotEmpty ?? false;
+  }
+
+  bool isCircularCallColorButtonEnable() {
+    if (onTap == null) {
+      return false;
+    }
+    return isContactNumberAvailable();
   }
 
   @override
@@ -40,14 +49,7 @@ class CallWidget extends StatelessWidget {
             : _getCircularCallButtonWidget(context)
         : InkWell(
             key: ValueKey("CustomerDetails_Call_Action"),
-            onTap: isContactNumberAvailable()
-                ? () {
-                    context.read<CloudTelephonyBloc>().add(
-                        DecideOnlineCallEvent(
-                            contactNumberEntity: contactNumberEntity,
-                            hpaNumber: hpaNumber));
-                  }
-                : null,
+            onTap: isContactNumberAvailable() ? onTap : null,
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: <Widget>[
@@ -82,7 +84,7 @@ class CallWidget extends StatelessWidget {
         width: Constants.kSize36,
         height: Constants.kSize36,
       ),
-      onPressed: isContactNumberAvailable()
+      onPressed: isCircularCallColorButtonEnable()
           ? () {
               context.read<CloudTelephonyBloc>().add(DecideOnlineCallEvent(
                   contactNumberEntity: contactNumberEntity,
@@ -91,7 +93,7 @@ class CallWidget extends StatelessWidget {
           : null,
       child: Icon(
         FOSIcons.phone_icon,
-        color: isContactNumberAvailable()
+        color: isCircularCallColorButtonEnable()
             ? context.getColor(AppColor.secondary_blue)
             : context.getColor(AppColor.primary_disabled_grey),
         size: Constants.kSize18,

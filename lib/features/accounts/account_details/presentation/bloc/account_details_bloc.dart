@@ -7,6 +7,7 @@ import "package:dls/assets/app_asset.dart";
 import "package:equatable/equatable.dart";
 import "package:firebase_crashlytics/firebase_crashlytics.dart";
 import "package:flutter/foundation.dart";
+import "package:flutter/services.dart";
 import "package:fos_mobile_plugin/flutter_bluetooth_vt97_printer_plugin.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
@@ -62,9 +63,11 @@ import "../../data/repository_imp/payment_history_repository_impl.dart";
 import "../../data/repository_imp/qr_data_repository_impl.dart";
 import "../../data/repository_imp/record_payment_print_repository_impl.dart";
 import "../../data/repository_imp/resend_receipt_repository_impl.dart";
+import "../../domain/abstract_entities/borrower_information_abstract_entity.dart";
 import "../../domain/entities/accordion_entity.dart";
 import "../../domain/entities/account_details_alert_entity.dart";
 import "../../domain/entities/account_details_entity.dart";
+import "../../domain/entities/borrower_details_entity.dart";
 import "../../domain/entities/customer_details_entity.dart";
 import "../../domain/entities/get_statcard_entity.dart";
 import "../../domain/entities/legal_history_entity.dart";
@@ -307,12 +310,53 @@ class AccountDetailsBloc
     ));
   }
 
+  List<T> checkLimitedAccess<T extends BorrowerInformationEntity>(
+      {required List<T> entity}) {
+    if (entity.isEmpty) {
+      return entity;
+    }
+    if (UserSessionInfo().userInfoEntity.isUserHasLimitedAccess) {
+      for (var i = 0; i < entity.length; i++) {
+        entity[i].mobileNumber =
+            CommonUtils.getMaskedNumber(entity[i].mobileNumber ?? "");
+
+        entity[i].contactNumbers = CommonUtils.getContactListMaskedMobileNumber(
+            contactNumberEntity: entity[i].contactNumbers ?? []);
+      }
+    }
+    return entity;
+  }
+
+  BorrowerDetailsEntity? checkBorrowerLimitedAccess(
+      {required BorrowerDetailsEntity? borrowerDetailsEntity}) {
+    if (UserSessionInfo().userInfoEntity.isUserHasLimitedAccess) {
+      borrowerDetailsEntity?.altMobileNumber = CommonUtils.getMaskedNumber(
+          borrowerDetailsEntity.altMobileNumber ?? "");
+      borrowerDetailsEntity?.mobileNumber =
+          CommonUtils.getMaskedNumber(borrowerDetailsEntity.mobileNumber ?? "");
+      borrowerDetailsEntity?.contactNumbers =
+          CommonUtils.getContactListMaskedMobileNumber(
+              contactNumberEntity: borrowerDetailsEntity.contactNumbers ?? []);
+
+      return borrowerDetailsEntity;
+    }
+    return borrowerDetailsEntity;
+  }
+
   void _handleAccountDetailsSuccess(
       {required Emitter<AccountDetailsDataState> emit,
       required AccountDetailsEntity accEntity,
       AccountDetailsListener? accountDetailsListener,
       bool? paymentHistoryExpand = false}) {
     AccountDetailsEntity accountDetailsEntity = accEntity;
+    accountDetailsEntity.isUserHasLimitedAccess =
+        UserSessionInfo().userInfoEntity.isUserHasLimitedAccess;
+    accountDetailsEntity.borrowerDetailsEntity = checkBorrowerLimitedAccess(
+        borrowerDetailsEntity: accountDetailsEntity.borrowerDetailsEntity);
+    accountDetailsEntity.coBorrowerEntity =
+        checkLimitedAccess(entity: accountDetailsEntity.coBorrowerEntity ?? []);
+    accountDetailsEntity.guarantorEntity =
+        checkLimitedAccess(entity: accountDetailsEntity.guarantorEntity ?? []);
     contactNumberListEntity =
         accEntity.borrowerDetailsEntity?.contactNumbers ?? [];
     CustomerDetailsEntity? customerDetailsEntity =
@@ -515,12 +559,12 @@ class AccountDetailsBloc
     emit(state.copyWith(
         status: AccountDetailStatus.printReceiptLoading,
         isPrinterConnected: state.isPrinterConnected ?? false));
-    // try {
-    //   const platform = MethodChannel("SMS_CHANNEL");
-    //   platform.invokeMethod("saveLogo", {});
-    // } catch (e) {
-    //   debugPrint(e.toString());
-    // }
+    try {
+      const platform = MethodChannel("SMS_CHANNEL");
+      platform.invokeMethod("saveLogo", {});
+    } catch (e) {
+      debugPrint(e.toString());
+    }
     var encryptedValue = await _generateQRLinkData(
         refNo: event.itemEntity.receiptNo ?? "",
         refType: "RT",

@@ -2,6 +2,7 @@ import "package:flutter/material.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/core/constants/app_strings.dart";
 import "package:fos_collection/features/common/master_config.dart";
+import "package:fos_collection/features/common/user/user_info_imports.dart";
 import "package:fos_collection/features/payment/domain/entities/transaction_type_entity.dart";
 import "package:fos_collection/features/payment/presentation/ui/components/transaction_widget.dart";
 import "package:golden_toolkit/golden_toolkit.dart";
@@ -40,6 +41,7 @@ void main() {
     TransactionTypeData(name: kInstallmentAmount, value: 0, code: 1),
     TransactionTypeData(name: kInstallmentAmount, value: 0, code: 1)
   ];
+
   setUp(
     () => {builder = GoldenBuilder.grid(columns: 2, widthToHeightRatio: 0.5)},
   );
@@ -54,6 +56,9 @@ void main() {
               height: 420,
               width: 300,
               child: TransactionWidget(
+                userInfoEntity: UserInfoEntity(
+                  userType: UserType.lrm,
+                ),
                 accountType: kAutofin,
                 transactionList: transactionList,
                 onValueChanged: () {},
@@ -69,6 +74,9 @@ void main() {
               height: 420,
               width: 300,
               child: TransactionWidget(
+                userInfoEntity: UserInfoEntity(
+                  userType: UserType.lrm,
+                ),
                 recordPtpEntity: null,
                 accountType: kAutofin,
                 transactionList: multiTransactionList,

@@ -248,10 +248,16 @@ class PTPWidgetList extends StatelessWidget {
             contactNumberList: state.recordPtpEntity?.allocatedAccountEntity
                     ?.contactNumberList ??
                 [],
-            contactNumberText: state.recordPtpEntity?.contactNumberText,
+            contactNumberText:
+                (state.recordPtpEntity?.isUserHasLimitedAccess == true)
+                    ? CommonUtils.getMaskedNumber(
+                        state.recordPtpEntity?.contactNumberText ?? "")
+                    : state.recordPtpEntity?.contactNumberText,
             onSelectedNewNumber: () {
               onAddNewNumber?.call();
             },
+            isContactNumberMasked:
+                state.recordPtpEntity?.isUserHasLimitedAccess,
             onSelectedContactNumber: (selectedIndex) {
               BlocProvider.of<RecordPtpBloc>(context).add(
                 RecordPtpFieldChangeEvent(

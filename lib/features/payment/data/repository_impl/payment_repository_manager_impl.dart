@@ -1,3 +1,5 @@
+import "dart:io";
+
 import "package:database/collection/data_sync/allocated_accountsync_db_source_impl.dart";
 import "package:database/collection/data_sync/outbound_sync_event_db_source_impl.dart";
 import "package:database/collection/data_sync/ptp_mom_master_data_db_source_impl.dart";
@@ -5,6 +7,7 @@ import "package:database/collection/data_sync/tables/allocated_account_db.dart";
 import "package:database/master/master_database_connector.dart";
 import "package:database/master/master_database_connector_impl.dart";
 import "package:database/master/tables/bank_master.dart";
+import "package:internet_connection_checker_plus/internet_connection_checker_plus.dart";
 import "package:network/endpoints/common/error_response.dart";
 import "package:network/utils/connectivity_info.dart";
 import "package:network/repository/models/result.dart";
@@ -100,15 +103,16 @@ class PaymentRepositoryManagerImpl extends PaymentRepositoryManager {
             [receiptNumberResult.errorMessage ?? ""]));
       }
 
-      if (await networkInfo.isInternetAvailable() == false) {
-        return collectPaymentInOffline(paymentEntity: collectionPaymentEntity);
+      if (!(await InternetConnection().hasInternetAccess)) {
+        return shouldCollectPaymentInOffline(
+            paymentEntity: collectionPaymentEntity);
       }
 
       Result result = await _uploadRepository
           .uploadMediaToS3(collectionPaymentEntity.recordPtpEntity);
       if (result is Fail) {
         if (NetworkErrorHelper.isErrorFromFrontendAndApigee(result.errorCode)) {
-          return await collectPaymentInOffline(
+          return await shouldCollectPaymentInOffline(
               paymentEntity: collectionPaymentEntity);
         }
         return Result.failure(
@@ -129,7 +133,7 @@ class PaymentRepositoryManagerImpl extends PaymentRepositoryManager {
         case APIStatus.failure:
           if (NetworkErrorHelper.isErrorFromFrontendAndApigee(
               idempotentIdResponseModel.status)) {
-            return await collectPaymentInOffline(
+            return await shouldCollectPaymentInOffline(
                 paymentEntity: collectionPaymentEntity);
           }
           return Result.failure(idempotentIdResponseModel.errorResponse);
@@ -152,13 +156,22 @@ class PaymentRepositoryManagerImpl extends PaymentRepositoryManager {
                   collectionPaymentEntity.paymentReceiptNumber ?? "");
           if (NetworkErrorHelper.isErrorFromFrontendAndApigee(
               response.status)) {
-            return await collectPaymentInOffline(
+            return await shouldCollectPaymentInOffline(
                 paymentEntity: collectionPaymentEntity);
           }
           return Result.failure(response.errorResponse);
       }
     } catch (e) {
       return Result.apiFailure(e);
+    }
+  }
+
+  Future<Result<CollectPaymentResponseModel>> shouldCollectPaymentInOffline(
+      {required CollectionPaymentEntity paymentEntity}) async {
+    if (Platform.isIOS) {
+      return Result.failure(ErrorResponse("", ["No Data Available"]));
+    } else {
+      return collectPaymentInOffline(paymentEntity: paymentEntity);
     }
   }
 

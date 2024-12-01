@@ -26,6 +26,7 @@ import "../../bloc/collection_dashboard_bloc.dart";
 import "../../../../../core/extensions/context_extensions.dart";
 import "../../../../../core/utils/user_restrictions_dialog_helper.dart";
 
+import "app_inaccessible_screen.dart";
 import "home_screen.dart";
 
 class CollectionBottomNavigationView extends StatefulWidget {
@@ -57,6 +58,7 @@ class _CollectionBottomNavigationViewState
   @override
   void initState() {
     super.initState();
+
     context.read<CollectionDashboardBloc>().add(TabChangeEvent(tabIndex: 0));
     context.read<CollectionDashboardBloc>().add(StartAccountSyncEvent());
 
@@ -76,6 +78,12 @@ class _CollectionBottomNavigationViewState
     return BlocConsumer<CollectionDashboardBloc, CollectionDashboardDataState>(
       listener: (context, state) {
         bool isOnline = state.isOffline;
+        if (state.status == CollectionDashboardStatus.appInaccessible) {
+          collectionGlobalNavigatorKey.currentState
+              ?.pushReplacement(MaterialPageRoute(builder: (context) {
+            return AppInaccessibleScreen();
+          }));
+        }
         if (state.tabIndex == 3) {
           _currentPageNotifier.value = state.tabIndex;
           _tabController.animateTo(state.tabIndex);
@@ -108,126 +116,134 @@ class _CollectionBottomNavigationViewState
       builder: (context, state) {
         bool isOnline = state.isOffline;
         return Stack(
-          children: [
-            Scaffold(
-              key: _key,
-              body: TabBarView(
-                controller: _tabController,
-                physics: NeverScrollableScrollPhysics(),
-                children: [
-                  SectionContainer(
-                    navigatorKey: homeNavigatorKey,
-                    childWidget: MultiBlocProvider(
-                      providers: [
-                        BlocProvider.value(
-                            value: BlocProvider.of<CollectionDashboardBloc>(
-                                context))
-                      ],
-                      child: HomeScreen(
-                        onToggleButtonTapped: (value) {
-                          widget.onCollectionToggleCallback(value);
-                        },
-                        onLogout: () {
-                          widget.onLogout();
-                        },
-                      ),
-                    ),
-                  ),
-                  SectionContainer(
-                    navigatorKey: dispositionNavigatorKey,
-                    childWidget: BlocProvider(
-                      create: (context) => HpaSearchBloc(),
-                      child: HpaSearchScreen(
-                          navigationFrom: NavigationFrom.ptpMomBottomTab),
-                    ),
-                  ),
-                  SectionContainer(
-                    navigatorKey: paymentNavigatorKey,
-                    childWidget: BlocProvider(
-                      create: (context) => HpaSearchBloc(),
-                      child: HpaSearchScreen(
-                          navigationFrom: NavigationFrom.paymentBottomTab),
-                    ),
-                  ),
-                  SectionContainer(
-                    navigatorKey: depositionNavigatorKey,
-                    childWidget: BlocProvider(
-                      create: (context) => DepositionBloc()
-                        ..add(
-                          GetDepositionUnBatchedPaymentsEvent(
-                              depositionChipFilterType:
-                                  state.depositionChipFilterType,
-                              navigateTo: state.depositionNavigatePage),
-                        ),
-                      child: DepositionScreen(),
-                    ),
-                  ),
-                  Scaffold(),
-                ],
-              ),
-              bottomNavigationBar: ValueListenableBuilder(
-                  valueListenable: _currentPageNotifier,
-                  builder: (BuildContext context, int status, Widget? child) {
-                    return Stack(
+          children: state.status != CollectionDashboardStatus.appInaccessible ||
+                  state.status != CollectionDashboardStatus.initial
+              ? [
+                  Scaffold(
+                    key: _key,
+                    body: TabBarView(
+                      controller: _tabController,
+                      physics: NeverScrollableScrollPhysics(),
                       children: [
-                        BottomTabBarWidget(
-                          selectedItemColour:
-                              context.getColor(AppColor.primary_red),
-                          unSelectedItemColour:
-                              context.getColor(AppColor.primary_dark_grey),
-                          bottomListItems: bottomList,
-                          selectedIndex: _currentPageNotifier.value,
-                          onTapped: (index) {
-                            if (!isOnline && index == 3) {
-                              return;
-                            }
-                            if (index != _currentPageNotifier.value) {
-                              previousTabIndex = _currentPageNotifier.value;
-                              _currentPageNotifier.value = index;
-                            }
-                            _tabController.animateTo(index);
-                            context
-                                .read<CollectionDashboardBloc>()
-                                .add(TabChangeEvent(tabIndex: index));
-
-                            if (index == 0) {
-                              context
-                                  .read<CollectionDashboardBloc>()
-                                  .add(FetchNotificationEvent());
-                            }
-                          },
-                        ),
-                        Positioned(
-                          top: 0,
-                          left: screenSizeWidth /
-                                  5 *
-                                  (_currentPageNotifier.value + 0.5) -
-                              screenSizeWidth / 20,
-                          child: Center(
-                            child: Container(
-                              decoration: BoxDecoration(
-                                  color: AppColors.primaryRed,
-                                  borderRadius: BorderRadius.only(
-                                      bottomLeft:
-                                          Radius.circular(Constants.kSize10),
-                                      bottomRight:
-                                          Radius.circular(Constants.kSize10))),
-                              width: screenSizeWidth / (bottomList.length * 2),
-                              height: Constants.kSize4,
+                        SectionContainer(
+                          navigatorKey: homeNavigatorKey,
+                          childWidget: MultiBlocProvider(
+                            providers: [
+                              BlocProvider.value(
+                                  value:
+                                      BlocProvider.of<CollectionDashboardBloc>(
+                                          context))
+                            ],
+                            child: HomeScreen(
+                              onToggleButtonTapped: (value) {
+                                widget.onCollectionToggleCallback(value);
+                              },
+                              onLogout: () {
+                                widget.onLogout();
+                              },
                             ),
                           ),
                         ),
+                        SectionContainer(
+                          navigatorKey: dispositionNavigatorKey,
+                          childWidget: BlocProvider(
+                            create: (context) => HpaSearchBloc(),
+                            child: HpaSearchScreen(
+                                navigationFrom: NavigationFrom.ptpMomBottomTab),
+                          ),
+                        ),
+                        SectionContainer(
+                          navigatorKey: paymentNavigatorKey,
+                          childWidget: BlocProvider(
+                            create: (context) => HpaSearchBloc(),
+                            child: HpaSearchScreen(
+                                navigationFrom:
+                                    NavigationFrom.paymentBottomTab),
+                          ),
+                        ),
+                        SectionContainer(
+                          navigatorKey: depositionNavigatorKey,
+                          childWidget: BlocProvider(
+                            create: (context) => DepositionBloc()
+                              ..add(
+                                GetDepositionUnBatchedPaymentsEvent(
+                                    depositionChipFilterType:
+                                        state.depositionChipFilterType,
+                                    navigateTo: state.depositionNavigatePage),
+                              ),
+                            child: DepositionScreen(),
+                          ),
+                        ),
+                        Scaffold(),
                       ],
-                    );
-                  }),
-            ),
-            if (state.status != CollectionDashboardStatus.loaded ||
-                state.isShowLoader == true) ...[
-              Container(
-                color: Colors.transparent,
-              )
-            ]
-          ],
+                    ),
+                    bottomNavigationBar: ValueListenableBuilder(
+                        valueListenable: _currentPageNotifier,
+                        builder:
+                            (BuildContext context, int status, Widget? child) {
+                          return Stack(
+                            children: [
+                              BottomTabBarWidget(
+                                selectedItemColour:
+                                    context.getColor(AppColor.primary_red),
+                                unSelectedItemColour: context
+                                    .getColor(AppColor.primary_dark_grey),
+                                bottomListItems: bottomList,
+                                selectedIndex: _currentPageNotifier.value,
+                                onTapped: (index) {
+                                  if (!isOnline && index == 3) {
+                                    return;
+                                  }
+                                  if (index != _currentPageNotifier.value) {
+                                    previousTabIndex =
+                                        _currentPageNotifier.value;
+                                    _currentPageNotifier.value = index;
+                                  }
+                                  _tabController.animateTo(index);
+                                  context
+                                      .read<CollectionDashboardBloc>()
+                                      .add(TabChangeEvent(tabIndex: index));
+
+                                  if (index == 0) {
+                                    context
+                                        .read<CollectionDashboardBloc>()
+                                        .add(FetchNotificationEvent());
+                                  }
+                                },
+                              ),
+                              Positioned(
+                                top: 0,
+                                left: screenSizeWidth /
+                                        5 *
+                                        (_currentPageNotifier.value + 0.5) -
+                                    screenSizeWidth / 20,
+                                child: Center(
+                                  child: Container(
+                                    decoration: BoxDecoration(
+                                        color: AppColors.primaryRed,
+                                        borderRadius: BorderRadius.only(
+                                            bottomLeft: Radius.circular(
+                                                Constants.kSize10),
+                                            bottomRight: Radius.circular(
+                                                Constants.kSize10))),
+                                    width: screenSizeWidth /
+                                        (bottomList.length * 2),
+                                    height: Constants.kSize4,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          );
+                        }),
+                  ),
+                  if (state.status != CollectionDashboardStatus.loaded ||
+                      state.isShowLoader == true) ...[
+                    Container(
+                      color: Colors.transparent,
+                    )
+                  ]
+                ]
+              : [Scaffold()],
         );
       },
     );

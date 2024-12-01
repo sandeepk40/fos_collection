@@ -45,6 +45,7 @@ class AccountDetailsEntity extends Equatable {
   String? srVisitReqStat;
   DateTime? srVisitStatusDspDate;
   DateTime? srVisitStatusExpDate;
+  bool? isUserHasLimitedAccess;
 
   AccountDetailsEntity(
       {this.hpaNumber,
@@ -70,6 +71,7 @@ class AccountDetailsEntity extends Equatable {
       this.loanBankAccountEntity,
       this.srVisitReqStat,
       this.srVisitStatusDspDate,
+      this.isUserHasLimitedAccess,
       this.srVisitStatusExpDate});
 
   AccountDetailsEntity copyWith({
@@ -117,6 +119,7 @@ class AccountDetailsEntity extends Equatable {
             loanBankAccountEntity ?? this.loanBankAccountEntity,
         srVisitReqStat: srVisitReqStat ?? this.srVisitReqStat,
         srVisitStatusDspDate: srVisitStatusDspDate ?? this.srVisitStatusDspDate,
+        isUserHasLimitedAccess: isUserHasLimitedAccess ?? false,
         srVisitStatusExpDate:
             srVisitStatusExpDate ?? this.srVisitStatusExpDate);
   }

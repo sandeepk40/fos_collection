@@ -5,6 +5,7 @@ enum CollectPaymentEnum {
   accountNumber,
   confirmAccountNumber,
   ddChequeNumber,
+  chequeNumber,
   calenderDate,
   totalTransactionAmount,
   ifsc,

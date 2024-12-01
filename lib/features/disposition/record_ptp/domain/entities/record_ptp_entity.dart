@@ -67,6 +67,8 @@ class RecordPtpEntity with EquatableMixin {
       this.contactFullAddress = "",
       this.isAllocatedUser,
       this.isOffline,
+      this.isAccountBadDebt,
+      this.isAccountDisposalLoss = false,
       this.isSubmitEnable,
       this.ptpDateList,
       this.userId,
@@ -84,6 +86,7 @@ class RecordPtpEntity with EquatableMixin {
       this.isSupervisor,
       this.allowLinkedLoanDisposition,
       this.linkedLoanCount,
+      this.isUserHasLimitedAccess = false,
       this.consumedLimitType = ConsumedLimitType.withInLimit});
 
   AllocatedAccountEntity? allocatedAccountEntity;
@@ -145,6 +148,8 @@ class RecordPtpEntity with EquatableMixin {
   String? contactFullAddress;
   bool? isAllocatedUser;
   bool? isOffline;
+  bool? isAccountBadDebt;
+  bool isAccountDisposalLoss;
   bool? isSubmitEnable;
   List<DateTime>? ptpDateList;
   String? userId;
@@ -155,9 +160,11 @@ class RecordPtpEntity with EquatableMixin {
   bool? allowLinkedLoanDisposition;
   int? linkedLoanCount;
   ConsumedLimitType consumedLimitType;
+  bool? isUserHasLimitedAccess;
 
   @override
   List<Object?> get props => [
+        isUserHasLimitedAccess,
         modeOfContact,
         selectModeOfContact,
         personContactedEntities,
@@ -206,6 +213,8 @@ class RecordPtpEntity with EquatableMixin {
         contactAddressText,
         isAllocatedUser,
         isOffline,
+        isAccountBadDebt,
+        isAccountDisposalLoss,
         isSubmitEnable,
         userId,
         superVisorVisitStatus,

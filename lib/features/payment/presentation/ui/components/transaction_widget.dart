@@ -14,6 +14,7 @@ import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../core/utils/common_utils.dart";
+import "../../../../common/user/user_info_imports.dart";
 import "../../../../disposition/record_ptp/domain/entities/record_ptp_entity.dart";
 import "../../../../widgets/custom_dialog_box_widget.dart";
 import "../../../domain/entities/transaction_type_entity.dart";
@@ -26,6 +27,7 @@ class TransactionWidget extends StatelessWidget {
   final String accountType;
   final String subDispostion;
   final RecordPtpEntity? recordPtpEntity;
+  final UserInfoEntity? userInfoEntity;
   final List<TransactionTypeData> list =
       CommonUtils.getAutoFinTransactionList();
   final List<TransactionTypeData> finOneList =
@@ -39,7 +41,8 @@ class TransactionWidget extends StatelessWidget {
       required this.onValueChanged,
       required this.onDeletePressed,
       required this.recordPtpEntity,
-      required this.onAddPressed});
+      required this.onAddPressed,
+      required this.userInfoEntity});
 
   @override
   Widget build(BuildContext context) {
@@ -47,6 +50,24 @@ class TransactionWidget extends StatelessWidget {
       list.clear();
       list.addAll(finOneList);
     }
+
+    if ((accountType.contains(kAutofin)) &&
+        (recordPtpEntity?.isAccountBadDebt ?? false)) {
+      list.clear();
+      list.addAll(CommonUtils.getAutoFinTransactioBadDebtList(
+          transactionMode:
+              recordPtpEntity?.selectSubDispositionEntity?.name ?? ""));
+    }
+
+    if ((accountType.contains(kAutofin)) &&
+        (recordPtpEntity?.isAccountDisposalLoss ?? false) &&
+        userInfoEntity?.userType == UserType.lrm) {
+      list.clear();
+      list.addAll(CommonUtils.getAutoFinTransactionListForDisposalLoss(
+          transactionMode:
+              recordPtpEntity?.selectSubDispositionEntity?.name ?? ""));
+    }
+
     return SingleChildScrollView(
       child: Wrap(children: [
         ListView.separated(
@@ -204,7 +225,7 @@ class _TransactionRowState extends State<_TransactionRow> {
   }
 
   List<String> getTransactionDropdownList(List value) {
-   if (value.isNotEmpty && value.contains(kAIC)) {
+    if (value.isNotEmpty && value.contains(kAIC)) {
       value[value.indexWhere((element) => element == kAIC)] = kPenalCharges;
       return value.cast<String>();
     } else {

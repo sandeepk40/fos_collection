@@ -122,6 +122,43 @@ CollectPaymentFieldChangeEvent getCollectionFieldChangeEvent(
       ]);
 }
 
+RecordPtpEntity getRecordPtpBadDebtEntity(
+    {required String type, required String accountType}) {
+  return RecordPtpEntity(
+    isAccountBadDebt: true,
+    isAccountDisposalLoss: true,
+    allocatedAccountEntity: AllocatedAccountEntity(
+      accountName: "Balram",
+      accountType: accountType,
+      loanAccountNumber: "LOREM123456354",
+      amount: "10000",
+      dDate: "23 Sep 2023",
+      caseType: CaseType.pd,
+      ccReferred: true,
+      openingDPD: "10",
+      currentDPD: "20",
+      totalOverdue: 200,
+      contactNumberList: [
+        ContactNumberEntity(
+            id: 1,
+            phoneNumber: "1234566789",
+            type: kPrimaryNumber,
+            isInvalidContactNumber: true)
+      ],
+      riskRatingColor: AllocatedAccountsUtils.getRiskType(
+              AllocatedAccountsConstants.kVeryLowRisk)
+          .riskTypeColor,
+      riskRatingText: AllocatedAccountsUtils.getRiskType(
+              AllocatedAccountsConstants.kVeryLowRisk)
+          .riskTypeText,
+    ),
+    latitude: 13.0,
+    longitude: 13.0,
+    selectSubDispositionEntity: SubDispositionDataOfflineModelEntity(
+        type, "", "", 0, false, false, false),
+  );
+}
+
 RecordPtpEntity getRecordPtpEntity(
     {required String type, required String accountType}) {
   return RecordPtpEntity(

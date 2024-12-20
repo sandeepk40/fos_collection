@@ -147,6 +147,9 @@ final accountDetailsSuccessResponse = json.decode('''{
            
           ]
         },
+        "loanBankAccount":{
+          "nachstatus":"Inactive"
+        },
         "loanDetails": {
           "loanAccountNumber": "9442496",
           "lineOfBusiness": "POCL",

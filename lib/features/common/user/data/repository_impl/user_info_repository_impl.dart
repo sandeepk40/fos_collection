@@ -27,12 +27,13 @@ class UserInfoRepositoryImpl extends UserInfoRepository {
     NetworkConnectivityInfo? networkInfo,
     UserAccountDatabaseConnector? userAccountDatabaseConnector,
     UserInfoApi? userInfoApi,
+    Storage? storage,
   }) {
     this.networkInfo = networkInfo ?? NetworkConnectivityInfo();
     _userAccountDatabaseConnector = userAccountDatabaseConnector ??
         UserAccountDatabaseConnectorImpl(buildNumber: databaseSchemaVersion);
     _userInfoApi = userInfoApi ?? UserInfoApi(CollectionNetworkClient().dio);
-    _secureStorage = Storage.secureManager;
+    _secureStorage = storage ?? Storage.secureManager;
   }
 
   Future<bool> _setUserVerticalCodeInSecureStorage(
@@ -57,7 +58,7 @@ class UserInfoRepositoryImpl extends UserInfoRepository {
       switch (checkResponseStatus(response.status!)) {
         case APIStatus.success:
           UserData? userData = response.data?.userData;
-                    List<Reportee> reporteesList = response.data?.reporteesList ?? [];
+          List<Reportee> reporteesList = response.data?.reporteesList ?? [];
           UserType userType = _getUserType(userData?.verticalCode ?? "BLM");
           String userRole = userType.userStatus.name;
           String verticalCode =

@@ -62,7 +62,7 @@ void main() {
   late MockDio mockDio;
   RecordPtpEntity recordPtpEntity = RecordPtpEntity();
 
-  setUp(() {
+  setUpAll(() {
     registerFallbackValue(FakeRecordPtpDB());
     mockDio = MockDio();
     mockRecordPtpMomApi = MockRecordPtpMomApi(mockDio);

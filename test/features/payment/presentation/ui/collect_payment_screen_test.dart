@@ -20,6 +20,7 @@ import "package:fos_collection/features/payment/domain/entities/collect_payment_
 import "package:fos_collection/features/payment/presentation/bloc/collect_payment_bloc.dart";
 import "package:fos_collection/features/payment/presentation/ui/collect_payment_screen.dart";
 import "package:bloc_test/bloc_test.dart" as bloc_test;
+import "package:internet_connection_checker_plus/internet_connection_checker_plus.dart";
 import "package:mocktail/mocktail.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
@@ -39,6 +40,13 @@ class MockUserInfoRepository extends Mock implements UserInfoRepository {
   @override
   Future<UserInfoEntity> getUserInfo() {
     return Future.value(UserInfoEntity());
+  }
+}
+
+class MockInternetConnection extends Mock implements InternetConnection {
+  @override
+  Future<bool> get hasInternetAccess async {
+    return true;
   }
 }
 
@@ -274,6 +282,7 @@ void main() {
       networkInfo: MockNetworkConnectivityInfo(),
       recordPtpApi: MockRecordPtpApi(),
       paymentApi: MockCollectPaymentApi(),
+      internetConnection: MockInternetConnection(),
       masterDatabaseConnector: MockMasterDatabaseConnector(),
       masterDataRepository: MockPTPMOMMasterDataRepository(),
       dataSource: MockOutboundSyncEventDBSourceImpl(),
@@ -320,6 +329,7 @@ void main() {
         PaymentRepositoryManagerImpl(
       networkInfo: MockNetworkConnectivityInfo(),
       recordPtpApi: MockRecordPtpApi(),
+      internetConnection: MockInternetConnection(),
       paymentApi: MockCollectPaymentApi(),
       masterDatabaseConnector: MockMasterDatabaseConnector(),
       masterDataRepository: MockPTPMOMMasterDataRepository(),
@@ -395,6 +405,7 @@ void main() {
       networkInfo: MockNetworkConnectivityInfo(),
       recordPtpApi: MockRecordPtpApi(),
       paymentApi: MockCollectPaymentApi(),
+      internetConnection: MockInternetConnection(),
       masterDatabaseConnector: MockMasterDatabaseConnector(),
       masterDataRepository: MockPTPMOMMasterDataRepository(),
       dataSource: MockOutboundSyncEventDBSourceImpl(),
@@ -468,6 +479,7 @@ void main() {
         PaymentRepositoryManagerImpl(
       networkInfo: MockNetworkConnectivityInfo(),
       recordPtpApi: MockRecordPtpApiFailure(),
+      internetConnection: MockInternetConnection(),
       paymentApi: MockCollectPaymentApiFailue(),
       masterDatabaseConnector: MockMasterDatabaseConnector(),
       masterDataRepository: MockPTPMOMMasterDataRepositoryFailure(),
@@ -536,6 +548,7 @@ void main() {
       networkInfo: MockNetworkConnectivityInfo(),
       recordPtpApi: MockRecordPtpApiFailure(),
       paymentApi: MockCollectPaymentApiFailue(),
+      internetConnection: MockInternetConnection(),
       masterDatabaseConnector: MockMasterDatabaseConnector(),
       masterDataRepository: MockPTPMOMMasterDataRepository(),
       dataSource: MockOutboundSyncEventDBSourceImpl(),
@@ -608,6 +621,7 @@ void main() {
       networkInfo: MockNetworkConnectivityInfo(),
       recordPtpApi: MockRecordPtpApi(),
       paymentApi: MockCollectPaymentApiFailue(),
+      internetConnection: MockInternetConnection(),
       masterDatabaseConnector: MockMasterDatabaseConnector(),
       masterDataRepository: MockPTPMOMMasterDataRepository(),
       dataSource: MockOutboundSyncEventDBSourceImpl(),
@@ -679,6 +693,7 @@ void main() {
         PaymentRepositoryManagerImpl(
       networkInfo: MockNetworkConnectivityInfoNotConnected(),
       recordPtpApi: MockRecordPtpApi(),
+      internetConnection: MockInternetConnection(),
       paymentApi: MockCollectPaymentApiFailue(),
       masterDatabaseConnector: MockMasterDatabaseConnector(),
       masterDataRepository: MockPTPMOMMasterDataRepository(),
@@ -745,6 +760,7 @@ void main() {
         PaymentRepositoryManagerImpl(
       networkInfo: MockNetworkConnectivityInfo(),
       recordPtpApi: MockRecordPtpApi(),
+      internetConnection: MockInternetConnection(),
       paymentApi: MockCollectPaymentApi(),
       masterDatabaseConnector: MockMasterDatabaseConnector(),
       masterDataRepository: MockPTPMOMMasterDataRepository(),
@@ -835,6 +851,7 @@ void main() {
       networkInfo: MockNetworkConnectivityInfo(),
       recordPtpApi: MockRecordPtpApi(),
       paymentApi: MockCollectPaymentApi(),
+      internetConnection: MockInternetConnection(),
       masterDatabaseConnector: MockMasterDatabaseConnector(),
       masterDataRepository: MockPTPMOMMasterDataRepository(),
       dataSource: MockOutboundSyncEventDBSourceImpl(),
@@ -930,6 +947,7 @@ void main() {
         PaymentRepositoryManagerImpl(
       networkInfo: MockNetworkConnectivityInfo(),
       recordPtpApi: MockRecordPtpApi(),
+      internetConnection: MockInternetConnection(),
       paymentApi: MockCollectPaymentApi(),
       masterDatabaseConnector: MockMasterDatabaseConnector(),
       masterDataRepository: MockPTPMOMMasterDataRepository(),
@@ -999,6 +1017,7 @@ void main() {
         PaymentRepositoryManagerImpl(
       networkInfo: MockNetworkConnectivityInfo(),
       recordPtpApi: MockRecordPtpApi(),
+      internetConnection: MockInternetConnection(),
       paymentApi: MockCollectPaymentApi(),
       masterDatabaseConnector: MockMasterDatabaseConnector(),
       masterDataRepository: MockPTPMOMMasterDataRepository(),

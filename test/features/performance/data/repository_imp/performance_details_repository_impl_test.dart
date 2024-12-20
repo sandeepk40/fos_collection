@@ -57,7 +57,7 @@ void main() {
                     "ageing0PerfPercent": 38,
                     "npaResolutionPercent": 23,
                     "bdBook": 2,
-                    "amountCollected": 20000,
+                    "amountCollected": 20000000,
                     "incentive": 1000,
                     "ageing1FFPercent": 23,
                     "ageing2FFPercent": 33,

@@ -198,6 +198,7 @@ void main() {
       var initialState = depositionBloc.state
           .copyWith(depositionState: DepositionStatus.initial);
       var unBatchedSuccessState = depositionBloc.state.copyWith(
+          isButtonEnable: true,
           depositionState: DepositionStatus.unBatchedSuccess,
           unBatchedPaymentEntity: unBatchedPaymentEntity,
           navigateTo: DepositionNavigatePage.rejectedPisPage);
@@ -220,7 +221,9 @@ void main() {
       var initialState = depositionBloc.state
           .copyWith(depositionState: DepositionStatus.initial);
       var failureState = depositionBloc.state.copyWith(
-          depositionState: DepositionStatus.failure, errorMessage: "Error");
+          isButtonEnable: true,
+          depositionState: DepositionStatus.failure,
+          errorMessage: "Error");
       // Assert Later
       final expectedStates = [
         initialState,
@@ -243,6 +246,7 @@ void main() {
       var initialState = depositionBloc.state
           .copyWith(depositionState: DepositionStatus.initial);
       var unBatchedSuccessState = depositionBloc.state.copyWith(
+          isButtonEnable: true,
           depositionState: DepositionStatus.unBatchedSuccess,
           unBatchedPaymentEntity: unBatchedPaymentEntity,
           navigateTo: DepositionNavigatePage.rejectedPisPage);
@@ -343,11 +347,12 @@ void main() {
       when(() =>
               mockSystemStatusManager.permanentlyDeniedMandatoryRestrictions())
           .thenAnswer((_) => []);
-      var initialState = depositionBloc.state
-          .copyWith(depositionState: DepositionStatus.initial);
+      var initialState = depositionBloc.state.copyWith(
+          depositionState: DepositionStatus.initial, isButtonEnable: false);
       var createPayInSlipSuccessState = depositionBloc.state.copyWith(
           depositionState: DepositionStatus.createPayInSlipSuccess,
-          createPayInSlipEntity: createPayInSlipEntity);
+          createPayInSlipEntity: createPayInSlipEntity,
+          isButtonEnable: true);
       //assert Later
       final expectedStates = [initialState, createPayInSlipSuccessState];
       expectLater(depositionBloc.stream, emitsInOrder(expectedStates));
@@ -367,10 +372,12 @@ void main() {
               .createPayInSlip(createPayInSlipRequestModel))
           .thenAnswer((_) => Future.value(Fail(ErrorResponse("", ["Error"]))));
 
-      var initialState = depositionBloc.state
-          .copyWith(depositionState: DepositionStatus.initial);
+      var initialState = depositionBloc.state.copyWith(
+          depositionState: DepositionStatus.initial, isButtonEnable: false);
       var failureState = depositionBloc.state.copyWith(
-          depositionState: DepositionStatus.failure, errorMessage: "Error");
+          isButtonEnable: true,
+          depositionState: DepositionStatus.failure,
+          errorMessage: "Error");
       when(() => mockSystemStatusManager.requestAllRestrictions())
           .thenAnswer((_) => Future.value());
       when(() =>

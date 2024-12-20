@@ -1,6 +1,7 @@
 import "dart:convert";
 
 import "package:dio/dio.dart";
+import "package:fos_collection/core/collection_enums.dart";
 import "package:fos_collection/core/constants/app_constants.dart";
 import "package:fos_collection/features/disposition/history_details/data/datasource/remote/attachment_download_api.dart";
 import "package:fos_collection/features/disposition/history_details/data/datasource/remote/disposition_history_details_api.dart";
@@ -18,7 +19,7 @@ import "../../../common/testable_widget_wrapper.dart";
 final ptpMomHistroySucsessResponse = json.decode('''{   "status": "success",
   "data": {
     "dispositionHistoryDetails": {
-      "loanAccountNumber": "",
+      "loanAccountNumber": "123",
       "personContacted": "Customers Family",
       "referenceNumber": "LOREM15687",
       "modeOfContact": "Visit",
@@ -27,12 +28,12 @@ final ptpMomHistroySucsessResponse = json.decode('''{   "status": "success",
       "subDisposition": "Door locked",
       "actionCode": "PTP",
       "ptpAmount": 5000,
-      "ptpDate": "",
-      "followUpDate": "",
+      "ptpDate": "12 June 2012",
+      "followUpDate": "12 June 2012",
       "contactNumber": "9011053047",
       "contactAddress": "Pune",
       "comments": "test",
-      "deathCertificate": "",
+      "deathCertificate": "1234",
       "latitude": 76.443344,
       "longitude": 78.4040404,
       "vehicleSeen": true,
@@ -116,7 +117,17 @@ class MockAttachmentDownloadApi extends Mock implements AttachmentDownloadApi {
   Future<AttachmentDownloadRespModel> attachmentDownload(
       String? documentVersionId) async {
     return AttachmentDownloadRespModel(
-        status: "", data: AttachmentDataModel(content: ""));
+        status: "success", data: AttachmentDataModel(content: "123"));
+  }
+}
+
+class MockAttachmentDownloadFailureApi extends Mock
+    implements AttachmentDownloadApi {
+  @override
+  Future<AttachmentDownloadRespModel> attachmentDownload(
+      String? documentVersionId) async {
+    return AttachmentDownloadRespModel(
+        status: "failure", data: AttachmentDataModel(content: "123"));
   }
 }
 
@@ -169,6 +180,12 @@ class MockPtpMomHistoryDetailsActions extends Mock
   @override
   void onTapRaiseTicketScreen() {
     collectionGlobalNavigatorKey.currentState?.push(raiseATicketScreen);
+  }
+
+  @override
+  void openAttachmentScreenView(
+      FileType fileType, String base64Data, String fileName) {
+    collectionGlobalNavigatorKey.currentState?.push(onTapAttachment);
   }
 }
 

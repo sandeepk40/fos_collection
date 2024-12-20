@@ -9,6 +9,7 @@ import "package:dls/widgets/sticky_table/sticky_row.dart";
 import "package:dls/widgets/tabs/tab_widget.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
+import "../../../../core/constants/app_strings.dart";
 import "sync_status_widget.dart";
 
 import "../../../../core/components/custom_loading_indicator.dart";
@@ -52,6 +53,7 @@ class MyTeamsDetailsScreenView extends StatelessWidget {
       },
       builder: (context, state) {
         return Scaffold(
+          key: Key(kMyTeamsDetailsScaffold),
           appBar: AppBarFullScreenWidget(
             titleWidget: Text(
               context.collectionCommonLocalization.myTeamsActivityTitle,

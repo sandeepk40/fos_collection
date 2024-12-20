@@ -4,6 +4,8 @@ import "package:flutter_bloc/flutter_bloc.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/core/utils/file_handler/file_handler.dart";
 import "package:fos_collection/core/utils/file_handler/file_system.dart";
+import "package:fos_collection/features/common/services/domain/entity/remote_config_entity.dart";
+import "package:fos_collection/features/common/services/domain/repository/remote_config_repository.dart";
 import "package:fos_collection/features/common/soa/component/bloc/soa_bloc.dart";
 import "package:fos_collection/features/common/soa/component/bloc/soa_event.dart";
 import "package:fos_collection/features/common/soa/component/widget/soa_widget.dart";
@@ -11,11 +13,42 @@ import "package:fos_collection/features/common/soa/data/repository_impl/soa_repo
 import "package:fos_collection/features/disposition/record_ptp/data/repository_impl/record_ptp_repository_manager_impl.dart";
 import "package:fos_collection/features/disposition/record_ptp/presentation/bloc/record_ptp_bloc.dart";
 import "package:fos_collection/features/disposition/record_ptp/presentation/ui/view_soa_screen.dart";
+import "package:mocktail/mocktail.dart";
+import "package:network/repository/models/result.dart";
 import "package:webview_flutter/webview_flutter.dart";
 import "../../mock_data/mock_view_soa_data.dart";
 import "../../../../common/testable_widget_wrapper.dart";
 import "../../../../payment/mock_data/mock_collect_payment_remote_data_source.dart";
 import "package:path_provider_platform_interface/path_provider_platform_interface.dart";
+
+class MockRemoteConfigRepository extends Mock
+    implements RemoteConfigRepository {
+  @override
+  Future<Result<bool>> storeRemoteConfigData() {
+    return Future.value(Success(true));
+  }
+
+  @override
+  Future<RemoteConfigEntity> getRemoteConfigData() {
+    // TODO: implement getRemoteConfigData
+    return Future.value(RemoteConfigEntity(
+        forceUpdate: true,
+        forceUpdateTitle: "",
+        maintanceTitle: "",
+        refreshCollectionData: false,
+        offlineMode: true,
+        fosAppMaintanceMode: false,
+        enableRootDetection: false,
+        enableDaemonApp: false,
+        clientId: "",
+        clientSecret: "",
+        smsNumber: "",
+        demonAppVersion: 1,
+        cashDueDayMaxLimit: 2,
+        chequeDdDueDayMaxLimit: 4,
+        isAppInaccessible: false));
+  }
+}
 
 void main() {
   late FileHandler fileHandler;
@@ -55,6 +88,7 @@ void main() {
       accountDetailsRepository: MockAccountDetailsRepository(),
       storage: MockStorage(),
       systemStatusManager: MockSystemStatusManager(),
+      remoteConfigRepository: MockRemoteConfigRepository(),
       configMasterDataRepository: MockConfigMasterDataRepository(),
       userLocationDbDataSourceImpl: MockUserLocationDbDataSourceImpl(),
     );
@@ -101,6 +135,7 @@ void main() {
       unDepositedPaymentsRepository: MockUnDepositedPaymentsRepository(),
       accountDetailsRepository: MockAccountDetailsRepository(),
       storage: MockStorage(),
+      remoteConfigRepository: MockRemoteConfigRepository(),
       systemStatusManager: MockSystemStatusManager(),
       configMasterDataRepository: MockConfigMasterDataRepository(),
       userLocationDbDataSourceImpl: MockUserLocationDbDataSourceImpl(),
@@ -155,6 +190,7 @@ void main() {
       unDepositedPaymentsRepository: MockUnDepositedPaymentsRepository(),
       accountDetailsRepository: MockAccountDetailsRepository(),
       storage: MockStorage(),
+      remoteConfigRepository: MockRemoteConfigRepository(),
       systemStatusManager: MockSystemStatusManager(),
       configMasterDataRepository: MockConfigMasterDataRepository(),
       userLocationDbDataSourceImpl: MockUserLocationDbDataSourceImpl(),
@@ -210,6 +246,7 @@ void main() {
       unDepositedPaymentsRepository: MockUnDepositedPaymentsRepository(),
       accountDetailsRepository: MockAccountDetailsRepository(),
       storage: MockStorage(),
+      remoteConfigRepository: MockRemoteConfigRepository(),
       systemStatusManager: MockSystemStatusManager(),
       configMasterDataRepository: MockConfigMasterDataRepository(),
       userLocationDbDataSourceImpl: MockUserLocationDbDataSourceImpl(),
@@ -263,6 +300,7 @@ void main() {
       unDepositedPaymentsRepository: MockUnDepositedPaymentsRepository(),
       accountDetailsRepository: MockAccountDetailsRepository(),
       storage: MockStorage(),
+      remoteConfigRepository: MockRemoteConfigRepository(),
       systemStatusManager: MockSystemStatusManager(),
       configMasterDataRepository: MockConfigMasterDataRepository(),
       userLocationDbDataSourceImpl: MockUserLocationDbDataSourceImpl(),

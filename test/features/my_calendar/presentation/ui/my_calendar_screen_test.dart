@@ -41,7 +41,7 @@ void checkNetwork() {
     if (methodCall.method == "isConnected") {
       return true; // set initial values here if desired
     }
-    return "isConnected";
+    return ["isConnected"];
   });
 
   final networkConnectivityInfoChannel =
@@ -52,7 +52,7 @@ void checkNetwork() {
     if (methodCall.method == "isConnected") {
       return true; // set initial values here if desired
     }
-    return "isConnected";
+    return ["isConnected"];
   });
 }
 

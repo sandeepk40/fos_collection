@@ -451,6 +451,15 @@ class MockPISDetailsActions extends Mock implements PISDetailsActions {
   }
 
   @override
+  Future<void> navigateToDepositionScreen({
+    bool isFromNotification = false,
+    required BuildContext context,
+    required PISDetailsState state,
+  }) async {
+    collectionGlobalNavigatorKey.currentState?.push(depositionScreen);
+  }
+
+  @override
   Future<void> onRemoveErrReceiptsKebabMenuTap(context) async {
     collectionGlobalNavigatorKey.currentState?.push(onRemoveErrReceiptScreen);
   }

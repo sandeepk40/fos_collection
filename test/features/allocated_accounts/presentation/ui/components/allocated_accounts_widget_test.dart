@@ -1510,4 +1510,77 @@ void main() async {
     //ChipFilterWidget
     expect(find.byType(AllocatedAccountsListWidget), findsWidgets);
   });
+
+  testWidgets(
+      "Allocated Accounts - Filter & Sort Screen Select Filters and Apply Filter",
+      (WidgetTester tester) async {
+    final MockAllocatedAccountSuccessApi mockAllocatedAccountSuccessApi =
+        MockAllocatedAccountSuccessApi();
+    final MockAllocatedAccountsDbSource mockAllocatedAccountsDbSource =
+        MockAllocatedAccountsDbSource();
+    final MockAllocatedAccountSyncDBSource mockAllocatedAccountSyncDBSource =
+        MockAllocatedAccountSyncDBSource();
+    final AllocatedAccountsRepositoryImpl accountsRepositoryImpl =
+        AllocatedAccountsRepositoryImpl(
+            networkInfo: MockNetworkConnectivityInfo(),
+            allocatedAccountApi: mockAllocatedAccountSuccessApi,
+            dbSource: mockAllocatedAccountSyncDBSource,
+            accountListingDbDataSource: mockAllocatedAccountsDbSource);
+    final AllocatedAccountsBloc accountsBloc = AllocatedAccountsBloc(
+      accountListingRepo: accountsRepositoryImpl,
+      filterRepositoryRepo: filterRepositoryImpl,
+    );
+    final TestableWidgetWrapper widget = TestableWidgetWrapper(
+        childWidget: MultiBlocProvider(
+      providers: [
+        BlocProvider<AllocatedAccountsBloc>(create: (_) => accountsBloc),
+        BlocProvider<CloudTelephonyBloc>(create: (_) => cloudTelephonyBloc),
+        BlocProvider<AccountsSearchBloc>(create: (_) => accountsSearchBloc),
+      ],
+      child: AllocatedAccountsView(allocatedAccountsActions: mockActions),
+    ));
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+    final filterKey = find.byKey(AllocatedAccountsWidgetKeys.sortFilterByFEKey);
+    expect(filterKey, findsOneWidget);
+    // tap on Filter Chip
+    await tester.tap(filterKey);
+    await tester.pumpAndSettle();
+    //Check Filter List
+    expect(find.byType(ListView), findsWidgets);
+    final mainFilter = find.text("Broken PTP");
+    // //Tap on Left Category
+    await tester.tap(mainFilter);
+    // await tester.pumpAndSettle();
+    // final checkbox =
+    //     find.byKey(AllocatedAccountsWidgetKeys.subFilterCheckBoxKey).at(0);
+    // //Tap on Checkbox
+    // await tester.tap(checkbox);
+    // await tester.pumpAndSettle();
+    // //Tap on Second Checkbox
+    // final checkbox1 =
+    //     find.byKey(AllocatedAccountsWidgetKeys.subFilterCheckBoxKey).at(1);
+    // await tester.tap(checkbox1);
+    // await tester.pumpAndSettle();
+    // //Check selected count
+    // expect(find.text("2"), findsOneWidget);
+    // //Find second category
+    // final mainFilter1 =
+    //     find.byKey(AllocatedAccountsWidgetKeys.mainFilterKey).at(1);
+    // //Tap on Second category
+    // await tester.tap(mainFilter1);
+    // await tester.pumpAndSettle();
+    // //Tap on Checkbox
+    // final checkbox2 =
+    //     find.byKey(AllocatedAccountsWidgetKeys.subFilterCheckBoxKey).at(0);
+    // await tester.tap(checkbox2);
+    // await tester.pumpAndSettle();
+    // expect(find.text("1"), findsWidgets);
+    // final applyFilter = find.byKey(AllocatedAccountsWidgetKeys.applyFilterKey);
+    // //Tap on Apply Filter
+    // await tester.tap(applyFilter);
+    // await tester.pumpAndSettle();
+    // expect(find.byType(AllocatedAccountsListWidget), findsWidgets);
+  });
 }

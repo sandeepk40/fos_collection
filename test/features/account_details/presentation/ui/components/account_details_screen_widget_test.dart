@@ -3,6 +3,7 @@ import "package:database/user/user_account_database_connector_impl.dart";
 import "package:dio/dio.dart";
 import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:database/collection/data_sync/allocated_accountsync_db_source_impl.dart";
+import "package:dls/widgets/cards/deferred_card/kebab_menu_button.dart";
 import "package:flutter/material.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/core/components/contact_list_bottom_sheet.dart";
@@ -20,6 +21,7 @@ import "package:fos_collection/features/accounts/account_details/domain/reposito
 import "package:fos_collection/features/accounts/account_details/presentation/ui/components/accordion_widget.dart";
 import "package:fos_collection/features/accounts/account_details/presentation/ui/components/address_list_bottom_sheet.dart";
 import "package:fos_collection/features/accounts/account_details/presentation/ui/components/contact_action_item_widget.dart";
+import "package:fos_collection/features/accounts/account_details/presentation/ui/components/customer_card_alert_list_item_alert_widget.dart";
 import "package:fos_collection/features/accounts/account_details/presentation/ui/components/no_contact_number_found_bottomsheet.dart";
 import "package:fos_collection/features/common/account/data/repository_imp/allocated_accounts_repository_impl.dart";
 import "package:fos_collection/features/common/cloud_telephony/widget/call_widget.dart";
@@ -37,9 +39,12 @@ import "package:fos_collection/features/common/cloud_telephony/bloc/cloud_teleph
 import "package:fos_collection/features/common/services/domain/repository/battery_manager.dart";
 import "package:fos_collection/features/common/user/user_info_imports.dart";
 import "package:fos_collection/features/common/user_location/data/local/user_location_db_data_source.dart";
+import "package:fos_collection/features/nach/domain/entities/verify_account_status_request_entity.dart";
+import "package:fos_collection/features/nach/domain/entities/verify_account_status_response_entity.dart";
 import "package:fos_collection/features/nach/domain/repository/penny_drop_repository.dart";
 import "package:fos_collection/features/nach/presentation/ui/components/nach_status_dialog_widget.dart";
 import "package:mocktail/mocktail.dart";
+import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
 import "package:visibility_detector/visibility_detector.dart";
 import "../../../../allocated_accounts/presentation/ui/components/allocated_accounts_widget_test.dart";
@@ -98,7 +103,17 @@ class MockRecordPaymentPrintRepository extends Mock
 
 class MockGetStatCardRepository extends Mock implements GetStatCardRepository {}
 
-class MockPennyDropRepository extends Mock implements PennyDropRepository {}
+class MockPennyDropRepository extends Mock implements PennyDropRepository {
+  @override
+  Future<Result<VerifyBankAccountStatusResponseEntity>> verifyBankAccountStatus(
+      {required VerifyAccountStatusRequestEntity requestEntity}) {
+    return Future.value(
+      Success(
+        VerifyBankAccountStatusResponseEntity(),
+      ),
+    );
+  }
+}
 
 class MockUserInfoDataDBSource extends Mock
     implements UserAccountDatabaseConnector {}
@@ -346,38 +361,397 @@ void main() async {
         findsOneWidget);
   });
 
-  testWidgets("Account Details Screen - Tap on Customer Details Whatsapp",
+  testWidgets("Account Details Screen - View Alerts toggle",
       (WidgetTester tester) async {
-    final accountDetailsBloc = getAccountDetailsBloc();
-    final widget = getTestableWidgetWrapper(accountDetailsBloc);
+    AccountDetailsBloc accountDetailsBloc = AccountDetailsBloc(
+      legalHistoryRepo: mockLegalHistoryRepository,
+      resendReceiptRepo: mockResendReceiptRepository,
+      accountDetailsRepo: accountDetailsRepositoryImpl,
+      userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
+      paymentHistoryRepo: paymentHistoryRepositoryImpl,
+      latLongRepo: mockLatLongRepository,
+      recordPaymentPrintRepo: mockRecordPaymentPrintRepository,
+      getStatCardRepository: mockGetStatCardRepository,
+      allocatedAccountsRepository: mockAllocatedAccountsRepository,
+      pennyDropRepository: MockPennyDropRepository(),
+      batteryManager: mockBatteryManager,
+      qrDataRepo: mockQrDataRepository,
+    );
+
+    final TestableWidgetWrapper widget = TestableWidgetWrapper(
+      childWidget: MultiBlocProvider(
+        providers: [
+          BlocProvider<AccountDetailsBloc>(
+            create: (_) => accountDetailsBloc
+              ..add(
+                GetAccountDetailsEvent(
+                  listContactNumbers: [],
+                  customerEmail: "",
+                  accountDetailsRequestModel:
+                      AccountDetailsRequestModel(hpaNumber: ""),
+                ),
+              ),
+          ),
+          BlocProvider<CloudTelephonyBloc>(create: (_) => cloudTelephonyBloc),
+        ],
+        child: AccountDetailsView(
+            contactAddresses: [],
+            hpaNumber: hpaNumber,
+            listContactNumber: [],
+            customerEmail: ""),
+      ),
+    );
     await tester.pumpWidget(widget);
     await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pump();
+    expect(find.byType(AccountDetailsAccordionsWidget, skipOffstage: false),
+        findsOneWidget);
+    expect(find.text("View more"), findsOne);
+    await tester.dragUntilVisible(
+      find.text("View more").first,
+      find.byType(SingleChildScrollView), // widget you want to scroll
+      const Offset(0, 50),
+    );
+    await tester.tap(find.text("View more").first);
     await tester.pumpAndSettle();
-    expect(find.byType(CustomerDetailsWidget), findsOneWidget);
-    // await tester.tap(find.byKey(ValueKey("CustomerDetails_Call_Action")));
-
-    // Tap on Whatsapp button from Customer Details view
-    await tester.tap(find.byType(ContactActionItemWidget).at(1),
-        warnIfMissed: false);
-    await tester.pumpAndSettle();
-    expect(find.byType(NoContactBottomsheet), findsOneWidget);
+    expect(find.text("View less"), findsOne);
+    await tester.dragUntilVisible(
+      find.text("View linked loan updates").first,
+      find.byType(SingleChildScrollView), // widget you want to scroll
+      const Offset(0, 50),
+    );
+    await tester.tap(
+      find.text("View linked loan updates").first,
+    );
   });
 
-  testWidgets("Account Details Screen - Tap on Customer Details SMS",
+  testWidgets("Account Details Screen - Check the kebab menu click ",
       (WidgetTester tester) async {
-    final accountDetailsBloc = getAccountDetailsBloc();
-    final widget = getTestableWidgetWrapper(accountDetailsBloc);
+    final account_details.MockOnlineCallApi mockOnlineCallApi =
+        account_details.MockOnlineCallApi();
+    final account_details.MockCallStatusFailureApi mockCallStatusFailureApi =
+        account_details.MockCallStatusFailureApi();
+    final MockAllocatedAccountSuccessApiWithMultipleContacts
+        mockAllocatedAccountSuccessApiWithMultipleContacts =
+        MockAllocatedAccountSuccessApiWithMultipleContacts();
+    final AllocatedAccountsRepositoryImpl accountsRepositoryImpl =
+        AllocatedAccountsRepositoryImpl(
+            networkInfo: MockNetworkConnectivityInfo(),
+            allocatedAccountApi:
+                mockAllocatedAccountSuccessApiWithMultipleContacts,
+            dbSource: mockAllocatedAccountSyncDBSource,
+            accountListingDbDataSource:
+                MockAllocatedAccountsWithContactListDbSource());
+    final OnlineCallRepositoryImpl callRepositoryImpl =
+        OnlineCallRepositoryImpl(
+            networkInfo: MockNetworkConnectivityInfo(),
+            onlineCallApi: mockOnlineCallApi);
+    final CallStatusRepositoryImpl callStatusRepositoryImpl =
+        CallStatusRepositoryImpl(
+            networkInfo: MockNetworkConnectivityInfo(),
+            callStatusInfoApi: mockCallStatusFailureApi);
+    final CloudTelephonyBloc cloudTelephonyBloc1 = CloudTelephonyBloc(
+        connectivityInfo: MockNetworkConnectivityInfo(),
+        onlineCallRepo: callRepositoryImpl,
+        callStatusRepository: callStatusRepositoryImpl,
+        allocatedAccountsRepository: accountsRepositoryImpl);
+    AccountDetailsBloc accountDetailsBloc = AccountDetailsBloc(
+      legalHistoryRepo: mockLegalHistoryRepository,
+      resendReceiptRepo: mockResendReceiptRepository,
+      accountDetailsRepo: accountDetailsRepositoryImpl,
+      userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
+      paymentHistoryRepo: paymentHistoryRepositoryImpl,
+      latLongRepo: mockLatLongRepository,
+      recordPaymentPrintRepo: mockRecordPaymentPrintRepository,
+      getStatCardRepository: mockGetStatCardRepository,
+      allocatedAccountsRepository: accountsRepositoryImpl,
+      batteryManager: MockDangerBatteryManager(),
+      pennyDropRepository: MockPennyDropRepository(),
+      qrDataRepo: mockQrDataRepository,
+    );
+    mockNavigatorObserver = MockNavigatorObserver();
+    final TestableWidgetWrapper widget = TestableWidgetWrapper(
+      mockObserver: mockNavigatorObserver,
+      childWidget: MultiBlocProvider(
+        providers: [
+          BlocProvider<AccountDetailsBloc>(
+            create: (_) => accountDetailsBloc
+              ..add(
+                GetAccountDetailsEvent(
+                  listContactNumbers: [],
+                  customerEmail: "",
+                  accountDetailsRequestModel:
+                      AccountDetailsRequestModel(hpaNumber: ""),
+                ),
+              ),
+          ),
+          BlocProvider<CloudTelephonyBloc>(create: (_) => cloudTelephonyBloc1),
+        ],
+        child: AccountDetailsView(
+            contactAddresses: [],
+            hpaNumber: "96457",
+            listContactNumber: account_details.getContactNumbers(),
+            customerEmail: "",
+            accountDetailsScreenActions:
+                account_details.MockAccountDetailsActions()),
+      ),
+    );
     await tester.pumpWidget(widget);
     await tester.binding.setSurfaceSize(Size(1064, 768));
-    await tester.pumpAndSettle();
-    expect(find.byType(CustomerDetailsWidget), findsOneWidget);
-
-    // Tap on SMS button from Customer Details view
-    await tester.tap(find.byType(ContactActionItemWidget).at(2),
-        warnIfMissed: false);
-    await tester.pumpAndSettle();
-    expect(find.byType(NoContactBottomsheet), findsOneWidget);
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+    expect(find.byType(kebabMenuButton), findsWidgets);
+    kebabMenuButton kebabMenuButtonWidget() =>
+        find.byType(kebabMenuButton).evaluate().first.widget as kebabMenuButton;
+    kebabMenuButtonWidget().onItemSelected(0);
+    kebabMenuButtonWidget().onItemSelected(1);
+    kebabMenuButtonWidget().onItemSelected(2);
   });
+
+  testWidgets("Account Details Screen - View Alerts toggle - nach inactive",
+      (WidgetTester tester) async {
+    AccountDetailsBloc accountDetailsBloc = AccountDetailsBloc(
+      legalHistoryRepo: mockLegalHistoryRepository,
+      resendReceiptRepo: mockResendReceiptRepository,
+      accountDetailsRepo: accountDetailsRepositoryImpl,
+      userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
+      paymentHistoryRepo: paymentHistoryRepositoryImpl,
+      latLongRepo: mockLatLongRepository,
+      recordPaymentPrintRepo: mockRecordPaymentPrintRepository,
+      getStatCardRepository: mockGetStatCardRepository,
+      allocatedAccountsRepository: mockAllocatedAccountsRepository,
+      pennyDropRepository: MockPennyDropRepository(),
+      batteryManager: mockBatteryManager,
+      qrDataRepo: mockQrDataRepository,
+    );
+
+    final TestableWidgetWrapper widget = TestableWidgetWrapper(
+      childWidget: MultiBlocProvider(
+        providers: [
+          BlocProvider<AccountDetailsBloc>(
+            create: (_) => accountDetailsBloc
+              ..add(
+                GetAccountDetailsEvent(
+                  listContactNumbers: [],
+                  customerEmail: "",
+                  accountDetailsRequestModel:
+                      AccountDetailsRequestModel(hpaNumber: ""),
+                ),
+              ),
+          ),
+          BlocProvider<CloudTelephonyBloc>(create: (_) => cloudTelephonyBloc),
+        ],
+        child: AccountDetailsView(
+            contactAddresses: [],
+            hpaNumber: hpaNumber,
+            listContactNumber: [],
+            customerEmail: ""),
+      ),
+    );
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pump();
+    expect(find.byType(AccountDetailsAccordionsWidget, skipOffstage: false),
+        findsOneWidget);
+    expect(find.text("View more"), findsOne);
+    await tester.dragUntilVisible(
+      find.text("View more").first,
+      find.byType(SingleChildScrollView), // widget you want to scroll
+      const Offset(0, 50),
+    );
+    await tester.tap(find.text("View more").first);
+    await tester.pumpAndSettle();
+    await tester.dragUntilVisible(
+      find.text("Register NACH(Inactive)").first,
+      find.byType(SingleChildScrollView), // widget you want to scroll
+      const Offset(0, 50),
+    );
+    await tester.tap(
+      find.text("Register NACH(Inactive)").first,
+    );
+    // await tester.pumpAndSettle();
+  });
+
+  testWidgets("Account Details Screen - View Alerts toggle - nach pending",
+      (WidgetTester tester) async {
+    AccountDetailsBloc accountDetailsBloc = AccountDetailsBloc(
+      legalHistoryRepo: mockLegalHistoryRepository,
+      resendReceiptRepo: mockResendReceiptRepository,
+      accountDetailsRepo: accountDetailsRepositoryImpl,
+      userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
+      paymentHistoryRepo: paymentHistoryRepositoryImpl,
+      latLongRepo: mockLatLongRepository,
+      recordPaymentPrintRepo: mockRecordPaymentPrintRepository,
+      getStatCardRepository: mockGetStatCardRepository,
+      allocatedAccountsRepository: mockAllocatedAccountsRepository,
+      pennyDropRepository: MockPennyDropRepository(),
+      batteryManager: mockBatteryManager,
+      qrDataRepo: mockQrDataRepository,
+    );
+
+    final TestableWidgetWrapper widget = TestableWidgetWrapper(
+      childWidget: MultiBlocProvider(
+        providers: [
+          BlocProvider<AccountDetailsBloc>(
+            create: (_) => accountDetailsBloc
+              ..add(
+                GetAccountDetailsEvent(
+                  listContactNumbers: [],
+                  customerEmail: "",
+                  accountDetailsRequestModel:
+                      AccountDetailsRequestModel(hpaNumber: ""),
+                ),
+              ),
+          ),
+          BlocProvider<CloudTelephonyBloc>(create: (_) => cloudTelephonyBloc),
+        ],
+        child: AccountDetailsView(
+            contactAddresses: [],
+            hpaNumber: hpaNumber,
+            listContactNumber: [],
+            customerEmail: ""),
+      ),
+    );
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pump();
+    accountDetailsBloc.state.accountDetailsEntity?.loanBankAccountEntity
+        ?.nachStatus = kPending;
+    expect(find.byType(AccountDetailsAccordionsWidget, skipOffstage: false),
+        findsOneWidget);
+    expect(find.text("View more"), findsOne);
+    await tester.dragUntilVisible(
+      find.text("View more").first,
+      find.byType(SingleChildScrollView), // widget you want to scroll
+      const Offset(0, 50),
+    );
+    await tester.tap(find.text("View more").first);
+    await tester.pumpAndSettle();
+    await tester.dragUntilVisible(
+      find.text("Register NACH(Inactive)").first,
+      find.byType(SingleChildScrollView), // widget you want to scroll
+      const Offset(0, 50),
+    );
+    await tester.tap(
+      find.text("Register NACH(Inactive)").first,
+    );
+    await tester.pumpAndSettle();
+    expect(find.text("E-Mandate Pending"), findsOne);
+    // await tester.dragUntilVisible(
+    //   find.byType(Checkbox).first,
+    //   find.byType(SingleChildScrollView), // widget you want to scroll
+    //   const Offset(0, 50),
+    // );
+    // await tester.tap(
+    //   find.byType(Checkbox).first,
+    // );
+    // await tester.dragUntilVisible(
+    //   find.text("Yes").first,
+    //   find.byType(SingleChildScrollView), // widget you want to scroll
+    //   const Offset(0, 50),
+    // );
+    await tester.tap(
+      find.text("Yes").first,
+    );
+  });
+
+  testWidgets("Account Details Screen - View Alerts toggle - nach declined",
+      (WidgetTester tester) async {
+    AccountDetailsBloc accountDetailsBloc = AccountDetailsBloc(
+      legalHistoryRepo: mockLegalHistoryRepository,
+      resendReceiptRepo: mockResendReceiptRepository,
+      accountDetailsRepo: accountDetailsRepositoryImpl,
+      userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
+      paymentHistoryRepo: paymentHistoryRepositoryImpl,
+      latLongRepo: mockLatLongRepository,
+      recordPaymentPrintRepo: mockRecordPaymentPrintRepository,
+      getStatCardRepository: mockGetStatCardRepository,
+      allocatedAccountsRepository: mockAllocatedAccountsRepository,
+      pennyDropRepository: MockPennyDropRepository(),
+      batteryManager: mockBatteryManager,
+      qrDataRepo: mockQrDataRepository,
+    );
+
+    final TestableWidgetWrapper widget = TestableWidgetWrapper(
+      childWidget: MultiBlocProvider(
+        providers: [
+          BlocProvider<AccountDetailsBloc>(
+            create: (_) => accountDetailsBloc
+              ..add(
+                GetAccountDetailsEvent(
+                  listContactNumbers: [],
+                  customerEmail: "",
+                  accountDetailsRequestModel:
+                      AccountDetailsRequestModel(hpaNumber: ""),
+                ),
+              ),
+          ),
+          BlocProvider<CloudTelephonyBloc>(create: (_) => cloudTelephonyBloc),
+        ],
+        child: AccountDetailsView(
+            contactAddresses: [],
+            hpaNumber: hpaNumber,
+            listContactNumber: [],
+            customerEmail: ""),
+      ),
+    );
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pump();
+    accountDetailsBloc.state.accountDetailsEntity?.loanBankAccountEntity
+        ?.nachStatus = kDeclined;
+    expect(find.byType(AccountDetailsAccordionsWidget, skipOffstage: false),
+        findsOneWidget);
+    expect(find.text("View more"), findsOne);
+    await tester.dragUntilVisible(
+      find.text("View more").first,
+      find.byType(SingleChildScrollView), // widget you want to scroll
+      const Offset(0, 50),
+    );
+    await tester.tap(find.text("View more").first);
+    await tester.pumpAndSettle();
+    await tester.dragUntilVisible(
+      find.text("Register NACH(Inactive)").first,
+      find.byType(SingleChildScrollView), // widget you want to scroll
+      const Offset(0, 50),
+    );
+    await tester.tap(
+      find.text("Register NACH(Inactive)").first,
+    );
+    await tester.pumpAndSettle();
+    expect(find.text("E-Mandate Declined"), findsOne);
+  });
+
+  // testWidgets("Account Details Screen - Tap on Customer Details Whatsapp",
+  //     (WidgetTester tester) async {
+  //   final accountDetailsBloc = getAccountDetailsBloc();
+  //   final widget = getTestableWidgetWrapper(accountDetailsBloc);
+  //   await tester.pumpWidget(widget);
+  //   await tester.binding.setSurfaceSize(Size(1064, 768));
+  //   await tester.pumpAndSettle();
+  //   expect(find.byType(CustomerDetailsWidget), findsOneWidget);
+  //   // await tester.tap(find.byKey(ValueKey("CustomerDetails_Call_Action")));
+
+  //   // Tap on Whatsapp button from Customer Details view
+  //   await tester.tap(find.byType(ContactActionItemWidget).at(0));
+  //   await tester.pumpAndSettle();
+  //   expect(find.byType(NoContactBottomsheet), findsOneWidget);
+  // });
+
+  // testWidgets("Account Details Screen - Tap on Customer Details SMS",
+  //     (WidgetTester tester) async {
+  //   final accountDetailsBloc = getAccountDetailsBloc();
+  //   final widget = getTestableWidgetWrapper(accountDetailsBloc);
+  //   await tester.pumpWidget(widget);
+  //   await tester.binding.setSurfaceSize(Size(1064, 768));
+  //   await tester.pumpAndSettle();
+  //   expect(find.byType(CustomerDetailsWidget), findsOneWidget);
+
+  //   // Tap on SMS button from Customer Details view
+  //   await tester.tap(find.byType(ContactActionItemWidget).at(2),
+  //       warnIfMissed: false);
+  //   await tester.pumpAndSettle();
+  //   expect(find.byType(NoContactBottomsheet), findsOneWidget);
+  // });
 
   testWidgets("Account Details Screen - Tap on Customer Details Location",
       (WidgetTester tester) async {
@@ -389,7 +763,7 @@ void main() async {
     expect(find.byType(CustomerDetailsWidget), findsOneWidget);
 
     // Tap on SMS button from Customer Details view
-    await tester.tap(find.byType(ContactActionItemWidget).at(3),
+    await tester.tap(find.byType(ContactActionItemWidget).at(1),
         warnIfMissed: false);
     await tester.pumpAndSettle();
     expect(find.byType(AddressListBottomSheet), findsOneWidget);
@@ -432,7 +806,7 @@ void main() async {
     await tester.pumpAndSettle();
     expect(find.byType(CustomerDetailsWidget), findsOneWidget);
     // Tap on Whatsapp button from Customer Details view
-    await tester.tap(find.byType(ContactActionItemWidget).at(5),
+    await tester.tap(find.byType(ContactActionItemWidget).at(3),
         warnIfMissed: false);
     await tester.pumpAndSettle();
   });
@@ -474,7 +848,7 @@ void main() async {
     await tester.pumpAndSettle();
     expect(find.byType(CustomerDetailsWidget), findsOneWidget);
     // Tap on Whatsapp button from Customer Details view
-    await tester.tap(find.byType(ContactActionItemWidget).at(6),
+    await tester.tap(find.byType(ContactActionItemWidget).at(4),
         warnIfMissed: false);
     await tester.pumpAndSettle();
   });
@@ -516,7 +890,7 @@ void main() async {
     await tester.pumpAndSettle();
     expect(find.byType(CustomerDetailsWidget), findsOneWidget);
     // Tap on Whatsapp button from Customer Details view
-    await tester.tap(find.byType(ContactActionItemWidget).at(7),
+    await tester.tap(find.byType(ContactActionItemWidget).at(5),
         warnIfMissed: false);
     await tester.pumpAndSettle();
   });

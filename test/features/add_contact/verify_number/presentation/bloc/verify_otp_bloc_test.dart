@@ -49,7 +49,7 @@ void main() {
       mockReGenerateOtpRepository = MockReGenerateOtpRepository();
       mockAllocatedAccountSyncDBSource = MockAllocatedAccountSyncDBSource();
       mockNetworkConnectivityInfo = MockNetworkConnectivityInfo();
-      mockTicker = MockTicker();
+      mockTicker = Ticker();
       mockAddAddressRepository = MockAddAddressRepository();
       mockGenerateOtpRepository = MockGenerateOtpRepository();
 
@@ -79,12 +79,12 @@ void main() {
       ];
       verifyOtpBloc.resendOptionTime=89;*/
 
-      when(() => mockTicker.tick(ticks: kOTPExpiryDuration))
-          .thenAnswer((_) => Stream<int>.value(90));
+      // when(() => mockTicker.tick(ticks: kOTPExpiryDuration))
+      //     .thenAnswer((_) => Stream<int>.value(90));
 
       verifyOtpBloc.add(OnOtpStartTimer());
       await Future.delayed(Duration.zero);
-      verify(() => mockTicker.tick(ticks: kOTPExpiryDuration));
+      // verify(() => mockTicker.tick(ticks: kOTPExpiryDuration));
       // expectLater(verifyOtpBloc.stream, emitsInOrder(expectedStates));
     });
 

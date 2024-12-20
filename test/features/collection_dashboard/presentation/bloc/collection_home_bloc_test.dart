@@ -3,6 +3,8 @@ import "package:database/collection/remote_config/remote_config_db_source_impl.d
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/features/collection_dashboard/presentation/bloc/collection_dashboard_bloc.dart";
 import "package:fos_collection/features/common/services/data/respository_impl/common_service_repository_impl.dart";
+import "package:fos_collection/features/common/services/domain/entity/remote_config_entity.dart";
+import "package:fos_collection/features/common/services/domain/repository/remote_config_repository.dart";
 import "package:fos_collection/features/common/services/remote_config/remote_config_manager_impl.dart";
 import "package:fos_collection/features/common/user/user_info_imports.dart";
 import "package:fos_collection/features/data_sync/inbound/data/repository_impl/config_master_data_repository_impl.dart";
@@ -46,6 +48,35 @@ class MockRemoteConfigDataDBSource extends Mock
 
 class MockUserInfoRepository extends Mock implements UserInfoRepository {}
 
+class MockRemoteConfigRepository extends Mock
+    implements RemoteConfigRepository {
+  @override
+  Future<Result<bool>> storeRemoteConfigData() {
+    return Future.value(Success(true));
+  }
+
+  @override
+  Future<RemoteConfigEntity> getRemoteConfigData() {
+    // TODO: implement getRemoteConfigData
+    return Future.value(RemoteConfigEntity(
+        forceUpdate: true,
+        forceUpdateTitle: "",
+        maintanceTitle: "",
+        refreshCollectionData: false,
+        offlineMode: true,
+        fosAppMaintanceMode: false,
+        enableRootDetection: false,
+        enableDaemonApp: false,
+        clientId: "",
+        clientSecret: "",
+        smsNumber: "",
+        demonAppVersion: 1,
+        cashDueDayMaxLimit: 2,
+        chequeDdDueDayMaxLimit: 4,
+        isAppInaccessible: false));
+  }
+}
+
 void main() {
   late MockNetworkConnectivityInfo mockNetworkConnectivityInfo;
   late MockAllocatedAccountSyncManager mockAllocatedAccountSyncManager;
@@ -77,12 +108,10 @@ void main() {
         isolateOutboundSyncManager: mockIsolateOutboundSyncManager,
         configMasterDataRepository: mockConfigMasterDataRepository,
         localStorage: mockStorage,
+        remoteConfigRepository: MockRemoteConfigRepository(),
         userInfoRepository: mockUserInfoRepository);
   });
 
-  tearDown(() {
-    bloc.close();
-  });
   UserInfoEntity userInfoEntity = UserInfoEntity(
       name: "Swapnil",
       branchCode: "HO",

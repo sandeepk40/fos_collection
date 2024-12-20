@@ -13,6 +13,7 @@ class MockNavigatorObserver extends Mock implements NavigatorObserver {}
 
 // "Fake" routes used to verify the right route was pushed
 final raiseATicketScreen = MaterialPageRoute(builder: (_) => Container());
+final ticketDetailScreen = MaterialPageRoute(builder: (_) => Container());
 final viewPayInSlipScreen = MaterialPageRoute(builder: (_) => Container());
 final pisDetailScreen = MaterialPageRoute(builder: (_) => Container());
 final bankBranchDepositionScreen =
@@ -25,6 +26,8 @@ final collectPaymentNavigator = MaterialPageRoute(builder: (_) => Container());
 final onReportErrorScreen = MaterialPageRoute(builder: (_) => Container());
 final onRemoveErrReceiptScreen = MaterialPageRoute(builder: (_) => Container());
 final onCancelPisScreen = MaterialPageRoute(builder: (_) => Container());
+final depositionScreen = MaterialPageRoute(builder: (_) => Container());
+final onTapAttachment = MaterialPageRoute(builder: (_) => Container());
 
 class TestableWidgetWrapper extends StatelessWidget {
   TestableWidgetWrapper(

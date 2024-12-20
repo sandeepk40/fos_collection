@@ -1,3 +1,4 @@
+import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:dls/widgets/chips/applications_chip_widget.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
@@ -49,6 +50,12 @@ void main() {
     expect(find.byType(RollRateScreenView), findsWidgets);
     expect(find.byType(ApplicationChipWidget<dynamic>), findsWidgets);
     await tester.pumpAndSettle();
+
+    await tester.tap(find.byIcon(FOSIcons.kebab_menu));
+    await tester.pumpAndSettle();
+    // Click on Helpdesk
+    final helpDeskMenu = find.text("Raise a Ticket").last;
+    await tester.tap(helpDeskMenu);
   });
 
   testWidgets("RollRate select chip filter selected",

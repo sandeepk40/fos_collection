@@ -622,3 +622,7 @@ const String kStatusCode408 = "408";
 const String kHDR = "HDR";
 const String kMahindraFinanceWebsiteInformation =
     "*** Kindly login to www.mahindrafinance.com for detailed Bill of Supply/Tax Invoice";
+
+const String kMyTeamsDetailsScaffold = "k_my_teams_details_scaffold";
+const String kInfoKeyGesture = "info_key_gesture";
+

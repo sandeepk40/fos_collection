@@ -657,6 +657,10 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                                   return FilledButtonWidget(
                                     onButtonPress: isShowSubmit == true
                                         ? () async {
+                                            context
+                                                .read<CollectPaymentBloc>()
+                                                .add(
+                                                    DisableSubmitButtonEvent());
                                             bool result =
                                                 await InternetConnection()
                                                     .hasInternetAccess;

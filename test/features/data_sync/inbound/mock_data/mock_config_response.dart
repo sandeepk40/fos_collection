@@ -368,7 +368,7 @@ final configRespJsonStringSuccess = '''
       ]
     },
     {
-      "configName": "MyTasks-field-RCV3",
+      "configName": "MyTasks-field-RCV",
       "configValues": [
         {
           "value": "casesToday~Cases Today",
@@ -422,7 +422,7 @@ final configRespJsonStringSuccess = '''
       ]
     },
     {
-      "configName": "MyTasks-field-RCV3-ABM",
+      "configName": "MyTasks-field-RCV-ABM",
       "configValues": [
         {
           "value": "settlementRequest~Settlement request",
@@ -443,7 +443,7 @@ final configRespJsonStringSuccess = '''
       ]
     },
     {
-      "configName": "Performance-field-RCV3-ABM-Dashboard",
+      "configName": "Performance-field-RCV-ABM-Dashboard",
       "configValues": [
         {
           "value": "incentive~Incentive~amount",
@@ -748,7 +748,7 @@ final configRespJsonStringSuccess = '''
       ]
     },
     {
-      "configName": "Performance-field-RCV3",
+      "configName": "Performance-field-RCV",
       "configValues": [
         {
           "value": "collectionEfficiency~Collection efficiency~percent",
@@ -2468,7 +2468,7 @@ final configRespJsonStringSuccess = '''
       ]
     },
     {
-      "configName": "Performance-field-RCV3-ABM",
+      "configName": "Performance-field-RCV-ABM",
       "configValues": [
         {
           "value": "collectionEfficiency~Collection efficiency~percent",

@@ -98,6 +98,9 @@ class AccountDetailsData {
   @JsonKey(name: "loanBankAccount")
   LoanBankAccount? loanBankAccount;
 
+  @JsonKey(name: "isRepaymentAboveTwoLakh")
+  final bool? isRepaymentAboveTwoLakh;
+
   @JsonKey(name: "srVisitReqStat", defaultValue: "")
   final String? srVisitReqStat;
 
@@ -126,6 +129,7 @@ class AccountDetailsData {
       this.isSettlementApproved,
       this.settlementValidTill,
       this.loanBankAccount,
+      this.isRepaymentAboveTwoLakh,
       this.srVisitReqStat,
       this.srVisitStatusDspDate,
       this.srVisitStatusExpDate});

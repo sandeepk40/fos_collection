@@ -282,6 +282,9 @@ class AllocatedAccountOfflineModel {
   @JsonKey(name: "nachOfflineStatus", defaultValue: "")
   late String? nachOfflineStatus;
 
+  @JsonKey(name: "isRepaymentAboveTwoLakh", defaultValue: false)
+  final bool? isRepaymentAboveTwoLakh;
+
   AllocatedAccountOfflineModel(
       {required this.firstName,
       this.middleName,
@@ -359,7 +362,8 @@ class AllocatedAccountOfflineModel {
       this.srVisitReqStat,
       this.srVisitStatusDspDate,
       this.srVisitStatusExpDate,
-      this.nachOfflineStatus});
+      this.nachOfflineStatus,
+      this.isRepaymentAboveTwoLakh});
 
   factory AllocatedAccountOfflineModel.fromJson(Map<String, dynamic> json) =>
       _$AllocatedAccountOfflineModelFromJson(json);

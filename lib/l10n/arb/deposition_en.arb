@@ -206,5 +206,6 @@
   "rectifyLinkText": "Rectify now",
   "multiplePisExist":"Multiple rejected PIS exists:",
   "pisAlreadyRectifiedText":"PIS already rectified",
-  "consumedLimitAPIFailureText": "Cash limit check failed. Please try again after some time"
+  "consumedLimitAPIFailureText": "Cash limit check failed. Please try again after some time",
+  "cashPaymentModeNotAllowed":"Cash Payment mode not allowed for this case."
 }

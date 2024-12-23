@@ -15,6 +15,7 @@ final class CollectPaymentDataState {
   String? receiptNumber;
   ContactNumberEntity? contactNumberEntity;
   List<CollectionPaymentFieldError>? listCollectionPaymentFieldError;
+  UserInfoEntity? userInfoEntity;
   final List<RestrictionType>? restriction;
   final RecordPtpStateStatus? ptpMomState;
   CollectPaymentDataState copyWith(
@@ -32,22 +33,25 @@ final class CollectPaymentDataState {
       bool? isSubmitEnable,
       ContactNumberEntity? contactNumberEntity,
       RecordPtpStateStatus? ptpMomState,
+      UserInfoEntity? userInfoEntity,
       List<RestrictionType>? restriction}) {
     return CollectPaymentDataState(
-        key: key ?? this.key,
-        paymentEntity: paymentEntity ?? this.paymentEntity,
-        isSubmitEnable: isSubmitEnable ?? this.isSubmitEnable,
-        showLoader: showLoader ?? false,
-        succesAlert: succesAlert ?? null,
-        showClusterLimitError: showClusterLimitError ?? null,
-        allowedAmount: allowedAmount ?? null,
-        showInfoView: showInfoView ?? false,
-        addContact: addContact ?? this.addContact,
-        showDynamicQrCode: showDynamicQrCode ?? false,
-        showMessage: showMessage ?? "",
-        ptpMomState: ptpMomState ?? this.ptpMomState,
-        restriction: restriction ?? null,
-        listCollectionPaymentFieldError: listCollectionPaymentFieldError);
+      key: key ?? this.key,
+      paymentEntity: paymentEntity ?? this.paymentEntity,
+      isSubmitEnable: isSubmitEnable ?? this.isSubmitEnable,
+      showLoader: showLoader ?? false,
+      succesAlert: succesAlert ?? null,
+      showClusterLimitError: showClusterLimitError ?? null,
+      allowedAmount: allowedAmount ?? null,
+      showInfoView: showInfoView ?? false,
+      addContact: addContact ?? this.addContact,
+      showDynamicQrCode: showDynamicQrCode ?? false,
+      showMessage: showMessage ?? "",
+      ptpMomState: ptpMomState ?? this.ptpMomState,
+      restriction: restriction ?? null,
+      listCollectionPaymentFieldError: listCollectionPaymentFieldError,
+      userInfoEntity: userInfoEntity ?? this.userInfoEntity,
+    );
   }
 
   CollectPaymentDataState(
@@ -64,5 +68,6 @@ final class CollectPaymentDataState {
       this.addContact = false,
       this.ptpMomState = RecordPtpStateStatus.initial,
       this.restriction,
+      this.userInfoEntity,
       this.isSubmitEnable = false});
 }

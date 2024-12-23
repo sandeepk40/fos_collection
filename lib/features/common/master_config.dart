@@ -33,6 +33,10 @@ class _MasterPaymentDropdown {
   List<NestedConfigDropdown> autoFinChequeBadDebtTransactioList = [];
   List<NestedConfigDropdown> autoFinDynamicQRBadDebtTransactioList = [];
   List<NestedConfigDropdown> autoFinDDBadDebtTransactioList = [];
+  List<NestedConfigDropdown> autoFinCashDisposalLossTransactionList = [];
+  List<NestedConfigDropdown> autoFinChequeDisposalLossTransactionList = [];
+  List<NestedConfigDropdown> autoFinDDDisposalLossTransactionList = [];
+  List<NestedConfigDropdown> autoFinDynamicQRDisposalLossTransactionList = [];
 }
 
 class _MasterDataConfig {

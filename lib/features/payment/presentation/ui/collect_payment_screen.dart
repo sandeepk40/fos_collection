@@ -1,4 +1,5 @@
 import "dart:developer";
+import "dart:io";
 
 import "package:dls/assets/app_asset.dart";
 import "package:dls/assets/constants.dart";
@@ -17,6 +18,7 @@ import "package:flutter/material.dart";
 import "package:flutter/services.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:fos_mobile_common/fos_mobile_common.dart";
+import "package:internet_connection_checker_plus/internet_connection_checker_plus.dart";
 import "package:intl/intl.dart";
 import "package:localization/localization.dart";
 import "package:storage/storage_manager.dart";
@@ -213,6 +215,22 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
         );
       },
     );
+  }
+
+  void _showNoConnectionDialog() {
+    showDialog(
+        context: context,
+        barrierDismissible: false,
+        builder: (context) {
+          return CustomDialogBoxWidget(
+            title: "No Data Available.",
+            image: AppAsset.technical_error,
+            isCloseButtonVisible: true,
+            onCloseButtonClick: () {
+              Navigator.of(context).pop();
+            },
+          );
+        });
   }
 
   @override
@@ -547,6 +565,7 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                                                     ?.transactionList,
                                               ));
                                         },
+                                        userInfoEntity: state.userInfoEntity,
                                       ),
                                       state
                                                   .paymentEntity
@@ -637,11 +656,19 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                                   bool? isShowSubmit = state.isSubmitEnable;
                                   return FilledButtonWidget(
                                     onButtonPress: isShowSubmit == true
-                                        ? () {
-                                            context
-                                                .read<CollectPaymentBloc>()
-                                                .add(
-                                                    SubmitCollectPaymentEvent());
+                                        ? () async {
+                                            bool result =
+                                                await InternetConnection()
+                                                    .hasInternetAccess;
+                                            if (result == false &&
+                                                Platform.isIOS) {
+                                              _showNoConnectionDialog();
+                                            } else {
+                                              context
+                                                  .read<CollectPaymentBloc>()
+                                                  .add(
+                                                      SubmitCollectPaymentEvent());
+                                            }
                                           }
                                         : null,
                                     title: context.collectionCommonLocalization
@@ -955,6 +982,18 @@ class _DDChequeInstrumentDetailsWidgetsState
           inputFormatters: [FilteringTextInputFormatter.digitsOnly],
         ),
         OutlinedTextFieldWidgetV2(
+          isError: widget.subDispositionType.contains(kCheque)
+              ? fieldErrorExist(
+                  widget
+                      .collectPaymentDataState.listCollectionPaymentFieldError,
+                  CollectPaymentEnum.chequeNumber)
+              : false,
+          helperText: widget.subDispositionType.contains(kCheque)
+              ? fieldErrorHelperText(
+                  widget
+                      .collectPaymentDataState.listCollectionPaymentFieldError,
+                  CollectPaymentEnum.chequeNumber)
+              : "",
           maxLines: 1,
           labelText: widget.subDispositionType.contains(kCheque)
               ? context.dispositionAndDepositionLocalization.chequeNumberText

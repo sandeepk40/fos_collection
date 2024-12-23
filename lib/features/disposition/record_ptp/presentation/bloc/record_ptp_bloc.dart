@@ -101,6 +101,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
   RecordPtpEntity recordPtpMomEntity = RecordPtpEntity();
   List<UnDepositedPaymentsEntity> unDepositedPaymentsListEntity = [];
   PtpMomFieldError? fieldError;
+  UserInfoEntity? userInfoEntity;
   int counter = 0;
   late SystemStatusManager systemStatusManager;
   late ConfigMasterDataRepository configMasterDataRepository;
@@ -119,6 +120,8 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     ConfigMasterDataRepository? configMasterDataRepository,
     RemoteConfigRepository? remoteConfigRepository,
   }) : super(RecordPtpDataState()) {
+    userInfoEntity = UserSessionInfo().userInfoEntity;
+    state.userInfoEntity = userInfoEntity;
     this.allocatedAccountsRepository = allocatedAccountsRepository ??
         AllocatedAccountsRepositoryImpl(
             networkInfo: NetworkConnectivityInfo(),
@@ -378,6 +381,8 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
         recordPtpMomEntity.allocatedAccountEntity = allocatedAccountEntity;
         recordPtpMomEntity.isAccountBadDebt =
             allocatedAccountEntity.contractStatus == kBadDebt;
+        recordPtpMomEntity.isAccountDisposalLoss =
+            allocatedAccountEntity.contractStatus == kDL;
         _updateUIBasedOnFields(emit, isShowLoader: true);
       }
     } else {
@@ -545,6 +550,8 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     recordPtpMomEntity.userId = accountDetailsEntity.allocatedUser;
     recordPtpMomEntity.isAccountBadDebt =
         accountDetailsEntity.loanDetailsEntity?.contractStatus == kBadDebt;
+    recordPtpMomEntity.isAccountDisposalLoss =
+        accountDetailsEntity.loanDetailsEntity?.contractStatus == kDL;
 
     recordPtpMomEntity.allocatedAccountEntity =
         _mapToAllocatedAccountEntity(accountDetailsEntity);
@@ -1484,6 +1491,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
         showLoader: isShowLoader,
         isAddNumber: _isAddContactNumber(),
         isAddAddress: _isAddAddress(),
+        userInfoEntity: userInfoEntity,
         isOffline: recordPtpMomEntity.isOffline);
   }
 
@@ -1549,6 +1557,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
             chequeDdDueDayMaxLimit) {
       showChequeDdErrMsg = true;
     }
+
     if (showCashErrMsg && showChequeDdErrMsg) {
       errorMessage = kDueDayErrorMessage;
     } else if (showCashErrMsg) {

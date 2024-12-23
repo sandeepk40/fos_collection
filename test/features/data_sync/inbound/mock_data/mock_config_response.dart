@@ -1613,6 +1613,31 @@ final configRespJsonStringSuccess = '''
       ]
     },
     {
+      "configName": "Autofin transactions types - DL",
+      "configValues": [
+        {
+          "children": [
+            {
+              "value": "Closed Contract Balance",
+              "isChildPresent": false
+            }
+          ],
+          "value": "Cheque - DL",
+          "isChildPresent": true
+        },
+        {
+          "children": [
+            {
+              "value": "Closed Contract Balance",
+              "isChildPresent": false
+            }
+          ],
+          "value": "DD - DL",
+          "isChildPresent": true
+        }
+      ]
+    },
+    {
       "configName": "offlineUsageLockDays",
       "configValues": [
         {
@@ -1864,6 +1889,103 @@ final configRespJsonStringSuccess = '''
         },
         {
           "value": "pnpaCount~PNPA count resolution~percent",
+          "isChildPresent": false
+        }
+      ]
+    },
+    {
+      "configName": "Performance-field-LRM-ABM",
+      "configValues": [
+        {
+          "value": "collected~Collected~amount",
+          "isChildPresent": false
+        },
+        {
+          "value": "bdBook~BD book~amount",
+          "isChildPresent": false
+        },
+        {
+          "value": "productivityPerEmployee~Productivity per employee~amount",
+          "isChildPresent": false
+        },
+        {
+          "value": "employeesOnZeroCollection~Employees on zero collection",
+          "isChildPresent": false
+        }
+      ]
+    },
+     {
+      "configName": "MyTasks-field-LRM",
+      "configValues": [
+        {
+          "value": "casesToday~Cases Today",
+          "isChildPresent": false
+        },
+        {
+          "value": "cashTobeDepositied~Cash to be Deposited~amount",
+          "isChildPresent": false
+        },
+        {
+          "value": "repoStockCount~Repo Stock",
+          "isChildPresent": false
+        },
+        {
+          "value": "is3PlusBrokenPTP~3 Broken PTPs",
+          "isChildPresent": false
+        }
+      ]
+    },
+    {
+      "configName": "MyTasks-field-LRM-ABM",
+      "configValues": [
+        {
+          "value": "casesToday~Cases Today",
+          "isChildPresent": false
+        },
+        {
+          "value": "cashTobeDepositied~Cash to be Deposited~amount",
+          "isChildPresent": false
+        },
+        {
+          "value": "repoStockCount~Repo Stock",
+          "isChildPresent": false
+        },
+        {
+          "value": "is3PlusBrokenPTP~3 Broken PTPs",
+          "isChildPresent": false
+        }
+      ]
+    },
+    {
+      "configName": "Performance-field-LRM",
+      "configValues": [
+        {
+          "value": "collected~Collected~amount",
+          "isChildPresent": false
+        },
+        {
+          "value": "bdBook~BD book~amount",
+          "isChildPresent": false
+        }
+      ]
+    },
+{
+      "configName": "Performance-field-LRM-ABM-Dashboard",
+      "configValues": [
+        {
+          "value": "incentive~Incentive~amount",
+          "isChildPresent": false
+        },
+        {
+          "value": "amountCollected~Collected~amount",
+          "isChildPresent": false
+        },
+        {
+          "value": "bdBook~BD book~amount",
+          "isChildPresent": false
+        },
+        {
+          "value": "employeesOnZeroCollection~Employees on zero collection~yesOrNo",
           "isChildPresent": false
         }
       ]

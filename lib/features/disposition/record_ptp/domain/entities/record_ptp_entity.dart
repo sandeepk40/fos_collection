@@ -68,6 +68,7 @@ class RecordPtpEntity with EquatableMixin {
       this.isAllocatedUser,
       this.isOffline,
       this.isAccountBadDebt,
+      this.isAccountDisposalLoss = false,
       this.isSubmitEnable,
       this.ptpDateList,
       this.userId,
@@ -148,6 +149,7 @@ class RecordPtpEntity with EquatableMixin {
   bool? isAllocatedUser;
   bool? isOffline;
   bool? isAccountBadDebt;
+  bool isAccountDisposalLoss;
   bool? isSubmitEnable;
   List<DateTime>? ptpDateList;
   String? userId;
@@ -212,6 +214,7 @@ class RecordPtpEntity with EquatableMixin {
         isAllocatedUser,
         isOffline,
         isAccountBadDebt,
+        isAccountDisposalLoss,
         isSubmitEnable,
         userId,
         superVisorVisitStatus,

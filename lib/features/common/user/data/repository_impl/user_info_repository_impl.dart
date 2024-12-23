@@ -46,6 +46,17 @@ class UserInfoRepositoryImpl extends UserInfoRepository {
     }
   }
 
+  String getUserVerticalCode(
+      {required String verticalCode, required String operationCatergory}) {
+    if (verticalCode.isNotEmpty && verticalCode != "NA") {
+      return verticalCode.toLowerCase();
+    }
+
+    return operationCatergory.toLowerCase() == UserType.cas.name
+        ? UserType.cas.name
+        : UserType.unavailable.name;
+  }
+
   @override
   Future<Result<UserInfoEntity>> fetchUserInfoData() async {
     if (await networkInfo?.isInternetAvailable() == false) {
@@ -58,16 +69,13 @@ class UserInfoRepositoryImpl extends UserInfoRepository {
         case APIStatus.success:
           UserData? userData = response.data?.userData;
           List<Reportee> reporteesList = response.data?.reporteesList ?? [];
-          String requiredOperationCategory = userData?.operationCategory ?? "";
-          String verticalCode =
-              (userData?.verticalCode == "" || userData?.verticalCode == "NA")
-                  ? (requiredOperationCategory.isNotEmpty
-                      ? requiredOperationCategory
-                      : "BLM")
-                  : userData?.verticalCode?.toLowerCase() ?? "";
+          String verticalCode = getUserVerticalCode(
+              verticalCode: userData?.verticalCode ?? "",
+              operationCatergory: userData?.operationCategory ?? "");
+
           UserType userType = _getUserType(verticalCode);
           String userRole = userType.userStatus.name;
-          
+
           await _setUserVerticalCodeInSecureStorage(
               verticalCode: userType.name.toLowerCase());
           String userAccessType = response.data?.reporteesList?.isEmpty ?? true
@@ -82,6 +90,7 @@ class UserInfoRepositoryImpl extends UserInfoRepository {
                   isConsentRequired: userData?.isConsentRequired ?? true,
                   mobileNo: userData?.mobileNo ?? "",
                   designationCode: userData?.designationCode ?? "",
+                  operationCategory: userData?.operationCategory ?? "",
                   branchCode: userData?.branchCode ?? "",
                   reportingTo: userData?.reportingTo ?? "",
                   userAccessType: userAccessType,
@@ -145,6 +154,7 @@ class UserInfoRepositoryImpl extends UserInfoRepository {
         emailId: userData.email,
         mobileNo: userData.mobileNo,
         userRole: userRole,
+        operationCategory: userData.operationCategory,
         verticalCode: userData.verticalCode,
         isConsentRequired: userData.isConsentRequired,
         userType: userType,

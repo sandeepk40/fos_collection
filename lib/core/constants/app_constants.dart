@@ -52,6 +52,14 @@ int kDataRefreshTimerInterval = 10;
 String kDashCharacter = "-";
 String kWhiteSpaceRegex = r"^\s*$";
 
+int kMaxAutoFinChequeNumberLength = 10;
+int kMaxFinoneChequeNumberLength = 6;
+
+String kAutoFinInvalidChequeNumberText =
+    "Cheque Number should be less than 10 digits";
+String kFinoneInvalidChequeNumberText =
+    "Cheque Number should be exact 6 digits";
+
 List<String> kShowPrintReceiptModes = ["cash", "dd", "cheque"];
 String kRequiredFieldMsg = "This field is required.";
 String kAccountDetailsDocFolder = "AccountDetailsDocs";

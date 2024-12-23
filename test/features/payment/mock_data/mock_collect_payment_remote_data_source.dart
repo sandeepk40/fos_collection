@@ -126,6 +126,7 @@ RecordPtpEntity getRecordPtpBadDebtEntity(
     {required String type, required String accountType}) {
   return RecordPtpEntity(
     isAccountBadDebt: true,
+    isAccountDisposalLoss: true,
     allocatedAccountEntity: AllocatedAccountEntity(
       accountName: "Balram",
       accountType: accountType,

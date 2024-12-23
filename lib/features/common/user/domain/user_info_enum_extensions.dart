@@ -20,9 +20,11 @@ extension UserTypeExtension on UserType {
       case UserType.rcv3:
       case UserType.rtl:
       case UserType.ccc:
+      case UserType.lrm:
         return UserRole.collections;
       case UserType.bpl:
       case UserType.b2w:
+      case UserType.unavailable:
         return UserRole.noAccess;
       default:
         return UserRole.businessAndCollections;

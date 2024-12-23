@@ -510,6 +510,22 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                                         ),
                                       ),
                                       TransactionWidget(
+                                        list: CommonUtils
+                                            .getAutoFinTransactionModeDropDownValue(
+                                                subDisposition: state
+                                                        .paymentEntity
+                                                        ?.recordPtpEntity
+                                                        .selectSubDispositionEntity
+                                                        ?.name ??
+                                                    ""),
+                                        finOneList: CommonUtils
+                                            .getFinoneTransactionModeDropDownValue(
+                                                subDisposition: state
+                                                        .paymentEntity
+                                                        ?.recordPtpEntity
+                                                        .selectSubDispositionEntity
+                                                        ?.name ??
+                                                    ""),
                                         subDispostion: state
                                                 .paymentEntity
                                                 ?.recordPtpEntity

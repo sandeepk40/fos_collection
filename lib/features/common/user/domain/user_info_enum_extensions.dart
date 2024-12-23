@@ -17,7 +17,7 @@ extension UserTypeExtension on UserType {
       case UserType.cnp:
       case UserType.cbd:
       case UserType.rpv:
-      case UserType.rcv3:
+      case UserType.rcv:
       case UserType.rtl:
       case UserType.ccc:
       case UserType.lrm:

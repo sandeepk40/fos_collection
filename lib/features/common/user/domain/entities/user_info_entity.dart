@@ -103,7 +103,7 @@ enum UserType {
   bpl,
   b2w,
   rpv,
-  rcv3,
+  rcv,
   rtl,
   ccc,
   lrm,

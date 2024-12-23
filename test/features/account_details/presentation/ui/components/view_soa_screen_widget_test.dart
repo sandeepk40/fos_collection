@@ -4,6 +4,7 @@ import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/core/utils/file_handler/file_handler.dart";
 import "package:fos_collection/core/utils/file_handler/file_system.dart";
 import "package:fos_collection/features/accounts/account_details/presentation/ui/view_soa_screen.dart";
+import "package:fos_collection/features/common/services/domain/repository/remote_config_repository.dart";
 import "package:fos_collection/features/common/soa/component/bloc/soa_bloc.dart";
 import "package:fos_collection/features/common/soa/component/widget/soa_widget.dart";
 import "package:fos_collection/features/common/soa/data/repository_impl/soa_repository_impl.dart";
@@ -17,6 +18,9 @@ import "../../../../disposition/record_ptp/mock_data/mock_view_soa_data.dart";
 import "../../../../payment/mock_data/mock_collect_payment_remote_data_source.dart";
 
 class MockUserInfoRepository extends Mock implements UserInfoRepository {}
+
+class MockRemoteConfigRepository extends Mock
+    implements RemoteConfigRepository {}
 
 void main() {
   late FileHandler fileHandler;
@@ -55,7 +59,8 @@ void main() {
         storage: MockStorage(),
         systemStatusManager: MockSystemStatusManager(),
         configMasterDataRepository: MockConfigMasterDataRepository(),
-        userLocationDbDataSourceImpl: MockUserLocationDbDataSourceImpl());
+        userLocationDbDataSourceImpl: MockUserLocationDbDataSourceImpl(),
+        remoteConfigRepository: MockRemoteConfigRepository());
     SOABloc soaBloc = SOABloc(
         soaRepository: SOARepositoryImpl(
       networkInfo: MockNetworkConnectivityInfo(),

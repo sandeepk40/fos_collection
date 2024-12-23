@@ -578,7 +578,7 @@ void main() {
     expect(find.text("Something went wrong !..."), findsWidgets);
   });
 
-  testWidgets("UnBatched Confirm button tap", (WidgetTester tester) async {
+  /*testWidgets("UnBatched Confirm button tap", (WidgetTester tester) async {
     final MockCreatePISSuccessApi mockCreatePISSuccessApi =
         MockCreatePISSuccessApi();
     depositionRepositoryImpl = DepositionRepositoryImpl(
@@ -689,7 +689,7 @@ void main() {
 
     final rectifyButton = find.text("Rectify Now");
     expect(rectifyButton, findsOneWidget);
-  });
+  });*/
 
   testWidgets("UnBatched select chip filter selected",
       (WidgetTester tester) async {

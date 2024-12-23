@@ -43,6 +43,7 @@ import "package:image_picker/image_picker.dart";
 import "package:mocktail/mocktail.dart";
 import "package:network/utils/connectivity_info.dart";
 import "../../../../account_details/mock_data/mock_account_details_remote_data_source.dart";
+import "../../../../collection_dashboard/presentation/bloc/home_screen_bloc_test.dart";
 import "../../../../common/account/mock_data/mock_allocated_accounts_remote_data_source.dart";
 import "../../../../common/testable_widget_wrapper.dart";
 import "../../../../deposition/bank_branch_deposition/mock_data/mock_bank_branch_deposition_remote_data_source.dart";
@@ -237,6 +238,7 @@ void main() {
       systemStatusManager: MockSystemStatusManagerData(),
       storage: mockStorage,
       configMasterDataRepository: mockConfigMasterDataRepository,
+      remoteConfigRepository: MockRemoteConfigRepository(),
     );
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
@@ -308,6 +310,7 @@ void main() {
       systemStatusManager: MockSystemStatusManagerData(),
       storage: mockStorage,
       configMasterDataRepository: mockConfigMasterDataRepository,
+      remoteConfigRepository: MockRemoteConfigRepository(),
     );
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
@@ -403,6 +406,7 @@ void main() {
       systemStatusManager: MockSystemStatusManagerData(),
       storage: mockStorage,
       configMasterDataRepository: mockConfigMasterDataRepository,
+      remoteConfigRepository: MockRemoteConfigRepository(),
     );
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
@@ -497,6 +501,7 @@ void main() {
       systemStatusManager: MockSystemStatusManagerData(),
       storage: mockStorage,
       configMasterDataRepository: mockConfigMasterDataRepository,
+      remoteConfigRepository: MockRemoteConfigRepository(),
     );
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
@@ -570,6 +575,7 @@ void main() {
       systemStatusManager: MockSystemStatusManagerData(),
       storage: mockStorage,
       configMasterDataRepository: mockConfigMasterDataRepository,
+      remoteConfigRepository: MockRemoteConfigRepository(),
     );
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
@@ -699,6 +705,7 @@ void main() {
       systemStatusManager: MockSystemStatusManagerData(),
       storage: mockStorage,
       configMasterDataRepository: mockConfigMasterDataRepository,
+      remoteConfigRepository: MockRemoteConfigRepository(),
     );
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
@@ -822,6 +829,7 @@ void main() {
       systemStatusManager: MockSystemStatusManagerData(),
       storage: mockStorage,
       configMasterDataRepository: mockConfigMasterDataRepository,
+      remoteConfigRepository: MockRemoteConfigRepository(),
     );
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
@@ -953,6 +961,7 @@ void main() {
       systemStatusManager: MockRecordPtpSystemStatusManagerDataWithOption(),
       storage: mockStorage,
       configMasterDataRepository: mockConfigMasterDataRepository,
+      remoteConfigRepository: MockRemoteConfigRepository(),
     );
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
@@ -1084,6 +1093,7 @@ void main() {
       systemStatusManager: MockRecordPtpSystemStatusManagerData(),
       storage: mockStorage,
       configMasterDataRepository: mockConfigMasterDataRepository,
+      remoteConfigRepository: MockRemoteConfigRepository(),
     );
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
@@ -1248,6 +1258,7 @@ void main() {
       systemStatusManager: MockSystemStatusManagerData(),
       storage: mockStorage,
       configMasterDataRepository: mockConfigMasterDataRepository,
+      remoteConfigRepository: MockRemoteConfigRepository(),
     );
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
@@ -1373,6 +1384,7 @@ void main() {
       systemStatusManager: MockRecordPtpSystemStatusManagerDataWithOption(),
       storage: mockStorage,
       configMasterDataRepository: mockConfigMasterDataRepository,
+      remoteConfigRepository: MockRemoteConfigRepository(),
     );
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
@@ -1495,6 +1507,7 @@ void main() {
       systemStatusManager: MockSystemStatusManagerData(),
       storage: mockStorage,
       configMasterDataRepository: mockConfigMasterDataRepository,
+      remoteConfigRepository: MockRemoteConfigRepository(),
     );
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
@@ -1869,6 +1882,7 @@ void main() {
       systemStatusManager: MockRecordPtpSystemStatusManagerData(),
       storage: mockStorage,
       configMasterDataRepository: mockConfigMasterDataRepository,
+      remoteConfigRepository: MockRemoteConfigRepository(),
     );
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
@@ -2009,6 +2023,7 @@ void main() {
       systemStatusManager: MockRecordPtpSystemStatusManagerData(),
       storage: mockStorage,
       configMasterDataRepository: mockConfigMasterDataRepository,
+      remoteConfigRepository: MockRemoteConfigRepository(),
     );
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
@@ -2149,6 +2164,7 @@ void main() {
       systemStatusManager: MockRecordPtpSystemStatusManagerData(),
       storage: mockStorage,
       configMasterDataRepository: mockConfigMasterDataRepository,
+      remoteConfigRepository: MockRemoteConfigRepository(),
     );
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
@@ -2290,6 +2306,7 @@ void main() {
       systemStatusManager: MockRecordPtpSystemStatusManagerData(),
       storage: mockStorage,
       configMasterDataRepository: mockConfigMasterDataRepository,
+      remoteConfigRepository: MockRemoteConfigRepository(),
     );
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
@@ -2431,6 +2448,7 @@ void main() {
       systemStatusManager: MockRecordPtpSystemStatusManagerData(),
       storage: mockStorage,
       configMasterDataRepository: mockConfigMasterDataRepository,
+      remoteConfigRepository: MockRemoteConfigRepository(),
     );
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
@@ -2576,6 +2594,7 @@ void main() {
       systemStatusManager: MockRecordPtpSystemStatusManagerData(),
       storage: mockStorage,
       configMasterDataRepository: mockConfigMasterDataRepository,
+      remoteConfigRepository: MockRemoteConfigRepository(),
     );
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
@@ -2704,6 +2723,7 @@ void main() {
       systemStatusManager: MockRecordPtpSystemStatusManagerData(),
       storage: mockStorage,
       configMasterDataRepository: mockConfigMasterDataRepository,
+      remoteConfigRepository: MockRemoteConfigRepository(),
     );
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(

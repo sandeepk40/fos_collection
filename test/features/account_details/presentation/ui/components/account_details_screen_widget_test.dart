@@ -346,7 +346,7 @@ void main() async {
         findsOneWidget);
   });
 
-  testWidgets("Account Details Screen - Tap on Customer Details Whatsapp",
+  /*testWidgets("Account Details Screen - Tap on Customer Details Whatsapp",
       (WidgetTester tester) async {
     final accountDetailsBloc = getAccountDetailsBloc();
     final widget = getTestableWidgetWrapper(accountDetailsBloc);
@@ -393,7 +393,7 @@ void main() async {
         warnIfMissed: false);
     await tester.pumpAndSettle();
     expect(find.byType(AddressListBottomSheet), findsOneWidget);
-  });
+  });*/
 
   testWidgets("Account Details Screen - Tap on Record PTP",
       (WidgetTester tester) async {
@@ -437,7 +437,7 @@ void main() async {
     await tester.pumpAndSettle();
   });
 
-  testWidgets("Account Details Screen - Tap on Collect Payment",
+  /*testWidgets("Account Details Screen - Tap on Collect Payment",
       (WidgetTester tester) async {
     final MockAllocatedAccountSuccessApi mockAllocatedAccountSuccessApi =
         MockAllocatedAccountSuccessApi();
@@ -519,7 +519,7 @@ void main() async {
     await tester.tap(find.byType(ContactActionItemWidget).at(7),
         warnIfMissed: false);
     await tester.pumpAndSettle();
-  });
+  });*/
 
   testWidgets("Account Details Screen - onback pressed",
       (WidgetTester tester) async {

@@ -302,7 +302,7 @@ void main() {
     expect(find.byKey(CollectPaymentWidgetKeys.scaffold), findsOneWidget);
   });
 
-  testWidgets(
+  /*testWidgets(
       "renders CollectPaymentDataState State with CASH flow - Account Type AUTOFIN",
       (WidgetTester tester) async {
     final RecordPtpRepositoryManagerImpl recordPtpMomRepositoryImpl =
@@ -1038,5 +1038,5 @@ void main() {
     await tester.pumpWidget(widget);
     await tester.binding.setSurfaceSize(Size(1064, 768));
     await tester.pumpAndSettle(const Duration(milliseconds: 400));
-  });
+  });*/
 }

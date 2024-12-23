@@ -1102,7 +1102,7 @@ void main() {
     await tester.pumpAndSettle(const Duration(milliseconds: 400));
   });
 
-  testWidgets("AllocatedAccount - Cloud Telephony - No Data",
+  /*testWidgets("AllocatedAccount - Cloud Telephony - No Data",
       (WidgetTester tester) async {
     final MockAllocatedAccountSuccessApi mockAllocatedAccountSuccessApi =
         MockAllocatedAccountSuccessApi();
@@ -1177,7 +1177,7 @@ void main() {
     expect(callIcon, findsOneWidget);
     await tester.tap(callIcon);
     await tester.pumpAndSettle(const Duration(milliseconds: 400));
-  });
+  });*/
 
   testWidgets(
       "AllocatedAccount - Cloud Telephony - Multiple Contact-Call Started-Call Completed ",

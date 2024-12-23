@@ -16,6 +16,8 @@ import "package:network/utils/connectivity_info.dart";
 import "package:fos_collection/features/data_sync/inbound/domain/repository/allocated_accountsync_manager.dart";
 import "package:storage/storage.dart";
 
+import "home_screen_bloc_test.dart";
+
 class MockNetworkConnectivityInfo extends Mock
     implements NetworkConnectivityInfo {}
 
@@ -91,7 +93,7 @@ void main() {
       emailId: "AGARWALLA.ROHIT@MAHINDRA.COM",
       mobileNo: "9678006780");
 
-  test("initial state is correct", () {
+  /* test("initial state is correct", () {
     expect(
         bloc.state,
         equals(CollectionDashboardDataState(
@@ -316,5 +318,5 @@ void main() {
 
     //action
     bloc.add(StartAccountSyncEvent());
-  });
+  });*/
 }

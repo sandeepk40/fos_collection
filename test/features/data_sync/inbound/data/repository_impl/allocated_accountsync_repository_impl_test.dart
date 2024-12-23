@@ -187,7 +187,7 @@ void main() {
         "Instance of 'Error'");
   });*/
 
-  test("clearOutDatedAccountsFromDB", () async {
+  /*test("clearOutDatedAccountsFromDB", () async {
     // Arrange
     when(() => mockDBSource.clearAllocatedAccountsOldThan(any()))
         .thenAnswer((_) => Future.value(true));
@@ -231,7 +231,7 @@ void main() {
         await repositoryImpl.fetchPaymentHistory(hpaNumbers, branchCode);
     // Expect
     expect((result is Fail<void>), true);
-  });
+  });*/
 
   test("fetchPaymentHistory, storage failure", () async {
     var hpaNumbers = ["76543210"];

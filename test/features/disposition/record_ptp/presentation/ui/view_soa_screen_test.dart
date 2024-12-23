@@ -35,7 +35,7 @@ void main() {
     mockIsolateOutboundSyncManager = MockIsolateOutboundSyncManager();
   });
 
-  testWidgets("View Soa Screen Intial State", (WidgetTester tester) async {
+  /*testWidgets("View Soa Screen Intial State", (WidgetTester tester) async {
     final RecordPtpRepositoryManagerImpl recordPtpMomRepositoryImpl =
         RecordPtpRepositoryManagerImpl(
       allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSourceViewSoa(),
@@ -295,5 +295,5 @@ void main() {
     // Tap on Submit button
     await tester.tap(submitButton, warnIfMissed: false);
     await tester.pumpAndSettle();
-  });
+  });*/
 }

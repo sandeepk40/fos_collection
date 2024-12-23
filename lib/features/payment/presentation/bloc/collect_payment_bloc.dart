@@ -68,6 +68,7 @@ class CollectPaymentBloc
     on<FailurePaymentEvent>(_failurePayment);
     on<PaymentOverDueInfoTappedEvent>(_infoButtonClicked);
     on<AddNewContactEvent>(_onContactToADD);
+    on<DisableSubmitButtonEvent>(_disableSubmitButton);
     state.userInfoEntity = UserSessionInfo().userInfoEntity;
     this.allocatedAccountsRepository = allocatedAccountsRepository ??
         AllocatedAccountsRepositoryImpl(
@@ -115,13 +116,17 @@ class CollectPaymentBloc
         userLocationDbDataSourceImpl ?? UserLocationDbDataSourceImpl();
   }
 
-  FutureOr<void> _onCheckAllDeniedRestriction(SubmitCollectPaymentEvent event,
+  FutureOr<void> _disableSubmitButton(DisableSubmitButtonEvent event,
       Emitter<CollectPaymentDataState> emit) async {
     emit(state.copyWith(
         key: UniqueKey(),
         showLoader: true,
         isSubmitEnable: false,
         showMessage: ""));
+  }
+
+  FutureOr<void> _onCheckAllDeniedRestriction(SubmitCollectPaymentEvent event,
+      Emitter<CollectPaymentDataState> emit) async {
     await systemStatusManager.requestAllRestrictions();
     final deniedRestrictions =
         systemStatusManager.permanentlyDeniedMandatoryRestrictions();
@@ -323,7 +328,7 @@ class CollectPaymentBloc
   FutureOr<void> _searchIfscCode(
       SearchIfscCodeEvent event, Emitter<CollectPaymentDataState> emit) async {
     final BankMasterDB? bankMasterDB =
-    await paymentRepository.getBankInBankMasterDb(event.ifscCode);
+        await paymentRepository.getBankInBankMasterDb(event.ifscCode);
     if (bankMasterDB != null) {
       isValidIfsc = true;
       paymentEntity.bankName = bankMasterDB.bankName;

@@ -67,7 +67,7 @@ class TransactionWidget extends StatelessWidget {
 
     if ((accountType.contains(kAutofin)) &&
         (recordPtpEntity?.isAccountDisposalLoss ?? false) &&
-        userInfoEntity?.userType == UserType.lrm) {
+        userInfoEntity?.userType == UserType.ldl) {
       list.clear();
       list.addAll(CommonUtils.getAutoFinTransactionListForDisposalLoss(
           transactionMode:

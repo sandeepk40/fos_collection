@@ -359,7 +359,7 @@ class CollectPaymentBloc
               paymentEntity.recordPtpEntity.selectSubDispositionEntity?.name ??
                   "");
     } else if (paymentEntity.recordPtpEntity.isAccountDisposalLoss &&
-        userInfoEntity.userType == UserType.lrm) {
+        userInfoEntity.userType == UserType.ldl) {
       return getDisposalLossTransactionDropdownValue(
           transactionMode:
               paymentEntity.recordPtpEntity.selectSubDispositionEntity?.name ??

@@ -589,24 +589,24 @@ class ConfigMasterDataRepositoryImpl implements ConfigMasterDataRepository {
               screenType: ScreenType.dashboard,
               values: getValues<DashboardDataValueEntity>(item.configValues)));
           break;
-        case "Performance-field-LRM":
+        case "Performance-field-LDL":
           MasterConfig.dataConfig.dashboardDataEntities.add(DashboardDataEntity(
               item: DashboardItem.performance,
-              usertype: UserType.lrm,
+              usertype: UserType.ldl,
               values: getValues<DashboardDataValueEntity>(item.configValues)));
           break;
-        case "Performance-field-LRM-ABM":
+        case "Performance-field-LDL-ABM":
           MasterConfig.dataConfig.dashboardDataEntities.add(DashboardDataEntity(
               item: DashboardItem.performance,
-              usertype: UserType.lrm,
+              usertype: UserType.ldl,
               userMode: UserAccessType.abmOrACM,
               values: getValues<DashboardDataValueEntity>(item.configValues)));
           break;
-        case "Performance-field-LRM-ABM-Dashboard":
+        case "Performance-field-LDL-ABM-Dashboard":
           MasterConfig.dataConfig.dashboardDataEntities.add(DashboardDataEntity(
               userMode: UserAccessType.abmOrACM,
               item: DashboardItem.performance,
-              usertype: UserType.lrm,
+              usertype: UserType.ldl,
               screenType: ScreenType.dashboard,
               values: getValues<DashboardDataValueEntity>(item.configValues)));
           break;
@@ -782,17 +782,17 @@ class ConfigMasterDataRepositoryImpl implements ConfigMasterDataRepository {
               userMode: UserAccessType.abmOrACM,
               values: getValues<DashboardDataValueEntity>(item.configValues)));
           break;
-        case "MyTasks-field-LRM":
+        case "MyTasks-field-LDL":
           MasterConfig.dataConfig.dashboardDataEntities.add(DashboardDataEntity(
               item: DashboardItem.myTask,
-              usertype: UserType.lrm,
+              usertype: UserType.ldl,
               values: getValues<DashboardDataValueEntity>(item.configValues)));
           break;
-        case "MyTasks-field-LRM-ABM":
+        case "MyTasks-field-LDL-ABM":
           MasterConfig.dataConfig.dashboardDataEntities.add(DashboardDataEntity(
               userMode: UserAccessType.abmOrACM,
               item: DashboardItem.myTask,
-              usertype: UserType.lrm,
+              usertype: UserType.ldl,
               values: getValues<DashboardDataValueEntity>(item.configValues)));
           break;
         case "Penny Drop Name Percentage":

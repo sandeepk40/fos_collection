@@ -148,7 +148,8 @@ AllocatedAccountOfflineModel _$AllocatedAccountOfflineModelFromJson(
       srVisitStatusDspDate: json['srVisitStatusDspDate'] as String? ?? '',
       srVisitStatusExpDate: json['srVisitStatusExpDate'] as String? ?? '',
       nachOfflineStatus: json['nachOfflineStatus'] as String? ?? '',
-      isRepaymentAboveTwoLakh: true,
+      isRepaymentAboveTwoLakh:
+          json['isRepaymentAboveTwoLakh'] as bool? ?? false,
     );
 
 Map<String, dynamic> _$AllocatedAccountOfflineModelToJson(

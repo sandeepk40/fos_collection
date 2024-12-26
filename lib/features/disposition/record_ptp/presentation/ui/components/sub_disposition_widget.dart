@@ -99,7 +99,8 @@ class SubDispositionWidget extends StatelessWidget {
               element.contactMode == state.recordPtpEntity?.selectModeOfContact)
           .map((e) => e.name)
           .toList();
-      if (state.userInfoEntity?.userType == UserType.ldl) {
+      if (state.userInfoEntity?.userType == UserType.ldl ||
+          (state.recordPtpEntity?.isAccountDisposalLoss ?? false)) {
         nameList.remove(kCash);
         nameList.remove(kDynamicQR);
       }

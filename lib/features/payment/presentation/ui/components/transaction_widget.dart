@@ -30,7 +30,7 @@ class TransactionWidget extends StatelessWidget {
   final UserInfoEntity? userInfoEntity;
   final List<TransactionTypeData> list;
   final List<TransactionTypeData> finOneList;
- 
+
   TransactionWidget(
       {super.key,
       required this.accountType,
@@ -66,8 +66,7 @@ class TransactionWidget extends StatelessWidget {
     }
 
     if ((accountType.contains(kAutofin)) &&
-        (recordPtpEntity?.isAccountDisposalLoss ?? false) &&
-        userInfoEntity?.userType == UserType.ldl) {
+        (recordPtpEntity?.isAccountDisposalLoss ?? false)) {
       list.clear();
       list.addAll(CommonUtils.getAutoFinTransactionListForDisposalLoss(
           transactionMode:

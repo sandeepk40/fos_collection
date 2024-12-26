@@ -477,6 +477,7 @@ const String kDDDisposalLossLowerCase = "dd - dl";
 const String kDynamicQRDisposalLossLowerCase = "dynamic qr - dl";
 
 const String kBadDebt = "Bad Debt";
+const String kDueAmountZero = "No due for this charge";
 
 String kTravelDebtErrorMessage() {
   return "Travel debit limit of ₹${MasterConfig.dataConfig.kTravelDebtExceedLimit} has exceeded";
@@ -484,6 +485,11 @@ String kTravelDebtErrorMessage() {
 
 String kCashDueDayErrorMessage(int cashDueDayMaxLimit) {
   return "Since Cash was not deposited within $cashDueDayMaxLimit days, the Cash/Cheque/DD payment is blocked.";
+}
+
+String kExcessDueErrorMessage(
+    {required String transactionType, required int amount}) {
+  return "$transactionType should not exceed the amount due ₹$amount";
 }
 
 String kChequeDdDueDayErrorMessage(int chequeDdDueDayMaxLimit) {
@@ -635,4 +641,3 @@ const String kMahindraFinanceWebsiteInformation =
 
 const String kMyTeamsDetailsScaffold = "k_my_teams_details_scaffold";
 const String kInfoKeyGesture = "info_key_gesture";
-

@@ -728,6 +728,10 @@ class CommonUtils {
     }
   }
 
+  static List<String> getNonDueTransactionType() {
+    return [kAIC, kLegalCharges, kChequeReturnCharges, kVehicleReleaseCharges];
+  }
+
   static double getAbsoluteAmount(double amount) {
     return amount > 0 ? amount : 0;
   }

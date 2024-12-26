@@ -782,6 +782,39 @@ class CollectPaymentBloc
     return true;
   }
 
+  bool isTransactionAmountZero({required String transactionType}) {
+    return (getTransactionTypeAmount(transactionType: transactionType))
+            .toInt() ==
+        0;
+  }
+
+  String getCustomTransactionTypeName({required String transactionType}) {
+    if (transactionType == kAIC) {
+      return kPenalCharges;
+    }
+    return transactionType;
+  }
+
+  TransactionErrorData isExcessDueAmountValid(
+      {required String transactionType, required double amount}) {
+    if (isTransactionAmountZero(transactionType: transactionType)) {
+      return TransactionErrorData(
+          transactionErrorMessage: kDueAmountZero, isValid: false);
+    }
+    bool isTransactionAmountExceed = isTransactionTypeAmountExceed(
+        amount: amount, transactionType: transactionType);
+    return TransactionErrorData(
+        transactionErrorMessage: isTransactionAmountExceed
+            ? kExcessDueErrorMessage(
+                transactionType: getCustomTransactionTypeName(
+                    transactionType: transactionType),
+                amount:
+                    (getTransactionTypeAmount(transactionType: transactionType)
+                        .toInt()))
+            : "",
+        isValid: isTransactionAmountExceed == true ? false : true);
+  }
+
   TransactionErrorData validateTransactionTypeAmount(
       {required String transactionType, required double amount}) {
     if (transactionType == kTravelDebt) {
@@ -792,19 +825,12 @@ class CollectPaymentBloc
           isValid: isTravelDebtAmountValid(amount: amount));
     }
 
-    if (((getTransactionTypeAmount(transactionType: transactionType)).toInt() ==
-            0) ||
-        transactionType == kInstallmentAmount ||
-        transactionType == kTotalOverdueAmount) {
-      return TransactionErrorData(transactionErrorMessage: "", isValid: true);
+    if ((CommonUtils.getNonDueTransactionType().contains(transactionType))) {
+      return isExcessDueAmountValid(
+          transactionType: transactionType, amount: amount);
     }
 
-    bool isTransactionAmountExceed = isTransactionTypeAmountExceed(
-        amount: amount, transactionType: transactionType);
-    return TransactionErrorData(
-        transactionErrorMessage:
-            isTransactionAmountExceed ? kLimitExceeded : "",
-        isValid: isTransactionAmountExceed == true ? false : true);
+    return TransactionErrorData(transactionErrorMessage: "", isValid: true);
   }
 
   bool isChequeNumberValidForAutoFin({required String chequeNumber}) {

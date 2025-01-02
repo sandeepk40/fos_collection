@@ -17,6 +17,7 @@ import "package:fos_collection/features/common/user_location/data/local/user_loc
 import "package:fos_collection/features/disposition/record_ptp/data/repository_impl/record_ptp_repository_manager_impl.dart";
 import "package:fos_collection/features/payment/data/repository_impl/payment_repository_manager_impl.dart";
 import "package:fos_collection/features/payment/domain/entities/collect_payment_enum.dart";
+import "package:fos_collection/features/payment/domain/entities/transaction_type_entity.dart";
 import "package:fos_collection/features/payment/presentation/bloc/collect_payment_bloc.dart";
 import "package:fos_collection/features/payment/presentation/ui/collect_payment_screen.dart";
 import "package:bloc_test/bloc_test.dart" as bloc_test;
@@ -290,6 +291,16 @@ void newPaymentDropdownList() {
     NestedConfigDropdown(value: "AIC"),
     NestedConfigDropdown(value: "Legal charges"),
     NestedConfigDropdown(value: "Cheque return charges"),
+    NestedConfigDropdown(value: "Vehicle release charges"),
+    NestedConfigDropdown(value: "Insurance", children: [
+      NestedConfigDropdown(value: "MLS"),
+      NestedConfigDropdown(value: "MAS"),
+      NestedConfigDropdown(value: "Motor"),
+    ]),
+    NestedConfigDropdown(value: "Travel debt"),
+  ];
+
+  MasterConfig.paymentDropdown.finOneNonDueChequeTransactionList = [
     NestedConfigDropdown(value: "Vehicle release charges"),
     NestedConfigDropdown(value: "Insurance", children: [
       NestedConfigDropdown(value: "MLS"),
@@ -1537,4 +1548,72 @@ void main() {
 
     collectPaymentBloc.add(SubmitCollectPaymentEvent());
   });
+
+  testWidgets("Select Add and Delete transaction type",
+      (WidgetTester tester) async {
+    final RecordPtpRepositoryManagerImpl recordPtpMomRepositoryImpl =
+        RecordPtpRepositoryManagerImpl(
+      allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSource(),
+      networkInfo: MockNetworkConnectivityInfo(),
+      recordPtpMomApi: MockRecordPtpApi(),
+      dataSource: MockOutboundSyncEventDBSourceImpl(),
+      fileHandler: MockFileHandler(fileSystem: FileSystem()),
+      uploadRepository: MockCloudUploadRepository(),
+      isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
+    );
+
+    final PaymentRepositoryManagerImpl paymentRepositoryImpl =
+        PaymentRepositoryManagerImpl(
+      networkInfo: MockNetworkConnectivityInfo(),
+      recordPtpApi: MockRecordPtpApi(),
+      internetConnection: MockInternetConnection(),
+      paymentApi: MockCollectPaymentApi(),
+      masterDatabaseConnector: MockMasterDatabaseConnector(),
+      masterDataRepository: MockPTPMOMMasterDataRepository(),
+      dataSource: MockOutboundSyncEventDBSourceImpl(),
+      fileHandler: MockFileHandler(fileSystem: FileSystem()),
+      accountSyncDb: mockAllocatedAccountSyncDBSource,
+      uploadRepository: MockCloudUploadRepository(),
+      isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
+    );
+    final CollectPaymentBloc collectPaymentBloc = CollectPaymentBloc(
+        recordPtpMomRepository: recordPtpMomRepositoryImpl,
+        userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
+        systemStatusManager: MockSystemStatusManager(),
+        allocatedAccountsRepository: MockAllocatedAccountsRepository(),
+        paymentRepository: paymentRepositoryImpl);
+    newPaymentDropdownList();
+    final TestableWidgetWrapper widget = TestableWidgetWrapper(
+      childWidget: BlocProvider<CollectPaymentBloc>(
+        create: (_) => collectPaymentBloc
+          ..add(InitialCollectPaymentEvent(
+              recordPtpEntity:
+                  getRecordPtpEntity(type: kDynamicQR, accountType: kAutofin))),
+        child: CollectPaymentScreen(),
+      ),
+    );
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+
+    var totalOverdueAmount =
+        find.byKey(CollectPaymentWidgetKeys.totalOverdueAmount).first;
+
+    expect(totalOverdueAmount, findsOneWidget);
+    await tester.tap(totalOverdueAmount, warnIfMissed: false);
+    await tester.pumpAndSettle();
+
+    collectPaymentBloc.add(TransactionListEvent(
+        isAdd: true,
+        value: TransactionTypeData(name: "AIC", code: 0, value: 0),
+        listLength: 3));
+    await tester.pumpWidget(widget);
+    collectPaymentBloc.add(TransactionListEvent(
+        isDelete: true,
+        value: TransactionTypeData(name: "AIC", code: 0, value: 0),
+        listLength: 3));
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+  });
+
 }

@@ -32,11 +32,18 @@ final class TransactionListEvent extends CollectPaymentEvent {
   bool isAdd;
   bool isDelete;
   TransactionTypeData? value;
-
-  TransactionListEvent({this.isAdd = false, this.isDelete = false, this.value});
+  int? listLength;
+  int? transactionListLenth;
+  TransactionListEvent(
+      {this.isAdd = false,
+      this.isDelete = false,
+      this.value,
+      this.listLength,
+      this.transactionListLenth});
 
   @override
-  List<Object?> get props => [isAdd, isDelete, value];
+  List<Object?> get props =>
+      [isAdd, isDelete, value, listLength, transactionListLenth];
 }
 
 final class PaymentOverDueInfoTappedEvent extends CollectPaymentEvent {

@@ -261,20 +261,61 @@ class ConfigMasterDataRepositoryImpl implements ConfigMasterDataRepository {
         case "finOne transactions types - v2":
           for (var item in item.configValues ?? []) {
             if (item.value == kfinOneCashLowerCase && item.isChildPresent) {
-              MasterConfig.paymentDropdown.finOneCashTransactionList =
-                  getNestDropdownValueList(item.children);
+              for (var subItems in item.children) {
+                if (subItems.value == kfinOneNonDueCash &&
+                    subItems.isChildPresent) {
+                  MasterConfig.paymentDropdown.finOneNonDueCashTransactionList =
+                      getNestDropdownValueList(subItems.children);
+                }
+                if (subItems.value == kfinOneDueCash &&
+                    subItems.isChildPresent) {
+                  MasterConfig.paymentDropdown.finOneCashTransactionList =
+                      getNestDropdownValueList(subItems.children);
+                }
+              }
             } else if (item.value == kfinOneChequeLowerCase &&
                 item.isChildPresent) {
-              MasterConfig.paymentDropdown.finOneChequeTransactionList =
-                  getNestDropdownValueList(item.children);
+              for (var subItems in item.children) {
+                if (subItems.value == kfinOneNonDueCheque &&
+                    subItems.isChildPresent) {
+                  MasterConfig
+                          .paymentDropdown.finOneNonDueChequeTransactionList =
+                      getNestDropdownValueList(subItems.children);
+                }
+                if (subItems.value == kfinOneDueCheque &&
+                    subItems.isChildPresent) {
+                  MasterConfig.paymentDropdown.finOneChequeTransactionList =
+                      getNestDropdownValueList(subItems.children);
+                }
+              }
             } else if (item.value == kfinOneDDLowerCase &&
                 item.isChildPresent) {
-              MasterConfig.paymentDropdown.finOneDDTransactionList =
-                  getNestDropdownValueList(item.children);
+              for (var subItems in item.children) {
+                if (subItems.value == kfinOneNonDueDD &&
+                    subItems.isChildPresent) {
+                  MasterConfig.paymentDropdown.finOneNonDueDDTransactionList =
+                      getNestDropdownValueList(subItems.children);
+                }
+                if (subItems.value == kfinOneDueDD && subItems.isChildPresent) {
+                  MasterConfig.paymentDropdown.finOneDDTransactionList =
+                      getNestDropdownValueList(subItems.children);
+                }
+              }
             } else if (item.value == kfinOneDynamicQRLowerCase &&
                 item.isChildPresent) {
-              MasterConfig.paymentDropdown.finOneDynamicQRTransactionList =
-                  getNestDropdownValueList(item.children);
+              for (var subItems in item.children) {
+                if (subItems.value == kfinOneNonDueDynamicQR &&
+                    subItems.isChildPresent) {
+                  MasterConfig.paymentDropdown
+                          .finOneNonDueDynamicQRTransactionList =
+                      getNestDropdownValueList(subItems.children);
+                }
+                if (subItems.value == kfinOneDueDynamicQR &&
+                    subItems.isChildPresent) {
+                  MasterConfig.paymentDropdown.finOneDynamicQRTransactionList =
+                      getNestDropdownValueList(subItems.children);
+                }
+              }
             }
           }
           break;

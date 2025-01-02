@@ -510,6 +510,16 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                                         ),
                                       ),
                                       TransactionWidget(
+                                        isAddButtonVisible: state.paymentEntity
+                                            ?.isAddTransactionButtonVisible,
+                                        dueFinonetransactionList: CommonUtils
+                                            .getFinoneDueTransactionModeDropDownValue(
+                                                subDisposition: state
+                                                        .paymentEntity
+                                                        ?.recordPtpEntity
+                                                        .selectSubDispositionEntity
+                                                        ?.name ??
+                                                    ""),
                                         list: CommonUtils
                                             .getAutoFinTransactionModeDropDownValue(
                                                 subDisposition: state
@@ -569,7 +579,11 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                                           context
                                               .read<CollectPaymentBloc>()
                                               .add(TransactionListEvent(
-                                                  isAdd: true, value: value));
+                                                  isAdd: true,
+                                                  value: value.value,
+                                                  listLength: value.listLength,
+                                                  transactionListLenth: value
+                                                      .transactionListLenth));
                                           context
                                               .read<CollectPaymentBloc>()
                                               .add(

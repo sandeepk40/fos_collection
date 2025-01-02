@@ -479,6 +479,16 @@ const String kDynamicQRDisposalLossLowerCase = "dynamic qr - dl";
 const String kBadDebt = "Bad Debt";
 const String kDueAmountZero = "No due for this charge";
 
+const String kfinOneDueCash = "FIN - DUE - CASH";
+const String kfinOneDueCheque = "FIN - DUE - CHEQUE";
+const String kfinOneDueDD = "FIN - DUE - DD";
+const String kfinOneDueDynamicQR = "FIN - DUE - Dynamic QR";
+
+const String kfinOneNonDueCash = "FIN - NONDUE - CASH";
+const String kfinOneNonDueCheque = "FIN - NONDUE - CHEQUE";
+const String kfinOneNonDueDD = "FIN - NONDUE - DD";
+const String kfinOneNonDueDynamicQR = "FIN - NONDUE - Dynamic QR";
+
 String kTravelDebtErrorMessage() {
   return "Travel debit limit of ₹${MasterConfig.dataConfig.kTravelDebtExceedLimit} has exceeded";
 }

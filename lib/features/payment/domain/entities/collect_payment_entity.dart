@@ -32,8 +32,12 @@ class CollectionPaymentEntity extends Equatable {
   bool? isSubmit = false;
   RecordPtpEntity recordPtpEntity;
   CollectionPaymentFieldError? collectionPaymentFieldError;
+  List<TransactionTypeData>? dueFinonetransactionList = [];
+  bool? isAddTransactionButtonVisible;
 
   CollectionPaymentEntity({
+    this.dueFinonetransactionList,
+    this.isAddTransactionButtonVisible = true,
     this.transactionList,
     this.denominationList,
     this.totalNoteAndCoins = 0,
@@ -86,6 +90,8 @@ class CollectionPaymentEntity extends Equatable {
         paymentReceiptNumber,
         contactNumber,
         collectionPaymentFieldError,
+        dueFinonetransactionList,
+        isAddTransactionButtonVisible
       ];
 }
 

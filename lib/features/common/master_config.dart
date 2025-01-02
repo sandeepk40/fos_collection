@@ -45,6 +45,10 @@ class _MasterPaymentDropdown {
   List<NestedConfigDropdown> finOneChequeTransactionList = [];
   List<NestedConfigDropdown> finOneDDTransactionList = [];
   List<NestedConfigDropdown> finOneDynamicQRTransactionList = [];
+  List<NestedConfigDropdown> finOneNonDueCashTransactionList = [];
+  List<NestedConfigDropdown> finOneNonDueChequeTransactionList = [];
+  List<NestedConfigDropdown> finOneNonDueDDTransactionList = [];
+  List<NestedConfigDropdown> finOneNonDueDynamicQRTransactionList = [];
 }
 
 class _MasterDataConfig {

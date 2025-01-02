@@ -68,6 +68,7 @@ void main() {
                 onAddPressed: (val) {},
                 subDispostion: "",
                 recordPtpEntity: null,
+                dueFinonetransactionList: [],
               ),
             ))
         ..addScenario(
@@ -88,6 +89,7 @@ void main() {
                 onDeletePressed: (val) {},
                 onAddPressed: (val) {},
                 subDispostion: "",
+                dueFinonetransactionList: [],
               ),
             ));
       await tester.pumpWidgetBuilder(builder.build(),

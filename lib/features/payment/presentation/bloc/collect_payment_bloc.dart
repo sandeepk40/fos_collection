@@ -160,12 +160,40 @@ class CollectPaymentBloc
         key: UniqueKey(), showInfoView: !(state.showInfoView ?? false)));
   }
 
+  List<TransactionTypeData> getDueFinoneTransactionList() {
+    var subDisposition =
+        paymentEntity.recordPtpEntity.selectSubDispositionEntity?.name ?? "";
+    var list = CommonUtils.getFinoneDueTransactionModeDropDownValue(
+        subDisposition: subDisposition);
+    if (list.isNotEmpty) {
+      return [
+        TransactionTypeData(
+            name: CommonUtils.getFinoneDueTransactionModeDropDownValue(
+                    subDisposition: subDisposition)
+                .first
+                .name,
+            value: CommonUtils.getAmount(
+                transactionType:
+                    CommonUtils.getFinoneDueTransactionModeDropDownValue(
+                            subDisposition: subDisposition)
+                        .first
+                        .name,
+                recordPtpEntity: paymentEntity.recordPtpEntity),
+            code: 0),
+      ];
+    }
+    return [];
+  }
+
   FutureOr<void> _transactionList(
       TransactionListEvent event, Emitter<CollectPaymentDataState> emit) async {
     if (event.isAdd) {
       state.paymentEntity?.transactionList?.add(event.value!);
+      state.paymentEntity?.isAddTransactionButtonVisible =
+          (event.listLength != 1);
     }
     if (event.isDelete) {
+      state.paymentEntity?.isAddTransactionButtonVisible = true;
       paymentEntity.transactionList
           ?.removeWhere((item) => item.name == event.value?.name);
     }
@@ -345,8 +373,11 @@ class CollectPaymentBloc
       Emitter<CollectPaymentDataState> emit) async {
     paymentEntity =
         CollectionPaymentEntity(recordPtpEntity: event.recordPtpEntity!);
+    paymentEntity.isAddTransactionButtonVisible = !paymentEntity
+        .recordPtpEntity.selectSubDispositionEntity!.name
+        .contains(kDynamicQR);
     paymentEntity.transactionList = getTransactionDropDownValue();
-
+    paymentEntity.dueFinonetransactionList = getDueFinoneTransactionList();
     paymentEntity.denominationList = [DenominationEntity("500", 0, 0)];
     emit(state.copyWith(key: UniqueKey(), paymentEntity: paymentEntity));
   }
@@ -512,6 +543,27 @@ class CollectPaymentBloc
         }
       case CollectPaymentEnum.transactionList:
         {
+          if (paymentEntity
+                      .recordPtpEntity.allocatedAccountEntity?.accountType ==
+                  kFinnone &&
+              state.paymentEntity?.transactionList?.length == 1) {
+            var list = CommonUtils.getFinoneNonDueTransactionModeDropDownValue(
+                subDisposition: paymentEntity
+                        .recordPtpEntity.selectSubDispositionEntity?.name ??
+                    "");
+            if (list.isNotEmpty) {
+              for (var item in list) {
+                if (item.name ==
+                    state.paymentEntity?.transactionList?.first.name) {
+                  state.paymentEntity?.isAddTransactionButtonVisible = false;
+                  break;
+                } else {
+                  state.paymentEntity?.isAddTransactionButtonVisible = true;
+                }
+              }
+            }
+          }
+
           paymentEntity.totalTransactionAmount = paymentEntity.transactionList
                   ?.fold<double>(0, (sum, item) => sum + item.value) ??
               0;

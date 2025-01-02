@@ -490,10 +490,10 @@ class ConfigMasterDataRepositoryImpl implements ConfigMasterDataRepository {
               usertype: UserType.rpv,
               values: getValues<DashboardDataValueEntity>(item.configValues)));
           break;
-        case "Performance-field-RCV3":
+        case "Performance-field-RCV":
           MasterConfig.dataConfig.dashboardDataEntities.add(DashboardDataEntity(
               item: DashboardItem.performance,
-              usertype: UserType.rcv3,
+              usertype: UserType.rcv,
               values: getValues<DashboardDataValueEntity>(item.configValues)));
           break;
         case "Performance-field-RTL":
@@ -517,18 +517,18 @@ class ConfigMasterDataRepositoryImpl implements ConfigMasterDataRepository {
               screenType: ScreenType.dashboard,
               values: getValues<DashboardDataValueEntity>(item.configValues)));
           break;
-        case "Performance-field-RCV3-ABM":
+        case "Performance-field-RCV-ABM":
           MasterConfig.dataConfig.dashboardDataEntities.add(DashboardDataEntity(
               item: DashboardItem.performance,
-              usertype: UserType.rcv3,
+              usertype: UserType.rcv,
               userMode: UserAccessType.abmOrACM,
               values: getValues<DashboardDataValueEntity>(item.configValues)));
           break;
-        case "Performance-field-RCV3-ABM-Dashboard":
+        case "Performance-field-RCV-ABM-Dashboard":
           MasterConfig.dataConfig.dashboardDataEntities.add(DashboardDataEntity(
               userMode: UserAccessType.abmOrACM,
               item: DashboardItem.performance,
-              usertype: UserType.rcv3,
+              usertype: UserType.rcv,
               screenType: ScreenType.dashboard,
               values: getValues<DashboardDataValueEntity>(item.configValues)));
           break;
@@ -707,10 +707,10 @@ class ConfigMasterDataRepositoryImpl implements ConfigMasterDataRepository {
               usertype: UserType.rpv,
               values: getValues<DashboardDataValueEntity>(item.configValues)));
           break;
-        case "MyTasks-field-RCV3":
+        case "MyTasks-field-RCV":
           MasterConfig.dataConfig.dashboardDataEntities.add(DashboardDataEntity(
               item: DashboardItem.myTask,
-              usertype: UserType.rcv3,
+              usertype: UserType.rcv,
               values: getValues<DashboardDataValueEntity>(item.configValues)));
           break;
         case "MyTasks-field-RTL":
@@ -726,10 +726,10 @@ class ConfigMasterDataRepositoryImpl implements ConfigMasterDataRepository {
               usertype: UserType.rpv,
               values: getValues<DashboardDataValueEntity>(item.configValues)));
           break;
-        case "MyTasks-field-RCV3-ABM":
+        case "MyTasks-field-RCV-ABM":
           MasterConfig.dataConfig.dashboardDataEntities.add(DashboardDataEntity(
               item: DashboardItem.myTask,
-              usertype: UserType.rcv3,
+              usertype: UserType.rcv,
               userMode: UserAccessType.abmOrACM,
               values: getValues<DashboardDataValueEntity>(item.configValues)));
           break;

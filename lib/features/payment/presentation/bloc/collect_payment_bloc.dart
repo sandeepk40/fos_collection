@@ -211,6 +211,10 @@ class CollectPaymentBloc
     }
   }
 
+  int getLengthOfTransactionList() {
+    return paymentEntity.transactionList?.length ?? 0;
+  }
+
   FutureOr<void> _submitCollectPayment(SubmitCollectPaymentEvent event,
       Emitter<CollectPaymentDataState> emit) async {
     if (paymentEntity.recordPtpEntity.longitude == null ||
@@ -224,6 +228,15 @@ class CollectPaymentBloc
     }
     final UserInfoEntity userInfoEntity = UserSessionInfo().userInfoEntity;
     paymentEntity.branchId = userInfoEntity.branchCode;
+
+    if (getLengthOfTransactionList() != 0) {
+      for (var i = 0; i < getLengthOfTransactionList(); i++) {
+        paymentEntity.transactionList?[i].dueAmount = CommonUtils.getAmount(
+            transactionType: paymentEntity.transactionList?[i].name ?? "",
+            recordPtpEntity: paymentEntity.recordPtpEntity);
+      }
+    }
+
     if (paymentEntity.recordPtpEntity.allocatedAccountEntity?.accountType ==
         kAutofin) {
       paymentEntity.depositorName = userInfoEntity.name;

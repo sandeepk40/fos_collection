@@ -26,6 +26,7 @@ class CollectPaymentRequestMapper {
   static String transactionTypeDescKey = "transactionTypeDesc";
   static String insuranceTypeKey = "insuranceType";
   static String amountTobeCollectedKey = "amountTobeCollected";
+  static String dueAmount = "dueAmount";
 
   static String denominationDetailsKey =
       "denominationDetails"; // value, count, Amount
@@ -120,6 +121,7 @@ class CollectPaymentRequestMapper {
               ? element.selectedChildName
               : "",
           amountTobeCollectedKey: element.value,
+          dueAmount: element.dueAmount ?? 0,
         };
         listTransactionDetails.add(transactionDetail);
       },
@@ -235,6 +237,7 @@ class CollectPaymentRequestMapper {
         transactionTypeDescKey: element.transactionTypeDesc,
         insuranceTypeKey: element.insuranceType,
         amountTobeCollectedKey: element.transactionAmount,
+        dueAmount: element.dueAmount
       };
       listTransactionDetails.add(transactionDetail);
     }
@@ -334,6 +337,7 @@ class CollectPaymentRequestMapper {
           (map[transactionTypeDescKey] as String?) ?? "",
           (map[transactionTypeCodeKey] as int?) ?? 0,
           (map[amountTobeCollectedKey] as double?) ?? 0,
+          dueAmount: (map[dueAmount] as double?) ?? 0,
           insuranceType: map[insuranceTypeKey] as String?,
         ),
       );

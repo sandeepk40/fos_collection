@@ -181,8 +181,8 @@ class _PaymentHistoryListItemWidgetState
                   visible: DateTimeHelper.checkDateWithinDays(
                           widget.itemEntity.paymentDate ?? "",
                           kMaxDaysToShowResendReceipt) &&
-                      (widget.itemEntity.receiptNo == 12 ||
-                          widget.itemEntity.receiptNo == 13),
+                      (widget.itemEntity.receiptNo?.length == 12 ||
+                          widget.itemEntity.receiptNo?.length == 13),
                   child: Expanded(
                     child: InkWell(
                       onTap: () {

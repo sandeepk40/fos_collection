@@ -102,7 +102,24 @@ class MockContactDetailsApi extends Mock implements CustomerContactDetailsApi {
   @override
   Future<CustomerContactDetailsResponseModel> getCustomerContactDetails(
       {String? hpaNumber, String? type}) async {
-    return CustomerContactDetailsResponseModel(status: "success");
+    return CustomerContactDetailsResponseModel(
+        status: "success",
+        customerContactAddressDetails: CustomerContactAddressDetails(
+          customerAddressDetails: [CustomerAddressDetails()],
+          customerContactDetails: [CustomerContactDetails()],
+        ));
+  }
+}
+
+class MockContactDetailFailuresApi extends Mock
+    implements CustomerContactDetailsApi {
+  @override
+  Future<CustomerContactDetailsResponseModel> getCustomerContactDetails(
+      {String? hpaNumber, String? type}) async {
+    return CustomerContactDetailsResponseModel(
+      status: "error",
+      errorCode: "",
+    );
   }
 }
 

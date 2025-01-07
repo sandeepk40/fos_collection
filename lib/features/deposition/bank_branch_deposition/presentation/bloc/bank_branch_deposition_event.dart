@@ -13,11 +13,11 @@ final class GetInitialDetailsEvent extends BankBranchDepositionEvent {
   GetInitialDetailsEvent({required this.bankBranchDepositionEntity});
 }
 
-final class SearchBankBranchAndCode extends BankBranchDepositionEvent {
-  final String searchString;
+// final class SearchBankBranchAndCode extends BankBranchDepositionEvent {
+//   final String searchString;
 
-  SearchBankBranchAndCode(this.searchString);
-}
+//   SearchBankBranchAndCode(this.searchString);
+// }
 
 final class SelectAcknowledgmentSlipEvent extends BankBranchDepositionEvent {
   final XFile? selectedAcknowledgmentSlipImage;
@@ -28,18 +28,18 @@ final class SelectAcknowledgmentSlipEvent extends BankBranchDepositionEvent {
       {this.selectedAcknowledgmentSlipImage, this.acknowledgementSlipName});
 }
 
-final class SelectBankBranchAndCodeEvent extends BankBranchDepositionEvent {
-  final int? index;
+// final class SelectBankBranchAndCodeEvent extends BankBranchDepositionEvent {
+//   final int? index;
 
-  SelectBankBranchAndCodeEvent(this.index);
-}
+//   SelectBankBranchAndCodeEvent(this.index);
+// }
 
 final class SelectBankAccountEvent extends BankBranchDepositionEvent {
   final MappedBankDetailEntity? selectedBankDetailEntity;
   SelectBankAccountEvent(this.selectedBankDetailEntity);
 }
 
-final class ClearBankBranchAndCodeEvent extends BankBranchDepositionEvent {}
+// final class ClearBankBranchAndCodeEvent extends BankBranchDepositionEvent {}
 
 final class SubmitBankBranchDepositionEvent extends BankBranchDepositionEvent {}
 
@@ -51,12 +51,12 @@ final class GetLocationDetailsEvent extends BankBranchDepositionEvent {}
 
 final class AddBankBranchAckPisWidgetEvent extends BankBranchDepositionEvent {}
 
-final class DeleteBankBranchAckPisWidgetEvent
-    extends BankBranchDepositionEvent {
-  final int index;
+// final class DeleteBankBranchAckPisWidgetEvent
+//     extends BankBranchDepositionEvent {
+//   final int index;
 
-  DeleteBankBranchAckPisWidgetEvent(this.index);
-}
+//   DeleteBankBranchAckPisWidgetEvent(this.index);
+// }
 
 final class DeleteServerImageEvent extends BankBranchDepositionEvent {
   final int index;

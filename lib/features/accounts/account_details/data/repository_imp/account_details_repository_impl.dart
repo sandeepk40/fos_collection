@@ -120,6 +120,7 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
     if (offlineAllocatedDbData.isNotEmpty) {
       return AccountDetailsEntity(
         isOffline: true,
+        isRepaymentAboveTwoLakh: accountDetailsData.isRepaymentAboveTwoLakh,
         srVisitReqStat: accountDetailsData.srVisitReqStat,
         srVisitStatusDspDate: DateTimeHelper.parseDate(
             accountDetailsData.srVisitStatusDspDate ?? ""),
@@ -190,6 +191,7 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
       alerts: alerts,
       hpaNumber: accountDetailsData.loanAccountNumber,
       srVisitReqStat: accountDetailsData.srVisitReqStat,
+      isRepaymentAboveTwoLakh: accountDetailsData.isRepaymentAboveTwoLakh,
       srVisitStatusDspDate: DateTimeHelper.parseDate(
           accountDetailsData.srVisitStatusDspDate ?? ""),
       srVisitStatusExpDate: DateTimeHelper.parseDate(

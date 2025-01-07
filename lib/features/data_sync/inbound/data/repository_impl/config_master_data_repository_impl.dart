@@ -237,6 +237,48 @@ class ConfigMasterDataRepositoryImpl implements ConfigMasterDataRepository {
           }
           break;
 
+        case "Autofin transactions types - v2":
+          for (var item in item.configValues ?? []) {
+            if (item.value == kAutofinCashLowerCase && item.isChildPresent) {
+              MasterConfig.paymentDropdown.autoFinCashTransactionList =
+                  getNestDropdownValueList(item.children);
+            } else if (item.value == kAutofinChequeLowerCase &&
+                item.isChildPresent) {
+              MasterConfig.paymentDropdown.autoFinChequeTransactionList =
+                  getNestDropdownValueList(item.children);
+            } else if (item.value == kAutofinDDLowerCase &&
+                item.isChildPresent) {
+              MasterConfig.paymentDropdown.autoFinDDTransactionList =
+                  getNestDropdownValueList(item.children);
+            } else if (item.value == kAutofinDynamicQRLowerCase &&
+                item.isChildPresent) {
+              MasterConfig.paymentDropdown.autoFinDynamicQRTransactionList =
+                  getNestDropdownValueList(item.children);
+            }
+          }
+          break;
+
+        case "finOne transactions types - v2":
+          for (var item in item.configValues ?? []) {
+            if (item.value == kfinOneCashLowerCase && item.isChildPresent) {
+              MasterConfig.paymentDropdown.finOneCashTransactionList =
+                  getNestDropdownValueList(item.children);
+            } else if (item.value == kfinOneChequeLowerCase &&
+                item.isChildPresent) {
+              MasterConfig.paymentDropdown.finOneChequeTransactionList =
+                  getNestDropdownValueList(item.children);
+            } else if (item.value == kfinOneDDLowerCase &&
+                item.isChildPresent) {
+              MasterConfig.paymentDropdown.finOneDDTransactionList =
+                  getNestDropdownValueList(item.children);
+            } else if (item.value == kfinOneDynamicQRLowerCase &&
+                item.isChildPresent) {
+              MasterConfig.paymentDropdown.finOneDynamicQRTransactionList =
+                  getNestDropdownValueList(item.children);
+            }
+          }
+          break;
+
         case "Autofin transactions types - DL":
           for (var item in item.configValues ?? []) {
             if ((item.value).toLowerCase() == kCashDisposalLossLowerCase &&
@@ -547,24 +589,24 @@ class ConfigMasterDataRepositoryImpl implements ConfigMasterDataRepository {
               screenType: ScreenType.dashboard,
               values: getValues<DashboardDataValueEntity>(item.configValues)));
           break;
-        case "Performance-field-LRM":
+        case "Performance-field-LDL":
           MasterConfig.dataConfig.dashboardDataEntities.add(DashboardDataEntity(
               item: DashboardItem.performance,
-              usertype: UserType.lrm,
+              usertype: UserType.ldl,
               values: getValues<DashboardDataValueEntity>(item.configValues)));
           break;
-        case "Performance-field-LRM-ABM":
+        case "Performance-field-LDL-ABM":
           MasterConfig.dataConfig.dashboardDataEntities.add(DashboardDataEntity(
               item: DashboardItem.performance,
-              usertype: UserType.lrm,
+              usertype: UserType.ldl,
               userMode: UserAccessType.abmOrACM,
               values: getValues<DashboardDataValueEntity>(item.configValues)));
           break;
-        case "Performance-field-LRM-ABM-Dashboard":
+        case "Performance-field-LDL-ABM-Dashboard":
           MasterConfig.dataConfig.dashboardDataEntities.add(DashboardDataEntity(
               userMode: UserAccessType.abmOrACM,
               item: DashboardItem.performance,
-              usertype: UserType.lrm,
+              usertype: UserType.ldl,
               screenType: ScreenType.dashboard,
               values: getValues<DashboardDataValueEntity>(item.configValues)));
           break;
@@ -740,17 +782,17 @@ class ConfigMasterDataRepositoryImpl implements ConfigMasterDataRepository {
               userMode: UserAccessType.abmOrACM,
               values: getValues<DashboardDataValueEntity>(item.configValues)));
           break;
-        case "MyTasks-field-LRM":
+        case "MyTasks-field-LDL":
           MasterConfig.dataConfig.dashboardDataEntities.add(DashboardDataEntity(
               item: DashboardItem.myTask,
-              usertype: UserType.lrm,
+              usertype: UserType.ldl,
               values: getValues<DashboardDataValueEntity>(item.configValues)));
           break;
-        case "MyTasks-field-LRM-ABM":
+        case "MyTasks-field-LDL-ABM":
           MasterConfig.dataConfig.dashboardDataEntities.add(DashboardDataEntity(
               userMode: UserAccessType.abmOrACM,
               item: DashboardItem.myTask,
-              usertype: UserType.lrm,
+              usertype: UserType.ldl,
               values: getValues<DashboardDataValueEntity>(item.configValues)));
           break;
         case "Penny Drop Name Percentage":

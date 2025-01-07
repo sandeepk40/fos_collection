@@ -119,6 +119,8 @@ CollectPaymentFieldChangeEvent getCollectionFieldChangeEvent(
       transactionList: [
         TransactionTypeData(
             name: "Insurance", value: 200, selectedChildName: "MLS", code: 1),
+        TransactionTypeData(
+            name: "Cheque return charges", value: 3738, code: 1),
       ]);
 }
 
@@ -173,6 +175,7 @@ RecordPtpEntity getRecordPtpEntity(
       openingDPD: "10",
       currentDPD: "20",
       totalOverdue: 200,
+      chequeReturnCharges: 120,
       contactNumberList: [
         ContactNumberEntity(
             id: 1,

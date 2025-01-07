@@ -57,11 +57,13 @@ void main() {
               width: 300,
               child: TransactionWidget(
                 userInfoEntity: UserInfoEntity(
-                  userType: UserType.lrm,
+                  userType: UserType.ldl,
                 ),
                 accountType: kAutofin,
                 transactionList: transactionList,
                 onValueChanged: () {},
+                list: [],
+                finOneList: [],
                 onDeletePressed: (val) {},
                 onAddPressed: (val) {},
                 subDispostion: "",
@@ -75,9 +77,11 @@ void main() {
               width: 300,
               child: TransactionWidget(
                 userInfoEntity: UserInfoEntity(
-                  userType: UserType.lrm,
+                  userType: UserType.ldl,
                 ),
                 recordPtpEntity: null,
+                list: [],
+                finOneList: [],
                 accountType: kAutofin,
                 transactionList: multiTransactionList,
                 onValueChanged: () {},

@@ -28,10 +28,8 @@ class TransactionWidget extends StatelessWidget {
   final String subDispostion;
   final RecordPtpEntity? recordPtpEntity;
   final UserInfoEntity? userInfoEntity;
-  final List<TransactionTypeData> list =
-      CommonUtils.getAutoFinTransactionList();
-  final List<TransactionTypeData> finOneList =
-      CommonUtils.getFinOneTransactionList();
+  final List<TransactionTypeData> list;
+  final List<TransactionTypeData> finOneList;
 
   TransactionWidget(
       {super.key,
@@ -41,11 +39,19 @@ class TransactionWidget extends StatelessWidget {
       required this.onValueChanged,
       required this.onDeletePressed,
       required this.recordPtpEntity,
+      required this.list,
+      required this.finOneList,
       required this.onAddPressed,
       required this.userInfoEntity});
 
   @override
   Widget build(BuildContext context) {
+    if (list.isEmpty) {
+      list.addAll(CommonUtils.getAutoFinTransactionList());
+    }
+    if (finOneList.isEmpty) {
+      finOneList.addAll(CommonUtils.getFinOneTransactionList());
+    }
     if (!accountType.contains(kAutofin)) {
       list.clear();
       list.addAll(finOneList);
@@ -60,8 +66,7 @@ class TransactionWidget extends StatelessWidget {
     }
 
     if ((accountType.contains(kAutofin)) &&
-        (recordPtpEntity?.isAccountDisposalLoss ?? false) &&
-        userInfoEntity?.userType == UserType.lrm) {
+        (recordPtpEntity?.isAccountDisposalLoss ?? false)) {
       list.clear();
       list.addAll(CommonUtils.getAutoFinTransactionListForDisposalLoss(
           transactionMode:
@@ -370,13 +375,10 @@ class _TransactionRowState extends State<_TransactionRow> {
             .dispositionAndDepositionLocalization.amountToBeCollectedText,
         textEditingController: amountController,
         isMandatory: true,
-        isError: widget.transactionTypeEntity.transactionErrorMessage != null &&
+        isError:
             (widget.transactionTypeEntity.transactionErrorMessage?.isNotEmpty ??
-                false) &&
-            (widget.transactionTypeEntity.name == kTravelDebt),
-        helperText: (widget.transactionTypeEntity.name == kTravelDebt)
-            ? widget.transactionTypeEntity.transactionErrorMessage ?? ""
-            : "",
+                false),
+        helperText: widget.transactionTypeEntity.transactionErrorMessage ?? "",
       ),
       SizedBox(
         height: Constants.kSize80,

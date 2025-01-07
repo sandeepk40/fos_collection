@@ -461,12 +461,23 @@ const String kChequeLowerCase = "cheque";
 const String kDDLowerCase = "dd";
 const String kDymamicQRLowerCase = "dynamic qr";
 
+const String kfinOneCashLowerCase = "FIN - CASH";
+const String kfinOneChequeLowerCase = "FIN - CHEQUE";
+const String kfinOneDDLowerCase = "FIN - DD";
+const String kfinOneDynamicQRLowerCase = "FIN - Dynamic QR";
+
+const String kAutofinCashLowerCase = "AUTO - CASH";
+const String kAutofinChequeLowerCase = "AUTO - CHEQUE";
+const String kAutofinDDLowerCase = "AUTO - DD";
+const String kAutofinDynamicQRLowerCase = "AUTO - Dynamic QR";
+
 const String kCashDisposalLossLowerCase = "cash - dl";
 const String kChequeDisposalLossLowerCase = "cheque - dl";
 const String kDDDisposalLossLowerCase = "dd - dl";
 const String kDynamicQRDisposalLossLowerCase = "dynamic qr - dl";
 
 const String kBadDebt = "Bad Debt";
+const String kDueAmountZero = "No due for this charge";
 
 String kTravelDebtErrorMessage() {
   return "Travel debit limit of ₹${MasterConfig.dataConfig.kTravelDebtExceedLimit} has exceeded";
@@ -474,6 +485,11 @@ String kTravelDebtErrorMessage() {
 
 String kCashDueDayErrorMessage(int cashDueDayMaxLimit) {
   return "Since Cash was not deposited within $cashDueDayMaxLimit days, the Cash/Cheque/DD payment is blocked.";
+}
+
+String kExcessDueErrorMessage(
+    {required String transactionType, required int amount}) {
+  return "$transactionType should not exceed the amount due ₹$amount";
 }
 
 String kChequeDdDueDayErrorMessage(int chequeDdDueDayMaxLimit) {
@@ -622,3 +638,6 @@ const String kStatusCode408 = "408";
 const String kHDR = "HDR";
 const String kMahindraFinanceWebsiteInformation =
     "*** Kindly login to www.mahindrafinance.com for detailed Bill of Supply/Tax Invoice";
+
+const String kMyTeamsDetailsScaffold = "k_my_teams_details_scaffold";
+const String kInfoKeyGesture = "info_key_gesture";

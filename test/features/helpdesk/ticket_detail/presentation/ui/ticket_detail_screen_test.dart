@@ -1,7 +1,9 @@
 import "package:dio/dio.dart";
+import "package:dls/widgets/cards/deferred_card/kebab_menu_button.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:flutter_test/flutter_test.dart";
+import "package:fos_collection/features/disposition/history_details/presentation/ui/components/attachment_widget.dart";
 import "package:fos_collection/features/helpdesk/ticket_detail/data/repository_impl/ticket_detail_repository_impl.dart";
 import "package:fos_collection/features/helpdesk/ticket_detail/domain/repositories/ticket_detail_repository.dart";
 import "package:fos_collection/features/helpdesk/ticket_detail/presentation/bloc/ticket_detail_bloc.dart";
@@ -65,6 +67,60 @@ void main() {
 
       expect(find.byKey(TicketDetailWidgetKeys.scaffold), findsOneWidget);
       await tester.pumpWidget(widget);
+      expect(find.byType(AttachmentWidget), findsOne);
+      AttachmentWidget attachmentWidget = find
+          .byType(AttachmentWidget)
+          .first
+          .evaluate()
+          .single
+          .widget as AttachmentWidget;
+      attachmentWidget.onTapAttachment!("", "");
+      await tester.pumpAndSettle();
+    });
+
+    testWidgets("Ticket Detail Test kebab menu", (WidgetTester tester) async {
+      final TicketDetailRepository ticketDetailRepository =
+          TicketDetailRepositoryImpl(
+              networkInfo: MockNetworkConnectivityInfo(),
+              ticketDetailApi: mockTicketDetailApi);
+      final TicketDetailBloc ticketDetailBloc = TicketDetailBloc(
+        ticketDetailRepository: ticketDetailRepository,
+      );
+
+      final TestableWidgetWrapper widget = TestableWidgetWrapper(
+        mockObserver: mockNavigatorObserver,
+        childWidget: BlocProvider<TicketDetailBloc>(
+            create: (_) => ticketDetailBloc,
+            child: TicketDetailView(
+              ticketId: "123",
+              ticketDetailActions: mockActions,
+            )),
+      );
+
+      await tester.pumpWidget(widget);
+      await tester.binding.setSurfaceSize(Size(1064, 768));
+      await tester.pumpAndSettle(const Duration(milliseconds: 400));
+
+      expect(find.byKey(TicketDetailWidgetKeys.scaffold), findsOneWidget);
+      await tester.pumpWidget(widget);
+      final kebabMenu = find.byType(kebabMenuButton);
+      expect(kebabMenu, findsOneWidget);
+
+      // Click on kebabMenu
+      await tester.tap(kebabMenu);
+      await tester.pumpAndSettle();
+
+      // Click on Report error on receipt
+      await tester.tap(find.text("Raise a Ticket"));
+      // Click on back
+      final temp = find.byType(IconButton).first;
+      await tester.dragUntilVisible(
+        temp,
+        find.byType(SingleChildScrollView), // widget you want to scroll
+        const Offset(0, 50),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(temp, warnIfMissed: false);
     });
 
     testWidgets("Ticket Detail Test has not additional Data (isExpanded)",

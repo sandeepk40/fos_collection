@@ -129,7 +129,8 @@ class AllocatedAccountOfflineEntityMapper {
           srVisitReqStat: e.srVisitReqStat,
           srVisitStatusDspDate: srVisitStatusDspDate,
           srVisitStatusExpDate: srVisitStatusExpDate,
-          nachOfflineStatus: e.nachOfflineStatus);
+          nachOfflineStatus: e.nachOfflineStatus,
+          isRepaymentAboveTwoLakh: e.isRepaymentAboveTwoLakh);
     }).toList();
   }
 

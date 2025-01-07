@@ -30,7 +30,7 @@ void main() {
     PerformanceMetricEntity(
       type: "Collected",
       title: "Collected",
-      value: 1500000,
+      value: 150000000,
       format: DashboardItemFormat.amount,
     ),
   ];
@@ -61,6 +61,32 @@ void main() {
   testGoldens(
     "Home Screen Performance Widget Offline",
     (tester) async {
+      performanceMetricList = [
+        PerformanceMetricEntity(
+          type: "collectionEfficiency",
+          value: 67.0,
+          title: "collectionEfficiency",
+          format: DashboardItemFormat.percentage,
+        ),
+        PerformanceMetricEntity(
+          type: "cdEfficiency",
+          title: "cdEfficiency",
+          value: 69.0,
+          format: DashboardItemFormat.percentage,
+        ),
+        PerformanceMetricEntity(
+          type: "forwardFlowCases",
+          title: "forwardFlowCases",
+          value: 7.0,
+          format: DashboardItemFormat.percentage,
+        ),
+        PerformanceMetricEntity(
+          type: "Collected",
+          title: "Collected",
+          value: 1500000,
+          format: DashboardItemFormat.amount,
+        ),
+      ];
       builder.addScenario(
           "Performance",
           Flexible(
@@ -71,7 +97,7 @@ void main() {
       await tester.pumpWidgetBuilder(builder.build(),
           wrapper: collectionMaterialWidgetWrapper());
       await screenMatchesGolden(
-          tester, "home_screen_performance_widget_golden");
+          tester, "home_screen_performance_widget_offline_golden");
     },
   );
 }

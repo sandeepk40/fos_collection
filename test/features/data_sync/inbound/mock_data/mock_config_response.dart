@@ -2,8 +2,7 @@ import "dart:convert";
 
 import "package:fos_collection/features/data_sync/inbound/data/models/config_response_model.dart";
 
-final configRespJsonStringSuccess = '''
-{
+final configRespJsonStringSuccess = '''{
   "status": "success",
   "data": [
     {
@@ -52,6 +51,38 @@ final configRespJsonStringSuccess = '''
       "configName": "FinOne transactions codes",
       "configValues": [
         {
+          "value": "LEGAL CHARGES ~ 586 ",
+          "isChildPresent": false
+        },
+        {
+          "value": "AIC ~ 7 ",
+          "isChildPresent": false
+        },
+        {
+          "value": "OTHER CHARGES RECEIVED-NON IHM ~ 20079 ",
+          "isChildPresent": false
+        },
+        {
+          "value": "INSTALLMENT AMOUNT ~ 9 ",
+          "isChildPresent": false
+        },
+        {
+          "value": "SETTLEMENT PRECLOSURE AMOUNT ~ 12 ",
+          "isChildPresent": false
+        },
+        {
+          "value": "VEHICLE RELEASE CHARGES ~ 20258 ",
+          "isChildPresent": false
+        },
+        {
+          "value": "CHEQUE RETURN CHARGES ~ 8 ",
+          "isChildPresent": false
+        },
+        {
+          "value": "TRAVEL DEBT ~ 20123",
+          "isChildPresent": false
+        },
+        {
           "children": [
             {
               "value": "MLS-KOTAK LIFE INSURANCE ~ 232",
@@ -76,14 +107,6 @@ final configRespJsonStringSuccess = '''
           ],
           "value": "FINNONE_CODES ~ Insurance",
           "isChildPresent": true
-        },
-        {
-          "value": "TRAVEL DEBT ~ 20123",
-          "isChildPresent": false
-        },
-        {
-          "value": "TOTAL OVERDUE AMOUNT ~ 9",
-          "isChildPresent": false
         }
       ]
     },
@@ -133,6 +156,10 @@ final configRespJsonStringSuccess = '''
       "configName": "MyTasks-field-CHB",
       "configValues": [
         {
+          "value": "is3PlusBrokenPTP~3+ Broken PTPs",
+          "isChildPresent": false
+        },
+        {
           "value": "casesToday~Cases Today",
           "isChildPresent": false
         },
@@ -146,10 +173,6 @@ final configRespJsonStringSuccess = '''
         },
         {
           "value": "ageing2FF~Ageing 2 FF",
-          "isChildPresent": false
-        },
-        {
-          "value": "is3PlusBrokenPTP~3+ Broken PTPs",
           "isChildPresent": false
         }
       ]
@@ -196,31 +219,6 @@ final configRespJsonStringSuccess = '''
         },
         {
           "value": "ageing3FFPercent~Ageing 3 FF~percent",
-          "isChildPresent": false
-        }
-      ]
-    },
-    {
-      "configName": "supportedFormat",
-      "configValues": [
-        {
-          "value": ".pdf",
-          "isChildPresent": false
-        },
-        {
-          "value": ".jpg",
-          "isChildPresent": false
-        },
-        {
-          "value": ".jpeg",
-          "isChildPresent": false
-        },
-        {
-          "value": ".png",
-          "isChildPresent": false
-        },
-        {
-          "value": ".tiff",
           "isChildPresent": false
         }
       ]
@@ -276,6 +274,31 @@ final configRespJsonStringSuccess = '''
       ]
     },
     {
+      "configName": "supportedFormat",
+      "configValues": [
+        {
+          "value": ".pdf",
+          "isChildPresent": false
+        },
+        {
+          "value": ".jpg",
+          "isChildPresent": false
+        },
+        {
+          "value": ".jpeg",
+          "isChildPresent": false
+        },
+        {
+          "value": ".png",
+          "isChildPresent": false
+        },
+        {
+          "value": ".tiff",
+          "isChildPresent": false
+        }
+      ]
+    },
+    {
       "configName": "AddressMaxLength",
       "configValues": [
         {
@@ -313,7 +336,7 @@ final configRespJsonStringSuccess = '''
       "configName": "PersonContacted",
       "configValues": [
         {
-          "value": "Customer Family/Relative/ Friend/Other",
+          "value": "Customer",
           "isChildPresent": false
         },
         {
@@ -321,15 +344,11 @@ final configRespJsonStringSuccess = '''
           "isChildPresent": false
         },
         {
-          "value": "No contact",
+          "value": "Customer Family/Relative/ Friend/Other",
           "isChildPresent": false
         },
         {
-          "value": "Office staff",
-          "isChildPresent": false
-        },
-        {
-          "value": "Customer",
+          "value": "Guarantor",
           "isChildPresent": false
         },
         {
@@ -337,7 +356,11 @@ final configRespJsonStringSuccess = '''
           "isChildPresent": false
         },
         {
-          "value": "Guarantor",
+          "value": "Office staff",
+          "isChildPresent": false
+        },
+        {
+          "value": "No contact",
           "isChildPresent": false
         }
       ]
@@ -345,6 +368,10 @@ final configRespJsonStringSuccess = '''
     {
       "configName": "MyTasks-field-CNP",
       "configValues": [
+        {
+          "value": "is3PlusBrokenPTP~3+ Broken PTPs",
+          "isChildPresent": false
+        },
         {
           "value": "casesToday~Cases Today",
           "isChildPresent": false
@@ -359,10 +386,6 @@ final configRespJsonStringSuccess = '''
         },
         {
           "value": "ageing4to12FF~Ageing 4-12 FF",
-          "isChildPresent": false
-        },
-        {
-          "value": "is3PlusBrokenPTP~3+ Broken PTPs",
           "isChildPresent": false
         }
       ]
@@ -400,6 +423,10 @@ final configRespJsonStringSuccess = '''
       "configName": "MyTasks-field-BLM",
       "configValues": [
         {
+          "value": "is3PlusBrokenPTP~3+ Broken PTPs",
+          "isChildPresent": false
+        },
+        {
           "value": "casesToday~Cases Today",
           "isChildPresent": false
         },
@@ -413,10 +440,6 @@ final configRespJsonStringSuccess = '''
         },
         {
           "value": "is30Plus6MOBContracts~30+6 MOB Contracts",
-          "isChildPresent": false
-        },
-        {
-          "value": "is3PlusBrokenPTP~3+ Broken PTPs",
           "isChildPresent": false
         }
       ]
@@ -476,27 +499,6 @@ final configRespJsonStringSuccess = '''
       ]
     },
     {
-      "configName": "Performance-field-CSB",
-      "configValues": [
-        {
-          "value": "cdEfficiency~CD efficiency~percent",
-          "isChildPresent": false
-        },
-        {
-          "value": "cdDueCount~CD due count~percent",
-          "isChildPresent": false
-        },
-        {
-          "value": "ageing0PerfPercent~Ageing  0 FF~percent",
-          "isChildPresent": false
-        },
-        {
-          "value": "ageing1plusFFPercnet~Ageing  1+ FF~percent",
-          "isChildPresent": false
-        }
-      ]
-    },
-    {
       "configName": "Performance-field-BSO-ABM-Dashboard",
       "configValues": [
         {
@@ -522,12 +524,51 @@ final configRespJsonStringSuccess = '''
       ]
     },
     {
-      "configName": "Performance-field-RPV",
+      "configName": "Performance-field-CSB",
       "configValues": [
         {
-          "value": "collectionEfficiency~Collection efficiency~percent",
+          "value": "cdEfficiency~CD efficiency~percent",
           "isChildPresent": false
         },
+        {
+          "value": "cdDueCount~CD due count~percent",
+          "isChildPresent": false
+        },
+        {
+          "value": "ageing0PerfPercent~Ageing  0 FF~percent",
+          "isChildPresent": false
+        },
+        {
+          "value": "ageing1plusFFPercnet~Ageing  1+ FF~percent",
+          "isChildPresent": false
+        }
+      ]
+    },
+    {
+      "configName": "Performance-field-LDL",
+      "configValues": [
+        {
+          "value": "collected~Collected~amount",
+          "isChildPresent": false
+        },
+        {
+          "value": "bdBook~BD book~amount",
+          "isChildPresent": false
+        }
+      ]
+    },
+    {
+      "configName": "chequeDdDueDayMaxLimit",
+      "configValues": [
+        {
+          "value": "4",
+          "isChildPresent": false
+        }
+      ]
+    },
+    {
+      "configName": "Performance-field-RPV",
+      "configValues": [
         {
           "value": "cdEfficiency~CD efficiency~percent",
           "isChildPresent": false
@@ -546,6 +587,10 @@ final configRespJsonStringSuccess = '''
         },
         {
           "value": "ageing3FF~Ageing 3 FF~percent",
+          "isChildPresent": false
+        },
+        {
+          "value": "collectionEfficiency~Collection efficiency~percent",
           "isChildPresent": false
         }
       ]
@@ -727,6 +772,31 @@ final configRespJsonStringSuccess = '''
       ]
     },
     {
+      "configName": "Autofin transactions types - DL",
+      "configValues": [
+        {
+          "children": [
+            {
+              "value": "Closed Contract Balance",
+              "isChildPresent": false
+            }
+          ],
+          "value": "DD - DL",
+          "isChildPresent": true
+        },
+        {
+          "children": [
+            {
+              "value": "Closed Contract Balance",
+              "isChildPresent": false
+            }
+          ],
+          "value": "Cheque - DL",
+          "isChildPresent": true
+        }
+      ]
+    },
+    {
       "configName": "MyTasks-field-CHB-ABM",
       "configValues": [
         {
@@ -798,148 +868,17 @@ final configRespJsonStringSuccess = '''
       ]
     },
     {
-      "configName": "claim-config",
+      "configName": "offlineUsageLockDays",
       "configValues": [
         {
-          "children": [
-            {
-              "value": "subPurpose~DEALER MEET~25",
-              "isChildPresent": false
-            }
-          ],
-          "value": "purpose~DEALER MEET~10",
-          "isChildPresent": true
-        },
-        {
-          "children": [
-            {
-              "value": "subPurpose~Vehicles with 3rd party~45",
-              "isChildPresent": false
-            },
-            {
-              "value": "subPurpose~Vehicles Seized by police~44",
-              "isChildPresent": false
-            },
-            {
-              "value": "subPurpose~Vehicles accident~43",
-              "isChildPresent": false
-            },
-            {
-              "value": "subPurpose~Vehicle to Repo~42",
-              "isChildPresent": false
-            },
-            {
-              "value": "subPurpose~Vehicle Theft~41",
-              "isChildPresent": false
-            },
-            {
-              "value": "subPurpose~Cus Veh Absconding~40",
-              "isChildPresent": false
-            },
-            {
-              "value": "subPurpose~Vehicle not delivered~39",
-              "isChildPresent": false
-            },
-            {
-              "value": "subPurpose~To Proceed Legally~38",
-              "isChildPresent": false
-            }
-          ],
-          "value": "purpose~Followup~13",
-          "isChildPresent": true
-        },
-        {
-          "children": [
-            {
-              "value": "subPurpose~DMT Customer meets~60",
-              "isChildPresent": false
-            },
-            {
-              "value": "subPurpose~DMT OTHERS~59",
-              "isChildPresent": false
-            },
-            {
-              "value": "subPurpose~DMT EMPLOYEE~58",
-              "isChildPresent": false
-            },
-            {
-              "value": "subPurpose~DMT SPARSH~57",
-              "isChildPresent": false
-            },
-            {
-              "value": "subPurpose~DMT SHIKAR SAMMELLAN~56",
-              "isChildPresent": false
-            },
-            {
-              "value": "subPurpose~DMT MANDI DIVAS~55",
-              "isChildPresent": false
-            },
-            {
-              "value": "subPurpose~DMT GO DIRECT~54",
-              "isChildPresent": false
-            },
-            {
-              "value": "subPurpose~DMT Loan Mela~62",
-              "isChildPresent": false
-            },
-            {
-              "value": "subPurpose~DMT GRAMSABHA~53",
-              "isChildPresent": false
-            },
-            {
-              "value": "subPurpose~DMT Advertisement~61",
-              "isChildPresent": false
-            }
-          ],
-          "value": "purpose~Enquiry for New Asset~15",
-          "isChildPresent": true
-        },
-        {
-          "children": [
-            {
-              "value": "subPurpose~DMT EMPLOYEE~68",
-              "isChildPresent": false
-            },
-            {
-              "value": "subPurpose~DMT SPARSH~67",
-              "isChildPresent": false
-            },
-            {
-              "value": "subPurpose~DMT SHIKAR SAMMELLAN~66",
-              "isChildPresent": false
-            },
-            {
-              "value": "subPurpose~DMT MANDI DIVAS~65",
-              "isChildPresent": false
-            },
-            {
-              "value": "subPurpose~DMT DMT GO DIRECT~64",
-              "isChildPresent": false
-            },
-            {
-              "value": "subPurpose~DMT Loan Mela~72",
-              "isChildPresent": false
-            },
-            {
-              "value": "subPurpose~DMT GRAMSABHA~63",
-              "isChildPresent": false
-            },
-            {
-              "value": "subPurpose~DMT Advertisement~71",
-              "isChildPresent": false
-            },
-            {
-              "value": "subPurpose~DMT Customer meets~70",
-              "isChildPresent": false
-            },
-            {
-              "value": "subPurpose~DMT OTHERS~69",
-              "isChildPresent": false
-            }
-          ],
-          "value": "purpose~Enquiry for Used Asset~16",
-          "isChildPresent": true
-        },
+          "value": "2",
+          "isChildPresent": false
+        }
+      ]
+    },
+    {
+      "configName": "claim-config",
+      "configValues": [
         {
           "value": "modeOfTravel~2 Wheeler",
           "isChildPresent": false
@@ -1413,6 +1352,10 @@ final configRespJsonStringSuccess = '''
               "isChildPresent": false
             },
             {
+              "value": "subPurpose~The Oriental Ins Co Ltd~164",
+              "isChildPresent": false
+            },
+            {
               "value": "subPurpose~HDFC ERGO Gen Ins Co Ltd~147",
               "isChildPresent": false
             },
@@ -1434,10 +1377,6 @@ final configRespJsonStringSuccess = '''
             },
             {
               "value": "subPurpose~Star Health Allied Ins Co Ltd~162",
-              "isChildPresent": false
-            },
-            {
-              "value": "subPurpose~The Oriental Ins Co Ltd~164",
               "isChildPresent": false
             }
           ],
@@ -1609,39 +1548,166 @@ final configRespJsonStringSuccess = '''
           ],
           "value": "purpose~Ins   Demise / Death~29",
           "isChildPresent": true
-        }
-      ]
-    },
-    {
-      "configName": "Autofin transactions types - DL",
-      "configValues": [
+        },
         {
           "children": [
             {
-              "value": "Closed Contract Balance",
+              "value": "subPurpose~DEALER MEET~25",
               "isChildPresent": false
             }
           ],
-          "value": "Cheque - DL",
+          "value": "purpose~DEALER MEET~10",
           "isChildPresent": true
         },
         {
           "children": [
             {
-              "value": "Closed Contract Balance",
+              "value": "subPurpose~Vehicles with 3rd party~45",
+              "isChildPresent": false
+            },
+            {
+              "value": "subPurpose~Vehicles Seized by police~44",
+              "isChildPresent": false
+            },
+            {
+              "value": "subPurpose~Vehicles accident~43",
+              "isChildPresent": false
+            },
+            {
+              "value": "subPurpose~Vehicle to Repo~42",
+              "isChildPresent": false
+            },
+            {
+              "value": "subPurpose~Vehicle Theft~41",
+              "isChildPresent": false
+            },
+            {
+              "value": "subPurpose~Cus Veh Absconding~40",
+              "isChildPresent": false
+            },
+            {
+              "value": "subPurpose~Vehicle not delivered~39",
+              "isChildPresent": false
+            },
+            {
+              "value": "subPurpose~To Proceed Legally~38",
               "isChildPresent": false
             }
           ],
-          "value": "DD - DL",
+          "value": "purpose~Followup~13",
+          "isChildPresent": true
+        },
+        {
+          "children": [
+            {
+              "value": "subPurpose~DMT Customer meets~60",
+              "isChildPresent": false
+            },
+            {
+              "value": "subPurpose~DMT OTHERS~59",
+              "isChildPresent": false
+            },
+            {
+              "value": "subPurpose~DMT EMPLOYEE~58",
+              "isChildPresent": false
+            },
+            {
+              "value": "subPurpose~DMT SPARSH~57",
+              "isChildPresent": false
+            },
+            {
+              "value": "subPurpose~DMT SHIKAR SAMMELLAN~56",
+              "isChildPresent": false
+            },
+            {
+              "value": "subPurpose~DMT MANDI DIVAS~55",
+              "isChildPresent": false
+            },
+            {
+              "value": "subPurpose~DMT GO DIRECT~54",
+              "isChildPresent": false
+            },
+            {
+              "value": "subPurpose~DMT Loan Mela~62",
+              "isChildPresent": false
+            },
+            {
+              "value": "subPurpose~DMT GRAMSABHA~53",
+              "isChildPresent": false
+            },
+            {
+              "value": "subPurpose~DMT Advertisement~61",
+              "isChildPresent": false
+            }
+          ],
+          "value": "purpose~Enquiry for New Asset~15",
+          "isChildPresent": true
+        },
+        {
+          "children": [
+            {
+              "value": "subPurpose~DMT EMPLOYEE~68",
+              "isChildPresent": false
+            },
+            {
+              "value": "subPurpose~DMT SPARSH~67",
+              "isChildPresent": false
+            },
+            {
+              "value": "subPurpose~DMT SHIKAR SAMMELLAN~66",
+              "isChildPresent": false
+            },
+            {
+              "value": "subPurpose~DMT MANDI DIVAS~65",
+              "isChildPresent": false
+            },
+            {
+              "value": "subPurpose~DMT DMT GO DIRECT~64",
+              "isChildPresent": false
+            },
+            {
+              "value": "subPurpose~DMT Loan Mela~72",
+              "isChildPresent": false
+            },
+            {
+              "value": "subPurpose~DMT GRAMSABHA~63",
+              "isChildPresent": false
+            },
+            {
+              "value": "subPurpose~DMT Advertisement~71",
+              "isChildPresent": false
+            },
+            {
+              "value": "subPurpose~DMT Customer meets~70",
+              "isChildPresent": false
+            },
+            {
+              "value": "subPurpose~DMT OTHERS~69",
+              "isChildPresent": false
+            }
+          ],
+          "value": "purpose~Enquiry for Used Asset~16",
           "isChildPresent": true
         }
       ]
     },
     {
-      "configName": "offlineUsageLockDays",
+      "configName": "Performance-field-LRM-ABM",
       "configValues": [
         {
-          "value": "2",
+          "value": "employeesOnZeroCollection~Employees on zero collection",
+          "isChildPresent": false
+        },
+        {
+          "value": "productivityPerEmployee~Productivity per employee~amount",
+          "isChildPresent": false
+        },
+        {
+          "value": "bdBook~BD book~amount",
+          "isChildPresent": false
+        },
+        {
+          "value": "collected~Collected~amount",
           "isChildPresent": false
         }
       ]
@@ -1709,6 +1775,48 @@ final configRespJsonStringSuccess = '''
         },
         {
           "value": "is30Plus6Mob~30+6 MOB~percent",
+          "isChildPresent": false
+        }
+      ]
+    },
+    {
+      "configName": "MyTasks-field-LRM",
+      "configValues": [
+        {
+          "value": "is3PlusBrokenPTP~3 Broken PTPs",
+          "isChildPresent": false
+        },
+        {
+          "value": "repoStockCount~Repo Stock",
+          "isChildPresent": false
+        },
+        {
+          "value": "cashTobeDepositied~Cash to be Deposited~amount",
+          "isChildPresent": false
+        },
+        {
+          "value": "casesToday~Cases Today",
+          "isChildPresent": false
+        }
+      ]
+    },
+    {
+      "configName": "Performance-field-LDL-ABM-Dashboard",
+      "configValues": [
+        {
+          "value": "bdBook~BD book~amount",
+          "isChildPresent": false
+        },
+        {
+          "value": "employeesOnZeroCollection~Employees on zero collection~yesOrNo",
+          "isChildPresent": false
+        },
+        {
+          "value": "amountCollected~Collected~amount",
+          "isChildPresent": false
+        },
+        {
+          "value": "incentive~Incentive~amount",
           "isChildPresent": false
         }
       ]
@@ -1793,23 +1901,6 @@ final configRespJsonStringSuccess = '''
       ]
     },
     {
-      "configName": "Penny Drop Name Percentage",
-      "configValues": [
-        {
-          "value": "80 ~ 100 ~ above80",
-          "isChildPresent": false
-        },
-        {
-          "value": "60 ~ 80 ~ between60To80",
-          "isChildPresent": false
-        },
-        {
-          "value": "0 ~ 60 ~ below60",
-          "isChildPresent": false
-        }
-      ]
-    },
-    {
       "configName": "Performance-field-CSB-ABM",
       "configValues": [
         {
@@ -1826,6 +1917,23 @@ final configRespJsonStringSuccess = '''
         },
         {
           "value": "ageing1plusFFPercnet~Ageing  1+ FF~percent",
+          "isChildPresent": false
+        }
+      ]
+    },
+    {
+      "configName": "Penny Drop Name Percentage",
+      "configValues": [
+        {
+          "value": "80 ~ 100 ~ above80",
+          "isChildPresent": false
+        },
+        {
+          "value": "60 ~ 80 ~ between60To80",
+          "isChildPresent": false
+        },
+        {
+          "value": "0 ~ 60 ~ below60",
           "isChildPresent": false
         }
       ]
@@ -1852,7 +1960,252 @@ final configRespJsonStringSuccess = '''
       ]
     },
     {
+      "configName": "finOne transactions types - v2",
+      "configValues": [
+        {
+          "children": [
+            {
+              "value": "Installment amount",
+              "isChildPresent": false
+            },
+            {
+              "value": "AIC",
+              "isChildPresent": false
+            },
+            {
+              "value": "Travel debt",
+              "isChildPresent": false
+            },
+            {
+              "value": "Legal charges",
+              "isChildPresent": false
+            },
+            {
+              "value": "Cheque return charges",
+              "isChildPresent": false
+            },
+            {
+              "children": [
+                {
+                  "value": "MLS-KOTAK LIFE INSURANCE",
+                  "isChildPresent": false
+                },
+                {
+                  "value": "MLS-MAXLIFE INSURANCE",
+                  "isChildPresent": false
+                },
+                {
+                  "value": "MAS-NIVBUPA INSURANCE",
+                  "isChildPresent": false
+                },
+                {
+                  "value": "MAS-CARE INSURANCE",
+                  "isChildPresent": false
+                },
+                {
+                  "value": "MOTOR INSURANCE",
+                  "isChildPresent": false
+                }
+              ],
+              "value": "FINNONE_TYPE - DD ~ Insurance",
+              "isChildPresent": true
+            },
+            {
+              "value": "Vehicle release charges",
+              "isChildPresent": false
+            },
+            {
+              "value": "Settlement Preclosure Amount",
+              "isChildPresent": false
+            },
+            {
+              "value": "Other Charges Received-Non IHM",
+              "isChildPresent": false
+            }
+          ],
+          "value": "FIN - DD",
+          "isChildPresent": true
+        },
+        {
+          "children": [
+            {
+              "value": "Installment amount",
+              "isChildPresent": false
+            },
+            {
+              "value": "AIC",
+              "isChildPresent": false
+            },
+            {
+              "value": "Travel debt",
+              "isChildPresent": false
+            },
+            {
+              "value": "Legal charges",
+              "isChildPresent": false
+            },
+            {
+              "value": "Cheque return charges",
+              "isChildPresent": false
+            },
+            {
+              "children": [
+                {
+                  "value": "MLS-KOTAK LIFE INSURANCE",
+                  "isChildPresent": false
+                },
+                {
+                  "value": "MLS-MAXLIFE INSURANCE",
+                  "isChildPresent": false
+                },
+                {
+                  "value": "MAS-NIVBUPA INSURANCE",
+                  "isChildPresent": false
+                },
+                {
+                  "value": "MAS-CARE INSURANCE",
+                  "isChildPresent": false
+                },
+                {
+                  "value": "MOTOR INSURANCE",
+                  "isChildPresent": false
+                }
+              ],
+              "value": "FINNONE_TYPE - CASH ~ Insurance",
+              "isChildPresent": true
+            },
+            {
+              "value": "Vehicle release charges",
+              "isChildPresent": false
+            },
+            {
+              "value": "Other Charges Received-Non IHM",
+              "isChildPresent": false
+            }
+          ],
+          "value": "FIN - CASH",
+          "isChildPresent": true
+        },
+        {
+          "children": [
+            {
+              "value": "Installment amount",
+              "isChildPresent": false
+            }
+          ],
+          "value": "AUTO - Dynamic QR",
+          "isChildPresent": true
+        },
+        {
+          "children": [
+            {
+              "value": "Installment amount",
+              "isChildPresent": false
+            },
+            {
+              "value": "AIC",
+              "isChildPresent": false
+            },
+            {
+              "value": "Travel debt",
+              "isChildPresent": false
+            },
+            {
+              "value": "Legal charges",
+              "isChildPresent": false
+            },
+            {
+              "value": "Cheque return charges",
+              "isChildPresent": false
+            },
+            {
+              "children": [
+                {
+                  "value": "MLS-KOTAK LIFE INSURANCE",
+                  "isChildPresent": false
+                },
+                {
+                  "value": "MLS-MAXLIFE INSURANCE",
+                  "isChildPresent": false
+                },
+                {
+                  "value": "MAS-NIVBUPA INSURANCE",
+                  "isChildPresent": false
+                },
+                {
+                  "value": "MAS-CARE INSURANCE",
+                  "isChildPresent": false
+                },
+                {
+                  "value": "MOTOR INSURANCE",
+                  "isChildPresent": false
+                }
+              ],
+              "value": "FINNONE_TYPE - CHEQUE ~ Insurance",
+              "isChildPresent": true
+            },
+            {
+              "value": "Vehicle release charges",
+              "isChildPresent": false
+            },
+            {
+              "value": "Settlement Preclosure Amount",
+              "isChildPresent": false
+            },
+            {
+              "value": "Other Charges Received-Non IHM",
+              "isChildPresent": false
+            }
+          ],
+          "value": "FIN - CHEQUE",
+          "isChildPresent": true
+        }
+      ]
+    },
+    {
       "configName": "MyTasks-field-CNP-ABM",
+      "configValues": [
+        {
+          "value": "settlementRequest~Settlement request",
+          "isChildPresent": false
+        },
+        {
+          "value": "visitRequests~Visit requests",
+          "isChildPresent": false
+        },
+        {
+          "value": "legalSuggested~Legal suggested",
+          "isChildPresent": false
+        },
+        {
+          "value": "repoSuggested~Repo suggested",
+          "isChildPresent": false
+        }
+      ]
+    },
+    {
+      "configName": "Performance-field-LDL-ABM",
+      "configValues": [
+        {
+          "value": "collected~Collected~amount",
+          "isChildPresent": false
+        },
+        {
+          "value": "bdBook~BD book~amount",
+          "isChildPresent": false
+        },
+        {
+          "value": "productivityPerEmployee~Productivity per employee~amount",
+          "isChildPresent": false
+        },
+        {
+          "value": "employeesOnZeroCollection~Employees on zero collection",
+          "isChildPresent": false
+        }
+      ]
+    },
+    {
+      "configName": "MyTasks-field-RTL-ABM",
       "configValues": [
         {
           "value": "settlementRequest~Settlement request",
@@ -1894,119 +2247,10 @@ final configRespJsonStringSuccess = '''
       ]
     },
     {
-      "configName": "Performance-field-LRM-ABM",
+      "configName": "nextPTPFollowDaysValue",
       "configValues": [
         {
-          "value": "collected~Collected~amount",
-          "isChildPresent": false
-        },
-        {
-          "value": "bdBook~BD book~amount",
-          "isChildPresent": false
-        },
-        {
-          "value": "productivityPerEmployee~Productivity per employee~amount",
-          "isChildPresent": false
-        },
-        {
-          "value": "employeesOnZeroCollection~Employees on zero collection",
-          "isChildPresent": false
-        }
-      ]
-    },
-     {
-      "configName": "MyTasks-field-LRM",
-      "configValues": [
-        {
-          "value": "casesToday~Cases Today",
-          "isChildPresent": false
-        },
-        {
-          "value": "cashTobeDepositied~Cash to be Deposited~amount",
-          "isChildPresent": false
-        },
-        {
-          "value": "repoStockCount~Repo Stock",
-          "isChildPresent": false
-        },
-        {
-          "value": "is3PlusBrokenPTP~3 Broken PTPs",
-          "isChildPresent": false
-        }
-      ]
-    },
-    {
-      "configName": "MyTasks-field-LRM-ABM",
-      "configValues": [
-        {
-          "value": "casesToday~Cases Today",
-          "isChildPresent": false
-        },
-        {
-          "value": "cashTobeDepositied~Cash to be Deposited~amount",
-          "isChildPresent": false
-        },
-        {
-          "value": "repoStockCount~Repo Stock",
-          "isChildPresent": false
-        },
-        {
-          "value": "is3PlusBrokenPTP~3 Broken PTPs",
-          "isChildPresent": false
-        }
-      ]
-    },
-    {
-      "configName": "Performance-field-LRM",
-      "configValues": [
-        {
-          "value": "collected~Collected~amount",
-          "isChildPresent": false
-        },
-        {
-          "value": "bdBook~BD book~amount",
-          "isChildPresent": false
-        }
-      ]
-    },
-{
-      "configName": "Performance-field-LRM-ABM-Dashboard",
-      "configValues": [
-        {
-          "value": "incentive~Incentive~amount",
-          "isChildPresent": false
-        },
-        {
-          "value": "amountCollected~Collected~amount",
-          "isChildPresent": false
-        },
-        {
-          "value": "bdBook~BD book~amount",
-          "isChildPresent": false
-        },
-        {
-          "value": "employeesOnZeroCollection~Employees on zero collection~yesOrNo",
-          "isChildPresent": false
-        }
-      ]
-    },
-    {
-      "configName": "MyTasks-field-RTL-ABM",
-      "configValues": [
-        {
-          "value": "settlementRequest~Settlement request",
-          "isChildPresent": false
-        },
-        {
-          "value": "visitRequests~Visit requests",
-          "isChildPresent": false
-        },
-        {
-          "value": "legalSuggested~Legal suggested",
-          "isChildPresent": false
-        },
-        {
-          "value": "repoSuggested~Repo suggested",
+          "value": "8",
           "isChildPresent": false
         }
       ]
@@ -2033,15 +2277,6 @@ final configRespJsonStringSuccess = '''
       ]
     },
     {
-      "configName": "nextPTPFollowDaysValue",
-      "configValues": [
-        {
-          "value": "8",
-          "isChildPresent": false
-        }
-      ]
-    },
-    {
       "configName": "kTravelDebtExceedLimit",
       "configValues": [
         {
@@ -2051,8 +2286,31 @@ final configRespJsonStringSuccess = '''
       ]
     },
     {
+      "configName": "Performance-field-LRM",
+      "configValues": [
+        {
+          "value": "bdBook~BD book~amount",
+          "isChildPresent": false
+        },
+        {
+          "value": "collected~Collected~amount",
+          "isChildPresent": false
+        }
+      ]
+    },
+    {
       "configName": "Autofin transactions types - BD",
       "configValues": [
+        {
+          "children": [
+            {
+              "value": "Installment amount",
+              "isChildPresent": false
+            }
+          ],
+          "value": "Dynamic QR",
+          "isChildPresent": true
+        },
         {
           "children": [
             {
@@ -2085,16 +2343,6 @@ final configRespJsonStringSuccess = '''
             }
           ],
           "value": "DD",
-          "isChildPresent": true
-        },
-        {
-          "children": [
-            {
-              "value": "Installment amount",
-              "isChildPresent": false
-            }
-          ],
-          "value": "Dynamic QR",
           "isChildPresent": true
         }
       ]
@@ -2346,8 +2594,30 @@ final configRespJsonStringSuccess = '''
       ]
     },
     {
+      "configName": "cashDueDayMaxLimit",
+      "configValues": [
+        {
+          "value": "2",
+          "isChildPresent": false
+        }
+      ]
+    },
+    {
+      "configName": "FIN - Dynamic QR",
+      "configValues": [
+        {
+          "value": "Installment amount",
+          "isChildPresent": false
+        }
+      ]
+    },
+    {
       "configName": "MyTasks-field-CBD",
       "configValues": [
+        {
+          "value": "is3PlusBrokenPTP~3+ Broken PTPs",
+          "isChildPresent": false
+        },
         {
           "value": "casesToday~Cases Today",
           "isChildPresent": false
@@ -2358,10 +2628,6 @@ final configRespJsonStringSuccess = '''
         },
         {
           "value": "repoStockCount~Repo Stock",
-          "isChildPresent": false
-        },
-        {
-          "value": "is3PlusBrokenPTP~3+ Broken PTPs",
           "isChildPresent": false
         }
       ]
@@ -2396,15 +2662,6 @@ final configRespJsonStringSuccess = '''
       ]
     },
     {
-      "configName": "kMaxFileLengthForAttactment",
-      "configValues": [
-        {
-          "value": "4",
-          "isChildPresent": false
-        }
-      ]
-    },
-    {
       "configName": "Performance-field-BCV-ABM",
       "configValues": [
         {
@@ -2421,6 +2678,15 @@ final configRespJsonStringSuccess = '''
         },
         {
           "value": "is30Plus6MOB~30+6 MOB~percent",
+          "isChildPresent": false
+        }
+      ]
+    },
+    {
+      "configName": "kMaxFileLengthForAttactment",
+      "configValues": [
+        {
+          "value": "4",
           "isChildPresent": false
         }
       ]
@@ -2464,6 +2730,210 @@ final configRespJsonStringSuccess = '''
         {
           "value": "repoSuggested~Repo suggested",
           "isChildPresent": false
+        }
+      ]
+    },
+    {
+      "configName": "Performance-field-RCV-ABM",
+      "configName": "Autofin transactions types - v2",
+      "configValues": [
+        {
+          "children": [
+            {
+              "value": "Installment amount",
+              "isChildPresent": false
+            },
+            {
+              "value": "AIC",
+              "isChildPresent": false
+            },
+            {
+              "value": "Travel debt",
+              "isChildPresent": false
+            },
+            {
+              "value": "Legal charges",
+              "isChildPresent": false
+            },
+            {
+              "value": "Cheque return charges",
+              "isChildPresent": false
+            },
+            {
+              "children": [
+                {
+                  "value": "MLS-KOTAK LIFE INSURANCE",
+                  "isChildPresent": false
+                },
+                {
+                  "value": "MLS-MAXLIFE INSURANCE",
+                  "isChildPresent": false
+                },
+                {
+                  "value": "MAS-NIVBUPA INSURANCE",
+                  "isChildPresent": false
+                },
+                {
+                  "value": "MAS-CARE INSURANCE",
+                  "isChildPresent": false
+                },
+                {
+                  "value": "MOTOR INSURANCE",
+                  "isChildPresent": false
+                }
+              ],
+              "value": "AUTOFIN_TYPE - CASH ~ Insurance",
+              "isChildPresent": true
+            },
+            {
+              "value": "Vehicle release charges",
+              "isChildPresent": false
+            },
+            {
+              "value": "Other Charges Received-Non IHM",
+              "isChildPresent": false
+            }
+          ],
+          "value": "AUTO - CASH",
+          "isChildPresent": true
+        },
+        {
+          "children": [
+            {
+              "value": "Installment amount",
+              "isChildPresent": false
+            },
+            {
+              "value": "AIC",
+              "isChildPresent": false
+            },
+            {
+              "value": "Travel debt",
+              "isChildPresent": false
+            },
+            {
+              "value": "Legal charges",
+              "isChildPresent": false
+            },
+            {
+              "value": "Cheque return charges",
+              "isChildPresent": false
+            },
+            {
+              "children": [
+                {
+                  "value": "MLS-KOTAK LIFE INSURANCE",
+                  "isChildPresent": false
+                },
+                {
+                  "value": "MLS-MAXLIFE INSURANCE",
+                  "isChildPresent": false
+                },
+                {
+                  "value": "MAS-NIVBUPA INSURANCE",
+                  "isChildPresent": false
+                },
+                {
+                  "value": "MAS-CARE INSURANCE",
+                  "isChildPresent": false
+                },
+                {
+                  "value": "MOTOR INSURANCE",
+                  "isChildPresent": false
+                }
+              ],
+              "value": "AUTOFIN_TYPE - CHEQUE ~ Insurance",
+              "isChildPresent": true
+            },
+            {
+              "value": "Vehicle release charges",
+              "isChildPresent": false
+            },
+            {
+              "value": "Settlement Preclosure Amount",
+              "isChildPresent": false
+            },
+            {
+              "value": "Other Charges Received-Non IHM",
+              "isChildPresent": false
+            }
+          ],
+          "value": "AUTO - CHEQUE",
+          "isChildPresent": true
+        },
+        {
+          "children": [
+            {
+              "value": "Installment amount",
+              "isChildPresent": false
+            },
+            {
+              "value": "AIC",
+              "isChildPresent": false
+            },
+            {
+              "value": "Travel debt",
+              "isChildPresent": false
+            },
+            {
+              "value": "Legal charges",
+              "isChildPresent": false
+            },
+            {
+              "value": "Cheque return charges",
+              "isChildPresent": false
+            },
+            {
+              "children": [
+                {
+                  "value": "MLS-KOTAK LIFE INSURANCE",
+                  "isChildPresent": false
+                },
+                {
+                  "value": "MLS-MAXLIFE INSURANCE",
+                  "isChildPresent": false
+                },
+                {
+                  "value": "MAS-NIVBUPA INSURANCE",
+                  "isChildPresent": false
+                },
+                {
+                  "value": "MAS-CARE INSURANCE",
+                  "isChildPresent": false
+                },
+                {
+                  "value": "MOTOR INSURANCE",
+                  "isChildPresent": false
+                }
+              ],
+              "value": "AUTOFIN_TYPE - DD ~ Insurance",
+              "isChildPresent": true
+            },
+            {
+              "value": "Vehicle release charges",
+              "isChildPresent": false
+            },
+            {
+              "value": "Settlement Preclosure Amount",
+              "isChildPresent": false
+            },
+            {
+              "value": "Other Charges Received-Non IHM",
+              "isChildPresent": false
+            }
+          ],
+          "value": "AUTO - DD",
+          "isChildPresent": true
+        },
+        {
+          "children": [
+            {
+              "value": "Installment amount",
+              "isChildPresent": false
+            }
+          ],
+          "value": "AUTO - Dynamic QR",
+          "isChildPresent": true
         }
       ]
     },
@@ -2521,6 +2991,48 @@ final configRespJsonStringSuccess = '''
       ]
     },
     {
+      "configName": "Performance-field-LRM-ABM-Dashboard",
+      "configValues": [
+        {
+          "value": "bdBook~BD book~amount",
+          "isChildPresent": false
+        },
+        {
+          "value": "amountCollected~Collected~amount",
+          "isChildPresent": false
+        },
+        {
+          "value": "incentive~Incentive~amount",
+          "isChildPresent": false
+        },
+        {
+          "value": "employeesOnZeroCollection~Employees on zero collection~yesOrNo",
+          "isChildPresent": false
+        }
+      ]
+    },
+    {
+      "configName": "MyTasks-field-LDL",
+      "configValues": [
+        {
+          "value": "casesToday~Cases Today",
+          "isChildPresent": false
+        },
+        {
+          "value": "cashTobeDepositied~Cash to be Deposited~amount",
+          "isChildPresent": false
+        },
+        {
+          "value": "repoStockCount~Repo Stock",
+          "isChildPresent": false
+        },
+        {
+          "value": "is3PlusBrokenPTP~3 Broken PTPs",
+          "isChildPresent": false
+        }
+      ]
+    },
+    {
       "configName": "MyTasks-field-CSB",
       "configValues": [
         {
@@ -2549,11 +3061,35 @@ final configRespJsonStringSuccess = '''
       "configName": "finOne transactions types",
       "configValues": [
         {
-          "value": "Total overdue amount",
+          "value": "Installment amount",
+          "isChildPresent": false
+        },
+        {
+          "value": "AIC",
+          "isChildPresent": false
+        },
+        {
+          "value": "Legal charges",
           "isChildPresent": false
         },
         {
           "value": "Travel debt",
+          "isChildPresent": false
+        },
+        {
+          "value": "Cheque return charges",
+          "isChildPresent": false
+        },
+        {
+          "value": "Vehicle release charges",
+          "isChildPresent": false
+        },
+        {
+          "value": "Settlement Preclosure Amount",
+          "isChildPresent": false
+        },
+        {
+          "value": "Other Charges Received-Non IHM",
           "isChildPresent": false
         },
         {
@@ -2588,19 +3124,15 @@ final configRespJsonStringSuccess = '''
       "configName": "AutoFin transactions codes",
       "configValues": [
         {
-          "value": "CLOSED CONTRACT BALANCE ~ 21",
-          "isChildPresent": false
-        },
-        {
           "value": "LEGAL CHARGES ~ 211 ",
           "isChildPresent": false
         },
         {
-          "value": "VEHICLE RELEASE CHARGES ~ 258 ",
+          "value": "BAD DEBTS - RECOVERY ~ 14",
           "isChildPresent": false
         },
         {
-          "value": "INSTALLMENT AMOUNT ~ 27 ",
+          "value": "CLOSED CONTRACT BALANCE ~ 21",
           "isChildPresent": false
         },
         {
@@ -2612,34 +3144,12 @@ final configRespJsonStringSuccess = '''
           "isChildPresent": false
         },
         {
-          "value": "BAD DEBTS - RECOVERY ~ 14",
+          "value": "INSTALLMENT AMOUNT ~ 27 ",
           "isChildPresent": false
         },
         {
-          "children": [
-            {
-              "value": "MLS-KOTAK LIFE INSURANCE ~ 232",
-              "isChildPresent": false
-            },
-            {
-              "value": "MAS-CARE INSURANCE ~ 289",
-              "isChildPresent": false
-            },
-            {
-              "value": "MLS-MAXLIFE INSURANCE ~ 305",
-              "isChildPresent": false
-            },
-            {
-              "value": "MAS-NIVBUPA INSURANCE ~ 296",
-              "isChildPresent": false
-            },
-            {
-              "value": "MOTOR INSURANCE ~ 47",
-              "isChildPresent": false
-            }
-          ],
-          "value": "AUTOFIN_CODES ~ Insurance",
-          "isChildPresent": true
+          "value": "VEHICLE RELEASE CHARGES ~ 258 ",
+          "isChildPresent": false
         },
         {
           "value": "SETTLEMENT PRECLOSURE AMOUNT ~ 143 ",
@@ -2656,6 +3166,32 @@ final configRespJsonStringSuccess = '''
         {
           "value": "TRAVEL DEBT ~ 123 ",
           "isChildPresent": false
+        },
+        {
+          "children": [
+            {
+              "value": "MOTOR INSURANCE ~ 47",
+              "isChildPresent": false
+            },
+            {
+              "value": "MLS-KOTAK LIFE INSURANCE ~ 232",
+              "isChildPresent": false
+            },
+            {
+              "value": "MAS-CARE INSURANCE ~ 289",
+              "isChildPresent": false
+            },
+            {
+              "value": "MLS-MAXLIFE INSURANCE ~ 305",
+              "isChildPresent": false
+            },
+            {
+              "value": "MAS-NIVBUPA INSURANCE ~ 296",
+              "isChildPresent": false
+            }
+          ],
+          "value": "AUTOFIN_CODES ~ Insurance",
+          "isChildPresent": true
         }
       ]
     },
@@ -2755,6 +3291,10 @@ final configRespJsonStringSuccess = '''
         {
           "children": [
             {
+              "value": "Payment done but receipt message or link not received to customer, specify",
+              "isChildPresent": false
+            },
+            {
               "value": "QR code not generated",
               "isChildPresent": false
             },
@@ -2764,10 +3304,6 @@ final configRespJsonStringSuccess = '''
             },
             {
               "value": "Payment link not triggered to customer",
-              "isChildPresent": false
-            },
-            {
-              "value": "Payment done but receipt message or link not received to customer, specify",
               "isChildPresent": false
             }
           ],
@@ -2877,6 +3413,10 @@ final configRespJsonStringSuccess = '''
       "configName": "MyTasks-field-BCV",
       "configValues": [
         {
+          "value": "is3PlusBrokenPTP~3+ Broken PTPs",
+          "isChildPresent": false
+        },
+        {
           "value": "casesToday~Cases Today",
           "isChildPresent": false
         },
@@ -2890,10 +3430,6 @@ final configRespJsonStringSuccess = '''
         },
         {
           "value": "ageing2FF~Ageing 2 FF",
-          "isChildPresent": false
-        },
-        {
-          "value": "is3PlusBrokenPTP~3+ Broken PTPs",
           "isChildPresent": false
         }
       ]
@@ -2933,15 +3469,6 @@ final configRespJsonStringSuccess = '''
       ]
     },
     {
-      "configName": "viewSOAContractNotExist",
-      "configValues": [
-        {
-          "value": "ContractNotExist.html",
-          "isChildPresent": false
-        }
-      ]
-    },
-    {
       "configName": "MyTasks-field-BCV-ABM",
       "configValues": [
         {
@@ -2958,6 +3485,15 @@ final configRespJsonStringSuccess = '''
         },
         {
           "value": "repoSuggested~Repo suggested",
+          "isChildPresent": false
+        }
+      ]
+    },
+    {
+      "configName": "viewSOAContractNotExist",
+      "configValues": [
+        {
+          "value": "ContractNotExist.html",
           "isChildPresent": false
         }
       ]

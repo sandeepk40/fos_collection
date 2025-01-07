@@ -34,6 +34,7 @@ import "../../data/repository_impl/payment_repository_manager_impl.dart";
 import "../../domain/entities/collect_payment_entity.dart";
 import "../../domain/entities/collect_payment_enum.dart";
 import "../../domain/entities/denomination_entity.dart";
+import "../../domain/entities/transaction_error_entity.dart";
 import "../../domain/entities/transaction_type_entity.dart";
 import "../../domain/repositories/payment_repository_manager.dart";
 import "package:collection/collection.dart";
@@ -68,6 +69,7 @@ class CollectPaymentBloc
     on<FailurePaymentEvent>(_failurePayment);
     on<PaymentOverDueInfoTappedEvent>(_infoButtonClicked);
     on<AddNewContactEvent>(_onContactToADD);
+    on<DisableSubmitButtonEvent>(_disableSubmitButton);
     state.userInfoEntity = UserSessionInfo().userInfoEntity;
     this.allocatedAccountsRepository = allocatedAccountsRepository ??
         AllocatedAccountsRepositoryImpl(
@@ -115,13 +117,17 @@ class CollectPaymentBloc
         userLocationDbDataSourceImpl ?? UserLocationDbDataSourceImpl();
   }
 
-  FutureOr<void> _onCheckAllDeniedRestriction(SubmitCollectPaymentEvent event,
+  FutureOr<void> _disableSubmitButton(DisableSubmitButtonEvent event,
       Emitter<CollectPaymentDataState> emit) async {
     emit(state.copyWith(
         key: UniqueKey(),
         showLoader: true,
         isSubmitEnable: false,
         showMessage: ""));
+  }
+
+  FutureOr<void> _onCheckAllDeniedRestriction(SubmitCollectPaymentEvent event,
+      Emitter<CollectPaymentDataState> emit) async {
     await systemStatusManager.requestAllRestrictions();
     final deniedRestrictions =
         systemStatusManager.permanentlyDeniedMandatoryRestrictions();
@@ -323,7 +329,7 @@ class CollectPaymentBloc
   FutureOr<void> _searchIfscCode(
       SearchIfscCodeEvent event, Emitter<CollectPaymentDataState> emit) async {
     final BankMasterDB? bankMasterDB =
-    await paymentRepository.getBankInBankMasterDb(event.ifscCode);
+        await paymentRepository.getBankInBankMasterDb(event.ifscCode);
     if (bankMasterDB != null) {
       isValidIfsc = true;
       paymentEntity.bankName = bankMasterDB.bankName;
@@ -352,12 +358,37 @@ class CollectPaymentBloc
           transactionMode:
               paymentEntity.recordPtpEntity.selectSubDispositionEntity?.name ??
                   "");
-    } else if (paymentEntity.recordPtpEntity.isAccountDisposalLoss &&
-        userInfoEntity.userType == UserType.lrm) {
+    } else if (paymentEntity.recordPtpEntity.isAccountDisposalLoss) {
       return getDisposalLossTransactionDropdownValue(
           transactionMode:
               paymentEntity.recordPtpEntity.selectSubDispositionEntity?.name ??
                   "");
+    } else {
+      return getAutoFinTransactionModeDropDownValue();
+    }
+  }
+
+  List<TransactionTypeData> getAutoFinTransactionModeDropDownValue() {
+    var subDisposition =
+        paymentEntity.recordPtpEntity.selectSubDispositionEntity?.name ?? "";
+    var list = CommonUtils.getAutoFinTransactionModeDropDownValue(
+        subDisposition: subDisposition);
+    if (list.isNotEmpty) {
+      return [
+        TransactionTypeData(
+            name: CommonUtils.getAutoFinTransactionModeDropDownValue(
+                    subDisposition: subDisposition)
+                .first
+                .name,
+            value: CommonUtils.getAmount(
+                transactionType:
+                    CommonUtils.getAutoFinTransactionModeDropDownValue(
+                            subDisposition: subDisposition)
+                        .first
+                        .name,
+                recordPtpEntity: paymentEntity.recordPtpEntity),
+            code: 0),
+      ];
     } else {
       var list = CommonUtils.getAutoFinTransactionList();
       if (list.isNotEmpty) {
@@ -372,13 +403,30 @@ class CollectPaymentBloc
         ];
       }
     }
-    return [];
+    return list;
   }
 
-  List<TransactionTypeData> getTransactionDropDownValue() {
-    if (paymentEntity.recordPtpEntity.allocatedAccountEntity?.accountType ==
-        kAutofin) {
-      return getAutoFinTransactionList();
+  List<TransactionTypeData> getFinoneTransactionModeDropDownValue() {
+    var subDisposition =
+        paymentEntity.recordPtpEntity.selectSubDispositionEntity?.name ?? "";
+    var list = CommonUtils.getFinoneTransactionModeDropDownValue(
+        subDisposition: subDisposition);
+    if (list.isNotEmpty) {
+      return [
+        TransactionTypeData(
+            name: CommonUtils.getFinoneTransactionModeDropDownValue(
+                    subDisposition: subDisposition)
+                .first
+                .name,
+            value: CommonUtils.getAmount(
+                transactionType:
+                    CommonUtils.getFinoneTransactionModeDropDownValue(
+                            subDisposition: subDisposition)
+                        .first
+                        .name,
+                recordPtpEntity: paymentEntity.recordPtpEntity),
+            code: 0),
+      ];
     } else {
       var list = CommonUtils.getFinOneTransactionList();
       if (list.isNotEmpty) {
@@ -393,7 +441,16 @@ class CollectPaymentBloc
         ];
       }
     }
-    return [];
+    return list;
+  }
+
+  List<TransactionTypeData> getTransactionDropDownValue() {
+    if (paymentEntity.recordPtpEntity.allocatedAccountEntity?.accountType ==
+        kAutofin) {
+      return getAutoFinTransactionList();
+    } else {
+      return getFinoneTransactionModeDropDownValue();
+    }
   }
 
   List<TransactionTypeData> getBadDebtTransactionDropdownValue(
@@ -577,17 +634,19 @@ class CollectPaymentBloc
           break;
         }
 
-        if (paymentEntity.transactionList![i].name == kTravelDebt &&
-            paymentEntity.transactionList![i].value >
-                MasterConfig.dataConfig.kTravelDebtExceedLimit) {
+        TransactionErrorData transactionErrorData =
+            validateTransactionTypeAmount(
+                transactionType: paymentEntity.transactionList?[i].name ?? "",
+                amount: paymentEntity.transactionList?[i].value ?? 0.0);
+
+        if (transactionErrorData.isValid == false) {
           isDataValid = false;
-          paymentEntity.transactionList![i].transactionErrorMessage =
-              kTravelDebtErrorMessage();
-        } else if (paymentEntity.transactionList![i].name == kTravelDebt &&
-            paymentEntity.transactionList![i].value <=
-                MasterConfig.dataConfig.kTravelDebtExceedLimit) {
-          paymentEntity.transactionList![i].transactionErrorMessage = "";
         }
+
+        paymentEntity.transactionList![i].transactionErrorMessage =
+            transactionErrorData.isValid == true
+                ? ""
+                : transactionErrorData.transactionErrorMessage;
       }
     } else {
       isDataValid = false;
@@ -704,12 +763,73 @@ class CollectPaymentBloc
         isSubmitEnable: isDataValid));
   }
 
-  bool isChequeNumberEmpty({required String chequeNumber}) {
-    if ((paymentEntity.chequeNumber?.isEmpty ?? true) ||
-        !CommonUtils.isAlphaNumeric(paymentEntity.chequeNumber ?? "")) {
+  double getTransactionTypeAmount({required String transactionType}) {
+    return CommonUtils.getAmount(
+        transactionType: transactionType,
+        recordPtpEntity: paymentEntity.recordPtpEntity);
+  }
+
+  bool isTransactionTypeAmountExceed(
+      {required String transactionType, required double amount}) {
+    return amount > getTransactionTypeAmount(transactionType: transactionType);
+  }
+
+  bool isTravelDebtAmountValid({required double amount}) {
+    if (amount > MasterConfig.dataConfig.kTravelDebtExceedLimit) {
       return false;
     }
     return true;
+  }
+
+  bool isTransactionAmountZero({required String transactionType}) {
+    return (getTransactionTypeAmount(transactionType: transactionType))
+            .toInt() ==
+        0;
+  }
+
+  String getCustomTransactionTypeName({required String transactionType}) {
+    if (transactionType == kAIC) {
+      return kPenalCharges;
+    }
+    return transactionType;
+  }
+
+  TransactionErrorData isExcessDueAmountValid(
+      {required String transactionType, required double amount}) {
+    if (isTransactionAmountZero(transactionType: transactionType)) {
+      return TransactionErrorData(
+          transactionErrorMessage: kDueAmountZero, isValid: false);
+    }
+    bool isTransactionAmountExceed = isTransactionTypeAmountExceed(
+        amount: amount, transactionType: transactionType);
+    return TransactionErrorData(
+        transactionErrorMessage: isTransactionAmountExceed
+            ? kExcessDueErrorMessage(
+                transactionType: getCustomTransactionTypeName(
+                    transactionType: transactionType),
+                amount:
+                    (getTransactionTypeAmount(transactionType: transactionType)
+                        .toInt()))
+            : "",
+        isValid: isTransactionAmountExceed == true ? false : true);
+  }
+
+  TransactionErrorData validateTransactionTypeAmount(
+      {required String transactionType, required double amount}) {
+    if (transactionType == kTravelDebt) {
+      return TransactionErrorData(
+          transactionErrorMessage: isTravelDebtAmountValid(amount: amount)
+              ? ""
+              : kTravelDebtErrorMessage(),
+          isValid: isTravelDebtAmountValid(amount: amount));
+    }
+
+    if ((CommonUtils.getNonDueTransactionType().contains(transactionType))) {
+      return isExcessDueAmountValid(
+          transactionType: transactionType, amount: amount);
+    }
+
+    return TransactionErrorData(transactionErrorMessage: "", isValid: true);
   }
 
   bool isChequeNumberValidForAutoFin({required String chequeNumber}) {

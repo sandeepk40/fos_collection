@@ -83,6 +83,11 @@ final class SubmitCollectPaymentEvent extends CollectPaymentEvent {
   List<Object?> get props => [];
 }
 
+final class DisableSubmitButtonEvent extends CollectPaymentEvent {
+  @override
+  List<Object?> get props => [];
+}
+
 final class InitialCollectPaymentEvent extends CollectPaymentEvent {
   InitialCollectPaymentEvent({this.recordPtpEntity});
   RecordPtpEntity? recordPtpEntity;

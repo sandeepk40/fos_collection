@@ -8,6 +8,7 @@ import "package:flutter_bloc/flutter_bloc.dart";
 
 import "../../../../../../core/collection_enums.dart";
 import "../../../../../../core/constants/app_colors.dart";
+import "../../../../../../core/constants/app_strings.dart";
 import "../../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../widgets/key_value_widget.dart";
 import "../../../../account_details/domain/entities/account_details_entity.dart";
@@ -187,6 +188,7 @@ class LinkedLoanCardWidget extends StatelessWidget {
                         Row(
                           children: [
                             GestureDetector(
+                              key: Key(kInfoKeyGesture),
                               onTap: () {
                                 onInfoIconTap?.call(getOffset(context, infoKey),
                                     linkedLoanItem);

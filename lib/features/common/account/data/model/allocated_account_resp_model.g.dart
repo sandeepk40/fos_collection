@@ -38,7 +38,7 @@ AllocatedAccountDataResp _$AllocatedAccountDataRespFromJson(
                   AllocatedAccountModel.fromJson(e as Map<String, dynamic>))
               .toList() ??
           [],
-      totalCount: json['totalCount'] as int? ?? 0,
+      totalCount: (json['totalCount'] as num?)?.toInt() ?? 0,
     );
 
 Map<String, dynamic> _$AllocatedAccountDataRespToJson(
@@ -97,6 +97,8 @@ AllocatedAccountModel _$AllocatedAccountModelFromJson(
       loanAccountBranchCode: json['branchCode'] as String? ?? '',
       is3BrokenPTP: json['is3BrokenPTP'] as bool? ?? false,
       customerEmail: json['customerEmail'] as String? ?? '',
+      isRepaymentAboveTwoLakh:
+          json['isRepaymentAboveTwoLakh'] as bool? ?? false,
     );
 
 Map<String, dynamic> _$AllocatedAccountModelToJson(
@@ -139,13 +141,14 @@ Map<String, dynamic> _$AllocatedAccountModelToJson(
       'contactNumber': instance.contactNumberList,
       'branchCode': instance.loanAccountBranchCode,
       'customerEmail': instance.customerEmail,
+      'isRepaymentAboveTwoLakh': instance.isRepaymentAboveTwoLakh,
     };
 
 ContactNumberListModel _$ContactNumberListModelFromJson(
         Map<String, dynamic> json) =>
     ContactNumberListModel(
       primaryBorrowerContactNumberId:
-          json['primaryBorrowerContactNumberId'] as int? ?? 0,
+          (json['primaryBorrowerContactNumberId'] as num?)?.toInt() ?? 0,
       primaryBorrowerContactNumberType:
           json['primaryBorrowerContactNumberType'] as String? ?? '',
       contactNumber: json['contactNumber'] as String? ?? '',

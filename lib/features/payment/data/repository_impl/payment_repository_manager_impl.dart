@@ -47,6 +47,7 @@ class PaymentRepositoryManagerImpl extends PaymentRepositoryManager {
   late AllocatedAccountSyncDBSource _accountSyncDb;
   late CloudUploadRepository _uploadRepository;
   final IsolateOutboundSyncManager _isolateOutboundSyncManager;
+  late InternetConnection _internetConnection;
 
   PaymentRepositoryManagerImpl({
     required this.networkInfo,
@@ -58,6 +59,7 @@ class PaymentRepositoryManagerImpl extends PaymentRepositoryManager {
     FileHandler? fileHandler,
     AllocatedAccountSyncDBSource? accountSyncDb,
     CloudUploadRepository? uploadRepository,
+    InternetConnection? internetConnection,
     IsolateOutboundSyncManager? isolateOutboundSyncManager,
   }) : _isolateOutboundSyncManager =
             isolateOutboundSyncManager ?? IsolateOutboundSyncManager.shared {
@@ -77,6 +79,7 @@ class PaymentRepositoryManagerImpl extends PaymentRepositoryManager {
     _accountSyncDb = accountSyncDb ??
         AllocatedAccountSyncDBSourceImpl(buildNumber: databaseSchemaVersion);
     _uploadRepository = uploadRepository ?? CloudUploadRepositoryImpl();
+    _internetConnection = internetConnection ?? InternetConnection();
   }
 
   @override
@@ -103,7 +106,7 @@ class PaymentRepositoryManagerImpl extends PaymentRepositoryManager {
             [receiptNumberResult.errorMessage ?? ""]));
       }
 
-      if (!(await InternetConnection().hasInternetAccess)) {
+      if (!(await _internetConnection.hasInternetAccess)) {
         return shouldCollectPaymentInOffline(
             paymentEntity: collectionPaymentEntity);
       }

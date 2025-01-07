@@ -290,6 +290,111 @@ class CommonUtils {
         .toList();
   }
 
+  static List<TransactionTypeData> getAutoFinTransactionModeDropDownValue(
+      {required String subDisposition}) {
+    switch (subDisposition) {
+      case kCash:
+        return MasterConfig.paymentDropdown.autoFinCashTransactionList
+            .map((e) => TransactionTypeData(
+                name: e.value.trim(),
+                code: 0,
+                children: e.children
+                    ?.map((e) => TransactionTypeData(
+                        name: e.value.trim(), code: 0, children: [], value: 0))
+                    .toList(),
+                value: 0))
+            .toList();
+      case kCheque:
+        return MasterConfig.paymentDropdown.autoFinChequeTransactionList
+            .map((e) => TransactionTypeData(
+                name: e.value.trim(),
+                code: 0,
+                children: e.children
+                    ?.map((e) => TransactionTypeData(
+                        name: e.value.trim(), code: 0, children: [], value: 0))
+                    .toList(),
+                value: 0))
+            .toList();
+      case kDD:
+        return MasterConfig.paymentDropdown.autoFinDDTransactionList
+            .map((e) => TransactionTypeData(
+                name: e.value.trim(),
+                code: 0,
+                children: e.children
+                    ?.map((e) => TransactionTypeData(
+                        name: e.value.trim(), code: 0, children: [], value: 0))
+                    .toList(),
+                value: 0))
+            .toList();
+      case kDynamicQR:
+        return MasterConfig.paymentDropdown.autoFinDynamicQRTransactionList
+            .map((e) => TransactionTypeData(
+                name: e.value.trim(),
+                code: 0,
+                children: e.children
+                    ?.map((e) => TransactionTypeData(
+                        name: e.value.trim(), code: 0, children: [], value: 0))
+                    .toList(),
+                value: 0))
+            .toList();
+      default:
+        return [];
+    }
+  }
+
+  static List<TransactionTypeData> getFinoneTransactionModeDropDownValue(
+      {required String subDisposition}) {
+    switch (subDisposition) {
+      case kCash:
+        return MasterConfig.paymentDropdown.finOneCashTransactionList
+            .map((e) => TransactionTypeData(
+                name: e.value.trim(),
+                code: 0,
+                children: e.children
+                    ?.map((e) => TransactionTypeData(
+                        name: e.value.trim(), code: 0, children: [], value: 0))
+                    .toList(),
+                value: 0))
+            .toList();
+
+      case kCheque:
+        return MasterConfig.paymentDropdown.finOneChequeTransactionList
+            .map((e) => TransactionTypeData(
+                name: e.value.trim(),
+                code: 0,
+                children: e.children
+                    ?.map((e) => TransactionTypeData(
+                        name: e.value.trim(), code: 0, children: [], value: 0))
+                    .toList(),
+                value: 0))
+            .toList();
+      case kDD:
+        return MasterConfig.paymentDropdown.finOneDDTransactionList
+            .map((e) => TransactionTypeData(
+                name: e.value.trim(),
+                code: 0,
+                children: e.children
+                    ?.map((e) => TransactionTypeData(
+                        name: e.value.trim(), code: 0, children: [], value: 0))
+                    .toList(),
+                value: 0))
+            .toList();
+      case kDynamicQR:
+        return MasterConfig.paymentDropdown.finOneDynamicQRTransactionList
+            .map((e) => TransactionTypeData(
+                name: e.value.trim(),
+                code: 0,
+                children: e.children
+                    ?.map((e) => TransactionTypeData(
+                        name: e.value.trim(), code: 0, children: [], value: 0))
+                    .toList(),
+                value: 0))
+            .toList();
+      default:
+        return [];
+    }
+  }
+
   static List<TransactionTypeData> getFinOneTransactionList() {
     return MasterConfig.paymentDropdown.finOneTransactionList
         .map((e) => TransactionTypeData(
@@ -621,6 +726,10 @@ class CommonUtils {
       default:
         return 0;
     }
+  }
+
+  static List<String> getNonDueTransactionType() {
+    return [kAIC, kLegalCharges, kChequeReturnCharges, kVehicleReleaseCharges];
   }
 
   static double getAbsoluteAmount(double amount) {

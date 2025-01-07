@@ -46,6 +46,7 @@ class AccountDetailsEntity extends Equatable {
   DateTime? srVisitStatusDspDate;
   DateTime? srVisitStatusExpDate;
   bool? isUserHasLimitedAccess;
+  bool? isRepaymentAboveTwoLakh;
 
   AccountDetailsEntity(
       {this.hpaNumber,
@@ -69,6 +70,7 @@ class AccountDetailsEntity extends Equatable {
       this.alerts,
       this.locationHistoryEntity,
       this.loanBankAccountEntity,
+      this.isRepaymentAboveTwoLakh,
       this.srVisitReqStat,
       this.srVisitStatusDspDate,
       this.isUserHasLimitedAccess,
@@ -89,6 +91,7 @@ class AccountDetailsEntity extends Equatable {
     String? srVisitReqStat,
     DateTime? srVisitStatusDspDate,
     DateTime? srVisitStatusExpDate,
+    bool? isRepaymentAboveTwoLakh,
   }) {
     return AccountDetailsEntity(
         hpaNumber: hpaNumber ?? "",
@@ -120,8 +123,9 @@ class AccountDetailsEntity extends Equatable {
         srVisitReqStat: srVisitReqStat ?? this.srVisitReqStat,
         srVisitStatusDspDate: srVisitStatusDspDate ?? this.srVisitStatusDspDate,
         isUserHasLimitedAccess: isUserHasLimitedAccess ?? false,
-        srVisitStatusExpDate:
-            srVisitStatusExpDate ?? this.srVisitStatusExpDate);
+        srVisitStatusExpDate: srVisitStatusExpDate ?? this.srVisitStatusExpDate,
+        isRepaymentAboveTwoLakh:
+            isRepaymentAboveTwoLakh ?? this.isRepaymentAboveTwoLakh);
   }
 
   List<AccordionEntity>? getAccordions({bool? paymentHistoryExpand = false}) {

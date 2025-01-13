@@ -112,9 +112,7 @@ class TransactionWidget extends StatelessWidget {
               subDispostion: subDispostion,
               recordPtpEntity: recordPtpEntity,
               isEditable: index == transactionList.length - 1,
-              onValueChanged: () {
-                onValueChanged.call();
-              },
+              onValueChanged: onValueChanged,
               onDeletePressed: (value) {
                 onDeletePressed(value);
               },
@@ -334,6 +332,7 @@ class _TransactionRowState extends State<_TransactionRow> {
                 widget.list.map((e) => e.name).toList()),
             width: CommonUtils.getDropDownWidth(context),
             onSelected: (String value) {
+              widget.onValueChanged.call();
               setState(() {
                 if (value == kPenalCharges) {
                   value = kAIC;

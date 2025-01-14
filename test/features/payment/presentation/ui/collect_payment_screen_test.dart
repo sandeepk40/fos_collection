@@ -353,44 +353,6 @@ void oldPaymentDropdownList() {
   ];
 }
 
-void oldPaymentDropdownList() {
-  MasterConfig.paymentDropdown.autoFinTransactionList = [
-    NestedConfigDropdown(value: "Installment amount"),
-    NestedConfigDropdown(value: "AIC"),
-    NestedConfigDropdown(value: "Legal charges"),
-    NestedConfigDropdown(value: "Cheque return charges"),
-    NestedConfigDropdown(value: "Vehicle release charges"),
-    NestedConfigDropdown(value: "Insurance", children: [
-      NestedConfigDropdown(value: "MLS"),
-      NestedConfigDropdown(value: "MAS"),
-      NestedConfigDropdown(value: "Motor"),
-    ]),
-    NestedConfigDropdown(value: "Travel debt"),
-  ];
-  MasterConfig.paymentDropdown.finOneTransactionList = [
-    NestedConfigDropdown(value: "Total overdue amount"),
-    NestedConfigDropdown(value: "Insurance", children: [
-      NestedConfigDropdown(value: "MLS"),
-      NestedConfigDropdown(value: "MAS"),
-      NestedConfigDropdown(value: "Motor"),
-    ]),
-    NestedConfigDropdown(value: "Travel debt"),
-  ];
-  MasterConfig.paymentDropdown.autoFinCashBadDebtTransactioList = [
-    NestedConfigDropdown(value: "Bad Debts - Recovery"),
-    NestedConfigDropdown(value: "Closed Contract Balance"),
-  ];
-  MasterConfig.paymentDropdown.autoFinChequeBadDebtTransactioList = [
-    NestedConfigDropdown(value: "Closed Contract Balance"),
-  ];
-  MasterConfig.paymentDropdown.autoFinDDBadDebtTransactioList = [
-    NestedConfigDropdown(value: "Closed Contract Balance"),
-  ];
-  MasterConfig.paymentDropdown.autoFinDynamicQRBadDebtTransactioList = [
-    NestedConfigDropdown(value: "Installment amount"),
-  ];
-}
-
 void main() {
   late MockAllocatedAccountSyncDBSource mockAllocatedAccountSyncDBSource;
   late MockUserLocationDbDataSourceImpl mockUserLocationDbDataSourceImpl;
@@ -1049,7 +1011,6 @@ void main() {
       recordPtpApi: MockRecordPtpApi(),
       internetConnection: MockInternetConnection(),
       paymentApi: MockCollectPaymentApi(),
-      internetConnection: MockInternetConnection(),
       masterDatabaseConnector: MockMasterDatabaseConnector(),
       masterDataRepository: MockPTPMOMMasterDataRepository(),
       dataSource: MockOutboundSyncEventDBSourceImpl(),

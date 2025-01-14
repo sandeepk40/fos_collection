@@ -46,15 +46,18 @@ class CustomerContacts {
   bool? isContactInvalid;
   String? createdDt;
   String? updatedDt;
+  bool? isUnverified;
 
-  CustomerContacts(
-      {this.contactid,
-      this.loanaccountnumber,
-      this.clusterId,
-      this.phoneNumber,
-      this.phoneType,
-      this.isMobileNo,
-      this.isContactInvalid,
-      this.createdDt,
-      this.updatedDt});
+  CustomerContacts({
+    this.contactid,
+    this.loanaccountnumber,
+    this.clusterId,
+    this.phoneNumber,
+    this.phoneType,
+    this.isMobileNo,
+    this.isContactInvalid,
+    this.createdDt,
+    this.updatedDt,
+    this.isUnverified = false,
+  });
 }

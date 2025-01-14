@@ -178,6 +178,7 @@ ContactNumber _$ContactNumberFromJson(Map<String, dynamic> json) =>
       type: json['type'] as String? ?? '',
       isMobileNo: json['isMobileNo'] as bool? ?? false,
       isContactNumberValid: json['invalidContactNumber'] as bool? ?? false,
+      isUnverified: json['isUnverified'] as bool? ?? false,
     );
 
 Map<String, dynamic> _$ContactNumberToJson(ContactNumber instance) =>
@@ -187,6 +188,7 @@ Map<String, dynamic> _$ContactNumberToJson(ContactNumber instance) =>
       'type': instance.type,
       'invalidContactNumber': instance.isContactNumberValid,
       'isMobileNo': instance.isMobileNo,
+      'isUnverified': instance.isUnverified,
     };
 
 Address _$AddressFromJson(Map<String, dynamic> json) => Address(

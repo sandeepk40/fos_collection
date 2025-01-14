@@ -41,6 +41,7 @@ import "../../../../data_sync/inbound/domain/entities/ptp_mom_config_collections
 import "../../../../data_sync/inbound/domain/entities/ptp_mom_master_data_offline_entity.dart";
 import "../../../../data_sync/inbound/domain/repository/config_master_data_repository.dart";
 import "../../../../data_sync/inbound/domain/repository/ptp_mom_master_data_repository.dart";
+import "../../../../payment/presentation/ui/collect_payment_screen.dart";
 import "../../data/datasource/remote/undeposited_payments_api.dart";
 import "../../data/repository_impl/undeposited_payments_repository_impl.dart";
 import "../../domain/entities/consumed_limit_entity.dart";
@@ -603,6 +604,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
                   type: e.type,
                   isInvalidContactNumber: e.isInvalidContactNumber ?? true,
                   phoneNumber: e.phoneNumber,
+                  isUnverified: e.isUnverified,
                 ),
               )
               .toList(),
@@ -1453,12 +1455,29 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     return false;
   }
 
-  void _getContactNumberText() {
+  List<ContactNumberEntity>? _getContacts() {
+    if (recordPtpMomEntity.isContactUnverified) {
+      return recordPtpMomEntity.allocatedAccountEntity?.contactNumberList
+          ?.where(
+            (element) =>
+                element.isUnverified ??
+                false == recordPtpMomEntity.isContactUnverified,
+          )
+          .toList();
+    } else {
+      return recordPtpMomEntity.allocatedAccountEntity?.contactNumberList
+          ?.where(
+            (element) => !(element.isUnverified ??
+                false == recordPtpMomEntity.isContactUnverified),
+          )
+          .toList();
+    }
+  }
+
+  void _getContactNumberText(List<ContactNumberEntity>? contactNumberList) {
     recordPtpMomEntity.contactNumberText =
         recordPtpMomEntity.selectedPhoneIndex != -1
-            ? (recordPtpMomEntity
-                .allocatedAccountEntity
-                ?.contactNumberList?[recordPtpMomEntity.selectedPhoneIndex!]
+            ? (contactNumberList?[recordPtpMomEntity.selectedPhoneIndex!]
                 .phoneNumber)
             : "";
   }
@@ -1483,7 +1502,8 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
 
   RecordPtpDataState getCurrentFieldState({bool isShowLoader = false}) {
     _getAddressText();
-    _getContactNumberText();
+    final contactNumberList = _getContacts();
+    _getContactNumberText(contactNumberList);
     return RecordPtpDataState(
         stateCounter: uniqueStateCounter(),
         recordPtpEntity: recordPtpMomEntity,

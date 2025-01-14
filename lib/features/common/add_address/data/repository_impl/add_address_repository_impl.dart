@@ -160,12 +160,15 @@ class AddAddressRepositoryImpl extends AddAddressRepository {
   }
 
   @override
-  Future<Result<AddAddressResponseModel>> addContactNumberForHpa(
-      {required String hpaNumber,
-      required String phoneNumber,
-      required List<ContactNumberEntity> contactNumberEntity,
-      required String addressType,
-      required AddAddressEntity addAddressEntity}) async {
+  Future<Result<AddAddressResponseModel>> addContactNumberForHpa({
+    required String hpaNumber,
+    required String phoneNumber,
+    required List<ContactNumberEntity> contactNumberEntity,
+    required String addressType,
+    required AddAddressEntity addAddressEntity,
+    required bool isUnverified,
+    required bool verify,
+  }) async {
     if (await networkInfo.isConnected() == false) {
       return Result.failure(ErrorResponse("", [noInternetConnection]));
     }
@@ -173,21 +176,24 @@ class AddAddressRepositoryImpl extends AddAddressRepository {
       String contactTypeNotAdded =
           CommonUtils.getContactTypeNotAdded(contactNumberEntity);
       AddAddressRequestModel addAddressRequestModel = AddAddressRequestModel(
-          isPrimaryNumber: true,
-          isPrimaryAddress: false,
-          isAddContact: true,
-          city: addAddressEntity.cityVillage,
-          state: addAddressEntity.state,
-          contactType: contactTypeNotAdded,
-          addressType: addressType,
-          zipCode: addAddressEntity.pincode,
-          addressLine1: addAddressEntity.addressLine1,
-          addressLine2: addAddressEntity.addressLine2,
-          addressLine3: addAddressEntity.addressLine3,
-          taluka: addAddressEntity.taluka,
-          phoneNumber: phoneNumber,
-          cityCode: addAddressEntity.cityVillageCode,
-          hpaNo: hpaNumber);
+        isPrimaryNumber: true,
+        isPrimaryAddress: false,
+        isAddContact: true,
+        city: addAddressEntity.cityVillage,
+        state: addAddressEntity.state,
+        contactType: isUnverified ? "Mobile number" : contactTypeNotAdded,
+        addressType: addressType,
+        zipCode: addAddressEntity.pincode,
+        addressLine1: addAddressEntity.addressLine1,
+        addressLine2: addAddressEntity.addressLine2,
+        addressLine3: addAddressEntity.addressLine3,
+        taluka: addAddressEntity.taluka,
+        phoneNumber: phoneNumber,
+        cityCode: addAddressEntity.cityVillageCode,
+        hpaNo: hpaNumber,
+        isUnverified: isUnverified,
+        verify: verify,
+      );
       AddAddressResponseModel responseModel = await _addAddressApi
           .addAddressForHpa(addAddressRequestModel: addAddressRequestModel);
       switch (checkResponseStatus(responseModel.status.toLowerCase())) {
@@ -200,26 +206,138 @@ class AddAddressRepositoryImpl extends AddAddressRepository {
             if (customerContactDetailsResult.data.customerContacts != null &&
                 customerContactDetailsResult
                     .data.customerContacts!.isNotEmpty) {
-              CustomerContacts customerContacts =
-                  customerContactDetailsResult.data.customerContacts!.first;
-              contactNumberEntity.add(ContactNumberEntity(
-                phoneNumber: customerContacts.phoneNumber,
-                type: customerContacts.phoneType,
-                isInvalidContactNumber: false,
-                isMobileNo: true,
-                id: customerContacts.contactid,
-                contactIndex: contactNumberEntity.length,
-              ));
-              ContactNumberListDB contactNumberListDB = ContactNumberListDB(
-                  ObjectId(),
-                  primaryBorrowerContactNumberId: customerContacts.contactid,
-                  primaryBorrowerContactNumberType: customerContacts.phoneType,
-                  contactNumber: customerContacts.phoneNumber,
-                  invalidContactNumber: false,
-                  isMobileNo: true);
-              await _allocatedAccountSyncDBSource.addContactNumber(
-                  hpaNumber: hpaNumber,
-                  contactNumberListDB: contactNumberListDB);
+              final existingContactIds = await _allocatedAccountSyncDBSource
+                  .getContactNumber(hpaNumber: hpaNumber);
+
+              // CustomerContacts customerContacts =
+              //     customerContactDetailsResult.data.customerContacts!.first;
+              // contactNumberEntity.add(ContactNumberEntity(
+              //   phoneNumber: customerContacts.phoneNumber,
+              //   type: customerContacts.phoneType,
+              //   isInvalidContactNumber: false,
+              //   isMobileNo: true,
+              //   id: customerContacts.contactid,
+              //   contactIndex: contactNumberEntity.length,
+              //   isUnverified: customerContacts.isUnverified,
+              // ));
+              // ContactNumberListDB contactNumberListDB = ContactNumberListDB(
+              //   ObjectId(),
+              //   primaryBorrowerContactNumberId: customerContacts.contactid,
+              //   primaryBorrowerContactNumberType: customerContacts.phoneType,
+              //   contactNumber: customerContacts.phoneNumber,
+              //   invalidContactNumber: false,
+              //   isMobileNo: true,
+              //   isUnverified: customerContacts.isUnverified,
+              // );
+              // await _allocatedAccountSyncDBSource.addContactNumber(
+              //     hpaNumber: hpaNumber,
+              //     contactNumberListDB: contactNumberListDB);
+
+              // for (var customerContact
+              //     in customerContactDetailsResult.data.customerContacts!) {
+              //   if (existingContactIds.contains(customerContact.contactid)) {
+              //     continue;
+              //   }
+              //   contactNumberEntity.add(ContactNumberEntity(
+              //     phoneNumber: customerContact.phoneNumber,
+              //     type: customerContact.phoneType,
+              //     isInvalidContactNumber: false,
+              //     isMobileNo: true,
+              //     id: customerContact.contactid,
+              //     contactIndex: contactNumberEntity.length,
+              //     isUnverified: customerContact.isUnverified,
+              //   ));
+              //   ContactNumberListDB contactNumberListDB = ContactNumberListDB(
+              //     ObjectId(),
+              //     primaryBorrowerContactNumberId: customerContact.contactid,
+              //     primaryBorrowerContactNumberType: customerContact.phoneType,
+              //     contactNumber: customerContact.phoneNumber,
+              //     invalidContactNumber: false,
+              //     isMobileNo: true,
+              //     isUnverified: customerContact.isUnverified,
+              //   );
+              //   await _allocatedAccountSyncDBSource.addContactNumber(
+              //       hpaNumber: hpaNumber,
+              //       contactNumberListDB: contactNumberListDB);
+              // }
+
+              for (var customerContact
+                  in customerContactDetailsResult.data.customerContacts!) {
+                final existingContact =
+                    existingContactIds.contains(customerContact.contactid);
+                if (existingContact) {
+                  // Update the existing contact details in Realm
+                  ContactNumberListDB? existingContactNumber =
+                      await _allocatedAccountSyncDBSource.getContactNumberById(
+                          hpaNumber: hpaNumber,
+                          contactId: customerContact.contactid!);
+
+                  // Check if the details have changed
+                  if (existingContactNumber?.isUnverified !=
+                          customerContact.isUnverified ||
+                      existingContactNumber?.contactNumber !=
+                          customerContact.phoneNumber ||
+                      existingContactNumber?.primaryBorrowerContactNumberType !=
+                          customerContact.phoneType) {
+                    // Update the local database entry
+                    await _allocatedAccountSyncDBSource.updateContactNumber(
+                      hpaNumber: hpaNumber,
+                      contactNumberId: customerContact.contactid!,
+                      updatedContact: ContactNumberListDB(
+                        existingContactNumber!.id, // Keep the existing ObjectId
+                        primaryBorrowerContactNumberId:
+                            customerContact.contactid,
+                        primaryBorrowerContactNumberType:
+                            customerContact.phoneType,
+                        contactNumber: customerContact.phoneNumber,
+                        invalidContactNumber: false,
+                        isMobileNo: true,
+                        isUnverified: customerContact.isUnverified,
+                      ),
+                    );
+
+                    // Update ContactNumberEntity in memory
+                    final index = contactNumberEntity.indexWhere(
+                        (entity) => entity.id == customerContact.contactid);
+                    if (index != -1) {
+                      contactNumberEntity[index] = ContactNumberEntity(
+                        phoneNumber: customerContact.phoneNumber,
+                        type: customerContact.phoneType,
+                        isInvalidContactNumber: false,
+                        isMobileNo: true,
+                        id: customerContact.contactid,
+                        contactIndex: index,
+                        isUnverified: customerContact.isUnverified,
+                      );
+                    }
+                  }
+                } else {
+                  // Add new contact
+                  contactNumberEntity.add(ContactNumberEntity(
+                    phoneNumber: customerContact.phoneNumber,
+                    type: customerContact.phoneType,
+                    isInvalidContactNumber: false,
+                    isMobileNo: true,
+                    id: customerContact.contactid,
+                    contactIndex: contactNumberEntity.length,
+                    isUnverified: customerContact.isUnverified,
+                  ));
+
+                  ContactNumberListDB contactNumberListDB = ContactNumberListDB(
+                    ObjectId(),
+                    primaryBorrowerContactNumberId: customerContact.contactid,
+                    primaryBorrowerContactNumberType: customerContact.phoneType,
+                    contactNumber: customerContact.phoneNumber,
+                    invalidContactNumber: false,
+                    isMobileNo: true,
+                    isUnverified: customerContact.isUnverified,
+                  );
+
+                  await _allocatedAccountSyncDBSource.addContactNumber(
+                      hpaNumber: hpaNumber,
+                      contactNumberListDB: contactNumberListDB);
+                }
+              }
             }
             return Result.success(responseModel);
           } else if (customerContactDetailsResult is Fail) {

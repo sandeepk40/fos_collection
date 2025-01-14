@@ -53,6 +53,7 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
       AccountDetailsResponseModel response =
           await _accountDetailsApi.fetchAccountDetails(
               hpaNumber: accountDetailsRequestModel?.hpaNumber ?? "");
+
       switch (checkResponseStatus(response.status.toLowerCase())) {
         case APIStatus.success:
           return Result.success(mapAccountDetailsEntity(
@@ -153,11 +154,15 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
                   ))
               .toList(),
           contactNumbers: accountDetailsData.primaryBorrower?.contactNumber
-              ?.map((e) => ContactNumberEntity(
+              ?.map(
+                (e) => ContactNumberEntity(
                   id: e.primaryBorrowerContactNumberId,
                   type: e.type,
                   phoneNumber: e.phoneNumber,
-                  isInvalidContactNumber: e.isContactNumberValid))
+                  isInvalidContactNumber: e.isContactNumberValid,
+                  isUnverified: e.isUnverified,
+                ),
+              )
               .toList(),
           isIndividual:
               accountDetailsData.primaryBorrower?.isIndividual ?? false,
@@ -221,11 +226,15 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
                 ))
             .toList(),
         contactNumbers: accountDetailsData.primaryBorrower?.contactNumber
-            ?.map((e) => ContactNumberEntity(
+            ?.map(
+              (e) => ContactNumberEntity(
                 id: e.primaryBorrowerContactNumberId,
                 type: e.type,
                 phoneNumber: e.phoneNumber,
-                isInvalidContactNumber: e.isContactNumberValid))
+                isInvalidContactNumber: e.isContactNumberValid,
+                isUnverified: e.isUnverified,
+              ),
+            )
             .toList(),
         isIndividual: accountDetailsData.primaryBorrower?.isIndividual ?? false,
         borrowerTitle: kBorrowerTitle,

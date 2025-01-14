@@ -29,11 +29,14 @@ class AddContactScreenActions {
     collectionGlobalNavigatorKey.currentState
         ?.push(MaterialPageRoute(builder: (context) {
       return OtpForAddContactScreen(
-          contactNumberEntity: contactNumberEntity,
-          primaryAddressEntity: primaryAddressEntity,
-          hpaNumber: hpaNumber,
-          primaryMobileNumber: primaryMobileNumber,
-          mobileNumber: mobileNumber);
+        contactNumberEntity: contactNumberEntity,
+        primaryAddressEntity: primaryAddressEntity,
+        hpaNumber: hpaNumber,
+        primaryMobileNumber: primaryMobileNumber,
+        mobileNumber: mobileNumber,
+        isUnverified: false,
+        verify: false,
+      );
     })).then((isContactAdded) => {
               if (isContactAdded != null)
                 {collectionGlobalNavigatorKey.currentState?.pop(isContactAdded)}

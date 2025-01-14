@@ -5,21 +5,25 @@ import "package:dls/colors/app_theme_context_extension.dart";
 import "package:flutter/material.dart";
 
 class BottomSheetDropDownWidget extends StatelessWidget {
-  const BottomSheetDropDownWidget(
-      {Key? key,
-      this.helperText = "",
-      this.valueText = "",
-      required this.hintText,
-      this.isMandatoryField = false,
-      this.hasError = false,
-      required this.openBottomSheet})
-      : super(key: key);
+  const BottomSheetDropDownWidget({
+    Key? key,
+    this.helperText = "",
+    this.valueText = "",
+    required this.hintText,
+    this.isMandatoryField = false,
+    this.hasError = false,
+    required this.openBottomSheet,
+    this.errorText,
+  }) : super(key: key);
+
   final String helperText;
   final String? valueText;
   final String hintText;
   final bool isMandatoryField;
   final bool hasError;
+  final String? errorText;
   final Function() openBottomSheet;
+
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
@@ -57,6 +61,13 @@ class BottomSheetDropDownWidget extends StatelessWidget {
                         : context.getColor(AppColor.primary_dark_grey),
                   ),
                 ),
+                errorBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(Constants.kBorderRadius4),
+                  borderSide: BorderSide(
+                    color: context.getColor(AppColor.dark_error_red),
+                  ),
+                ),
+                errorText: hasError ? errorText : null,
                 suffixIcon: Icon(
                   FOSIcons.drop_down_down_arrow,
                   size: Constants.kSize24,

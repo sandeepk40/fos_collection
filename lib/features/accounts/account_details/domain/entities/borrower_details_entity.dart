@@ -15,6 +15,7 @@ class BorrowerDetailsEntity {
   ContactAddressEntity? officeAddress;
   String? mobileNumber;
   String? altMobileNumber;
+  String? unverifiedContactNumbers;
   String? segment;
   String? segmentSubType;
   String? clusterId;
@@ -46,6 +47,7 @@ class BorrowerDetailsEntity {
       this.officeAddress,
       this.mobileNumber,
       this.altMobileNumber,
+      this.unverifiedContactNumbers,
       this.segment,
       this.segmentSubType,
       this.clusterId,
@@ -88,6 +90,11 @@ class BorrowerDetailsEntity {
       borrowerTableData[kMobileNumber] = [
         TableCell(cellText: mobileNumber ?? "")
       ];
+      if (_hasUnverifiedContact()) {
+        borrowerTableData[kUnverifiedContctNumbers] = [
+          TableCell(cellText: kView, isHyperLink: true)
+        ];
+      }
       borrowerTableData[kAltMobileNumber] = [
         TableCell(cellText: altMobileNumber ?? "")
       ];
@@ -143,6 +150,11 @@ class BorrowerDetailsEntity {
       officePhoneNo = getMobile(contactNumbers ?? [], kAlternateNumber);
       representativeMobileNo = getMobile(contactNumbers ?? [], kPrimaryNumber);
     }
+  }
+
+  bool _hasUnverifiedContact() {
+    return contactNumbers?.any((element) => element.isUnverified ?? false) ??
+        false;
   }
 
   ContactAddressEntity getAddress(

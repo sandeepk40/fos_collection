@@ -629,7 +629,8 @@ class CollectPaymentBloc
         {
           state.paymentEntity?.recordPtpEntity.selectedPhoneIndex =
               event.selectedContactNumberIndex;
-          _getContactNumberText();
+          final contactNumberList = _getContacts();
+          _getContactNumberText(contactNumberList);
           break;
         }
       case CollectPaymentEnum.totalTransactionAmount:
@@ -641,13 +642,31 @@ class CollectPaymentBloc
     _checkValidationsAndEmit(emit);
   }
 
-  void _getContactNumberText() {
+  List<ContactNumberEntity>? _getContacts() {
+    if (paymentEntity.recordPtpEntity.isContactUnverified) {
+      return paymentEntity
+          .recordPtpEntity.allocatedAccountEntity?.contactNumberList
+          ?.where(
+            (element) =>
+                element.isUnverified ??
+                false == paymentEntity.isContactUnverified,
+          )
+          .toList();
+    } else {
+      return paymentEntity
+          .recordPtpEntity.allocatedAccountEntity?.contactNumberList
+          ?.where(
+            (element) => !(element.isUnverified ??
+                false == paymentEntity.isContactUnverified),
+          )
+          .toList();
+    }
+  }
+
+  void _getContactNumberText(List<ContactNumberEntity>? contactNumberList) {
     paymentEntity.recordPtpEntity.contactNumberText =
         paymentEntity.recordPtpEntity.selectedPhoneIndex != -1
-            ? (paymentEntity
-                .recordPtpEntity
-                .allocatedAccountEntity
-                ?.contactNumberList?[
+            ? (contactNumberList?[
                     paymentEntity.recordPtpEntity.selectedPhoneIndex ?? 0]
                 .phoneNumber)
             : "";

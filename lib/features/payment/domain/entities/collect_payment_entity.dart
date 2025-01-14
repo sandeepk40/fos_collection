@@ -1,11 +1,11 @@
 import "dart:core";
 
 import "package:equatable/equatable.dart";
+
 import "../../../disposition/record_ptp/domain/entities/record_ptp_entity.dart";
 import "collect_payment_enum.dart";
-import "transaction_type_entity.dart";
-
 import "denomination_entity.dart";
+import "transaction_type_entity.dart";
 
 class CollectionPaymentEntity extends Equatable {
   List<TransactionTypeData>? transactionList = [];
@@ -32,6 +32,8 @@ class CollectionPaymentEntity extends Equatable {
   bool? isSubmit = false;
   RecordPtpEntity recordPtpEntity;
   CollectionPaymentFieldError? collectionPaymentFieldError;
+  bool isContactUnverified;
+  String? primaryContactNo;
   List<TransactionTypeData>? dueFinonetransactionList = [];
   bool? isAddTransactionButtonVisible;
 
@@ -62,6 +64,8 @@ class CollectionPaymentEntity extends Equatable {
     this.ifsc = "",
     this.contactNumber,
     this.collectionPaymentFieldError,
+    this.isContactUnverified = false,
+    this.primaryContactNo,
   });
 
   @override
@@ -90,6 +94,9 @@ class CollectionPaymentEntity extends Equatable {
         paymentReceiptNumber,
         contactNumber,
         collectionPaymentFieldError,
+        isContactUnverified,
+        primaryContactNo,
+        isContactUnverified,
         dueFinonetransactionList,
         isAddTransactionButtonVisible
       ];

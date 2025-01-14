@@ -234,12 +234,17 @@ class ContactNumber {
   @JsonKey(name: "isMobileNo", defaultValue: false)
   late bool? isMobileNo;
 
-  ContactNumber(
-      {this.primaryBorrowerContactNumberId,
-      this.phoneNumber,
-      this.type,
-      this.isMobileNo,
-      this.isContactNumberValid});
+  @JsonKey(name: "isUnverified", defaultValue: false)
+  late bool? isUnverified;
+
+  ContactNumber({
+    this.primaryBorrowerContactNumberId,
+    this.phoneNumber,
+    this.type,
+    this.isMobileNo,
+    this.isContactNumberValid,
+    this.isUnverified,
+  });
   factory ContactNumber.fromJson(Map<String, dynamic> json) =>
       _$ContactNumberFromJson(json);
 

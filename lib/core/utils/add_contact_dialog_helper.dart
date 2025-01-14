@@ -1,8 +1,11 @@
 import "package:dls/assets/app_asset.dart";
+import "package:dls/assets/app_assets.dart";
 import "package:dls/assets/constants.dart";
 import "package:dls/colors/app_color.dart";
+import "package:dls/colors/app_colors.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:flutter/material.dart";
+import "package:flutter/widgets.dart";
 import "package:localization/localization.dart";
 
 import "../../features/widgets/custom_dialog_box_widget.dart";
@@ -141,6 +144,48 @@ class AddContactDialogHelper {
             });
       },
       barrierDismissible: false,
+    );
+  }
+
+  static void showDialogForWithoutOtpValidation({
+    required BuildContext context,
+    required AppAsset image,
+    required String primaryButtonTitle,
+    required String title,
+    required String subTitle,
+    Function? onClickOk,
+    VoidCallback? onCloseClick,
+  }) {
+    showDialog(
+      context: context,
+      builder: (context) {
+        return CustomDialogBoxWidget(
+          isCloseButtonVisible: true,
+          onCloseButtonClick: () {
+            Navigator.pop(context);
+            onCloseClick?.call();
+          },
+          primaryButtonTitle: primaryButtonTitle,
+          onPrimaryButtonClick: () {
+            Navigator.pop(context);
+            // if (isDismissBackScreen) {
+            onClickOk?.call();
+            // }
+          },
+          image: image,
+          title: title,
+          subTitle: RichText(
+            textAlign: TextAlign.center,
+            text: TextSpan(
+              text: subTitle,
+              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    fontSize: Constants.kSize14,
+                    color: context.getColor(AppColor.primary_red),
+                  ),
+            ),
+          ),
+        );
+      },
     );
   }
 }

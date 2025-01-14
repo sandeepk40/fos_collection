@@ -59,11 +59,16 @@ class CollectPaymentRequestMapper {
   // Need to confirm
   static String totalOverdueAmountKey = "totalOverdueAmount";
 
+  static String primaryContactNo = "primaryContactNo";
+
   static Map<String, dynamic> toJson(CollectionPaymentEntity paymentEntity) {
     var collectPaymentMap = paymentEntity.recordPtpEntity.toJson();
     String selectSubDispositionType =
         paymentEntity.recordPtpEntity.selectSubDispositionEntity?.name ?? "";
-
+    collectPaymentMap[primaryContactNo] = CommonUtils.getPrimaryContactNumber(
+      paymentEntity.recordPtpEntity.allocatedAccountEntity?.contactNumberList ??
+          [],
+    );
     if (selectSubDispositionType == kCash) {
       collectPaymentMap[isCashCollectedOfflineKey] = false;
       collectPaymentMap[totalNoOfCoinsAndNotesKey] =
@@ -165,7 +170,7 @@ class CollectPaymentRequestMapper {
     var collectPaymentMap =
         await RecordPtpRequestMapper(fileHandler: fileHandler)
             .toJson(dbModel: recordPtpDB);
-
+    collectPaymentMap[primaryContactNo] = dbModel.primaryContactNo;
     // This only for offline
     collectPaymentMap[isCashCollectedOfflineKey] = true;
 
@@ -289,6 +294,7 @@ class CollectPaymentRequestMapper {
 
     return CollectPaymentDB(
       ObjectId().toString(),
+      primaryContactNo: collectPaymentMap[primaryContactNo],
       recordPtpDB: recordPtpDB,
       totalOverdueAmount: collectPaymentMap[totalOverdueAmountKey] as double?,
       mobileNumber: collectPaymentMap[mobileNumberKey] as String?,

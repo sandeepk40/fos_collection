@@ -1,11 +1,11 @@
-import "dart:async";
+import 'dart:async';
 
-import "package:flutter/foundation.dart";
-import "package:flutter/widgets.dart";
-import "package:flutter_localizations/flutter_localizations.dart";
-import "package:intl/intl.dart" as intl;
+import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:intl/intl.dart' as intl;
 
-import "collection_common_localizations_en.dart";
+import 'collection_common_localizations_en.dart';
 
 /// Callers can lookup localized strings with an instance of CollectionCommonLocalizations
 /// returned by `CollectionCommonLocalizations.of(context)`.
@@ -59,18 +59,15 @@ import "collection_common_localizations_en.dart";
 /// be consistent with the languages listed in the CollectionCommonLocalizations.supportedLocales
 /// property.
 abstract class CollectionCommonLocalizations {
-  CollectionCommonLocalizations(String locale)
-      : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+  CollectionCommonLocalizations(String locale) : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
   final String localeName;
 
   static CollectionCommonLocalizations of(BuildContext context) {
-    return Localizations.of<CollectionCommonLocalizations>(
-        context, CollectionCommonLocalizations)!;
+    return Localizations.of<CollectionCommonLocalizations>(context, CollectionCommonLocalizations)!;
   }
 
-  static const LocalizationsDelegate<CollectionCommonLocalizations> delegate =
-      _CollectionCommonLocalizationsDelegate();
+  static const LocalizationsDelegate<CollectionCommonLocalizations> delegate = _CollectionCommonLocalizationsDelegate();
 
   /// A list of this localizations delegate along with the default localizations
   /// delegates.
@@ -82,8 +79,7 @@ abstract class CollectionCommonLocalizations {
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
   /// of delegates is preferred or required.
-  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
-      <LocalizationsDelegate<dynamic>>[
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates = <LocalizationsDelegate<dynamic>>[
     delegate,
     GlobalMaterialLocalizations.delegate,
     GlobalCupertinoLocalizations.delegate,
@@ -91,7 +87,9 @@ abstract class CollectionCommonLocalizations {
   ];
 
   /// A list of this localizations delegate's supported locales.
-  static const List<Locale> supportedLocales = <Locale>[Locale("en")];
+  static const List<Locale> supportedLocales = <Locale>[
+    Locale('en')
+  ];
 
   /// No description provided for @noInternetConnectionMessage.
   ///
@@ -2144,37 +2142,53 @@ abstract class CollectionCommonLocalizations {
   /// In en, this message translates to:
   /// **'Facing Some Technical Issue'**
   String get facingSomeTechnicalIssue;
+
+  /// No description provided for @proceed.
+  ///
+  /// In en, this message translates to:
+  /// **'Proceed'**
+  String get proceed;
+
+  /// No description provided for @saveWithoutOTPVerification.
+  ///
+  /// In en, this message translates to:
+  /// **'Save without OTP verification'**
+  String get saveWithoutOTPVerification;
+
+  /// No description provided for @noCommunication.
+  ///
+  /// In en, this message translates to:
+  /// **'No communications will be triggered without verification'**
+  String get noCommunication;
 }
 
-class _CollectionCommonLocalizationsDelegate
-    extends LocalizationsDelegate<CollectionCommonLocalizations> {
+class _CollectionCommonLocalizationsDelegate extends LocalizationsDelegate<CollectionCommonLocalizations> {
   const _CollectionCommonLocalizationsDelegate();
 
   @override
   Future<CollectionCommonLocalizations> load(Locale locale) {
-    return SynchronousFuture<CollectionCommonLocalizations>(
-        lookupCollectionCommonLocalizations(locale));
+    return SynchronousFuture<CollectionCommonLocalizations>(lookupCollectionCommonLocalizations(locale));
   }
 
   @override
-  bool isSupported(Locale locale) =>
-      <String>["en"].contains(locale.languageCode);
+  bool isSupported(Locale locale) => <String>['en'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_CollectionCommonLocalizationsDelegate old) => false;
 }
 
-CollectionCommonLocalizations lookupCollectionCommonLocalizations(
-    Locale locale) {
+CollectionCommonLocalizations lookupCollectionCommonLocalizations(Locale locale) {
+
+
   // Lookup logic when only language code is specified.
   switch (locale.languageCode) {
-    case "en":
-      return CollectionCommonLocalizationsEn();
+    case 'en': return CollectionCommonLocalizationsEn();
   }
 
   throw FlutterError(
-      'CollectionCommonLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
-      "an issue with the localizations generation tool. Please file an issue "
-      "on GitHub with a reproducible sample app and the gen-l10n configuration "
-      "that was used.");
+    'CollectionCommonLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
+    'an issue with the localizations generation tool. Please file an issue '
+    'on GitHub with a reproducible sample app and the gen-l10n configuration '
+    'that was used.'
+  );
 }

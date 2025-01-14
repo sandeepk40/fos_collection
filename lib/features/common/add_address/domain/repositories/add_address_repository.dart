@@ -22,10 +22,13 @@ abstract class AddAddressRepository {
       required String email,
       required AddAddressEntity addAddressEntity});
 
-  Future<Result<AddAddressResponseModel>> addContactNumberForHpa(
-      {required String hpaNumber,
-      required String phoneNumber,
-      required String addressType,
-      required List<ContactNumberEntity> contactNumberEntity,
-      required AddAddressEntity addAddressEntity});
+  Future<Result<AddAddressResponseModel>> addContactNumberForHpa({
+    required String hpaNumber,
+    required String phoneNumber,
+    required String addressType,
+    required List<ContactNumberEntity> contactNumberEntity,
+    required AddAddressEntity addAddressEntity,
+    required bool isUnverified,
+    required bool verify,
+  });
 }

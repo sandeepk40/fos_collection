@@ -121,8 +121,15 @@ class VerifyOtpBloc extends Bloc<VerifyOtpEvent, VerifyOtpDataState> {
     if (result is Success<VerifyOtpEntity>) {
       if (result.data.status ?? false) {
         if (state.isPrimaryOtpVerified ?? false) {
-          await _addContact(event.hpaNumber, event.mobileNumber, emit,
-              event.primaryAddressEntity, event.contactNumberEntity);
+          await _addContact(
+            hpaNumber: event.hpaNumber,
+            customerNumber: event.mobileNumber,
+            emit: emit,
+            primaryAddressEnity: event.primaryAddressEntity,
+            contactNumberEntity: event.contactNumberEntity,
+            isUnverified: event.isUnverified,
+            verify: event.verify,
+          );
         } else {
           emit(state.copyWith(
               key: generateCounter(),
@@ -222,13 +229,15 @@ class VerifyOtpBloc extends Bloc<VerifyOtpEvent, VerifyOtpDataState> {
     }
   }
 
-  FutureOr<void> _addContact(
-    String hpaNumber,
-    String? customerNumber,
-    Emitter<VerifyOtpDataState> emit,
-    AddressEntity? primaryAddressEnity,
-    List<ContactNumberEntity> contactNumberEntity,
-  ) async {
+  FutureOr<void> _addContact({
+    required String hpaNumber,
+    required String? customerNumber,
+    required Emitter<VerifyOtpDataState> emit,
+    required AddressEntity? primaryAddressEnity,
+    required List<ContactNumberEntity> contactNumberEntity,
+    required bool isUnverified,
+    required bool verify,
+  }) async {
     AddAddressEntity addAddressEntity = AddAddressEntity();
     String addressType = kPermanentAddressType;
     PinCodeAddressEnity? pinCodeAddressEnity = addAddressRepository
@@ -249,11 +258,14 @@ class VerifyOtpBloc extends Bloc<VerifyOtpEvent, VerifyOtpDataState> {
 
     Result<AddAddressResponseModel>? result =
         await addAddressRepository?.addContactNumberForHpa(
-            hpaNumber: hpaNumber,
-            phoneNumber: customerNumber ?? "",
-            addAddressEntity: addAddressEntity,
-            addressType: addressType,
-            contactNumberEntity: contactNumberEntity);
+      hpaNumber: hpaNumber,
+      phoneNumber: customerNumber ?? "",
+      addAddressEntity: addAddressEntity,
+      addressType: addressType,
+      contactNumberEntity: contactNumberEntity,
+      isUnverified: isUnverified,
+      verify: verify,
+    );
     if (result is Success<AddAddressResponseModel>) {
       emit(state.copyWith(
           key: generateCounter(),

@@ -58,12 +58,13 @@ CustomerContactDetails _$CustomerContactDetailsFromJson(
       phoneNumber: json['phoneNumber'] as String? ?? '',
       loanaccountnumber: json['loanaccountnumber'] as String? ?? '',
       clusterId: json['clusterId'] as String? ?? '',
-      contactid: json['contactid'] as int? ?? 0,
+      contactid: (json['contactid'] as num?)?.toInt() ?? 0,
       createdDt: json['createdDt'] as String? ?? '',
       isContactInvalid: json['isContactInvalid'] as bool? ?? false,
       isMobileNo: json['isMobileNo'] as bool? ?? false,
       phoneType: json['phoneType'] as String? ?? '',
       updatedDt: json['updatedDt'] as String? ?? '',
+      isUnverified: json['isUnverified'] as bool? ?? false,
     );
 
 Map<String, dynamic> _$CustomerContactDetailsToJson(
@@ -78,6 +79,7 @@ Map<String, dynamic> _$CustomerContactDetailsToJson(
       'isContactInvalid': instance.isContactInvalid,
       'createdDt': instance.createdDt,
       'updatedDt': instance.updatedDt,
+      'isUnverified': instance.isUnverified,
     };
 
 CustomerAddressDetails _$CustomerAddressDetailsFromJson(
@@ -93,7 +95,7 @@ CustomerAddressDetails _$CustomerAddressDetailsFromJson(
       addressType: json['addressType'] as String? ?? '',
       loanAccountNumber: json['loanAccountNumber'] as String? ?? '',
       zipCode: json['zipCode'] as String? ?? '',
-      addressId: json['addressId'] as int? ?? 0,
+      addressId: (json['addressId'] as num?)?.toInt() ?? 0,
       isAdressInvalid: json['isAdressInvalid'] as bool? ?? false,
       updateddt: json['updateddt'] as String? ?? '',
     );

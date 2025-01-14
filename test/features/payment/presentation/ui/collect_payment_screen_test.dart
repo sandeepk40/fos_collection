@@ -211,6 +211,28 @@ class MockAllocatedAccountSyncDBSource implements AllocatedAccountSyncDBSource {
   void setLogs({required Function(String p1)? logs}) {
     // TODO: implement setLogs
   }
+
+  @override
+  Future<List<int?>> getContactNumber({required String hpaNumber}) {
+    // TODO: implement getContactNumber
+    throw UnimplementedError();
+  }
+
+  @override
+  Future<ContactNumberListDB?> getContactNumberById(
+      {required String hpaNumber, required int contactId}) {
+    // TODO: implement getContactNumberById
+    throw UnimplementedError();
+  }
+
+  @override
+  Future<bool> updateContactNumber(
+      {required String hpaNumber,
+      required int contactNumberId,
+      required ContactNumberListDB updatedContact}) {
+    // TODO: implement updateContactNumber
+    throw UnimplementedError();
+  }
 }
 
 class MockUserLocationDbDataSourceImpl extends Mock
@@ -1712,7 +1734,6 @@ void main() {
     await tester.binding.setSurfaceSize(Size(1064, 768));
     await tester.pumpAndSettle(const Duration(milliseconds: 400));
   });
-
 
   testWidgets(
       "renders CollectPaymentDataState State with CASH flow - Exceed Bad debt amount",

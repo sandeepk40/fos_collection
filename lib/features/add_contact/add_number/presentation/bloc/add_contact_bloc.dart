@@ -211,7 +211,7 @@ class AddContactBloc extends Bloc<AddContactEvent, AddContactDataState> {
     Result<AddAddressResponseModel>? result =
         await addAddressRepository?.addContactNumberForHpa(
       hpaNumber: hpaNumber,
-      phoneNumber: customerNumber ?? "",
+      phoneNumber: customerNumber,
       addAddressEntity: addAddressEntity,
       addressType: addressType,
       contactNumberEntity: contactNumberEntity,

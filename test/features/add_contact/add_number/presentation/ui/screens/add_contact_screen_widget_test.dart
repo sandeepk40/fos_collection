@@ -17,6 +17,7 @@ import "package:fos_collection/features/common/account/domain/repositories/alloc
 import "package:mocktail/mocktail.dart";
 import "package:network/utils/connectivity_info.dart";
 
+import "../../../../../common/add_address/mock_data/mock_add_address_datasource.dart";
 import "../../../../../common/testable_widget_wrapper.dart";
 import "../../../../mock_data/mock_add_contact_data_source.dart";
 
@@ -53,12 +54,14 @@ void main() {
   late MockAllocatedAccountSuccessApi mockAllocatedAccountSuccessApi;
   late MockAllocatedAccountsDbSource mockAllocatedAccountsDbSource;
   late MockNavigatorObserver mockNavigatorObserver;
+  late MockAddAddressRepository mockAddAddressRepository;
 
   setUpAll(() {
     mockNavigatorObserver = MockNavigatorObserver();
     mockAllocatedAccountsDbSource = MockAllocatedAccountsDbSource();
     mockAllocatedAccountSyncDBSource = MockAllocatedAccountSyncDBSource();
     mockAllocatedAccountSuccessApi = MockAllocatedAccountSuccessApi();
+    mockAddAddressRepository = MockAddAddressRepository();
     connectivityInfo = MockNetworkConnectivityInfo();
     generateOtpRepository = GenerateOtpRepositoryImpl(
         networkInfo: MockNetworkConnectivityInfo(),
@@ -80,10 +83,10 @@ void main() {
     testWidgets("Verify whether AddContactScreen widget builds correctly",
         (WidgetTester tester) async {
       AddContactBloc addContactBloc = AddContactBloc(
-        connectivityInfo: connectivityInfo,
-        generateOtpRepository: generateOtpRepository,
-        allocatedAccountsRepository: allocatedAccountsRepository,
-      );
+          connectivityInfo: connectivityInfo,
+          generateOtpRepository: generateOtpRepository,
+          allocatedAccountsRepository: allocatedAccountsRepository,
+          addAddressRepository: mockAddAddressRepository);
       // Build AddContactScreen widget
       final TestableWidgetWrapper widget = TestableWidgetWrapper(
         childWidget: BlocProvider<AddContactBloc>(
@@ -102,10 +105,10 @@ void main() {
     testWidgets("Verify whether AddContactScreen widget builds correctly",
         (WidgetTester tester) async {
       AddContactBloc addContactBloc = AddContactBloc(
-        connectivityInfo: connectivityInfo,
-        generateOtpRepository: generateOtpRepository,
-        allocatedAccountsRepository: allocatedAccountsRepository,
-      );
+          connectivityInfo: connectivityInfo,
+          generateOtpRepository: generateOtpRepository,
+          allocatedAccountsRepository: allocatedAccountsRepository,
+          addAddressRepository: mockAddAddressRepository);
       // Build AddContactScreen widget
       final TestableWidgetWrapper widget = TestableWidgetWrapper(
         childWidget: BlocProvider<AddContactBloc>(
@@ -126,6 +129,7 @@ void main() {
         connectivityInfo: connectivityInfo,
         generateOtpRepository: generateOtpRepository,
         allocatedAccountsRepository: allocatedAccountsRepository,
+        addAddressRepository: mockAddAddressRepository
       );
       // Build AddContactScreen widget
       final TestableWidgetWrapper widget = TestableWidgetWrapper(
@@ -161,6 +165,7 @@ void main() {
       connectivityInfo: connectivityInfo,
       generateOtpRepository: generateOtpRepositoryNoInternet,
       allocatedAccountsRepository: allocatedAccountsRepository,
+      addAddressRepository: mockAddAddressRepository
     );
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
@@ -189,7 +194,8 @@ void main() {
     await tester.tap(submitButton);
     await tester.pumpAndSettle(const Duration(milliseconds: 400));
 
-    addContactBloc.add(OnVerifyEvent(contactNumberList: getContactList()));
+    addContactBloc.add(OnVerifyEvent(
+        contactNumberList: getContactList(), mobileNumber: "", hpaNumber: ""));
 
     await tester.pumpWidget(widget);
     await tester.binding.setSurfaceSize(Size(1064, 768));
@@ -202,6 +208,7 @@ void main() {
       connectivityInfo: connectivityInfo,
       generateOtpRepository: generateOtpRepository,
       allocatedAccountsRepository: allocatedAccountsRepository,
+      addAddressRepository: mockAddAddressRepository
     );
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
@@ -230,7 +237,8 @@ void main() {
     await tester.tap(submitButton);
     await tester.pumpAndSettle(const Duration(milliseconds: 400));
 
-    addContactBloc.add(OnVerifyEvent(contactNumberList: getContactList()));
+    addContactBloc.add(OnVerifyEvent(
+        contactNumberList: getContactList(), mobileNumber: "", hpaNumber: ""));
 
     await tester.pumpWidget(widget);
     await tester.binding.setSurfaceSize(Size(1064, 768));
@@ -243,6 +251,7 @@ void main() {
       connectivityInfo: connectivityInfo,
       generateOtpRepository: generateOtpRepositoryFailure,
       allocatedAccountsRepository: allocatedAccountsRepository,
+      addAddressRepository: mockAddAddressRepository
     );
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
@@ -272,7 +281,8 @@ void main() {
     await tester.binding.setSurfaceSize(Size(1064, 768));
     await tester.pumpAndSettle(const Duration(milliseconds: 400));
 
-    addContactBloc.add(OnVerifyEvent(contactNumberList: getContactList()));
+    addContactBloc.add(OnVerifyEvent(
+        contactNumberList: getContactList(), mobileNumber: "", hpaNumber: ""));
 
     await tester.pumpWidget(widget);
     await tester.binding.setSurfaceSize(Size(1064, 768));
@@ -284,6 +294,7 @@ void main() {
       connectivityInfo: connectivityInfo,
       generateOtpRepository: generateOtpRepositoryFailure,
       allocatedAccountsRepository: allocatedAccountsRepository,
+      addAddressRepository: mockAddAddressRepository
     );
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
@@ -313,8 +324,10 @@ void main() {
     await tester.binding.setSurfaceSize(Size(1064, 768));
     await tester.pumpAndSettle(const Duration(milliseconds: 400));
 
-    addContactBloc
-        .add(OnVerifyEvent(contactNumberList: getContactListNotValid()));
+    addContactBloc.add(OnVerifyEvent(
+        contactNumberList: getContactListNotValid(),
+        mobileNumber: "",
+        hpaNumber: ""));
 
     await tester.pumpWidget(widget);
     await tester.binding.setSurfaceSize(Size(1064, 768));
@@ -326,6 +339,7 @@ void main() {
       connectivityInfo: connectivityInfo,
       generateOtpRepository: generateOtpRepositoryFailure,
       allocatedAccountsRepository: allocatedAccountsRepository,
+      addAddressRepository: mockAddAddressRepository
     );
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(

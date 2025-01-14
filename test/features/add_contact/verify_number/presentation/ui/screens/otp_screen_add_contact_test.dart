@@ -108,6 +108,8 @@ void main() {
           primaryMobileNumber: "6666666666",
           primaryAddressEntity: null,
           contactNumberEntity: [],
+          verify: false,
+          isUnverified: false,
         ),
       ),
     );
@@ -169,6 +171,8 @@ void main() {
           hpaNumber: "123456",
           primaryMobileNumber: "6666666666",
           contactNumberEntity: [],
+          verify: false,
+          isUnverified: false,
         ),
       ),
     );
@@ -177,8 +181,14 @@ void main() {
     await tester.binding.setSurfaceSize(Size(1064, 768));
     await tester.pump();
 
-    verifyOtpBloc
-        .add(OnVerifyOtpForPrimaryNo("1234", "7777777777", "1234", null, []));
+    verifyOtpBloc.add(OnVerifyOtpForPrimaryNo(
+        pin: "1234",
+        mobileNumber: "7777777777",
+        hpaNumber: "1234",
+        primaryAddressEntity: null,
+        contactNumberEntity: [],
+        isUnverified: false,
+        verify: false));
 
     await tester.pumpWidget(widget);
     await tester.binding.setSurfaceSize(Size(1064, 768));
@@ -190,8 +200,14 @@ void main() {
     await tester.binding.setSurfaceSize(Size(1064, 768));
     await tester.pumpAndSettle(const Duration(milliseconds: 400));
 
-    verifyOtpBloc
-        .add(OnVerifyOtpForPrimaryNo("1234", "6666666666", "1234", null, []));
+    verifyOtpBloc.add(OnVerifyOtpForPrimaryNo(
+        pin: "1234",
+        mobileNumber: "6666666666",
+        hpaNumber: "1234",
+        primaryAddressEntity: null,
+        contactNumberEntity: [],
+        isUnverified: false,
+        verify: false));
 
     await tester.pumpWidget(widget);
     await tester.binding.setSurfaceSize(Size(1064, 768));
@@ -251,6 +267,8 @@ void main() {
           primaryMobileNumber: "6666666666",
           primaryAddressEntity: AddressEntity(),
           contactNumberEntity: [],
+          isUnverified: false,
+          verify: false,
         ),
       ),
     );
@@ -260,7 +278,13 @@ void main() {
     await tester.pump();
 
     verifyOtpBloc.add(OnVerifyOtpForPrimaryNo(
-        "1234", "7777777777", "1234", AddressEntity(), []));
+        pin: "1234",
+        mobileNumber: "7777777777",
+        hpaNumber: "1234",
+        primaryAddressEntity: AddressEntity(),
+        contactNumberEntity: [],
+        isUnverified: false,
+        verify: false));
 
     await tester.pumpWidget(widget);
     await tester.binding.setSurfaceSize(Size(1064, 768));
@@ -273,7 +297,13 @@ void main() {
     await tester.pumpAndSettle(const Duration(milliseconds: 400));
 
     verifyOtpBloc.add(OnVerifyOtpForPrimaryNo(
-        "1234", "6666666666", "1234", AddressEntity(), []));
+        pin: "1234",
+        mobileNumber: "6666666666",
+        hpaNumber: "1234",
+        primaryAddressEntity: AddressEntity(),
+        contactNumberEntity: [],
+        isUnverified: false,
+        verify: false));
 
     await tester.pumpWidget(widget);
     await tester.binding.setSurfaceSize(Size(1064, 768));
@@ -327,6 +357,8 @@ void main() {
       childWidget: BlocProvider<VerifyOtpBloc>(
         create: (_) => verifyOtpBloc..add(OnOtpStartTimer()),
         child: OtpForAddContactScreenView(
+          verify: false,
+          isUnverified: false,
           primaryAddressEntity: AddressEntity(),
           mobileNumber: "7777777777",
           hpaNumber: "123456",
@@ -341,7 +373,13 @@ void main() {
     await tester.pump();
 
     verifyOtpBloc.add(OnVerifyOtpForPrimaryNo(
-        "1234", "7777777777", "1234", AddressEntity(), []));
+        pin: "1234",
+        mobileNumber: "7777777777",
+        hpaNumber: "1234",
+        primaryAddressEntity: AddressEntity(),
+        contactNumberEntity: [],
+        isUnverified: false,
+        verify: false));
   });
 
   testWidgets("On Verify Primary Number With Internet",
@@ -394,6 +432,8 @@ void main() {
           hpaNumber: "123456",
           primaryMobileNumber: "6666666666",
           contactNumberEntity: [],
+          isUnverified: false,
+          verify: false,
         ),
       ),
     );
@@ -403,7 +443,13 @@ void main() {
     await tester.pump();
 
     verifyOtpBloc.add(OnVerifyOtpForPrimaryNo(
-        "1234", "7777777777", "1234", AddressEntity(), []));
+        pin: "1234",
+        mobileNumber: "7777777777",
+        hpaNumber: "1234",
+        primaryAddressEntity: AddressEntity(),
+        contactNumberEntity: [],
+        isUnverified: false,
+        verify: false));
   });
 
   testWidgets("On Verify Primary Number No Internet",
@@ -451,11 +497,13 @@ void main() {
       childWidget: BlocProvider<VerifyOtpBloc>(
         create: (_) => verifyOtpBloc..add(OnOtpStartTimer()),
         child: OtpForAddContactScreenView(
+          primaryAddressEntity: AddressEntity(),
           mobileNumber: "7777777777",
           hpaNumber: "123456",
           primaryMobileNumber: "6666666666",
-          primaryAddressEntity: AddressEntity(),
           contactNumberEntity: [],
+          isUnverified: false,
+          verify: false,
         ),
       ),
     );
@@ -465,7 +513,13 @@ void main() {
     await tester.pump();
 
     verifyOtpBloc.add(OnVerifyOtpForPrimaryNo(
-        "1234", "7777777777", "1234", AddressEntity(), []));
+        pin: "1234",
+        mobileNumber: "7777777777",
+        hpaNumber: "1234",
+        primaryAddressEntity: AddressEntity(),
+        contactNumberEntity: [],
+        isUnverified: false,
+        verify: false));
   });
 
   testWidgets("On Verify Current Added Mobile Number Failure",
@@ -513,11 +567,13 @@ void main() {
       childWidget: BlocProvider<VerifyOtpBloc>(
         create: (_) => verifyOtpBloc..add(OnOtpStartTimer()),
         child: OtpForAddContactScreenView(
+          primaryAddressEntity: AddressEntity(),
           mobileNumber: "7777777777",
           hpaNumber: "123456",
           primaryMobileNumber: "6666666666",
-          primaryAddressEntity: AddressEntity(),
           contactNumberEntity: [],
+          isUnverified: false,
+          verify: false,
         ),
       ),
     );
@@ -527,7 +583,13 @@ void main() {
     await tester.pump();
 
     verifyOtpBloc.add(OnVerifyOtpForPrimaryNo(
-        "1234", "7777777777", "1234", AddressEntity(), []));
+        pin: "1234",
+        mobileNumber: "7777777777",
+        hpaNumber: "1234",
+        primaryAddressEntity: AddressEntity(),
+        contactNumberEntity: [],
+        isUnverified: false,
+        verify: false));
 
     await tester.pumpWidget(widget);
     await tester.binding.setSurfaceSize(Size(1064, 768));
@@ -585,11 +647,13 @@ void main() {
       childWidget: BlocProvider<VerifyOtpBloc>(
         create: (_) => verifyOtpBloc..add(OnOtpStartTimer()),
         child: OtpForAddContactScreenView(
+          primaryAddressEntity: AddressEntity(),
           mobileNumber: "7777777777",
           hpaNumber: "123456",
-          primaryAddressEntity: AddressEntity(),
           primaryMobileNumber: "6666666666",
           contactNumberEntity: [],
+          isUnverified: false,
+          verify: false,
         ),
       ),
     );
@@ -599,7 +663,13 @@ void main() {
     await tester.pump();
 
     verifyOtpBloc.add(OnVerifyOtpForPrimaryNo(
-        "1234", "7777777777", "1234", AddressEntity(), []));
+        pin: "1234",
+        mobileNumber: "7777777777",
+        hpaNumber: "1234",
+        primaryAddressEntity: AddressEntity(),
+        contactNumberEntity: [],
+        isUnverified: false,
+        verify: false));
 
     await tester.pumpWidget(widget);
     await tester.binding.setSurfaceSize(Size(1064, 768));
@@ -662,6 +732,8 @@ void main() {
           hpaNumber: "123456",
           primaryMobileNumber: "6666666666",
           contactNumberEntity: [],
+          isUnverified: false,
+          verify: false,
         ),
       ),
     );
@@ -671,7 +743,13 @@ void main() {
     await tester.pump();
 
     verifyOtpBloc.add(OnVerifyOtpForPrimaryNo(
-        "1234", "7777777777", "1234", AddressEntity(), []));
+        pin: "1234",
+        mobileNumber: "7777777777",
+        hpaNumber: "1234",
+        primaryAddressEntity: AddressEntity(),
+        contactNumberEntity: [],
+        isUnverified: false,
+        verify: false));
 
     await tester.pumpWidget(widget);
     await tester.binding.setSurfaceSize(Size(1064, 768));
@@ -741,11 +819,13 @@ void main() {
       childWidget: BlocProvider<VerifyOtpBloc>(
         create: (_) => addAddressBloc..add(OnOtpStartTimer()),
         child: OtpForAddContactScreenView(
+          primaryAddressEntity: AddressEntity(),
           mobileNumber: "7777777777",
           hpaNumber: "123456",
           primaryMobileNumber: "6666666666",
-          primaryAddressEntity: null,
           contactNumberEntity: [],
+          isUnverified: false,
+          verify: false,
         ),
       ),
     );
@@ -812,11 +892,13 @@ void main() {
       childWidget: BlocProvider<VerifyOtpBloc>(
         create: (_) => addAddressBloc..add(OnOtpStartTimer()),
         child: OtpForAddContactScreenView(
+          primaryAddressEntity: AddressEntity(),
           mobileNumber: "7777777777",
           hpaNumber: "123456",
           primaryMobileNumber: "6666666666",
-          primaryAddressEntity: null,
           contactNumberEntity: [],
+          isUnverified: false,
+          verify: false,
         ),
       ),
     );
@@ -882,11 +964,13 @@ void main() {
       childWidget: BlocProvider<VerifyOtpBloc>(
         create: (_) => addAddressBloc..add(OnOtpStartTimer()),
         child: OtpForAddContactScreenView(
+          primaryAddressEntity: AddressEntity(),
           mobileNumber: "7777777777",
           hpaNumber: "123456",
           primaryMobileNumber: "6666666666",
-          primaryAddressEntity: null,
           contactNumberEntity: [],
+          isUnverified: false,
+          verify: false,
         ),
       ),
     );
@@ -945,11 +1029,13 @@ void main() {
       childWidget: BlocProvider<VerifyOtpBloc>(
         create: (_) => addAddressBloc..add(OnOtpStartTimer()),
         child: OtpForAddContactScreenView(
+          primaryAddressEntity: AddressEntity(),
           mobileNumber: "7777777777",
           hpaNumber: "123456",
           primaryMobileNumber: "6666666666",
-          primaryAddressEntity: null,
           contactNumberEntity: [],
+          isUnverified: false,
+          verify: false,
         ),
       ),
     );

@@ -86,11 +86,13 @@ void main() {
   test("execute method with success for call - FollowUp", () async {
     //given
     var recordPtpEntity = createSampleRecordPtpEntity(
+    
       modeOfContact: kVisit,
       disposition: kCollectPayment,
       dispositionCode: "",
       subDisposition: kCash,
       subDispositionCode: "CP_Cash",
+    
     );
     var collectionPaymentEntity = createSampleCollectPaymentEntity(
       recordPtpEntity: recordPtpEntity,

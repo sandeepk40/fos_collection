@@ -256,4 +256,26 @@ class MockAllocatedAccountSyncDBSource implements AllocatedAccountSyncDBSource {
   void setLogs({required Function(String p1)? logs}) {
     // TODO: implement setLogs
   }
+
+  @override
+  Future<List<int?>> getContactNumber({required String hpaNumber}) {
+    // TODO: implement getContactNumber
+    throw UnimplementedError();
+  }
+
+  @override
+  Future<ContactNumberListDB?> getContactNumberById(
+      {required String hpaNumber, required int contactId}) {
+    // TODO: implement getContactNumberById
+    throw UnimplementedError();
+  }
+
+  @override
+  Future<bool> updateContactNumber(
+      {required String hpaNumber,
+      required int contactNumberId,
+      required ContactNumberListDB updatedContact}) {
+    // TODO: implement updateContactNumber
+    throw UnimplementedError();
+  }
 }

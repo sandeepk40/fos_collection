@@ -185,7 +185,7 @@ class AllocatedAccountSyncManagerImpl implements AllocatedAccountSyncManager {
   }
 
   Future<void> _finishedAccountSync(DateTime lastSyncServerDateTime) async {
-    currentPageNumber = 0;
+    currentPageNumber = 1;
     // Save lastSyncDate to lastSyncServerDateTime
     await _clearOutDatedAccountsFromDB(lastSyncServerDateTime);
     await storage.setItem(

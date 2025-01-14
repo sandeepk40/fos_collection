@@ -4,6 +4,7 @@ import "dart:io";
 import "package:dls/assets/app_asset.dart";
 import "package:dls/assets/constants.dart";
 import "package:dls/assets/f_o_s_icons_icons.dart";
+import "package:dls/assets/json_key.dart";
 import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_colors.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
@@ -514,6 +515,22 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                                             ?.isAddTransactionButtonVisible,
                                         dueFinonetransactionList: CommonUtils
                                             .getFinoneDueTransactionModeDropDownValue(
+                                                subDisposition: state
+                                                        .paymentEntity
+                                                        ?.recordPtpEntity
+                                                        .selectSubDispositionEntity
+                                                        ?.name ??
+                                                    ""),
+                                        list: CommonUtils
+                                            .getAutoFinTransactionModeDropDownValue(
+                                                subDisposition: state
+                                                        .paymentEntity
+                                                        ?.recordPtpEntity
+                                                        .selectSubDispositionEntity
+                                                        ?.name ??
+                                                    ""),
+                                        finOneList: CommonUtils
+                                            .getFinoneTransactionModeDropDownValue(
                                                 subDisposition: state
                                                         .paymentEntity
                                                         ?.recordPtpEntity
@@ -1052,7 +1069,7 @@ class _DDChequeInstrumentDetailsWidgetsState
           fieldLength: 12,
           value: "",
           fieldRules: [],
-          // jsonKey: JsonKey.followUpDate.name,
+          jsonKey: JsonKey.chequeDate.name,
           valRegex: "",
           onChanged: (String value) {
             DateTime selectedDate =

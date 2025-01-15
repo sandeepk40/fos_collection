@@ -10,6 +10,7 @@ import "package:flutter/material.dart";
 import "package:flutter/services.dart";
 import "package:localization/localization.dart";
 
+import "../../../../../core/components/dropdown_scroll_widget.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
@@ -312,46 +313,40 @@ class _TransactionRowState extends State<_TransactionRow> {
         SizedBox(
           width: 1,
         ),
-      Padding(
-        padding: const EdgeInsets.symmetric(horizontal: Constants.kPadding20),
-        child: DropdownMenuWidget(
-            hintText:
-                (widget.subDispostion.contains(kDynamicQR) ? false : true) &&
-                        widget.isEditable
-                    ? context.dispositionAndDepositionLocalization
-                        .transactionTypeText
-                    : widget.transactionTypeEntity.name,
-            isMandatory: true,
-            enable:
-                (widget.subDispostion.contains(kDynamicQR) ? false : true) &&
-                    widget.isEditable,
-            selectedItem: getTransactionText(widget.transactionTypeEntity.name),
-            errorIcon: FOSIcons.error_icon,
-            errorText: kRequiredFieldMsg,
-            dropdownItems: getTransactionDropdownList(
-                widget.list.map((e) => e.name).toList()),
-            width: CommonUtils.getDropDownWidth(context),
-            onSelected: (String value) {
-              widget.onValueChanged.call();
-              setState(() {
-                if (value == kPenalCharges) {
-                  value = kAIC;
-                }
-                TransactionTypeData? temp = widget.insurancelist
-                    .firstWhereOrNull((e) => e.name.contains(value));
-                if (temp != null) {
-                  widget.transactionTypeEntity.name = temp.name;
-                  widget.transactionTypeEntity.children = temp.children;
-                  widget.transactionTypeEntity.selectedChildName =
-                      widget.transactionTypeEntity.children?.first.name ?? "";
-                }
-                amountController.text = CommonUtils.getAmount(
-                        transactionType: value,
-                        recordPtpEntity: widget.recordPtpEntity!)
-                    .round()
-                    .toString();
-              });
-            }),
+      DropdownScrollWidget(
+        key: Key("transactionType"),
+        labelText: (widget.subDispostion.contains(kDynamicQR) ? false : true) &&
+                widget.isEditable
+            ? context.dispositionAndDepositionLocalization.transactionTypeText
+            : widget.transactionTypeEntity.name,
+        isMandatory: true,
+        isEditable:
+            (widget.subDispostion.contains(kDynamicQR) ? false : true) &&
+                widget.isEditable,
+        selectedItem: getTransactionText(widget.transactionTypeEntity.name),
+        dropdownItems:
+            getTransactionDropdownList(widget.list.map((e) => e.name).toList()),
+        onDropDownSelection: (selectedValue) {
+          setState(() {
+            widget.onValueChanged.call();
+            if (selectedValue == kPenalCharges) {
+              selectedValue = kAIC;
+            }
+            TransactionTypeData? temp = widget.insurancelist
+                .firstWhereOrNull((e) => e.name.contains(selectedValue ?? ""));
+            if (temp != null) {
+              widget.transactionTypeEntity.name = temp.name;
+              widget.transactionTypeEntity.children = temp.children;
+              widget.transactionTypeEntity.selectedChildName =
+                  widget.transactionTypeEntity.children?.first.name ?? "";
+            }
+            amountController.text = CommonUtils.getAmount(
+                    transactionType: selectedValue ?? "",
+                    recordPtpEntity: widget.recordPtpEntity!)
+                .round()
+                .toString();
+          });
+        },
       ),
       widget.transactionTypeEntity.children?.isNotEmpty == true
           ? Padding(

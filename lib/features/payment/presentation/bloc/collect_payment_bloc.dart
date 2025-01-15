@@ -715,7 +715,7 @@ class CollectPaymentBloc
         paymentEntity.transactionList?[i].transactionErrorMessage = "";
         if (paymentEntity.transactionList![i].value == 0) {
           isDataValid = false;
-          break;
+          continue;
         }
 
         TransactionErrorData transactionErrorData =

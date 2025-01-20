@@ -6,6 +6,7 @@ import "../../../domain/entities/account_details_entity.dart";
 import "../../../domain/entities/payment_history_entity.dart";
 import "borrower_coborrower_widget.dart";
 import "bureau_history_widget.dart";
+import "fi_location_history.dart";
 import "legal_history_widget.dart";
 import "linked_loan_details_widget.dart";
 import "loan_details_widget.dart";
@@ -67,6 +68,9 @@ class AccordionItemContent extends StatelessWidget {
       case AccAccordionType.locationHistory:
         return LocationHistoryWidget(
             locationHistoryEntity: entity.locationHistoryEntity);
+      case AccAccordionType.fILocationHistory:
+        return FILocationHistoryWidget(
+            fILocationHistory: entity.fILocationHistory ?? []);
       case AccAccordionType.bureauHistory:
         return BureauHistoryWidget(
           bureauHistoryEntity: entity.bureauHistoryEntity,

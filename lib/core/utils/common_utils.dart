@@ -2,8 +2,16 @@ import "dart:async";
 import "dart:convert";
 import "dart:io";
 import "dart:typed_data";
+import "package:dls/assets/app_asset.dart";
+import "package:dls/assets/constants.dart";
+import "package:dls/colors/app_color.dart";
+import "package:dls/colors/app_theme_context_extension.dart";
 import "package:flutter/material.dart";
+import "package:localization/localization.dart";
+import "package:url_launcher/url_launcher.dart";
 import "../../features/accounts/allocated_accounts/allocated_accounts_constants.dart";
+import "../../features/widgets/custom_dialog_box_widget.dart";
+import "../extensions/collection_localization_extension.dart";
 import "user_session_info.dart";
 import "package:geolocator/geolocator.dart";
 import "package:network/utils/connectivity_info.dart";
@@ -1104,5 +1112,67 @@ class CommonUtils {
           empCode.length >= 4 ? empCode.substring(empCode.length - 4) : "";
     }
     return lastFourCharacterEmpCode;
+  }
+
+  static void _noNavigationAppDialogPopup(BuildContext context) {
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return CustomDialogBoxWidget(
+          key: ValueKey("k_DialogBoxWidget_noNavigationApp"),
+          image: AppAsset.technical_error,
+          title: context.allocatedAccountLocalization.noNavigationAppTitle,
+          subTitle: RichText(
+            textAlign: TextAlign.center,
+            text: TextSpan(
+                text:
+                    context.allocatedAccountLocalization.noNavigationAppMessage,
+                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    fontSize: Constants.kSize14,
+                    color: context.getColor(AppColor.primary_black))),
+          ),
+          primaryButtonTitle: getTranslated(context, "ok_text"),
+          onPrimaryButtonClick: () {
+            Navigator.of(context).pop();
+          },
+          isCloseButtonVisible: true,
+          onCloseButtonClick: () {
+            Navigator.of(context).pop();
+          },
+        );
+      },
+      barrierDismissible: false,
+    );
+  }
+
+  static Future<void> openMap(
+      BuildContext context, double lat, double lng) async {
+    if (lat == 0.0 && lng == 0.0) {
+      return;
+    }
+    String url = "";
+    String urlAppleMaps = "";
+    if (Platform.isAndroid) {
+      url = "$kAndroidGoogleMapsUrl$lat,$lng";
+      if (await canLaunchUrl(Uri.parse(url))) {
+        await launchUrl(Uri.parse(url));
+      } else {
+        if (context.mounted) {
+          _noNavigationAppDialogPopup(context);
+        }
+      }
+    } else {
+      urlAppleMaps = "$kAppleMapsUrl$lat,$lng";
+      url = "$kAppleGooleMapsUrl$lat,$lng";
+      if (await canLaunchUrl(Uri.parse(url))) {
+        await launchUrl(Uri.parse(url));
+      } else if (await canLaunchUrl(Uri.parse(urlAppleMaps))) {
+        await launchUrl(Uri.parse(urlAppleMaps));
+      } else {
+        if (context.mounted) {
+          _noNavigationAppDialogPopup(context);
+        }
+      }
+    }
   }
 }

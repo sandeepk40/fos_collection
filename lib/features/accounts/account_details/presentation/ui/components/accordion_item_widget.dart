@@ -47,6 +47,7 @@ class AccodionItemWidget extends StatelessWidget {
           (!(entity.isOffline ?? false) ||
               isEnableOffline(entity, index) ||
               isEnableLoanDetailsOffline(entity, index) ||
+              isEnablefILocationHistoryOffline(entity, index) ||
               isEnableVehicleDetailsOffline(entity, index) ||
               isEnableBorrowerOffline(entity, index)),
       title: accordions[index].title,
@@ -73,6 +74,12 @@ class AccodionItemWidget extends StatelessWidget {
         AccAccordionType.loanDetails;
   }
 
+  bool isEnablefILocationHistoryOffline(
+      AccountDetailsEntity entity, int index) {
+    return entity.accordionsEntity![index].accordionType ==
+        AccAccordionType.fILocationHistory;
+  }
+
   bool isEnableVehicleDetailsOffline(AccountDetailsEntity entity, int index) {
     return entity.accordionsEntity![index].accordionType ==
         AccAccordionType.vehicleCollateralDetails;
@@ -91,6 +98,8 @@ class AccodionItemWidget extends StatelessWidget {
         return 120;
       case AccAccordionType.legalHistory:
         return 210;
+      case AccAccordionType.fILocationHistory:
+        return 120;
       default:
         return null;
     }

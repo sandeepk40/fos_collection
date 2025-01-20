@@ -359,6 +359,7 @@ class AccountDetailsBloc
         checkLimitedAccess(entity: accountDetailsEntity.guarantorEntity ?? []);
     contactNumberListEntity =
         accEntity.borrowerDetailsEntity?.contactNumbers ?? [];
+    accountDetailsEntity.fILocationHistory = accEntity.fILocationHistory ?? [];
     CustomerDetailsEntity? customerDetailsEntity =
         accountDetailsEntity.customerDetailsEntity;
     customerDetailsEntity = customerDetailsEntity?.copyWith(

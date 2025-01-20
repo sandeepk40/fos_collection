@@ -52,6 +52,9 @@ int kDataRefreshTimerInterval = 10;
 String kDashCharacter = "-";
 String kWhiteSpaceRegex = r"^\s*$";
 
+String kViewMap = "View Map";
+String kFILocationHistory = "FI Address";
+
 int kMaxAutoFinChequeNumberLength = 10;
 int kMaxFinoneChequeNumberLength = 6;
 

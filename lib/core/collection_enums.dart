@@ -25,7 +25,8 @@ enum AccAccordionType {
   legalHistory,
   paymentHistory,
   locationHistory,
-  bureauHistory
+  bureauHistory,
+  fILocationHistory
 }
 
 enum PTPMoMHistoryFields {

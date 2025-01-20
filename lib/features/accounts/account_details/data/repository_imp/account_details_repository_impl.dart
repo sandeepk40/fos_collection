@@ -429,6 +429,7 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
                       ?.lastReceiptGenerationAddress?.longitude),
             )
           : null,
+      fILocationHistory: accountDetailsData.fILocationHistory,
       loanBankAccountEntity: accountDetailsData.loanBankAccount != null
           ? LoanBankAccountEntity(
               loanBankAccountDetailsId:

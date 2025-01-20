@@ -27,6 +27,7 @@ const String kDemandLabel = "Demand Notice";
 const String kArbiLabel = "Arbitration Notice";
 const String kPaymentHistoryLabel = "Payment History";
 const String kLocationHistoryLabel = "Location History";
+const String kFILocationHistoryLabel = " FI Location History";
 const String kBureauHistoryLabel = "Bureau History";
 //TODO: Remove this string from bloc and repository_impl
 const String kFailedText = "Something went wrong !...";

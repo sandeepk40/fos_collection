@@ -376,7 +376,7 @@ class AccountDetailsBloc
         legalHistoryEntity: legalHistoryEntity,
         customerDetailsEntity: customerDetailsEntity,
         accordionsEntity: accountDetailsEntity.getAccordions(
-            paymentHistoryExpand: paymentHistoryExpand),
+            paymentHistoryExpand: paymentHistoryExpand,isOffline: accountDetailsEntity.isOffline),
         borrowerCoBorrowerTabs:
             accountDetailsEntity.getBorrowerCoBorrowerTabs());
     emit(state.copyWith(

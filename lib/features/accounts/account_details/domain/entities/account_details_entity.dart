@@ -133,7 +133,7 @@ class AccountDetailsEntity extends Equatable {
             isRepaymentAboveTwoLakh ?? this.isRepaymentAboveTwoLakh);
   }
 
-  List<AccordionEntity>? getAccordions({bool? paymentHistoryExpand = false}) {
+  List<AccordionEntity>? getAccordions({bool? paymentHistoryExpand = false, bool? isOffline= false}) {
     accordionsEntity = [
       AccordionEntity(
           isEnable: true,
@@ -171,7 +171,7 @@ class AccountDetailsEntity extends Equatable {
           title: kLocationHistoryLabel,
           accordionType: AccAccordionType.locationHistory),
       AccordionEntity(
-          isEnable: true,
+          isEnable: !(isOffline??true),
           isExpanded: false,
           title: kFILocationHistoryLabel,
           accordionType: AccAccordionType.fILocationHistory),

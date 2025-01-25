@@ -55,6 +55,9 @@ class CollectPaymentRequestMapper {
   static String depositorNameKey = "depositorName";
   static String depositorMobileNumberKey = "depositorMobileNumber";
   static String customerStateKey = "customerState";
+  static String sourceOfFund = "sourceOfFund";
+  static String sofFincode = "sofFincode";
+  static String sofDesc = "sofDesc";
 
   // Need to confirm
   static String totalOverdueAmountKey = "totalOverdueAmount";
@@ -156,6 +159,10 @@ class CollectPaymentRequestMapper {
     collectPaymentMap[paymentModeKey] = paymentEntity
         .recordPtpEntity.selectSubDispositionEntity?.name
         .toUpperCase();
+    collectPaymentMap[sourceOfFund] = {
+      sofFincode: paymentEntity.sourceOfFundEntity?.code ?? "",
+      sofDesc: paymentEntity.sourceOfFundEntity?.value ?? "",
+    };
     return collectPaymentMap;
   }
 

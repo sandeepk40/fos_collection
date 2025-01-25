@@ -107,3 +107,12 @@ final class AddNewContactEvent extends CollectPaymentEvent {
   @override
   List<Object?> get props => [];
 }
+
+final class SourceOfFund extends CollectPaymentEvent {
+  final String? selectedSourceOfFund;
+  SourceOfFund({required this.selectedSourceOfFund});
+
+  
+  @override
+  List<Object?> get props => [selectedSourceOfFund];
+}

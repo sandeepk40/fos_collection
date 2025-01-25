@@ -67,6 +67,7 @@ class _MasterDataConfig {
   int kPhoneNumberMaxLength = 10;
   int kNextPTPFollowDaysValue = 8;
   List<DashboardDataEntity> dashboardDataEntities = [];
+  List<NestedConfigDropdown> souceOfFund = [];
   List<PennyDropAndNameMatchingEntity> pennyDropNameMatchingEntities = [];
   double nachUpiInstallmentAmountLimit = 15000;
   List<String> nachRectifiableRejectReasonList = [];

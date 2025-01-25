@@ -3757,6 +3757,55 @@ final configRespJsonStringSuccess = '''{
           "isChildPresent": false
         }
       ]
+    },
+     {
+      "configName": "Source-of-Fund",
+      "configValues": [
+        {
+          "value": "Savings from salary ~ SAVINGS_FROM_SALARY",
+          "isChildPresent": false
+        },
+        {
+          "value": "Savings from Business and profession income ~ SAVINGS_FROM_BUSINESS_PROFESSION_INCOME",
+          "isChildPresent": false
+        },
+        {
+          "value": "Savings from Agriculture income ~ SAVINGS_FROM_AGRI_INCOME",
+          "isChildPresent": false
+        },
+        {
+          "value": "Sale of assets ~ SALE_OF_ASSET",
+          "isChildPresent": false
+        },
+        {
+          "value": "Borrowing from employer/bank/FI’s ~ BORROW_FROM_EMPLOYER_BANK_FIS",
+          "isChildPresent": false
+        },
+        {
+          "value": "Borrowing from friends/relatives ~ BORROW_FROM_FRIENDS_RELATIVE",
+          "isChildPresent": false
+        },
+        {
+          "value": "Insurance claim proceeds ~ INSURANCE_CLAIM_PROCEEDS",
+          "isChildPresent": false
+        },
+        {
+          "value": "Proposal Cancellation, refund of Disbursement ~ PROPOSAL_CANCEL_REFUND_OF_DISBURSAL",
+          "isChildPresent": false
+        },
+        {
+          "value": "Borrowed Funds ~ BORROWED_FUNDS",
+          "isChildPresent": false
+        },
+        {
+          "value": "Own Funds ~ OWN_FUNDS",
+          "isChildPresent": false
+        },
+        {
+          "value": "Subsidy ~ SUBSIDY",
+          "isChildPresent": false
+        }
+      ]
     }
   ]
 }

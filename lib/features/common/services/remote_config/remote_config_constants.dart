@@ -17,4 +17,8 @@ class RemoteConfigConstants {
   static const String kCashDueDayMaxLimit = "cash_due_day_max_limit";
   static const String kChequeDdDueDayMaxLimit = "cheque_dd_due_day_max_limit";
   static const String kIsAppInaccessible = "is_app_inaccessible";
+  static const String ksourceOfFundAmountCash = "source_of_fund_amount_cash";
+  static const String ksourceOfFundAmountDD = "source_of_fund_amount_DD";
+  static const String ksourceOfFundAmountcheque = "source_of_fund_amount_Cheque";
+  static const String ksourceOfFundAmountDynamicQR = "source_of_fund_amount_DynamicQR";
 }

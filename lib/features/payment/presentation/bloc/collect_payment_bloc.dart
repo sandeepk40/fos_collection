@@ -1,5 +1,6 @@
 import "dart:async";
 import "package:connectivity_plus/connectivity_plus.dart";
+import "package:database/collection/remote_config/remote_config_db_source_impl.dart";
 import "package:database/master/tables/bank_master.dart";
 import "package:equatable/equatable.dart";
 import "package:flutter/cupertino.dart";
@@ -7,7 +8,6 @@ import "package:flutter_bloc/flutter_bloc.dart";
 import "package:fos_mobile_common/fos_mobile_common.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
-
 import "../../../../core/constants/app_constants.dart";
 import "../../../../core/constants/app_strings.dart";
 import "../../../../core/entity/contact_number_entity.dart";
@@ -20,6 +20,9 @@ import "../../../common/account/data/repository_imp/allocated_accounts_repositor
 import "../../../common/account/domain/entities/contact_address_entity.dart";
 import "../../../common/account/domain/repositories/allocated_accounts_repository.dart";
 import "../../../common/master_config.dart";
+import "../../../common/services/data/respository_impl/remote_config_repository_impl.dart";
+import "../../../common/services/domain/repository/remote_config_repository.dart";
+import "../../../common/services/remote_config/remote_config_manager.dart";
 import "../../../common/user/domain/entities/user_info_entity.dart";
 import "../../../common/user_location/data/local/user_location_db_data_source.dart";
 import "../../../disposition/record_ptp/data/datasource/remote/record_ptp_api.dart";
@@ -34,6 +37,7 @@ import "../../data/repository_impl/payment_repository_manager_impl.dart";
 import "../../domain/entities/collect_payment_entity.dart";
 import "../../domain/entities/collect_payment_enum.dart";
 import "../../domain/entities/denomination_entity.dart";
+import "../../domain/entities/source_of_fund_entity.dart";
 import "../../domain/entities/transaction_error_entity.dart";
 import "../../domain/entities/transaction_type_entity.dart";
 import "../../domain/repositories/payment_repository_manager.dart";
@@ -52,12 +56,13 @@ class CollectPaymentBloc
   late SystemStatusManager systemStatusManager;
   late UserLocationDbDataSourceImpl userLocationDbDataSourceImpl;
   late AllocatedAccountsRepository allocatedAccountsRepository;
-
+  late RemoteConfigRepository remoteConfigRepository;
   CollectPaymentBloc(
       {RecordPtpRepositoryManager? recordPtpMomRepository,
       PaymentRepositoryManager? paymentRepository,
       UserLocationDbDataSourceImpl? userLocationDbDataSourceImpl,
       AllocatedAccountsRepository? allocatedAccountsRepository,
+      RemoteConfigRepository? remoteConfigRepository,
       SystemStatusManager? systemStatusManager})
       : super(CollectPaymentDataState()) {
     on<InitialCollectPaymentEvent>(_initialSetup);
@@ -70,6 +75,7 @@ class CollectPaymentBloc
     on<PaymentOverDueInfoTappedEvent>(_infoButtonClicked);
     on<AddNewContactEvent>(_onContactToADD);
     on<DisableSubmitButtonEvent>(_disableSubmitButton);
+    on<SourceOfFund>(_selectSourceOfFund);
     state.userInfoEntity = UserSessionInfo().userInfoEntity;
     this.allocatedAccountsRepository = allocatedAccountsRepository ??
         AllocatedAccountsRepositoryImpl(
@@ -115,6 +121,11 @@ class CollectPaymentBloc
                     datetimeSettingWrapper: DatetimeSettingWrapper())));
     this.userLocationDbDataSourceImpl =
         userLocationDbDataSourceImpl ?? UserLocationDbDataSourceImpl();
+    this.remoteConfigRepository = remoteConfigRepository ??
+        RemoteConfigRepositoryImpl(
+            remoteConfigDataDBSource: RemoteConfigDataDBSourceImpl(
+                buildNumber: databaseSchemaVersion),
+            remoteConfigManager: RemoteConfigManager.shared);
   }
 
   FutureOr<void> _disableSubmitButton(DisableSubmitButtonEvent event,
@@ -389,10 +400,21 @@ class CollectPaymentBloc
     paymentEntity.isAddTransactionButtonVisible = !paymentEntity
         .recordPtpEntity.selectSubDispositionEntity!.name
         .contains(kDynamicQR);
+    sourceOfFundInitailSetup();
     paymentEntity.transactionList = getTransactionDropDownValue();
     paymentEntity.dueFinonetransactionList = getDueFinoneTransactionList();
     paymentEntity.denominationList = [DenominationEntity("500", 0, 0)];
     emit(state.copyWith(key: UniqueKey(), paymentEntity: paymentEntity));
+  }
+
+  void sourceOfFundInitailSetup() {
+    paymentEntity.sourceOfFund = MasterConfig.dataConfig.souceOfFund;
+    if (paymentEntity.sourceOfFund != null ||
+        (paymentEntity.sourceOfFund?.isNotEmpty ?? false)) {
+      paymentEntity.sourceOfFundEntity = SourceOfFundEntity(
+          code: paymentEntity.sourceOfFund?.first.code,
+          value: paymentEntity.sourceOfFund?.first.value);
+    }
   }
 
   List<TransactionTypeData> getAutoFinTransactionList() {
@@ -539,6 +561,22 @@ class CollectPaymentBloc
 
   FutureOr<void> _getFieldChange(CollectPaymentFieldChangeEvent event,
       Emitter<CollectPaymentDataState> emit) async {
+    int? sourceOfFundCash =
+        ((await remoteConfigRepository.getRemoteConfigData())
+                .sourceOfFundAmountCash ??
+            null);
+    int? sourceOfFundCheque =
+        ((await remoteConfigRepository.getRemoteConfigData())
+                .sourceOfFundAmountCheque ??
+            null);
+    int? sourceOfFundDD = ((await remoteConfigRepository.getRemoteConfigData())
+            .sourceOfFundAmountDD ??
+        null);
+
+    int? sourceOfFundDynamicQR =
+        ((await remoteConfigRepository.getRemoteConfigData())
+                .sourceOfFundAmountDynamicQR ??
+            null);
     switch (event.selectField) {
       case CollectPaymentEnum.denominationList:
         {
@@ -556,6 +594,7 @@ class CollectPaymentBloc
         }
       case CollectPaymentEnum.transactionList:
         {
+          paymentEntity.isSourceOfFundEnable = false;
           if (paymentEntity
                       .recordPtpEntity.allocatedAccountEntity?.accountType ==
                   kFinnone &&
@@ -576,10 +615,38 @@ class CollectPaymentBloc
               }
             }
           }
-
           paymentEntity.totalTransactionAmount = paymentEntity.transactionList
                   ?.fold<double>(0, (sum, item) => sum + item.value) ??
               0;
+          if (paymentEntity.recordPtpEntity.selectSubDispositionEntity!.name
+                  .contains(kCash) &&
+              sourceOfFundCash != null &&
+              (state.paymentEntity?.totalTransactionAmount?.toDouble() ?? 0.0) >
+                  sourceOfFundCash) {
+            paymentEntity.isSourceOfFundEnable = true;
+          } else if (paymentEntity
+                  .recordPtpEntity.selectSubDispositionEntity!.name
+                  .contains(kCheque) &&
+              sourceOfFundCheque != null &&
+              (state.paymentEntity?.totalTransactionAmount?.toDouble() ?? 0.0) >
+                  sourceOfFundCheque) {
+            paymentEntity.isSourceOfFundEnable = true;
+          } else if (paymentEntity
+                  .recordPtpEntity.selectSubDispositionEntity!.name
+                  .contains(kDD) &&
+              sourceOfFundDD != null &&
+              (state.paymentEntity?.totalTransactionAmount?.toDouble() ?? 0.0) >
+                  sourceOfFundDD) {
+            paymentEntity.isSourceOfFundEnable = true;
+          } else if (paymentEntity
+                  .recordPtpEntity.selectSubDispositionEntity!.name
+                  .contains(kDynamicQR) &&
+              sourceOfFundDynamicQR != null &&
+              (state.paymentEntity?.totalTransactionAmount?.toDouble() ?? 0.0) >
+                  sourceOfFundDynamicQR) {
+            paymentEntity.isSourceOfFundEnable = true;
+          }
+
           paymentEntity.amountToBeReturned =
               paymentEntity.totalReceivedAmount! >
                       paymentEntity.totalTransactionAmount!
@@ -955,5 +1022,23 @@ class CollectPaymentBloc
     await CommonUtils.getNetworkStatus().then((value) {
       paymentEntity.recordPtpEntity.isOffline = !value;
     });
+  }
+
+  FutureOr<void> _selectSourceOfFund(
+      SourceOfFund event, Emitter<CollectPaymentDataState> emit) {
+    final sourceOfFundList = paymentEntity.sourceOfFund ?? [];
+
+    final selectedSourceOfFund = sourceOfFundList.firstWhere(
+      (item) => item.value == event.selectedSourceOfFund,
+      orElse: () => sourceOfFundList.isNotEmpty
+          ? sourceOfFundList.first
+          : NestedConfigDropdown(value: ""),
+    );
+    emit(state.copyWith(
+        sourceOfFundEntity: SourceOfFundEntity(
+            code: selectedSourceOfFund.code,
+            value: selectedSourceOfFund.value)));
+
+    paymentEntity.sourceOfFundEntity = state.sourceOfFundEntity;
   }
 }

@@ -56,6 +56,7 @@ void main() {
               height: 420,
               width: 300,
               child: TransactionWidget(
+                isAddButtonVisible: false,
                 userInfoEntity: UserInfoEntity(
                   userType: UserType.ldl,
                 ),
@@ -77,6 +78,8 @@ void main() {
               height: 420,
               width: 300,
               child: TransactionWidget(
+              
+                isAddButtonVisible: true,
                 userInfoEntity: UserInfoEntity(
                   userType: UserType.ldl,
                 ),

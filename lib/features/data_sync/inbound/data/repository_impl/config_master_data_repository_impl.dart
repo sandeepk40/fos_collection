@@ -854,6 +854,10 @@ class ConfigMasterDataRepositoryImpl implements ConfigMasterDataRepository {
             MasterConfig.dataConfig.nachUpiInstallmentAmountLimit = value;
           }
           break;
+        case "Source-of-Fund":
+          MasterConfig.dataConfig.souceOfFund =
+              getNestDropdownValueWithCodeList(item.configValues);
+          break;
         default:
           break;
       }
@@ -944,6 +948,27 @@ class ConfigMasterDataRepositoryImpl implements ConfigMasterDataRepository {
                   ?.map((e2) =>
                       NestedConfigDropdown(value: e2.value?.trim() ?? ""))
                   .toList()));
+        }).toList() ??
+        [];
+  }
+
+  List<NestedConfigDropdown> getNestDropdownValueWithCodeList(
+      List<ConfigResponseDataValue>? configValues) {
+    return configValues?.map((e1) {
+          List<String> values =
+              e1.value?.split("~").map((e) => e.trim()).toList() ?? [];
+
+          String beforeTilde = values.safe(0) ?? "";
+          String afterTilde = values.safe(1) ?? "";
+
+          return NestedConfigDropdown(
+            value: beforeTilde,
+            children: (e1.children
+                ?.map(
+                    (e2) => NestedConfigDropdown(value: e2.value?.trim() ?? ""))
+                .toList()),
+            code: afterTilde,
+          );
         }).toList() ??
         [];
   }

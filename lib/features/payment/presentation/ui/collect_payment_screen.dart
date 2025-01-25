@@ -23,7 +23,7 @@ import "package:internet_connection_checker_plus/internet_connection_checker_plu
 import "package:intl/intl.dart";
 import "package:localization/localization.dart";
 import "package:storage/storage_manager.dart";
-
+import "../../../../core/components/dropdown_scroll_widget.dart";
 import "../../../../core/components/no_leading_space_formatter.dart";
 import "../../../../core/components/search_widget_component.dart";
 import "../../../../core/constants/allocated_accounts_widget_keys.dart";
@@ -37,6 +37,7 @@ import "../../../../core/utils/user_restrictions_dialog_helper.dart";
 import "../../../add_contact/add_number/presentation/ui/screens/add_contact_screen.dart";
 import "../../../add_contact/verify_number/presentation/ui/screens/otp_screen_add_contact.dart";
 import "../../../common/components/contact_numbers_widget.dart";
+import "../../../common/master_config.dart";
 import "../../../disposition/record_ptp/presentation/ui/payment_link_screen.dart";
 import "../../../widgets/custom_dialog_box_widget.dart";
 import "../../../widgets/offline_widget.dart";
@@ -725,6 +726,40 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                                                   AppColor.primary_light_grey1),
                                             ),
                                           ),
+                                    if (state.paymentEntity
+                                            ?.isSourceOfFundEnable ??
+                                        false) ...{
+                                      DropdownScrollWidget(
+                                        dropdownItems: getDropDownList(
+                                            state.paymentEntity?.sourceOfFund ??
+                                                []),
+                                        selectedItem:
+                                            state.sourceOfFundEntity?.value ??
+                                                state.paymentEntity
+                                                    ?.sourceOfFund?[0].value ??
+                                                "",
+                                        labelText: "Source of Fund",
+                                        isEditable: true,
+                                        onDropDownSelection: (value) {
+                                          context
+                                              .read<CollectPaymentBloc>()
+                                              .add(SourceOfFund(
+                                                  selectedSourceOfFund: value));
+                                        },
+                                      ),
+                                      Padding(
+                                          padding: EdgeInsets.all(
+                                              Constants.kPadding8)),
+                                      Padding(
+                                        padding: const EdgeInsets.symmetric(
+                                            horizontal: Constants.kPadding16),
+                                        child: Divider(
+                                          thickness: kValueOne,
+                                          color: context.getColor(
+                                              AppColor.primary_light_grey1),
+                                        ),
+                                      ),
+                                    },
                                     if (state.paymentEntity?.recordPtpEntity
                                             .selectSubDispositionEntity?.name
                                             .contains(kCash) ==
@@ -971,6 +1006,10 @@ class PaymentCashWidgets extends StatelessWidget {
       ],
     );
   }
+}
+
+List<String> getDropDownList(List<NestedConfigDropdown>? sourceOfFund) {
+  return sourceOfFund?.map((element) => element.value).toList() ?? [];
 }
 
 bool fieldErrorExist(List<CollectionPaymentFieldError>? list,

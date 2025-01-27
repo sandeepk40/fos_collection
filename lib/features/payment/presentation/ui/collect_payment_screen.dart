@@ -1171,13 +1171,23 @@ class _DDChequeInstrumentDetailsWidgetsState
                   widget
                       .collectPaymentDataState.listCollectionPaymentFieldError,
                   CollectPaymentEnum.chequeNumber)
-              : false,
+              : widget.subDispositionType.contains(kDD)
+                  ? fieldErrorExist(
+                      widget.collectPaymentDataState
+                          .listCollectionPaymentFieldError,
+                      CollectPaymentEnum.ddChequeNumber)
+                  : false,
           helperText: widget.subDispositionType.contains(kCheque)
               ? fieldErrorHelperText(
                   widget
                       .collectPaymentDataState.listCollectionPaymentFieldError,
                   CollectPaymentEnum.chequeNumber)
-              : "",
+              : widget.subDispositionType.contains(kDD)
+                  ? fieldErrorHelperText(
+                      widget.collectPaymentDataState
+                          .listCollectionPaymentFieldError,
+                      CollectPaymentEnum.ddChequeNumber)
+                  : "",
           maxLines: 1,
           labelText: widget.subDispositionType.contains(kCheque)
               ? context.dispositionAndDepositionLocalization.chequeNumberText
@@ -1187,7 +1197,10 @@ class _DDChequeInstrumentDetailsWidgetsState
           keyBoardType: TextInputType.number,
           textEditingController: widget.ddChequeNumberTextController,
           inputFormatters: [
-            FilteringTextInputFormatter.allow(RegExp(kAlphaNumericRegXText))
+            widget.subDispositionType.contains(kDD)
+                ? LengthLimitingTextInputFormatter(6)
+                : FilteringTextInputFormatter.allow(
+                    RegExp(kAlphaNumericRegXText))
           ],
         ),
         OutlinedTextFieldDatePickerWidget(

@@ -885,6 +885,17 @@ class CollectPaymentBloc
             !CommonUtils.isAlphaNumeric(paymentEntity.ddNumber ?? "")) {
           isDataValid = false;
         }
+        
+        if (paymentEntity.recordPtpEntity.selectSubDispositionEntity!.name
+                .contains(kDD) &&
+            paymentEntity.ddNumber.toString().length < 6) {
+          isDataValid = false;
+          CollectionPaymentFieldError collectionPaymentFieldError =
+              CollectionPaymentFieldError(
+                  errorMessage: "DD number must be six digits",
+                  collectPaymentEnum: CollectPaymentEnum.ddChequeNumber);
+          listCollectionPaymentFieldError.add(collectionPaymentFieldError);
+        }
       }
 
       if (paymentEntity.ifsc != null &&

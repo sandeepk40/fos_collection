@@ -107,6 +107,7 @@ enum UserType {
   rtl,
   ccc,
   ldl,
+  lgl,
   unavailable
 }
 

@@ -21,6 +21,7 @@ extension UserTypeExtension on UserType {
       case UserType.rtl:
       case UserType.ccc:
       case UserType.ldl:
+      case UserType.lgl:
         return UserRole.collections;
       case UserType.bpl:
       case UserType.b2w:

@@ -46,6 +46,17 @@ class UserInfoRepositoryImpl extends UserInfoRepository {
     }
   }
 
+  String getUserVerticalCode(
+      {required String verticalCode, required String operationCatergory}) {
+    if (verticalCode.isNotEmpty && verticalCode != "NA") {
+      return verticalCode.toLowerCase();
+    }
+
+    return operationCatergory.toLowerCase() == UserType.cas.name
+        ? UserType.cas.name
+        : UserType.unavailable.name;
+  }
+
   @override
   Future<Result<UserInfoEntity>> fetchUserInfoData() async {
     if (await networkInfo?.isInternetAvailable() == false) {
@@ -57,24 +68,29 @@ class UserInfoRepositoryImpl extends UserInfoRepository {
       switch (checkResponseStatus(response.status!)) {
         case APIStatus.success:
           UserData? userData = response.data?.userData;
-                    List<Reportee> reporteesList = response.data?.reporteesList ?? [];
-          UserType userType = _getUserType(userData?.verticalCode ?? "BLM");
+          List<Reportee> reporteesList = response.data?.reporteesList ?? [];
+          String verticalCode = getUserVerticalCode(
+              verticalCode: userData?.verticalCode ?? "",
+              operationCatergory: userData?.operationCategory ?? "");
+
+          UserType userType = _getUserType(verticalCode);
           String userRole = userType.userStatus.name;
-          String verticalCode =
-              userData?.verticalCode?.toLowerCase() ?? UserType.blm.name;
-          await _setUserVerticalCodeInSecureStorage(verticalCode: verticalCode);
+
+          await _setUserVerticalCodeInSecureStorage(
+              verticalCode: userType.name.toLowerCase());
           String userAccessType = response.data?.reporteesList?.isEmpty ?? true
               ? UserAccessType.fieldExecutive.name
               : UserAccessType.abmOrACM.name;
-          await _setUserVerticalCodeInSecureStorage(verticalCode: verticalCode);
+          // await _setUserVerticalCodeInSecureStorage(verticalCode: verticalCode);
           final userProfileData =
               await _userAccountDatabaseConnector.updateUserProfileData(
                   sub: userData?.empCode ?? "",
-                  verticalCode: verticalCode,
+                  verticalCode: userType.name.toLowerCase(),
                   userRole: userRole,
                   isConsentRequired: userData?.isConsentRequired ?? true,
                   mobileNo: userData?.mobileNo ?? "",
                   designationCode: userData?.designationCode ?? "",
+                  operationCategory: userData?.operationCategory ?? "",
                   branchCode: userData?.branchCode ?? "",
                   reportingTo: userData?.reportingTo ?? "",
                   userAccessType: userAccessType,
@@ -138,6 +154,7 @@ class UserInfoRepositoryImpl extends UserInfoRepository {
         emailId: userData.email,
         mobileNo: userData.mobileNo,
         userRole: userRole,
+        operationCategory: userData.operationCategory,
         verticalCode: userData.verticalCode,
         isConsentRequired: userData.isConsentRequired,
         userType: userType,

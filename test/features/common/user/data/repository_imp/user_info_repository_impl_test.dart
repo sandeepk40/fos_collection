@@ -74,7 +74,8 @@ void main() {
       mobileNo: "9678006780",
       isConsentRequired: true,
       reportingTo: "",
-      verticalCode: "");
+      verticalCode: "",
+      operationCategory: "");
   UserInfoResponseData userInfoResponseData = UserInfoResponseData(
       reporteesList: [], rolesData: [], userData: userData, directReports: []);
   /*test("User Info Success Response", () async {

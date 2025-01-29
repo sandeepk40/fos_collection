@@ -24,6 +24,7 @@ extension UserTypeExtension on UserType {
         return UserRole.collections;
       case UserType.bpl:
       case UserType.b2w:
+      case UserType.unavailable:
         return UserRole.noAccess;
       default:
         return UserRole.businessAndCollections;

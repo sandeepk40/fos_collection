@@ -16,6 +16,8 @@ class UserInfoEntity with EquatableMixin {
   final bool? isConsentRequired;
   final UserAccessType? userAccessType;
   final List<Reportee>? reporteesList;
+  final String? endDate;
+  final String? active;
 
   UserInfoEntity(
       {this.empCode,
@@ -30,7 +32,9 @@ class UserInfoEntity with EquatableMixin {
       this.userRole = UserRole.businessAndCollections,
       this.userType = UserType.blm,
       this.userAccessType = UserAccessType.fieldExecutive,
-      this.reporteesList});
+      this.reporteesList,
+      this.endDate,
+      this.active});
 
   UserInfoEntity copyWith(
       {String? name,
@@ -52,6 +56,8 @@ class UserInfoEntity with EquatableMixin {
       userType: userType ?? this.userType,
       userAccessType: userAccessType ?? this.userAccessType,
       reporteesList: reporteesList ?? this.reporteesList,
+      endDate: endDate,
+      active: active,
     );
   }
 
@@ -81,7 +87,9 @@ class UserInfoEntity with EquatableMixin {
         userType,
         userAccessType,
         reporteesList,
-        operationCategory
+        operationCategory,
+        active,
+        endDate,
       ];
 }
 

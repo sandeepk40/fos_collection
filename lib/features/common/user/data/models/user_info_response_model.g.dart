@@ -77,6 +77,8 @@ UserData _$UserDataFromJson(Map<String, dynamic> json) => UserData(
       reportingTo: json['reportingTo'] as String? ?? '',
       verticalCode: json['verticalCode'] as String? ?? '',
       operationCategory: json['operationCategory'] as String? ?? '',
+      active: json['active'] as String? ?? 'A',
+      endDate: json['endDate'] as String? ?? '',
       isConsentRequired: json['isConsentRequired'] as bool? ?? true,
     );
 
@@ -90,5 +92,7 @@ Map<String, dynamic> _$UserDataToJson(UserData instance) => <String, dynamic>{
       'reportingTo': instance.reportingTo,
       'verticalCode': instance.verticalCode,
       'isConsentRequired': instance.isConsentRequired,
+      'endDate': instance.endDate,
+      'active': instance.active,
       'operationCategory': instance.operationCategory,
     };

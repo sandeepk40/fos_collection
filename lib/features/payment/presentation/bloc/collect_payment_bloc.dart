@@ -943,6 +943,13 @@ class CollectPaymentBloc
     return true;
   }
 
+  bool isTravelDebit200AmountValid({required double amount}) {
+    if (amount > MasterConfig.dataConfig.kTravelDebitExceed200Limit) {
+      return false;
+    }
+    return true;
+  }
+
   bool isTransactionAmountZero({required String transactionType}) {
     return (getTransactionTypeAmount(transactionType: transactionType))
             .toInt() ==
@@ -978,7 +985,15 @@ class CollectPaymentBloc
 
   TransactionErrorData validateTransactionTypeAmount(
       {required String transactionType, required double amount}) {
-    if (transactionType == kTravelDebt) {
+    if (transactionType == kTravelDebt || transactionType == kTravelDebit) {
+      if (paymentEntity.recordPtpEntity.allocatedAccountEntity?.accountType ==
+          kFinnone) {
+        return TransactionErrorData(
+            transactionErrorMessage: isTravelDebit200AmountValid(amount: amount)
+                ? ""
+                : kTravelDebitErrorMessage(),
+            isValid: isTravelDebit200AmountValid(amount: amount));
+      }
       return TransactionErrorData(
           transactionErrorMessage: isTravelDebtAmountValid(amount: amount)
               ? ""

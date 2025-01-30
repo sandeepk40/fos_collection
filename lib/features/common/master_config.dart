@@ -58,6 +58,7 @@ class _MasterDataConfig {
   int kFEsOfflineAmountCollectionLimit = 300000;
   int kFEsOfflineNoOfRecipeCollectionLimit = 7;
   int kTravelDebtExceedLimit = 500;
+  int kTravelDebitExceed200Limit = 200;
   String viewSOASuccessFileName = "Success.html";
   String viewSOAContractNotExist = "ContractNotExist.html";
   String viewSOAUnderMaintenance = "ContrLvlMainatInProg.html";

@@ -424,7 +424,7 @@ class CollectPaymentBloc
         .recordPtpEntity.selectSubDispositionEntity!.name
         .contains(kDynamicQR);
 
-    if ((getTransactionTypeAmount(transactionType: kInstallmentAmount)?? 0.0) >
+    if ((getTransactionTypeAmount(transactionType: kInstallmentAmount) ?? 0.0) >
         getLimitOfMode()) {
       sourceOfFundInitailSetup();
     }
@@ -649,28 +649,24 @@ class CollectPaymentBloc
               0;
           if (paymentEntity.recordPtpEntity.selectSubDispositionEntity!.name
                   .contains(kCash) &&
-              sourceOfFundCash != null &&
               (state.paymentEntity?.totalTransactionAmount?.toDouble() ?? 0.0) >
                   sourceOfFundCash) {
             paymentEntity.isSourceOfFundEnable = true;
           } else if (paymentEntity
                   .recordPtpEntity.selectSubDispositionEntity!.name
                   .contains(kCheque) &&
-              sourceOfFundCheque != null &&
               (state.paymentEntity?.totalTransactionAmount?.toDouble() ?? 0.0) >
                   sourceOfFundCheque) {
             paymentEntity.isSourceOfFundEnable = true;
           } else if (paymentEntity
                   .recordPtpEntity.selectSubDispositionEntity!.name
                   .contains(kDD) &&
-              sourceOfFundDD != null &&
               (state.paymentEntity?.totalTransactionAmount?.toDouble() ?? 0.0) >
                   sourceOfFundDD) {
             paymentEntity.isSourceOfFundEnable = true;
           } else if (paymentEntity
                   .recordPtpEntity.selectSubDispositionEntity!.name
                   .contains(kDynamicQR) &&
-              sourceOfFundDynamicQR != null &&
               (state.paymentEntity?.totalTransactionAmount?.toDouble() ?? 0.0) >
                   sourceOfFundDynamicQR) {
             paymentEntity.isSourceOfFundEnable = true;
@@ -916,7 +912,7 @@ class CollectPaymentBloc
             !CommonUtils.isAlphaNumeric(paymentEntity.ddNumber ?? "")) {
           isDataValid = false;
         }
-        
+
         if (paymentEntity.recordPtpEntity.selectSubDispositionEntity!.name
                 .contains(kDD) &&
             paymentEntity.ddNumber.toString().length < 6) {

@@ -57,6 +57,10 @@ class CollectPaymentBloc
   late UserLocationDbDataSourceImpl userLocationDbDataSourceImpl;
   late AllocatedAccountsRepository allocatedAccountsRepository;
   late RemoteConfigRepository remoteConfigRepository;
+  int sourceOfFundCash = 0;
+  int sourceOfFundCheque = 0;
+  int sourceOfFundDD = 0;
+  int sourceOfFundDynamicQR = 0;
   CollectPaymentBloc(
       {RecordPtpRepositoryManager? recordPtpMomRepository,
       PaymentRepositoryManager? paymentRepository,
@@ -395,20 +399,61 @@ class CollectPaymentBloc
 
   FutureOr<void> _initialSetup(InitialCollectPaymentEvent event,
       Emitter<CollectPaymentDataState> emit) async {
+    sourceOfFundCash = ((await remoteConfigRepository.getRemoteConfigData())
+                .sourceOfFundAmountCash ??
+            null) ??
+        0;
+    sourceOfFundCheque = ((await remoteConfigRepository.getRemoteConfigData())
+                .sourceOfFundAmountCheque ??
+            null) ??
+        0;
+    sourceOfFundDD = ((await remoteConfigRepository.getRemoteConfigData())
+                .sourceOfFundAmountDD ??
+            null) ??
+        0;
+
+    sourceOfFundDynamicQR =
+        ((await remoteConfigRepository.getRemoteConfigData())
+                    .sourceOfFundAmountDynamicQR ??
+                null) ??
+            0;
     paymentEntity =
         CollectionPaymentEntity(recordPtpEntity: event.recordPtpEntity!);
+    paymentEntity.sourceOfFund = MasterConfig.dataConfig.souceOfFund;
     paymentEntity.isAddTransactionButtonVisible = !paymentEntity
         .recordPtpEntity.selectSubDispositionEntity!.name
         .contains(kDynamicQR);
-    sourceOfFundInitailSetup();
+
+    if ((getTransactionTypeAmount(transactionType: kInstallmentAmount)?? 0.0) >
+        getLimitOfMode()) {
+      sourceOfFundInitailSetup();
+    }
     paymentEntity.transactionList = getTransactionDropDownValue();
     paymentEntity.dueFinonetransactionList = getDueFinoneTransactionList();
     paymentEntity.denominationList = [DenominationEntity("500", 0, 0)];
     emit(state.copyWith(key: UniqueKey(), paymentEntity: paymentEntity));
   }
 
+  int getLimitOfMode() {
+    if (paymentEntity.recordPtpEntity.selectSubDispositionEntity!.name
+        .contains(kCash)) {
+      return sourceOfFundCash;
+    } else if (paymentEntity.recordPtpEntity.selectSubDispositionEntity!.name
+        .contains(kCheque)) {
+      return sourceOfFundCheque;
+    } else if (paymentEntity.recordPtpEntity.selectSubDispositionEntity!.name
+        .contains(kDD)) {
+      return sourceOfFundDD;
+    } else if (paymentEntity.recordPtpEntity.selectSubDispositionEntity!.name
+        .contains(kDynamicQR)) {
+      return sourceOfFundDynamicQR;
+    } else {
+      paymentEntity.sourceOfFundEntity = null;
+    }
+    return 0;
+  }
+
   void sourceOfFundInitailSetup() {
-    paymentEntity.sourceOfFund = MasterConfig.dataConfig.souceOfFund;
     if (paymentEntity.sourceOfFund != null ||
         (paymentEntity.sourceOfFund?.isNotEmpty ?? false)) {
       paymentEntity.sourceOfFundEntity = SourceOfFundEntity(
@@ -561,22 +606,6 @@ class CollectPaymentBloc
 
   FutureOr<void> _getFieldChange(CollectPaymentFieldChangeEvent event,
       Emitter<CollectPaymentDataState> emit) async {
-    int? sourceOfFundCash =
-        ((await remoteConfigRepository.getRemoteConfigData())
-                .sourceOfFundAmountCash ??
-            null);
-    int? sourceOfFundCheque =
-        ((await remoteConfigRepository.getRemoteConfigData())
-                .sourceOfFundAmountCheque ??
-            null);
-    int? sourceOfFundDD = ((await remoteConfigRepository.getRemoteConfigData())
-            .sourceOfFundAmountDD ??
-        null);
-
-    int? sourceOfFundDynamicQR =
-        ((await remoteConfigRepository.getRemoteConfigData())
-                .sourceOfFundAmountDynamicQR ??
-            null);
     switch (event.selectField) {
       case CollectPaymentEnum.denominationList:
         {
@@ -645,6 +674,8 @@ class CollectPaymentBloc
               (state.paymentEntity?.totalTransactionAmount?.toDouble() ?? 0.0) >
                   sourceOfFundDynamicQR) {
             paymentEntity.isSourceOfFundEnable = true;
+          } else {
+            paymentEntity.sourceOfFundEntity = null;
           }
 
           paymentEntity.amountToBeReturned =

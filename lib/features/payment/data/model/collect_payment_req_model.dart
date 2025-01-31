@@ -159,10 +159,13 @@ class CollectPaymentRequestMapper {
     collectPaymentMap[paymentModeKey] = paymentEntity
         .recordPtpEntity.selectSubDispositionEntity?.name
         .toUpperCase();
-    collectPaymentMap[sourceOfFund] = {
-      sofFinnonecode: paymentEntity.sourceOfFundEntity?.code ?? "",
-      sofDesc: paymentEntity.sourceOfFundEntity?.value ?? "",
-    };
+    if (paymentEntity.sourceOfFundEntity != null) {
+      collectPaymentMap[sourceOfFund] = {
+        sofFinnonecode: paymentEntity.sourceOfFundEntity?.code ?? "",
+        sofDesc: paymentEntity.sourceOfFundEntity?.value ?? "",
+      };
+    }
+
     return collectPaymentMap;
   }
 

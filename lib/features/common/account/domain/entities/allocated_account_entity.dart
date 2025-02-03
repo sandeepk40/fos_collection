@@ -69,7 +69,8 @@ class AllocatedAccountEntity with EquatableMixin {
       this.srVisitStatusDspDate,
       this.srVisitStatusExpDate,
       this.nachOfflineStatus,
-      this.isRepaymentAboveTwoLakh});
+      this.isRepaymentAboveTwoLakh,
+      this.aum});
 
   final String accountName;
   final String loanAccountNumber;
@@ -125,6 +126,7 @@ class AllocatedAccountEntity with EquatableMixin {
   final DateTime? srVisitStatusExpDate;
   final String? nachOfflineStatus;
   final bool? isRepaymentAboveTwoLakh;
+  final double? aum;
 
   AllocatedAccountEntity copyWith({
     String? accountName,
@@ -182,6 +184,7 @@ class AllocatedAccountEntity with EquatableMixin {
     DateTime? srVisitStatusExpDate,
     String? nachOfflineStatus,
     bool? isRepaymentAboveTwoLakh,
+    double? aum,
   }) {
     return AllocatedAccountEntity(
         accountName: accountName ?? this.accountName,
@@ -245,7 +248,8 @@ class AllocatedAccountEntity with EquatableMixin {
         srVisitStatusExpDate: srVisitStatusExpDate ?? this.srVisitStatusExpDate,
         nachOfflineStatus: nachOfflineStatus ?? this.nachOfflineStatus,
         isRepaymentAboveTwoLakh:
-            isRepaymentAboveTwoLakh ?? this.isRepaymentAboveTwoLakh);
+            isRepaymentAboveTwoLakh ?? this.isRepaymentAboveTwoLakh,
+        aum: aum ?? this.aum);
   }
 
   @override
@@ -292,6 +296,7 @@ class AllocatedAccountEntity with EquatableMixin {
         srVisitStatusDspDate,
         srVisitStatusExpDate,
         nachOfflineStatus,
-        isRepaymentAboveTwoLakh
+        isRepaymentAboveTwoLakh,
+        aum,
       ];
 }

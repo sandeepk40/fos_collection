@@ -166,6 +166,9 @@ class AllocatedAccountModel {
   @JsonKey(name: "isRepaymentAboveTwoLakh", defaultValue: false)
   final bool? isRepaymentAboveTwoLakh;
 
+  @JsonKey(name: "aum", defaultValue: 0.00)
+  late double? aum;
+
   AllocatedAccountModel({
     required this.loanAccountNumber,
     required this.accountType,
@@ -205,6 +208,7 @@ class AllocatedAccountModel {
     this.is3BrokenPTP,
     this.customerEmail,
     this.isRepaymentAboveTwoLakh,
+    this.aum,
   });
 
   factory AllocatedAccountModel.fromJson(Map<String, dynamic> json) =>

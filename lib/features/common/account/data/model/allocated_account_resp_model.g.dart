@@ -99,6 +99,7 @@ AllocatedAccountModel _$AllocatedAccountModelFromJson(
       customerEmail: json['customerEmail'] as String? ?? '',
       isRepaymentAboveTwoLakh:
           json['isRepaymentAboveTwoLakh'] as bool? ?? false,
+      aum: (json['aum'] as num?)?.toDouble() ?? 0.0,
     );
 
 Map<String, dynamic> _$AllocatedAccountModelToJson(
@@ -142,6 +143,7 @@ Map<String, dynamic> _$AllocatedAccountModelToJson(
       'branchCode': instance.loanAccountBranchCode,
       'customerEmail': instance.customerEmail,
       'isRepaymentAboveTwoLakh': instance.isRepaymentAboveTwoLakh,
+      'aum': instance.aum,
     };
 
 ContactNumberListModel _$ContactNumberListModelFromJson(

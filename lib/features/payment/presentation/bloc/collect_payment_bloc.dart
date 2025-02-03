@@ -424,7 +424,7 @@ class CollectPaymentBloc
         .recordPtpEntity.selectSubDispositionEntity!.name
         .contains(kDynamicQR);
 
-    if ((getTransactionTypeAmount(transactionType: kInstallmentAmount) ?? 0.0) >
+    if ((getTransactionTypeAmount(transactionType: kInstallmentAmount)) >
         getLimitOfMode()) {
       sourceOfFundInitailSetup();
     }
@@ -670,10 +670,8 @@ class CollectPaymentBloc
               (state.paymentEntity?.totalTransactionAmount?.toDouble() ?? 0.0) >
                   sourceOfFundDynamicQR) {
             paymentEntity.isSourceOfFundEnable = true;
-          } else {
-            paymentEntity.sourceOfFundEntity = null;
           }
-
+          
           paymentEntity.amountToBeReturned =
               paymentEntity.totalReceivedAmount! >
                       paymentEntity.totalTransactionAmount!

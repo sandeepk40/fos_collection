@@ -29,11 +29,14 @@ final class VerifyOtpDataState extends Equatable {
     final int? otpExpiryDurationMinute,
     final int? otpExpiryDurationSecond,
     final bool? isApiCall,
+    final AddContactNumberOperations? addContactNumberOperations,
   }) {
     return VerifyOtpDataState(
       key: key ?? this.key,
       status: status ?? this.status,
       alert: alert,
+      addContactNumberOperations:
+          addContactNumberOperations ?? this.addContactNumberOperations,
       toastMessage: toastMessage,
       isShowLoader: isShowLoader ?? this.isShowLoader,
       isOtpResend: isOtpResend ?? this.isOtpResend,
@@ -56,6 +59,7 @@ final class VerifyOtpDataState extends Equatable {
   final int? otpExpiryDurationMinute;
   final int? otpExpiryDurationSecond;
   final bool? isApiCall;
+  final AddContactNumberOperations? addContactNumberOperations;
 
   const VerifyOtpDataState({
     this.key,
@@ -64,6 +68,7 @@ final class VerifyOtpDataState extends Equatable {
     this.toastMessage,
     this.isShowLoader,
     this.isOtpResend,
+    this.addContactNumberOperations,
     this.isPrimaryOtpVerified,
     this.otpExpiryDurationMinute,
     this.isApiCall,
@@ -81,6 +86,7 @@ final class VerifyOtpDataState extends Equatable {
         isPrimaryOtpVerified,
         otpExpiryDurationMinute,
         otpExpiryDurationSecond,
-        isApiCall
+        isApiCall,
+        addContactNumberOperations
       ];
 }

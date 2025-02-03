@@ -12,6 +12,7 @@ import "package:dls/widgets/drop_down/drop_down_widget.dart";
 import "package:dls/widgets/text_field/outlined_text_field_widget_v2.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
+import "../../../../../../core/collection_enums.dart";
 import "../../../../../../core/constants/app_constants.dart";
 import "../../../../../../core/components/custom_loading_indicator.dart";
 import "../../../../../../core/components/search_widget_component.dart";
@@ -138,6 +139,7 @@ class _AddContactScreenViewState extends State<AddContactScreenView> {
           }
           if (state.status == AddContactStatus.success) {
             widget.addContactScreenActions?.openOtpVerifictaionAddContactScreen(
+              addContactNumberOperations:  AddContactNumberOperations.addAndVerify,
               hpaNumber: widget.hpaNumber,
               contactNumberEntity: widget.contactNumberList,
               primaryAddressEntity: widget.primaryAddressEntity,

@@ -1,6 +1,7 @@
 import "dart:async";
 import "package:equatable/equatable.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
+import "../../../../../core/collection_enums.dart";
 import "../../../../common/add_address/data/datasource/remote/add_address_api.dart";
 import "../../../../common/add_address/data/repository_impl/add_address_repository_impl.dart";
 import "../../../../../network/network_service.dart";
@@ -210,14 +211,14 @@ class AddContactBloc extends Bloc<AddContactEvent, AddContactDataState> {
 
     Result<AddAddressResponseModel>? result =
         await addAddressRepository?.addContactNumberForHpa(
-      hpaNumber: hpaNumber,
-      phoneNumber: customerNumber,
-      addAddressEntity: addAddressEntity,
-      addressType: addressType,
-      contactNumberEntity: contactNumberEntity,
-      isUnverified: isUnverified,
-      verify: verify,
-    );
+            hpaNumber: hpaNumber,
+            phoneNumber: customerNumber,
+            addAddressEntity: addAddressEntity,
+            addressType: addressType,
+            contactNumberEntity: contactNumberEntity,
+            isUnverified: isUnverified,
+            verify: verify,
+            addContactNumberOperations: AddContactNumberOperations.add);
     if (result is Success<AddAddressResponseModel>) {
       emit(state.copyWith(
         key: generateCounter(),

@@ -60,6 +60,11 @@ class MockAllocatedAccountSyncDBSource implements AllocatedAccountSyncDBSource {
   }
 
   @override
+  Future<bool> isAllocationAvailable({required String hpaNumber}) {
+    return Future.value(true);
+  }
+
+  @override
   Future<bool> clearAllocatedAccountsOldThan(DateTime date) {
     // TODO: implement clearAllocatedAccountsOldThan
     throw UnimplementedError();

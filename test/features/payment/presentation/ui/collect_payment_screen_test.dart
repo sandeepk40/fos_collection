@@ -106,6 +106,11 @@ class MockAllocatedAccountSyncDBSource implements AllocatedAccountSyncDBSource {
   }
 
   @override
+  Future<bool> isAllocationAvailable({required String hpaNumber}) {
+    return Future.value(true);
+  }
+
+  @override
   Future<bool> clearAllocatedAccountsOldThan(DateTime date) {
     // TODO: implement clearAllocatedAccountsOldThan
     throw UnimplementedError();
@@ -553,7 +558,7 @@ void main() {
         child: CollectPaymentScreen(),
       ),
     );
-   
+
     newPaymentDropdownList();
     await tester.pumpWidget(widget);
     await tester.binding.setSurfaceSize(Size(1064, 768));
@@ -622,7 +627,7 @@ void main() {
         allocatedAccountsRepository: MockAllocatedAccountsRepository(),
         systemStatusManager: MockSystemStatusManager(),
         remoteConfigRepository: MockRemoteConfigRepository());
-   
+
     oldPaymentDropdownList();
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<CollectPaymentBloc>(
@@ -700,7 +705,7 @@ void main() {
         systemStatusManager: MockSystemStatusManager(),
         paymentRepository: paymentRepositoryImpl,
         remoteConfigRepository: MockRemoteConfigRepository());
-    
+
     newPaymentDropdownList();
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<CollectPaymentBloc>(
@@ -771,7 +776,7 @@ void main() {
         allocatedAccountsRepository: MockAllocatedAccountsRepository(),
         paymentRepository: paymentRepositoryImpl,
         remoteConfigRepository: MockRemoteConfigRepository());
-  
+
     newPaymentDropdownList();
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<CollectPaymentBloc>(
@@ -1387,7 +1392,6 @@ void main() {
     collectPaymentBloc
         .add(getCollectionFieldChangeEvent(CollectPaymentEnum.contact));
 
-
     // collectPaymentBloc.paymentEntity.transactionList![0].value = 200;
     // collectPaymentBloc.paymentEntity.transactionList![0].selectedChildName =
     //     "MLS";
@@ -1967,9 +1971,9 @@ void main() {
         allocatedAccountsRepository: MockAllocatedAccountsRepository(),
         paymentRepository: paymentRepositoryImpl,
         remoteConfigRepository: MockRemoteConfigRepository());
-  
+
     oldPaymentDropdownList();
-  
+
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<CollectPaymentBloc>(
         create: (_) => collectPaymentBloc

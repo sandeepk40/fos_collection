@@ -167,6 +167,12 @@ enum NachCurrentStatusTypes {
   none;
 }
 
+enum AddContactNumberOperations {
+  verify,
+  add,
+  addAndVerify,
+}
+
 enum RectifyReceiptType { currentReceipt, rejectedReceipt, unBatchedReceipt }
 
 enum ConsumedLimitType { apiFailed, withInLimit, exceedLimit }

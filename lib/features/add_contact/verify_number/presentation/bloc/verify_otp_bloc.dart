@@ -5,6 +5,7 @@ import "package:flutter_bloc/flutter_bloc.dart";
 import "package:get_ip_address/get_ip_address.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
+import "../../../../../core/collection_enums.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/entity/contact_number_entity.dart";
@@ -47,6 +48,7 @@ class VerifyOtpBloc extends Bloc<VerifyOtpEvent, VerifyOtpDataState> {
   final AllocatedAccountSyncDBSource allocatedAccountSyncDBSource;
   final GenerateOtpRepository _generateOtpRepository;
   final String otpExpired = "OTPEXPIRED";
+  late AddContactNumberOperations? addContactNumberOperations;
 
   VerifyOtpBloc(
       {NetworkConnectivityInfo? connectivityInfo,
@@ -80,6 +82,9 @@ class VerifyOtpBloc extends Bloc<VerifyOtpEvent, VerifyOtpDataState> {
 
   Future<void> _eventOnOtpStartTimer(
       OnOtpStartTimer event, Emitter<VerifyOtpDataState> emit) async {
+    addContactNumberOperations = event.addContactNumberOperations == null
+        ? AddContactNumberOperations.verify
+        : AddContactNumberOperations.addAndVerify;
     await _startTimer(emit);
   }
 
@@ -258,14 +263,14 @@ class VerifyOtpBloc extends Bloc<VerifyOtpEvent, VerifyOtpDataState> {
 
     Result<AddAddressResponseModel>? result =
         await addAddressRepository?.addContactNumberForHpa(
-      hpaNumber: hpaNumber,
-      phoneNumber: customerNumber ?? "",
-      addAddressEntity: addAddressEntity,
-      addressType: addressType,
-      contactNumberEntity: contactNumberEntity,
-      isUnverified: isUnverified,
-      verify: verify,
-    );
+            hpaNumber: hpaNumber,
+            phoneNumber: customerNumber ?? "",
+            addAddressEntity: addAddressEntity,
+            addressType: addressType,
+            contactNumberEntity: contactNumberEntity,
+            isUnverified: isUnverified,
+            verify: verify,
+            addContactNumberOperations: addContactNumberOperations);
     if (result is Success<AddAddressResponseModel>) {
       emit(state.copyWith(
           key: generateCounter(),

@@ -5,10 +5,11 @@ sealed class VerifyOtpEvent extends Equatable {
 }
 
 final class OnOtpStartTimer extends VerifyOtpEvent {
-  OnOtpStartTimer();
+  final AddContactNumberOperations? addContactNumberOperations;
+  OnOtpStartTimer({this.addContactNumberOperations});
 
   @override
-  List<Object?> get props => [];
+  List<Object?> get props => [addContactNumberOperations];
 }
 
 final class OnResendOtp extends VerifyOtpEvent {

@@ -62,7 +62,7 @@ class AddContactDialogHelper {
       context: buildContext,
       builder: (BuildContext context) {
         return CustomDialogBoxWidget(
-            image: AppAsset.document_warning,
+            image: AppAsset.document_success,
             title: title,
             isCloseButtonVisible: isCloseButtonVisible ?? false,
             onCloseButtonClick: () {

@@ -91,5 +91,8 @@ class AddAddressRequestModel {
     this.verify,
   });
 
+  factory AddAddressRequestModel.fromJson(Map<String, dynamic> json) =>
+      _$AddAddressRequestModelFromJson(json);
+
   Map<String, dynamic> toJson() => _$AddAddressRequestModelToJson(this);
 }

@@ -1,5 +1,6 @@
 import "package:network/repository/models/result.dart";
 
+import "../../../../../core/collection_enums.dart";
 import "../../../../../core/entity/contact_number_entity.dart";
 import "../../data/model/add_address_response_model.dart";
 import "../entities/add_address_entity.dart";
@@ -22,13 +23,13 @@ abstract class AddAddressRepository {
       required String email,
       required AddAddressEntity addAddressEntity});
 
-  Future<Result<AddAddressResponseModel>> addContactNumberForHpa({
-    required String hpaNumber,
-    required String phoneNumber,
-    required String addressType,
-    required List<ContactNumberEntity> contactNumberEntity,
-    required AddAddressEntity addAddressEntity,
-    required bool isUnverified,
-    required bool verify,
-  });
+  Future<Result<AddAddressResponseModel>> addContactNumberForHpa(
+      {required String hpaNumber,
+      required String phoneNumber,
+      required String addressType,
+      required List<ContactNumberEntity> contactNumberEntity,
+      required AddAddressEntity addAddressEntity,
+      required bool isUnverified,
+      required bool verify,
+      AddContactNumberOperations? addContactNumberOperations});
 }

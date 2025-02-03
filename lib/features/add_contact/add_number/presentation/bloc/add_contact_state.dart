@@ -25,6 +25,7 @@ final class AddContactDataState extends Equatable {
   final bool? isNumberDuplicate;
   final bool? isSearched;
   final bool isSaveWithoutOtp;
+  final AddContactNumberOperations? addContactNumberOperations;
 
   const AddContactDataState({
     this.data,
@@ -35,6 +36,7 @@ final class AddContactDataState extends Equatable {
     this.isShowLoader,
     this.isNumberDuplicate,
     this.isSearched,
+    this.addContactNumberOperations,
     this.isSaveWithoutOtp = false,
   });
 
@@ -48,6 +50,7 @@ final class AddContactDataState extends Equatable {
     final bool? isNumberDuplicate,
     final bool? isSearched,
     final bool? isSaveWithoutOtp,
+    final AddContactNumberOperations? addContactNumberOperations,
   }) {
     return AddContactDataState(
       key: key ?? this.key,
@@ -58,6 +61,7 @@ final class AddContactDataState extends Equatable {
       isShowLoader: isShowLoader ?? this.isShowLoader,
       isNumberDuplicate: isNumberDuplicate ?? this.isNumberDuplicate,
       isSearched: isSearched ?? this.isSearched,
+      addContactNumberOperations: addContactNumberOperations ?? this.addContactNumberOperations,
       isSaveWithoutOtp: isSaveWithoutOtp ?? this.isSaveWithoutOtp,
     );
   }
@@ -73,5 +77,6 @@ final class AddContactDataState extends Equatable {
         isNumberDuplicate,
         isSearched,
         isSaveWithoutOtp,
+        addContactNumberOperations
       ];
 }

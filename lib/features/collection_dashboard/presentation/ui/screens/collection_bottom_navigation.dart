@@ -1,4 +1,6 @@
 import "dart:io";
+import 'package:url_launcher/url_launcher.dart' as urlLauncher;
+import "package:config/config.dart";
 import "package:dls/assets/app_asset.dart";
 import "package:dls/assets/constants.dart";
 import "package:dls/assets/f_o_s_icons_icons.dart";
@@ -10,10 +12,13 @@ import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/fonts/app_fonts.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
+import "package:url_launcher/url_launcher_string.dart";
 import "../../../../../core/components/section_container.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../claims/add_claims/presentation/ui/add_claims_screen.dart";
+import "../../../../common/services/data/respository_impl/remote_config_repository_impl.dart";
+import "../../../../common/services/domain/repository/remote_config_repository.dart";
 import "../../../../deposition/unbatched_deposition/presentation/bloc/deposition_bloc.dart";
 import "../../../../deposition/unbatched_deposition/presentation/ui/unbatched_deposition_screen.dart";
 import "../../../../helpdesk/helpdesk/presentation/ui/helpdesk_ticket_screen.dart";
@@ -30,6 +35,7 @@ import "app_inaccessible_screen.dart";
 import "home_screen.dart";
 
 class CollectionBottomNavigationView extends StatefulWidget {
+
   CollectionBottomNavigationView(
       {Key? key,
       required this.onCollectionToggleCallback,
@@ -55,6 +61,8 @@ class _CollectionBottomNavigationViewState
   PersistentBottomSheetController? sheetController;
   List<BottomNavigationBarItem> bottomList = <BottomNavigationBarItem>[];
 
+  late RemoteConfigRepository remoteConfigRepository;
+
   @override
   void initState() {
     super.initState();
@@ -64,6 +72,7 @@ class _CollectionBottomNavigationViewState
 
     _tabController = TabController(
         length: 5, vsync: this, initialIndex: _currentPageNotifier.value);
+    this.remoteConfigRepository = RemoteConfigRepositoryImpl();
   }
 
   @override
@@ -365,6 +374,7 @@ class _CollectionBottomNavigationViewState
       FOSIcons.support_agent_black,
       FOSIcons.upload_icon,
       FOSIcons.link,
+      FOSIcons.pending_actions_black,
     ];
 
     final List<String> gridFirstTitleList = [
@@ -372,12 +382,14 @@ class _CollectionBottomNavigationViewState
       context.collectionCommonLocalization.helpdeskText,
       context.collectionCommonLocalization.uploadDebugText,
       context.collectionCommonLocalization.quickLink,
+      context.collectionCommonLocalization.pdd,
     ];
 
     final List<String> networkSensitiveMenuOptions = [
       context.collectionCommonLocalization.suggestedRoutePlan,
       context.collectionCommonLocalization.helpdeskText,
       context.collectionCommonLocalization.quickLink,
+      context.collectionCommonLocalization.pdd,
     ];
 
     return ClipRRect(
@@ -469,6 +481,10 @@ class _CollectionBottomNavigationViewState
                         break;
                       case 4:
                         {
+                          launchPDDUrl();
+                        }
+                      case 5:
+                        {
                           Navigator.push(
                             context,
                             MaterialPageRoute(
@@ -517,5 +533,22 @@ class _CollectionBottomNavigationViewState
       },
       barrierDismissible: false,
     );
+  }
+
+  Future<void> launchPDDUrl() async {
+    String? pdd =
+        (await remoteConfigRepository.getRemoteConfigData()).pddUrl;
+    if(pdd!.isNotEmpty)
+      {
+        String redirectUri =pdd;
+        var parsedUrl = Uri.parse(redirectUri);
+        if (await urlLauncher.canLaunchUrl(parsedUrl)) {
+          await urlLauncher.launchUrl(parsedUrl,
+              mode: LaunchMode.externalApplication);
+        }
+      }
+    else{
+      return;
+    }
   }
 }

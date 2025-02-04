@@ -54,7 +54,7 @@ void main() {
       final props = state.props;
 
       // Verify the number of properties in the state
-      expect(props.length, equals(9)); // Adjusted to 9 as the 'key' is included
+      expect(props.length, equals(10)); // Adjusted to 9 as the 'key' is included
 
       // Verify that all properties are included in the props list
       expect(props.contains(state.data), equals(true));

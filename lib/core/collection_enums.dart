@@ -154,6 +154,7 @@ enum AlertType {
   aicPendingStatus,
   linkedLoans,
   nachStatus,
+  rcUpdateStatus,
   none,
 }
 

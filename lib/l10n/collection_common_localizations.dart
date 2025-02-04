@@ -767,6 +767,11 @@ abstract class CollectionCommonLocalizations {
   ///
   /// In en, this message translates to:
   /// **'Parameters'**
+  String get pdd;
+  /// No description provided for @pdd.
+  ///
+  /// In en, this message translates to:
+  /// **'PDD'**
   String get parameters;
 
   /// No description provided for @noOfCases.
@@ -1277,6 +1282,11 @@ abstract class CollectionCommonLocalizations {
   ///
   /// In en, this message translates to:
   /// **'Register NACH(Inactive)'**
+  String get rcUpdateNo;
+  /// No description provided for @rcUpdateNo.
+  ///
+  /// In en, this message translates to:
+  /// **'Register rcUpdateNo'**
   String get nachInActive;
 
   /// No description provided for @nachPending.

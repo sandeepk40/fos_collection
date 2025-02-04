@@ -29,6 +29,8 @@ class CustomerCardAlertListItemWidget extends StatelessWidget {
   final String? userMessageTitle;
   final String? userMessageInfo;
   final bool? isEnable;
+  final String? suffixText;
+  final AlertType? alertType;
 
   CustomerCardAlertListItemWidget(
       {this.prefixIcon,
@@ -46,10 +48,15 @@ class CustomerCardAlertListItemWidget extends StatelessWidget {
       this.onClickAlert,
       this.alertEntity,
       this.userMessageTitle,
-      this.userMessageInfo});
+      this.userMessageInfo,
+        this.suffixText,
+        this.alertType});
 
   @override
   Widget build(BuildContext context) {
+     // Check if alertEntity is null and handle accordingly
+    final alertEntitySafe = alertEntity ?? AccountDetailsAlertEntity(alertType: alertType ?? AlertType.none, ); // Provide a default empty instance
+
     ValueNotifier<bool> valueNotifierInfoWindow = ValueNotifier(false);
 
     return Column(
@@ -70,15 +77,15 @@ class CustomerCardAlertListItemWidget extends StatelessWidget {
                       child: RichText(
                         text: TextSpan(children: [
                           TextSpan(
-                              text: _getBubbleMessage(context, alertEntity),
+                              text: _getBubbleMessage(context, alertEntitySafe),
                               style: AppFonts.georamaRegular12),
                           TextSpan(
-                              text: alertEntity?.amount != null
-                                  ? "${CommonUtils.formatAmountWithCommas(alertEntity?.amount ?? 0)}"
-                                  : alertEntity?.date,
+                              text: alertEntitySafe?.amount != null
+                                  ? "${CommonUtils.formatAmountWithCommas(alertEntitySafe?.amount ?? 0)}"
+                                  : alertEntitySafe?.date,
                               style: AppFonts.georamaSemiBold12),
                           TextSpan(
-                              text: alertEntity?.alertType ==
+                              text: alertEntitySafe?.alertType ==
                                       AlertType.aicPendingStatus
                                   ? " ${context.allocatedAccountLocalization.pendingFoCustomer} "
                                   : null,
@@ -106,10 +113,11 @@ class CustomerCardAlertListItemWidget extends StatelessWidget {
         ),
         InkWell(
           onTap: () {
-            switch (alertEntity?.alertType ?? AlertType.none) {
+            switch (alertEntitySafe?.alertType ?? AlertType.none) {
               case AlertType.nachStatus:
+              case AlertType.rcUpdateStatus:
               case AlertType.linkedLoans:
-                onClickAlert?.call(alertEntity?.alertType ?? AlertType.none);
+                onClickAlert?.call(alertEntitySafe?.alertType ?? AlertType.none);
                 break;
 
               case AlertType.settlement:
@@ -121,7 +129,7 @@ class CustomerCardAlertListItemWidget extends StatelessWidget {
               case AlertType.none:
               case AlertType.legalInitiated:
               case AlertType.repossessStatus:
-                onClickAlert?.call(alertEntity?.alertType ?? AlertType.none);
+                onClickAlert?.call(alertEntitySafe?.alertType ?? AlertType.none);
                 break;
             }
           },
@@ -152,23 +160,25 @@ class CustomerCardAlertListItemWidget extends StatelessWidget {
                       key: key,
                       prefixIcon,
                       size: Constants.kSize20,
-                      color: context.getColor(_getIconColor(alertEntity))),
+                      color: context.getColor(_getIconColor(alertEntitySafe))),
                   Expanded(
                     child: Padding(
                       padding: const EdgeInsets.only(left: Constants.kPadding8),
                       child: Text(
-                        _getAlertTitle(context, alertEntity) ?? "",
+                        _getAlertTitle(context, alertEntitySafe) ?? "",
                         style: fontStyle ?? AppFonts.georamaMedium14,
                       ),
                     ),
                   ),
-                  Icon(
-                      key: key,
+                  Text(suffixText ?? "", style:TextStyle(fontSize: Constants.kSize14, color: context.getColor(AppColor.secondary_blue))),
+                  alertEntitySafe!.alertType!= AlertType.rcUpdateStatus?  Icon(
+                      key:
+                      key,
                       suffixIcon,
                       size: Constants.kSize16,
                       color: context.getColor((isEnable ?? false)
                           ? AppColor.secondary_blue
-                          : AppColor.primary_dark_grey)),
+                          : AppColor.dark_error_red)) :Container()
                 ],
               ),
             ),
@@ -193,6 +203,8 @@ class CustomerCardAlertListItemWidget extends StatelessWidget {
           return "$legalInitated ${context.allocatedAccountLocalization.on} ${alertEntity!.date}";
         }
         return legalInitated;
+      case AlertType.rcUpdateStatus:
+        return "${context.allocatedAccountLocalization.rcUpdatedText}";
       case AlertType.nachStatus:
         String value = CommonUtils.capitalizeEachWord(
             (alertEntity?.loanBankAccount?.nachStatus ?? kInActive)
@@ -235,6 +247,8 @@ class CustomerCardAlertListItemWidget extends StatelessWidget {
         return "${context.allocatedAccountLocalization.settlementValidTill} : ";
       case AlertType.legalInitiated:
         break;
+      case AlertType.rcUpdateStatus:
+        break;
       case AlertType.nachStatus:
         break;
       case AlertType.linkedLoans:
@@ -253,6 +267,7 @@ class CustomerCardAlertListItemWidget extends StatelessWidget {
     switch (alertEntity?.alertType ?? AlertType.none) {
       case AlertType.legalInitiated:
       case AlertType.nachStatus:
+      case AlertType.rcUpdateStatus:
       case AlertType.repossessStatus:
         return AppColor.dark_error_red;
 

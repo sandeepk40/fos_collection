@@ -503,11 +503,8 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
         recordPtpMomEntity.consumedLimitType = ConsumedLimitType.exceedLimit;
       }
     } else if (result is Fail) {
-      FirebaseCrashlytics.instance.recordError(
-          Exception(
-              "Consumed Limit API Failed for ${UserSessionInfo().userInfoEntity.name}: ${CommonUtils.getEmpCodeLastFourCharacters()}"),
-          null,
-          fatal: true);
+      FirebaseCrashlytics.instance.log(
+          "Consumed Limit API Failed for ${UserSessionInfo().userInfoEntity.name}: ${CommonUtils.getEmpCodeLastFourCharacters()}");
       recordPtpMomEntity.consumedLimitType = ConsumedLimitType.apiFailed;
     }
     emit(state.copyWith(showLoader: false));

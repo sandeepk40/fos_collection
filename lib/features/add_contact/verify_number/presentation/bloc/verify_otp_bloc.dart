@@ -234,6 +234,53 @@ class VerifyOtpBloc extends Bloc<VerifyOtpEvent, VerifyOtpDataState> {
     }
   }
 
+  String getContactTypeLabel(
+      {required List<ContactNumberEntity> contactNumberEntity,
+      required String customerNumber}) {
+    try {
+      String getLatestType = "";
+      int number = 0;
+      List<ContactNumberEntity> verifiedContactEntity = [];
+
+      if (addContactNumberOperations ==
+          AddContactNumberOperations.addAndVerify) {
+        for (ContactNumberEntity value in contactNumberEntity) {
+          if (value.id != null && value.isUnverified == false) {
+            verifiedContactEntity.add(value);
+          }
+        }
+        if (verifiedContactEntity.isEmpty) {
+          return kPrimaryNumber;
+        } else if (verifiedContactEntity.length == 2) {
+          return "$kAlternateContact 1";
+        } else {
+          ContactNumberEntity lastContactNumberEntity =
+              verifiedContactEntity[verifiedContactEntity.length - 1];
+          if (lastContactNumberEntity.type?.startsWith(kAlternateContact) ==
+              true) {
+            getLatestType =
+                lastContactNumberEntity.type ?? "$kAlternateContact 1";
+            number =
+                int.parse(getLatestType.substring(getLatestType.length - 1));
+            number++;
+            return "$kAlternateContact $number";
+          }
+        }
+      }
+
+      if (addContactNumberOperations == AddContactNumberOperations.verify) {
+        for (ContactNumberEntity value in contactNumberEntity) {
+          if (value.phoneNumber == customerNumber) {
+            return value.type ?? "$kAlternateContact 1";
+          }
+        }
+      }
+      return "$kAlternateContact 1";
+    } catch (e) {
+      return "$kAlternateContact 1";
+    }
+  }
+
   FutureOr<void> _addContact({
     required String hpaNumber,
     required String? customerNumber,
@@ -267,6 +314,9 @@ class VerifyOtpBloc extends Bloc<VerifyOtpEvent, VerifyOtpDataState> {
             phoneNumber: customerNumber ?? "",
             addAddressEntity: addAddressEntity,
             addressType: addressType,
+            contactType: getContactTypeLabel(
+                contactNumberEntity: contactNumberEntity,
+                customerNumber: customerNumber ?? ""),
             contactNumberEntity: contactNumberEntity,
             isUnverified: isUnverified,
             verify: verify,

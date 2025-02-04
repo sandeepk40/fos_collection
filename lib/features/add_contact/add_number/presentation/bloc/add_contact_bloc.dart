@@ -178,6 +178,51 @@ class AddContactBloc extends Bloc<AddContactEvent, AddContactDataState> {
     emit(state.copyWith(isSaveWithoutOtp: !state.isSaveWithoutOtp));
   }
 
+  String getContactTypeLabel(
+      {required List<ContactNumberEntity> contactNumberEntity}) {
+    try {
+      String getLatestType = "";
+      int number = 0;
+      List<int> unverifiedId = [];
+      List<ContactNumberEntity> unverifiedContactNumber = [];
+
+      if (contactNumberEntity.isEmpty) {
+        return kPrimaryNumber;
+      }
+
+      for (ContactNumberEntity value in contactNumberEntity) {
+        if (value.id != null && value.isUnverified == true) {
+          unverifiedContactNumber.add(value);
+        }
+      }
+
+      if (unverifiedContactNumber.isEmpty) {
+        return "$kMobileNumber 1";
+      } else {
+        for (ContactNumberEntity value in unverifiedContactNumber) {
+          unverifiedId.add(value.id ?? 0);
+        }
+      }
+      unverifiedId.sort();
+      for (ContactNumberEntity value in unverifiedContactNumber) {
+        if (value.id == unverifiedId.last) {
+          if (value.type?.startsWith(kMobileNumber) == true) {
+            getLatestType = value.type ?? "$kMobileNumber 1";
+            number =
+                int.parse(getLatestType.substring(getLatestType.length - 1));
+            number++;
+            return "$kMobileNumber $number";
+          } else {
+            return "$kMobileNumber 1";
+          }
+        }
+      }
+      return "$kMobileNumber 1";
+    } catch (e) {
+      return "$kMobileNumber 1";
+    }
+  }
+
   FutureOr<void> _addContact({
     required String hpaNumber,
     required String customerNumber,
@@ -218,6 +263,7 @@ class AddContactBloc extends Bloc<AddContactEvent, AddContactDataState> {
             contactNumberEntity: contactNumberEntity,
             isUnverified: isUnverified,
             verify: verify,
+            contactType: getContactTypeLabel(contactNumberEntity: contactNumberEntity),
             addContactNumberOperations: AddContactNumberOperations.add);
     if (result is Success<AddAddressResponseModel>) {
       emit(state.copyWith(

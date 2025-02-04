@@ -31,5 +31,6 @@ abstract class AddAddressRepository {
       required AddAddressEntity addAddressEntity,
       required bool isUnverified,
       required bool verify,
+      required String contactType,
       AddContactNumberOperations? addContactNumberOperations});
 }

@@ -168,21 +168,20 @@ class AddAddressRepositoryImpl extends AddAddressRepository {
       required String addressType,
       required AddAddressEntity addAddressEntity,
       required bool isUnverified,
+      required String contactType,
       required bool verify,
       AddContactNumberOperations? addContactNumberOperations}) async {
     if (await networkInfo.isConnected() == false) {
       return Result.failure(ErrorResponse("", [noInternetConnection]));
     }
     try {
-      String contactTypeNotAdded =
-          CommonUtils.getContactTypeNotAdded(contactNumberEntity);
       AddAddressRequestModel addAddressRequestModel = AddAddressRequestModel(
         isPrimaryNumber: true,
         isPrimaryAddress: false,
         isAddContact: true,
         city: addAddressEntity.cityVillage,
         state: addAddressEntity.state,
-        contactType: isUnverified ? "Mobile number" : contactTypeNotAdded,
+        contactType: contactType,
         addressType: addressType,
         zipCode: addAddressEntity.pincode,
         addressLine1: addAddressEntity.addressLine1,

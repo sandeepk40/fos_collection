@@ -118,7 +118,7 @@ class _FiLocationHistoryDetailState extends State<FiLocationHistoryDetail> {
                         CommonUtils.openMap(
                             context,
                             widget.fILocationHistory?.latitude ?? 0,
-                            widget.fILocationHistory?.latitude ?? 0);
+                            widget.fILocationHistory?.longitude ?? 0);
                       },
                       child: Text(
                         kViewMap,

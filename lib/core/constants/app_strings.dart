@@ -57,7 +57,6 @@ const String kTotalOverdue = "Total overdue amount";
 const String kPaymentMode = "Payment Mode";
 const String kAIC = "AIC";
 const String kPenalCharges = "Penal Charges";
-const String kVehicleRcUpdate = "Update";
 const String kVehicleReleaseCharges = "Vehicle release charges";
 const String kRepossessionCharges = "Repossession charges";
 const String kNPACategory = "NPA category";

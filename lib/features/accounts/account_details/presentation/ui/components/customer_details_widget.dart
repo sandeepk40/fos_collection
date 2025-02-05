@@ -5,7 +5,6 @@ import "package:dls/colors/app_theme_context_extension.dart";
 import "package:flutter/material.dart";
 import "../../../../../../core/collection_enums.dart";
 import "../../../../../../core/constants/app_colors.dart";
-import "../../../../../../core/constants/app_strings.dart";
 import "../../../../../../core/entity/contact_number_entity.dart";
 import "../../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../../core/utils/user_session_info.dart";
@@ -154,7 +153,6 @@ class CustomerDetailsWidget extends StatelessWidget {
                       prefixIcon: _prefixIcon(
                           accountDetailsEntity.alerts![index].alertType,
                           accountDetailsEntity.alerts![index].status ?? false),
-                      suffixText: _suffixButtonText(accountDetailsEntity.alerts![index].alertType) ,
                       suffixIcon: _suffixIcon(
                           accountDetailsEntity.alerts![index].alertType),
                       onClickAlert: onAlertTap);
@@ -203,25 +201,9 @@ class CustomerDetailsWidget extends StatelessWidget {
         (alertType == AlertType.repossessStatus) ||
         (alertType == AlertType.legalInitiated) ||
         (alertType == AlertType.settlement) ||
-        (alertType == AlertType.rcUpdateStatus) ||
         (alertType == AlertType.preApprovedSettlement);
   }
-  String? _suffixButtonText(AlertType alertType) {
-    switch (alertType) {
-      case AlertType.rcUpdateStatus:
-       return kVehicleRcUpdate;
-      case AlertType.nachStatus:
-      case AlertType.linkedLoans:
-      case AlertType.preApprovedSettlement:
-      case AlertType.settlement:
-      case AlertType.repossessStatus:
-      case AlertType.aicPendingStatus:
-      case AlertType.legalInitiated:
-      case AlertType.none:
-        return null;
 
-    }
-  }
   IconData? _prefixIcon(AlertType alertType, bool status) {
     switch (alertType) {
       case AlertType.preApprovedSettlement:
@@ -237,7 +219,6 @@ class CustomerDetailsWidget extends StatelessWidget {
       case AlertType.linkedLoans:
         return status ? FOSIcons.error_icon : null;
       case AlertType.none:
-      case AlertType.rcUpdateStatus:
         return null;
     }
   }
@@ -247,7 +228,7 @@ class CustomerDetailsWidget extends StatelessWidget {
       case AlertType.nachStatus:
       case AlertType.linkedLoans:
         return FOSIcons.arrow_icon;
-      case AlertType.rcUpdateStatus:
+
       case AlertType.preApprovedSettlement:
       case AlertType.settlement:
       case AlertType.repossessStatus:

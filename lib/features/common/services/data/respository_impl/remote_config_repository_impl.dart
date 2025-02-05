@@ -41,42 +41,42 @@ class RemoteConfigRepositoryImpl extends RemoteConfigRepository {
           await remoteConfigService.getAll();
       debugPrint("the remote config values are -->$remoteConfigValues");
 
-      final remoteConfigData = await remoteConfigDataDBSource.storeRemoteConfigData(
-          remoteConfigData: RemoteConfigData(ObjectId(),
-              forceUpdate:
-                  remoteConfigValues[RemoteConfigConstants.kForceUpdate],
-              enableRootDetection: remoteConfigValues[
-                  RemoteConfigConstants.kEnableRootDetection],
-              forceUpdateTitle:
-                  remoteConfigValues[RemoteConfigConstants.kForceUpdateTitle],
-              fosAppMaintanceMode: remoteConfigValues[
-                  RemoteConfigConstants.kFosAppMaintanceMode],
-              fosAppVersion:
-                  remoteConfigValues[RemoteConfigConstants.kFosAppVersion],
-              maintanceTitle:
-                  remoteConfigValues[RemoteConfigConstants.kMaintanceTitle],
-              offlineMode:
-                  remoteConfigValues[RemoteConfigConstants.kOfflineMode],
-              refreshCollectionData: remoteConfigValues[
-                  RemoteConfigConstants.kRefreshCollectionData],
-              enableDaemonApp:
-                  remoteConfigValues[RemoteConfigConstants.kEnableDaemonApp],
-              demonAppVersion:
-                  remoteConfigValues[RemoteConfigConstants.kDemonAppVersion],
-              cashDueDayMaxLimit:
-                  remoteConfigValues[RemoteConfigConstants.kCashDueDayMaxLimit],
-              chequeDdDueDayMaxLimit: remoteConfigValues[
-                  RemoteConfigConstants.kChequeDdDueDayMaxLimit],
-              isAppInaccessible:
-                  remoteConfigValues[RemoteConfigConstants.kIsAppInaccessible],
-              sourceOfFundAmountCash: remoteConfigValues[
-                  RemoteConfigConstants.ksourceOfFundAmountCash],
-              sourceOfFundAmountCheque: remoteConfigValues[
-                  RemoteConfigConstants.ksourceOfFundAmountcheque],
-              sourceOfFundAmountDD: remoteConfigValues[
-                  RemoteConfigConstants.ksourceOfFundAmountDD],
-              sourceOfFundAmountDynamicQR: remoteConfigValues[RemoteConfigConstants.ksourceOfFundAmountDynamicQR],
-              pddUrl: remoteConfigValues[RemoteConfigConstants.kpddUrl]));
+      final remoteConfigData =
+          await remoteConfigDataDBSource.storeRemoteConfigData(
+              remoteConfigData: RemoteConfigData(
+        ObjectId(),
+        forceUpdate: remoteConfigValues[RemoteConfigConstants.kForceUpdate],
+        enableRootDetection:
+            remoteConfigValues[RemoteConfigConstants.kEnableRootDetection],
+        forceUpdateTitle:
+            remoteConfigValues[RemoteConfigConstants.kForceUpdateTitle],
+        fosAppMaintanceMode:
+            remoteConfigValues[RemoteConfigConstants.kFosAppMaintanceMode],
+        fosAppVersion: remoteConfigValues[RemoteConfigConstants.kFosAppVersion],
+        maintanceTitle:
+            remoteConfigValues[RemoteConfigConstants.kMaintanceTitle],
+        offlineMode: remoteConfigValues[RemoteConfigConstants.kOfflineMode],
+        refreshCollectionData:
+            remoteConfigValues[RemoteConfigConstants.kRefreshCollectionData],
+        enableDaemonApp:
+            remoteConfigValues[RemoteConfigConstants.kEnableDaemonApp],
+        demonAppVersion:
+            remoteConfigValues[RemoteConfigConstants.kDemonAppVersion],
+        cashDueDayMaxLimit:
+            remoteConfigValues[RemoteConfigConstants.kCashDueDayMaxLimit],
+        chequeDdDueDayMaxLimit:
+            remoteConfigValues[RemoteConfigConstants.kChequeDdDueDayMaxLimit],
+        isAppInaccessible:
+            remoteConfigValues[RemoteConfigConstants.kIsAppInaccessible],
+        sourceOfFundAmountCash:
+            remoteConfigValues[RemoteConfigConstants.ksourceOfFundAmountCash],
+        sourceOfFundAmountCheque:
+            remoteConfigValues[RemoteConfigConstants.ksourceOfFundAmountcheque],
+        sourceOfFundAmountDD:
+            remoteConfigValues[RemoteConfigConstants.ksourceOfFundAmountDD],
+        sourceOfFundAmountDynamicQR: remoteConfigValues[
+            RemoteConfigConstants.ksourceOfFundAmountDynamicQR],
+      ));
       kOTPExpiryDuration =
           remoteConfigValues[RemoteConfigConstants.kOtpTimeOut];
       if (!remoteConfigData) {
@@ -124,7 +124,6 @@ class RemoteConfigRepositoryImpl extends RemoteConfigRepository {
             remoteConfigData?.sourceOfFundAmountCheque?.toInt(),
         sourceOfFundAmountDD: remoteConfigData?.sourceOfFundAmountDD?.toInt(),
         sourceOfFundAmountDynamicQR:
-            remoteConfigData?.sourceOfFundAmountDynamicQR?.toInt(),
-        pddUrl: remoteConfigData?.pddUrl);
+            remoteConfigData?.sourceOfFundAmountDynamicQR?.toInt());
   }
 }

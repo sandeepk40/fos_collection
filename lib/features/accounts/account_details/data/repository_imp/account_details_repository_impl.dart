@@ -503,10 +503,6 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
           hpaNumber: accountDetailsData.loanDetails?.loanAccountNumber,
           alertType: AlertType.linkedLoans));
     }
-    if(accountDetailsData.vehicleDetails!.rcUpdated == false)
-      {
-        accountAlerts.add(AccountDetailsAlertEntity( status: true,alertType: AlertType.rcUpdateStatus));
-      }
 
     String nachCurrentStatus =
         accountDetailsData.loanBankAccount?.nachStatus ?? kInActive;

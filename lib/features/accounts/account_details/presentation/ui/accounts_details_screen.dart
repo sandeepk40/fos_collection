@@ -14,7 +14,6 @@ import "package:flutter_bloc/flutter_bloc.dart";
 import "package:flutter_blue_plus/flutter_blue_plus.dart";
 import "package:localization/localization.dart";
 import "package:path_provider/path_provider.dart";
-import "package:config/config.dart";
 import "package:url_launcher/url_launcher.dart";
 import "package:visibility_detector/visibility_detector.dart";
 import "../../../../../core/collection_enums.dart";
@@ -34,9 +33,7 @@ import "../../../../common/add_address/presentation/ui/add_address_screen.dart";
 import "../../../../common/attachments_viewer/attachment_view_screen.dart";
 import "../../../../common/components/contact_number_list_widget.dart";
 import "../../../../common/cloud_telephony/bloc/cloud_telephony_bloc.dart";
-import "../../../../common/services/data/respository_impl/remote_config_repository_impl.dart";
 import "../../../../common/services/domain/repository/battery_manager.dart";
-import "../../../../common/services/domain/repository/remote_config_repository.dart";
 import "../../../../common/utils/battery_status_dialog_helper.dart";
 import "../../../../nach/domain/entities/nach_enums.dart";
 import "../../../../nach/domain/entities/verify_account_status_response_entity.dart";
@@ -131,7 +128,6 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
   List<BluetoothDevice> deviceList = [];
   String printerName = "";
   bool _isAlertListExpanded = false;
-  late RemoteConfigRepository remoteConfigRepository;
 
   void _toggleViewMoreLessAlerts() {
     BlocProvider.of<AccountDetailsBloc>(context)
@@ -155,7 +151,6 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
   void initState() {
     super.initState();
     activateBluetooth();
-    this.remoteConfigRepository = RemoteConfigRepositoryImpl();
     BlocProvider.of<AccountDetailsBloc>(context).add(GetAccountDetailsEvent(
         listContactNumbers: widget.listContactNumber,
         customerEmail: widget.customerEmail,
@@ -199,23 +194,6 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
       }
     } catch (e) {
       debugPrint(e.toString());
-    }
-  }
-
-  Future<void> launchPDDUrl() async {
-    String? pdd =
-        (await remoteConfigRepository.getRemoteConfigData()).pddUrl;
-    if(pdd!.isNotEmpty)
-    {
-      String redirectUri =pdd;
-      var parsedUrl = Uri.parse(redirectUri);
-      if (await canLaunchUrl(parsedUrl)) {
-        await launchUrl(parsedUrl,
-            mode: LaunchMode.externalApplication);
-      }
-    }
-    else{
-      return;
     }
   }
 
@@ -809,11 +787,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                                         _openLinkedLoansPage(
                                             state.accountDetailsEntity);
                                         break;
-                                      case AlertType.rcUpdateStatus:
-                                        if(state.accountDetailsEntity!.collateralDetailsEntity!.rcUpdated== false){
-                                          launchPDDUrl();
-                                        }
-                                        break;
+
                                       case AlertType.nachStatus:
                                         if (state.accountDetailsEntity
                                                 ?.isOffline ??

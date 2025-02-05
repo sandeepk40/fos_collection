@@ -21,7 +21,6 @@ class RemoteConfigEntity with EquatableMixin {
   final int? sourceOfFundAmountCheque;
   final int? sourceOfFundAmountDD;
   final int? sourceOfFundAmountDynamicQR;
-  final String? pddUrl;
 
   RemoteConfigEntity(
       {this.forceUpdateTitle,
@@ -43,31 +42,30 @@ class RemoteConfigEntity with EquatableMixin {
       this.sourceOfFundAmountCash,
       this.sourceOfFundAmountCheque,
       this.sourceOfFundAmountDD,
-      this.sourceOfFundAmountDynamicQR,
-      this.pddUrl});
+      this.sourceOfFundAmountDynamicQR});
 
-  RemoteConfigEntity copyWith(
-      {String? forceUpdateTitle,
-      String? fosAppVersion,
-      String? maintanceTitle,
-      bool? refreshCollectionData,
-      bool? offlineMode,
-      bool? forceUpdate,
-      bool? fosAppMaintanceMode,
-      bool? enableRootDetection,
-      bool? enableDaemonApp,
-      String? clientId,
-      String? clientSecret,
-      String? smsNumber,
-      int? demonAppVersion,
-      int? cashDueDayMaxLimit,
-      int? chequeDdDueDayMaxLimit,
-      bool? isAppInaccessible,
-      int? sourceOfFundAmountCash,
-      int? sourceOfFundAmountCheque,
-      int? sourceOfFundAmountDD,
-      int? sourceOfFundAmountDynamicQR,
-      String? pddUrl}) {
+  RemoteConfigEntity copyWith({
+    String? forceUpdateTitle,
+    String? fosAppVersion,
+    String? maintanceTitle,
+    bool? refreshCollectionData,
+    bool? offlineMode,
+    bool? forceUpdate,
+    bool? fosAppMaintanceMode,
+    bool? enableRootDetection,
+    bool? enableDaemonApp,
+    String? clientId,
+    String? clientSecret,
+    String? smsNumber,
+    int? demonAppVersion,
+    int? cashDueDayMaxLimit,
+    int? chequeDdDueDayMaxLimit,
+    bool? isAppInaccessible,
+    int? sourceOfFundAmountCash,
+    int? sourceOfFundAmountCheque,
+    int? sourceOfFundAmountDD,
+    int? sourceOfFundAmountDynamicQR,
+  }) {
     return RemoteConfigEntity(
         forceUpdateTitle: forceUpdateTitle ?? this.forceUpdateTitle,
         fosAppVersion: fosAppVersion ?? this.fosAppVersion,
@@ -93,8 +91,7 @@ class RemoteConfigEntity with EquatableMixin {
             sourceOfFundAmountCheque ?? this.sourceOfFundAmountCheque,
         sourceOfFundAmountDD: sourceOfFundAmountDD ?? this.sourceOfFundAmountDD,
         sourceOfFundAmountDynamicQR:
-            sourceOfFundAmountDynamicQR ?? this.sourceOfFundAmountDynamicQR,
-        pddUrl: pddUrl ?? this.pddUrl);
+            sourceOfFundAmountDynamicQR ?? this.sourceOfFundAmountDynamicQR);
   }
 
   @override
@@ -118,7 +115,6 @@ class RemoteConfigEntity with EquatableMixin {
         sourceOfFundAmountCash,
         sourceOfFundAmountCheque,
         sourceOfFundAmountDD,
-        sourceOfFundAmountDynamicQR,
-        pddUrl
+        sourceOfFundAmountDynamicQR
       ];
 }

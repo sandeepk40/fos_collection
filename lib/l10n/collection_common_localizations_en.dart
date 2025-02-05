@@ -1040,10 +1040,4 @@ class CollectionCommonLocalizationsEn extends CollectionCommonLocalizations {
 
   @override
   String get noCommunication => 'No communications will be triggered without verification';
-
-  @override
-  String get pdd => 'PDD';
-
-  @override
-  String get rcUpdateNo => 'Update RC';
 }

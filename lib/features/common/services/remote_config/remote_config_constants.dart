@@ -19,9 +19,6 @@ class RemoteConfigConstants {
   static const String kIsAppInaccessible = "is_app_inaccessible";
   static const String ksourceOfFundAmountCash = "source_of_fund_amount_cash";
   static const String ksourceOfFundAmountDD = "source_of_fund_amount_DD";
-  static const String ksourceOfFundAmountcheque =
-      "source_of_fund_amount_Cheque";
-  static const String ksourceOfFundAmountDynamicQR =
-      "source_of_fund_amount_DynamicQR";
-  static const String kpddUrl = "pdd_url";
+  static const String ksourceOfFundAmountcheque = "source_of_fund_amount_Cheque";
+  static const String ksourceOfFundAmountDynamicQR = "source_of_fund_amount_DynamicQR";
 }

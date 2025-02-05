@@ -315,8 +315,7 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
               srVisitStatusDspDate: account.srVisitStatusDspDate,
               srVisitStatusExpDate: account.srVisitStatusExpDate,
               nachOfflineStatus: account.nachOfflineStatus,
-              isRepaymentAboveTwoLakh: account.isRepaymentAboveTwoLakh,
-              aum: account.aum),
+              isRepaymentAboveTwoLakh: account.isRepaymentAboveTwoLakh),
         )
         .toList();
   }
@@ -370,7 +369,6 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
             isIndividual: account.isIndividual,
             isFollowup: account.isFollowup,
             isRepaymentAboveTwoLakh: account.isRepaymentAboveTwoLakh,
-            aum: account.aum,
             isPTP: account.isPTP,
             isCycleDue: account.isCycleDue,
             entityName: account.entityName,

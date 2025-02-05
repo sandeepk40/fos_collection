@@ -277,9 +277,6 @@ class AllocatedAccountsDbDataSourceImpl extends AllocatedAccountsDbDataSource {
     } else if (value.toString().toLowerCase() ==
         "$kTotalOverdueAmountHighToLowSort".toLowerCase()) {
       return " TRUEPREDICATE SORT ($kColumnAmount DESC)";
-    } else if (value.toString().toLowerCase() ==
-        "$kAUMDescendingSort".toLowerCase()) {
-      return " TRUEPREDICATE SORT ($kColumnAUM DESC)";
     } else {
       return "";
     }

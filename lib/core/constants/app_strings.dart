@@ -305,7 +305,6 @@ const String kColumnPtpDate = "ptpDate";
 const String kColumnFollowUpDate = "followupDate";
 const String kColumnDueDay = "dDay";
 const String kColumnAmount = "amount";
-const String kColumnAUM = "aum";
 const String kColumnCcReferred = "ccReferred";
 const String kColumnBranchCode = "loanAccountBranchCode";
 const String kColumnIs3BrokenPTP = "is3BrokenPTP";
@@ -354,7 +353,6 @@ const String kDueDateAscendingSort = "Duedate";
 const String kDueDayAscendingSort = "Dueday";
 const String kAgeingHighToLowSort = "Ageing";
 const String kTotalOverdueAmountHighToLowSort = "TotalOverdueAmt";
-const String kAUMDescendingSort = "AUM";
 
 const String kMapKeyCollectionStatus = "CollectionStatus";
 const String kMapKeyAgeing = "Ageing";

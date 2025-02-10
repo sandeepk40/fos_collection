@@ -658,3 +658,4 @@ const String kMahindraFinanceWebsiteInformation =
 
 const String kMyTeamsDetailsScaffold = "k_my_teams_details_scaffold";
 const String kInfoKeyGesture = "info_key_gesture";
+const String kSettlementPreclosureAmount = "Settlement Preclosure Amount";

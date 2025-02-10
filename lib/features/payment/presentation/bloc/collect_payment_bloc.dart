@@ -8,6 +8,7 @@ import "package:flutter_bloc/flutter_bloc.dart";
 import "package:fos_mobile_common/fos_mobile_common.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
+import "../../../../core/collection_enums.dart";
 import "../../../../core/constants/app_constants.dart";
 import "../../../../core/constants/app_strings.dart";
 import "../../../../core/entity/contact_number_entity.dart";
@@ -425,9 +426,11 @@ class CollectPaymentBloc
         .contains(kDynamicQR);
 
     if ((getTransactionTypeAmount(transactionType: kInstallmentAmount)) >
-        getLimitOfMode()) {
+            getLimitOfMode() ||
+        handleContractSourceOfFundEligible()) {
       sourceOfFundInitailSetup();
     }
+
     paymentEntity.transactionList = getTransactionDropDownValue();
     paymentEntity.dueFinonetransactionList = getDueFinoneTransactionList();
     paymentEntity.denominationList = [DenominationEntity("500", 0, 0)];
@@ -459,6 +462,7 @@ class CollectPaymentBloc
       paymentEntity.sourceOfFundEntity = SourceOfFundEntity(
           code: paymentEntity.sourceOfFund?.first.code,
           value: paymentEntity.sourceOfFund?.first.value);
+      paymentEntity.isSourceOfFundEnable = true;
     }
   }
 
@@ -604,6 +608,25 @@ class CollectPaymentBloc
     return [];
   }
 
+  bool handleContractSourceOfFundEligible() {
+    if (paymentEntity.recordPtpEntity.allocatedAccountEntity?.contractStatus ==
+            kDL ||
+        paymentEntity.recordPtpEntity.allocatedAccountEntity?.contractStatus ==
+            kBadDebt) {
+      return false;
+    }
+    return true;
+  }
+
+  bool handleTransactionTypeForSOF() {
+    for (TransactionTypeData value in paymentEntity.transactionList ?? []) {
+      if (value.name == kSettlementPreclosureAmount) {
+        return false;
+      }
+    }
+    return true;
+  }
+
   FutureOr<void> _getFieldChange(CollectPaymentFieldChangeEvent event,
       Emitter<CollectPaymentDataState> emit) async {
     switch (event.selectField) {
@@ -644,34 +667,45 @@ class CollectPaymentBloc
               }
             }
           }
+
           paymentEntity.totalTransactionAmount = paymentEntity.transactionList
                   ?.fold<double>(0, (sum, item) => sum + item.value) ??
               0;
-          if (paymentEntity.recordPtpEntity.selectSubDispositionEntity!.name
-                  .contains(kCash) &&
-              (state.paymentEntity?.totalTransactionAmount?.toDouble() ?? 0.0) >
-                  sourceOfFundCash) {
-            paymentEntity.isSourceOfFundEnable = true;
-          } else if (paymentEntity
-                  .recordPtpEntity.selectSubDispositionEntity!.name
-                  .contains(kCheque) &&
-              (state.paymentEntity?.totalTransactionAmount?.toDouble() ?? 0.0) >
-                  sourceOfFundCheque) {
-            paymentEntity.isSourceOfFundEnable = true;
-          } else if (paymentEntity
-                  .recordPtpEntity.selectSubDispositionEntity!.name
-                  .contains(kDD) &&
-              (state.paymentEntity?.totalTransactionAmount?.toDouble() ?? 0.0) >
-                  sourceOfFundDD) {
-            paymentEntity.isSourceOfFundEnable = true;
-          } else if (paymentEntity
-                  .recordPtpEntity.selectSubDispositionEntity!.name
-                  .contains(kDynamicQR) &&
-              (state.paymentEntity?.totalTransactionAmount?.toDouble() ?? 0.0) >
-                  sourceOfFundDynamicQR) {
+
+          if (handleContractSourceOfFundEligible() &&
+              handleTransactionTypeForSOF()) {
+            if (paymentEntity.recordPtpEntity.selectSubDispositionEntity!.name
+                    .contains(kCash) &&
+                (state.paymentEntity?.totalTransactionAmount?.toDouble() ??
+                        0.0) >
+                    sourceOfFundCash) {
+              paymentEntity.isSourceOfFundEnable = true;
+            } else if (paymentEntity
+                    .recordPtpEntity.selectSubDispositionEntity!.name
+                    .contains(kCheque) &&
+                (state.paymentEntity?.totalTransactionAmount?.toDouble() ??
+                        0.0) >
+                    sourceOfFundCheque) {
+              paymentEntity.isSourceOfFundEnable = true;
+            } else if (paymentEntity
+                    .recordPtpEntity.selectSubDispositionEntity!.name
+                    .contains(kDD) &&
+                (state.paymentEntity?.totalTransactionAmount?.toDouble() ??
+                        0.0) >
+                    sourceOfFundDD) {
+              paymentEntity.isSourceOfFundEnable = true;
+            } else if (paymentEntity
+                    .recordPtpEntity.selectSubDispositionEntity!.name
+                    .contains(kDynamicQR) &&
+                (state.paymentEntity?.totalTransactionAmount?.toDouble() ??
+                        0.0) >
+                    sourceOfFundDynamicQR) {
+              paymentEntity.isSourceOfFundEnable = true;
+            }
+          } else {
             paymentEntity.isSourceOfFundEnable = true;
           }
-          
+
           paymentEntity.amountToBeReturned =
               paymentEntity.totalReceivedAmount! >
                       paymentEntity.totalTransactionAmount!
@@ -1010,7 +1044,8 @@ class CollectPaymentBloc
 
   TransactionErrorData validateTransactionTypeAmount(
       {required String transactionType, required double amount}) {
-    if (transactionType == kTravelDebt || transactionType == kTravelDebit) {
+
+    if (transactionType == kTravelDebt) {
       if (paymentEntity.recordPtpEntity.allocatedAccountEntity?.accountType ==
           kFinnone) {
         return TransactionErrorData(

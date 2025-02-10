@@ -80,7 +80,6 @@ class MockMasterDatabaseConnectorImpl extends Mock
     return BankMasterDB("1233434566",
         bankBranch: "SaroorNagar Branch",
         bankBranchCode: "12345",
-        bankGroup: "ICICI",
         bankName: "ICICI Bank",
         neftCode: "54243");
   }

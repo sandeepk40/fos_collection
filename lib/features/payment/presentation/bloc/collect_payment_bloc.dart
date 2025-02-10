@@ -390,7 +390,7 @@ class CollectPaymentBloc
       isValidIfsc = true;
       paymentEntity.bankName = bankMasterDB.bankName;
       paymentEntity.branchName = bankMasterDB.bankBranch;
-      paymentEntity.branchId = bankMasterDB.bankGroup;
+      // paymentEntity.branchId = bankMasterDB.bankGroup;
     } else {
       isValidIfsc = false;
     }

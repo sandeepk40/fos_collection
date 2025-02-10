@@ -17,7 +17,8 @@ class RecordPtpScreenActions {
   Future<void> viewSOANavigation(
       {required BuildContext context,
       required String hpaNumber,
-      required String userID}) async {
+      required String userID,
+      required String contractType}) async {
     collectionGlobalNavigatorKey.currentState?.push(
       MaterialPageRoute(
         builder: (buildContext) {
@@ -29,7 +30,7 @@ class RecordPtpScreenActions {
                 create: (BuildContext context) => SOABloc(),
               ),
             ],
-            child: ViewSOAScreen(contractNo: hpaNumber, empCode: userID),
+            child: ViewSOAScreen(contractNo: hpaNumber, empCode: userID, contractType: contractType),
           );
         },
       ),

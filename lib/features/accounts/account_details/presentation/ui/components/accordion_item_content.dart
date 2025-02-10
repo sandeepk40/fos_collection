@@ -59,6 +59,7 @@ class AccordionItemContent extends StatelessWidget {
           printData: printData,
           borrowerDetailsEntity: entity.borrowerDetailsEntity,
           coBorrowerEntity: entity.coBorrowerEntity,
+          contractType: entity.accountType ?? "",
           onPennyDropYesButtonTapped: () {
             onPennyDropYesButtonTapped.call(entity.paymentHistoryEntity);
           },

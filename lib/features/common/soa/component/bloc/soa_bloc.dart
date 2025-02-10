@@ -2,6 +2,7 @@ import "dart:async";
 import "dart:convert";
 import "dart:io";
 import "package:flutter_bloc/flutter_bloc.dart";
+import "../../../../../core/constants/app_strings.dart";
 import "soa_state.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
@@ -19,14 +20,27 @@ class SOABloc extends Bloc<SOAEvent, SOADataState> {
   late SOARepository soaRepository;
 
   SOABloc({SOARepository? soaRepository})
-      : super(SOADataState(status: SOAStatus.initial)) {
+      : super(SOADataState(status: SOAStatus.loading)) {
     this.soaRepository = soaRepository ??
         SOARepositoryImpl(
           networkInfo: NetworkConnectivityInfo(),
           soaDataApi: SOADataApi(CollectionNetworkClient().dio),
         );
+    on<SetUpSOAEvent>(_setUpSOADetails);
     on<GetSOADetailsEvent>(_getSOADetails);
     on<NoContractExitEvent>(_noContractExit);
+  }
+
+  FutureOr<void> _setUpSOADetails(
+      SetUpSOAEvent event, Emitter<SOADataState> emit) async {
+    if (event.contractType == kAutofin) {
+      emit(state.copyWith(status: SOAStatus.autofinInitial));
+    } else {
+      _getSOADetails(
+          GetSOADetailsEvent(
+              contractNo: event.contractNo, empCode: event.empCode),
+          emit);
+    }
   }
 
   FutureOr<void> _getSOADetails(
@@ -37,7 +51,11 @@ class SOABloc extends Bloc<SOAEvent, SOADataState> {
         event.empCode,
         DateTimeHelper.getDateddMMMyyyyFormat(DateTime.now()));
     if (result is Success<SOAEntity>) {
-      await _handleSuccess(emit, result.data);
+      if (result.data.imageurl == "") {
+        _handleFailure(emit, result as Fail);
+      } else {
+        await _handleSuccess(emit, result.data);
+      }
     } else if (result is Fail) {
       _handleFailure(emit, result as Fail);
     }

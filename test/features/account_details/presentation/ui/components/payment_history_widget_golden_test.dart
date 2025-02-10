@@ -46,11 +46,12 @@ void main() {
             "Payment History Table",
             Expanded(
               child: PaymentHistoryWidget(
-                paymentHistoryEntity: entity.paymentHistoryEntity,
-                isOffline: false,
-                printData: (paymentHistoryItemEntity, paymentHistoryEntity) {},
-                listContactAddresses: [],
-              ),
+                  paymentHistoryEntity: entity.paymentHistoryEntity,
+                  isOffline: false,
+                  printData:
+                      (paymentHistoryItemEntity, paymentHistoryEntity) {},
+                  listContactAddresses: [],
+                  contractType: kAutofin),
             ))
         ..addScenario(
             "Payment History Error",
@@ -59,6 +60,7 @@ void main() {
               child: PaymentHistoryWidget(
                 paymentHistoryEntity: getErrorState(),
                 isOffline: false,
+                contractType: kAutofin,
                 printData: (paymentHistoryItemEntity, paymentHistoryEntity) {},
                 listContactAddresses: [],
               ),

@@ -75,6 +75,7 @@ class _SOAWidgetState extends State<SOAWidget> {
                                   .bodyMedium
                                   ?.copyWith(
                                     fontSize: Constants.kSize16,
+                                    fontWeight: FontWeight.bold,
                                     color: context.getColor(
                                       AppColor.primary_dark_grey,
                                     ),

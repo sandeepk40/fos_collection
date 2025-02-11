@@ -33,29 +33,37 @@ class SOABloc extends Bloc<SOAEvent, SOADataState> {
 
   FutureOr<void> _setUpSOADetails(
       SetUpSOAEvent event, Emitter<SOADataState> emit) async {
+    emit(state.copyWith(status: SOAStatus.loading));
     if (event.contractType == kAutofin) {
       emit(state.copyWith(status: SOAStatus.autofinInitial));
     } else {
-      _getSOADetails(
-          GetSOADetailsEvent(
-              contractNo: event.contractNo, empCode: event.empCode),
-          emit);
+      emit(state.copyWith(status: SOAStatus.loading));
+      final Result<SOAEntity> result = await soaRepository.fetchSOADetails(
+          event.contractNo,
+          event.empCode,
+          DateTimeHelper.getDateddMMMyyyyFormat(DateTime.now()));
+      if (result is Success<SOAEntity>) {
+        if (result.data.imageurl == "") {
+          emit(state.copyWith(status: SOAStatus.success, filePath: ""));
+        } else {
+          await _handleSuccess(emit, result.data);
+        }
+      } else if (result is Fail) {
+        _handleFailure(emit, result as Fail);
+      }
     }
   }
 
   FutureOr<void> _getSOADetails(
       GetSOADetailsEvent event, Emitter<SOADataState> emit) async {
     emit(state.copyWith(status: SOAStatus.initial));
+    emit(state.copyWith(status: SOAStatus.loading));
     final Result<SOAEntity> result = await soaRepository.fetchSOADetails(
         event.contractNo,
         event.empCode,
         DateTimeHelper.getDateddMMMyyyyFormat(DateTime.now()));
     if (result is Success<SOAEntity>) {
-      if (result.data.imageurl == "") {
-        _handleFailure(emit, result as Fail);
-      } else {
-        await _handleSuccess(emit, result.data);
-      }
+      await _handleSuccess(emit, result.data);
     } else if (result is Fail) {
       _handleFailure(emit, result as Fail);
     }

@@ -127,8 +127,7 @@ void main() {
           neftCode: "UTIB0000037",
           bankName: "HDFC",
           bankBranch: "HYD",
-          bankBranchCode: "0282",
-          bankGroup: "");
+          bankBranchCode: "0282");
 
       when(() => masterDatabaseConnector.queryBankInBankMaster(
           neftCode: "UTIB0000037")).thenAnswer((_) => bankMasterDB);

@@ -107,6 +107,7 @@ enum UserType {
   cnp,
   cbd,
   cas,
+  cam,
   bdm,
   bpl,
   b2w,
@@ -122,7 +123,8 @@ enum UserType {
 enum UserRole { businessAndCollections, collections, noAccess, none }
 
 enum UserLimitedAccessVerticals {
-  ccc("ccc");
+  ccc("ccc"),
+  cam("cam");
 
   const UserLimitedAccessVerticals(this.name);
 

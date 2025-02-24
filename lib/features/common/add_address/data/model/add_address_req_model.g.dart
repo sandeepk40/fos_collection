@@ -28,6 +28,8 @@ AddAddressRequestModel _$AddAddressRequestModelFromJson(
       hpaNo: json['hpaNo'] as String?,
       clusterId: json['cifNumber'] as String?,
       email: json['email'] as String?,
+      isUnverified: json['isUnverified'] as bool?,
+      verify: json['verify'] as bool?,
     );
 
 Map<String, dynamic> _$AddAddressRequestModelToJson(
@@ -52,4 +54,6 @@ Map<String, dynamic> _$AddAddressRequestModelToJson(
       'taluka': instance.taluka,
       'cifNumber': instance.clusterId,
       'email': instance.email,
+      'isUnverified': instance.isUnverified,
+      'verify': instance.verify,
     };

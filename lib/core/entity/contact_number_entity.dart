@@ -11,27 +11,34 @@ class ContactNumberEntity extends Equatable {
   bool? isMainContact;
   int? contactIndex;
   bool? isMobileMasked;
+  bool? isUnverified;
 
-  ContactNumberEntity(
-      {this.id,
-      this.phoneNumber,
-      this.type,
-      this.isMobileMasked,
-      this.isInvalidContactNumber,
-      this.isMobileNo,
-      this.isMainContact,
-      this.contactIndex});
+  ContactNumberEntity({
+    this.id,
+    this.phoneNumber,
+    this.type,
+    this.isMobileMasked,
+    this.isInvalidContactNumber,
+    this.isMobileNo,
+    this.isMainContact,
+    this.contactIndex,
+    this.isUnverified,
+  });
 
-  ContactNumberEntity copyWith() {
+  ContactNumberEntity copyWith({
+    bool? isUnverified,
+  }) {
     return ContactNumberEntity(
-        id: id,
-        phoneNumber: phoneNumber,
-        type: type,
-        isMobileMasked: isMobileMasked,
-        isInvalidContactNumber: isInvalidContactNumber,
-        isMobileNo: isMobileNo,
-        isMainContact: isMainContact,
-        contactIndex: contactIndex);
+      id: id,
+      phoneNumber: phoneNumber,
+      type: type,
+      isMobileMasked: isMobileMasked,
+      isInvalidContactNumber: isInvalidContactNumber,
+      isMobileNo: isMobileNo,
+      isMainContact: isMainContact,
+      contactIndex: contactIndex,
+      isUnverified: isUnverified ?? this.isUnverified,
+    );
   }
 
   String contactTypeName() {
@@ -45,7 +52,6 @@ class ContactNumberEntity extends Equatable {
   }
 
   @override
-  // TODO: implement props
   List<Object?> get props => [
         id,
         phoneNumber,
@@ -53,6 +59,7 @@ class ContactNumberEntity extends Equatable {
         isInvalidContactNumber,
         isMobileNo,
         isMainContact,
-        isMobileMasked
+        isMobileMasked,
+        isUnverified,
       ];
 }

@@ -17,25 +17,32 @@ class RemoteConfigEntity with EquatableMixin {
   final int? cashDueDayMaxLimit;
   final int? chequeDdDueDayMaxLimit;
   final bool? isAppInaccessible;
+  final int? sourceOfFundAmountCash;
+  final int? sourceOfFundAmountCheque;
+  final int? sourceOfFundAmountDD;
+  final int? sourceOfFundAmountDynamicQR;
 
-  RemoteConfigEntity({
-    this.forceUpdateTitle,
-    this.fosAppVersion,
-    this.maintanceTitle,
-    this.refreshCollectionData,
-    this.offlineMode,
-    this.forceUpdate,
-    this.fosAppMaintanceMode,
-    this.enableRootDetection,
-    this.clientId,
-    this.clientSecret,
-    this.smsNumber,
-    this.enableDaemonApp,
-    this.demonAppVersion,
-    this.cashDueDayMaxLimit,
-    this.chequeDdDueDayMaxLimit,
-    this.isAppInaccessible,
-  });
+  RemoteConfigEntity(
+      {this.forceUpdateTitle,
+      this.fosAppVersion,
+      this.maintanceTitle,
+      this.refreshCollectionData,
+      this.offlineMode,
+      this.forceUpdate,
+      this.fosAppMaintanceMode,
+      this.enableRootDetection,
+      this.clientId,
+      this.clientSecret,
+      this.smsNumber,
+      this.enableDaemonApp,
+      this.demonAppVersion,
+      this.cashDueDayMaxLimit,
+      this.chequeDdDueDayMaxLimit,
+      this.isAppInaccessible,
+      this.sourceOfFundAmountCash,
+      this.sourceOfFundAmountCheque,
+      this.sourceOfFundAmountDD,
+      this.sourceOfFundAmountDynamicQR});
 
   RemoteConfigEntity copyWith({
     String? forceUpdateTitle,
@@ -54,27 +61,37 @@ class RemoteConfigEntity with EquatableMixin {
     int? cashDueDayMaxLimit,
     int? chequeDdDueDayMaxLimit,
     bool? isAppInaccessible,
+    int? sourceOfFundAmountCash,
+    int? sourceOfFundAmountCheque,
+    int? sourceOfFundAmountDD,
+    int? sourceOfFundAmountDynamicQR,
   }) {
     return RemoteConfigEntity(
-      forceUpdateTitle: forceUpdateTitle ?? this.forceUpdateTitle,
-      fosAppVersion: fosAppVersion ?? this.fosAppVersion,
-      maintanceTitle: maintanceTitle ?? this.maintanceTitle,
-      refreshCollectionData:
-          refreshCollectionData ?? this.refreshCollectionData,
-      offlineMode: offlineMode ?? this.offlineMode,
-      forceUpdate: forceUpdate ?? this.forceUpdate,
-      fosAppMaintanceMode: fosAppMaintanceMode ?? this.fosAppMaintanceMode,
-      enableRootDetection: enableRootDetection ?? this.enableRootDetection,
-      clientId: clientId ?? this.clientId,
-      clientSecret: clientSecret ?? this.clientSecret,
-      smsNumber: smsNumber ?? this.smsNumber,
-      enableDaemonApp: enableDaemonApp ?? this.enableDaemonApp,
-      demonAppVersion: demonAppVersion ?? this.demonAppVersion,
-      cashDueDayMaxLimit: cashDueDayMaxLimit ?? this.cashDueDayMaxLimit,
-      chequeDdDueDayMaxLimit:
-          chequeDdDueDayMaxLimit ?? this.chequeDdDueDayMaxLimit,
-      isAppInaccessible: isAppInaccessible ?? this.isAppInaccessible,
-    );
+        forceUpdateTitle: forceUpdateTitle ?? this.forceUpdateTitle,
+        fosAppVersion: fosAppVersion ?? this.fosAppVersion,
+        maintanceTitle: maintanceTitle ?? this.maintanceTitle,
+        refreshCollectionData:
+            refreshCollectionData ?? this.refreshCollectionData,
+        offlineMode: offlineMode ?? this.offlineMode,
+        forceUpdate: forceUpdate ?? this.forceUpdate,
+        fosAppMaintanceMode: fosAppMaintanceMode ?? this.fosAppMaintanceMode,
+        enableRootDetection: enableRootDetection ?? this.enableRootDetection,
+        clientId: clientId ?? this.clientId,
+        clientSecret: clientSecret ?? this.clientSecret,
+        smsNumber: smsNumber ?? this.smsNumber,
+        enableDaemonApp: enableDaemonApp ?? this.enableDaemonApp,
+        demonAppVersion: demonAppVersion ?? this.demonAppVersion,
+        cashDueDayMaxLimit: cashDueDayMaxLimit ?? this.cashDueDayMaxLimit,
+        chequeDdDueDayMaxLimit:
+            chequeDdDueDayMaxLimit ?? this.chequeDdDueDayMaxLimit,
+        isAppInaccessible: isAppInaccessible ?? this.isAppInaccessible,
+        sourceOfFundAmountCash:
+            sourceOfFundAmountCash ?? this.sourceOfFundAmountCash,
+        sourceOfFundAmountCheque:
+            sourceOfFundAmountCheque ?? this.sourceOfFundAmountCheque,
+        sourceOfFundAmountDD: sourceOfFundAmountDD ?? this.sourceOfFundAmountDD,
+        sourceOfFundAmountDynamicQR:
+            sourceOfFundAmountDynamicQR ?? this.sourceOfFundAmountDynamicQR);
   }
 
   @override
@@ -95,5 +112,9 @@ class RemoteConfigEntity with EquatableMixin {
         cashDueDayMaxLimit,
         chequeDdDueDayMaxLimit,
         isAppInaccessible,
+        sourceOfFundAmountCash,
+        sourceOfFundAmountCheque,
+        sourceOfFundAmountDD,
+        sourceOfFundAmountDynamicQR
       ];
 }

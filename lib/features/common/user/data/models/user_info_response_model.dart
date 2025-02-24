@@ -93,7 +93,10 @@ class UserData {
   late String? verticalCode;
   @JsonKey(name: "isConsentRequired", defaultValue: true)
   late bool? isConsentRequired;
-
+  @JsonKey(name: "endDate", defaultValue: "")
+  late String? endDate;
+  @JsonKey(name: "active", defaultValue: "A")
+  late String? active;
   @JsonKey(name: "operationCategory", defaultValue: "")
   late String? operationCategory;
 
@@ -107,6 +110,8 @@ class UserData {
       required this.reportingTo,
       required this.verticalCode,
       required this.operationCategory,
+      required this.active,
+      required this.endDate,
       required this.isConsentRequired});
 
   factory UserData.fromJson(Map<String, dynamic> json) =>

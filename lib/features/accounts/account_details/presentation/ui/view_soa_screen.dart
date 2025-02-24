@@ -11,20 +11,27 @@ class ViewSOAScreen extends StatefulWidget {
   final String? contractNo;
   final String? empCode;
   final String? webViewUrl;
+  final String contractType;
 
   const ViewSOAScreen(
-      {super.key, this.contractNo, this.empCode, this.webViewUrl});
+      {super.key,
+      this.contractNo,
+      this.empCode,
+      this.webViewUrl,
+      required this.contractType});
 
   @override
-  State<StatefulWidget> createState() =>
-      ViewSOAScreenState(contractNo: contractNo, empCode: empCode);
+  State<StatefulWidget> createState() => ViewSOAScreenState(
+      contractNo: contractNo, empCode: empCode, contractType: contractType);
 }
 
 class ViewSOAScreenState extends State<ViewSOAScreen> {
-  ViewSOAScreenState({this.contractNo, this.empCode});
+  ViewSOAScreenState(
+      {this.contractNo, this.empCode, required this.contractType});
 
   final String? contractNo;
   final String? empCode;
+  final String contractType;
 
   @override
   void initState() {
@@ -59,6 +66,7 @@ class ViewSOAScreenState extends State<ViewSOAScreen> {
         contractNo: contractNo,
         empCode: empCode,
         webViewUrl: widget.webViewUrl,
+        contractType: widget.contractType,
       ),
     );
   }

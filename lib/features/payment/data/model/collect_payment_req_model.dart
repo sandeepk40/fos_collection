@@ -26,6 +26,7 @@ class CollectPaymentRequestMapper {
   static String transactionTypeDescKey = "transactionTypeDesc";
   static String insuranceTypeKey = "insuranceType";
   static String amountTobeCollectedKey = "amountTobeCollected";
+  static String dueAmount = "dueAmount";
 
   static String denominationDetailsKey =
       "denominationDetails"; // value, count, Amount
@@ -54,15 +55,23 @@ class CollectPaymentRequestMapper {
   static String depositorNameKey = "depositorName";
   static String depositorMobileNumberKey = "depositorMobileNumber";
   static String customerStateKey = "customerState";
+  static String sourceOfFund = "sourceOfFund";
+  static String sofFinnonecode = "sofFinnoneCode";
+  static String sofDesc = "sofDesc";
 
   // Need to confirm
   static String totalOverdueAmountKey = "totalOverdueAmount";
+
+  static String primaryContactNo = "primaryContactNo";
 
   static Map<String, dynamic> toJson(CollectionPaymentEntity paymentEntity) {
     var collectPaymentMap = paymentEntity.recordPtpEntity.toJson();
     String selectSubDispositionType =
         paymentEntity.recordPtpEntity.selectSubDispositionEntity?.name ?? "";
-
+    collectPaymentMap[primaryContactNo] = CommonUtils.getPrimaryContactNumber(
+      paymentEntity.recordPtpEntity.allocatedAccountEntity?.contactNumberList ??
+          [],
+    );
     if (selectSubDispositionType == kCash) {
       collectPaymentMap[isCashCollectedOfflineKey] = false;
       collectPaymentMap[totalNoOfCoinsAndNotesKey] =
@@ -120,6 +129,7 @@ class CollectPaymentRequestMapper {
               ? element.selectedChildName
               : "",
           amountTobeCollectedKey: element.value,
+          dueAmount: element.dueAmount ?? 0,
         };
         listTransactionDetails.add(transactionDetail);
       },
@@ -149,6 +159,13 @@ class CollectPaymentRequestMapper {
     collectPaymentMap[paymentModeKey] = paymentEntity
         .recordPtpEntity.selectSubDispositionEntity?.name
         .toUpperCase();
+    if (paymentEntity.isSourceOfFundEnable ?? false) {
+      collectPaymentMap[sourceOfFund] = {
+        sofFinnonecode: paymentEntity.sourceOfFundEntity?.code ?? "",
+        sofDesc: paymentEntity.sourceOfFundEntity?.value ?? "",
+      };
+    }
+
     return collectPaymentMap;
   }
 
@@ -163,7 +180,7 @@ class CollectPaymentRequestMapper {
     var collectPaymentMap =
         await RecordPtpRequestMapper(fileHandler: fileHandler)
             .toJson(dbModel: recordPtpDB);
-
+    collectPaymentMap[primaryContactNo] = dbModel.primaryContactNo;
     // This only for offline
     collectPaymentMap[isCashCollectedOfflineKey] = true;
 
@@ -235,6 +252,7 @@ class CollectPaymentRequestMapper {
         transactionTypeDescKey: element.transactionTypeDesc,
         insuranceTypeKey: element.insuranceType,
         amountTobeCollectedKey: element.transactionAmount,
+        dueAmount: element.dueAmount
       };
       listTransactionDetails.add(transactionDetail);
     }
@@ -286,6 +304,7 @@ class CollectPaymentRequestMapper {
 
     return CollectPaymentDB(
       ObjectId().toString(),
+      primaryContactNo: collectPaymentMap[primaryContactNo],
       recordPtpDB: recordPtpDB,
       totalOverdueAmount: collectPaymentMap[totalOverdueAmountKey] as double?,
       mobileNumber: collectPaymentMap[mobileNumberKey] as String?,
@@ -334,6 +353,7 @@ class CollectPaymentRequestMapper {
           (map[transactionTypeDescKey] as String?) ?? "",
           (map[transactionTypeCodeKey] as int?) ?? 0,
           (map[amountTobeCollectedKey] as double?) ?? 0,
+          dueAmount: (map[dueAmount] as double?) ?? 0,
           insuranceType: map[insuranceTypeKey] as String?,
         ),
       );

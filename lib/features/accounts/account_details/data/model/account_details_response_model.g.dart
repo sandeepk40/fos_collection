@@ -92,6 +92,11 @@ AccountDetailsData _$AccountDetailsDataFromJson(Map<String, dynamic> json) =>
       isRepaymentAboveTwoLakh: json['isRepaymentAboveTwoLakh'] as bool?,
       srVisitReqStat: json['srVisitReqStat'] as String? ?? '',
       srVisitStatusDspDate: json['srVisitStatusDspDate'] as String? ?? '',
+      fILocationHistory: (json['fiLocationHistory'] as List<dynamic>?)
+              ?.map(
+                  (e) => FILocationHistory.fromJson(e as Map<String, dynamic>))
+              .toList() ??
+          [],
       srVisitStatusExpDate: json['srVisitStatusExpDate'] as String? ?? '',
     );
 
@@ -108,6 +113,7 @@ Map<String, dynamic> _$AccountDetailsDataToJson(AccountDetailsData instance) =>
       'vehicleDetails': instance.vehicleDetails,
       'locationHistory': instance.locationHistory,
       'branchCode': instance.loanAccountBranchCode,
+      'fiLocationHistory': instance.fILocationHistory,
       'allocatedUser': instance.allocatedUser,
       'allocatedToCurrentUser': instance.allocatedToCurrentUser,
       'isPresettlementApproved': instance.isPresettlementApproved,
@@ -178,6 +184,7 @@ ContactNumber _$ContactNumberFromJson(Map<String, dynamic> json) =>
       type: json['type'] as String? ?? '',
       isMobileNo: json['isMobileNo'] as bool? ?? false,
       isContactNumberValid: json['invalidContactNumber'] as bool? ?? false,
+      isUnverified: json['isUnverified'] as bool? ?? false,
     );
 
 Map<String, dynamic> _$ContactNumberToJson(ContactNumber instance) =>
@@ -187,6 +194,7 @@ Map<String, dynamic> _$ContactNumberToJson(ContactNumber instance) =>
       'type': instance.type,
       'invalidContactNumber': instance.isContactNumberValid,
       'isMobileNo': instance.isMobileNo,
+      'isUnverified': instance.isUnverified,
     };
 
 Address _$AddressFromJson(Map<String, dynamic> json) => Address(
@@ -342,6 +350,18 @@ Map<String, dynamic> _$RepaymentScheduleToJson(RepaymentSchedule instance) =>
       'installmentNo': instance.installmentNo,
       'installmentDate': instance.installmentDate,
       'installmentAmount': instance.installmentAmount,
+    };
+
+FILocationHistory _$FILocationHistoryFromJson(Map<String, dynamic> json) =>
+    FILocationHistory(
+      latitude: (json['latitude'] as num?)?.toDouble() ?? 0.0,
+      longitude: (json['longitude'] as num?)?.toDouble() ?? 0.0,
+    );
+
+Map<String, dynamic> _$FILocationHistoryToJson(FILocationHistory instance) =>
+    <String, dynamic>{
+      'latitude': instance.latitude,
+      'longitude': instance.longitude,
     };
 
 Guarantors _$GuarantorsFromJson(Map<String, dynamic> json) => Guarantors(

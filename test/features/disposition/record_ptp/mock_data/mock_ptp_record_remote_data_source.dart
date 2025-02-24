@@ -205,6 +205,7 @@ class MockRecordPtpScreenActions extends Mock
   Future<void> viewSOANavigation(
       {required BuildContext context,
       required String hpaNumber,
+      required String contractType,
       required String userID}) async {
     collectionGlobalNavigatorKey.currentState?.push(viewSOAScreenNavigator);
   }

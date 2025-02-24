@@ -20,15 +20,20 @@ class ContactNumberListWidget extends StatelessWidget {
       onTapContactItem;
   final bool? isContactVisible;
   final Function()? onTapAddNumber;
+  final bool isUnverified;
+  final Function(ContactNumberEntity contactNumberEntity)? onVerify;
 
-  const ContactNumberListWidget(
-      {super.key,
-      this.contactActionItemType,
-      required this.listContactEntity,
-      required this.onTapContactItem,
-      this.isContactVisible,
-      this.onTapAddNumber,
-      this.showAddContact = false});
+  const ContactNumberListWidget({
+    super.key,
+    this.contactActionItemType,
+    required this.listContactEntity,
+    required this.onTapContactItem,
+    this.isContactVisible,
+    this.onTapAddNumber,
+    this.isUnverified = false,
+    this.showAddContact = false,
+    this.onVerify,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -50,8 +55,10 @@ class ContactNumberListWidget extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          context
-                              .collectionCommonLocalization.selectAContactText,
+                          isUnverified
+                              ? "Unverified contact numbers"
+                              : context.collectionCommonLocalization
+                                  .selectAContactText,
                           style: AppFonts.georamaSemiBold16,
                         ),
                         SizedBox(height: Constants.kSize5),
@@ -141,18 +148,21 @@ class ContactNumberListWidget extends StatelessWidget {
                 physics: NeverScrollableScrollPhysics(),
                 itemBuilder: (context, index) {
                   return GestureDetector(
-                      key: Key("k_contact_number_list_item_tapped"),
-                      onTap: () {
+                    key: Key("k_contact_number_list_item_tapped"),
+                    onTap: () {
+                      _onContactNumberTap(index, context);
+                    },
+                    child: FcContactDetailsWidget(
+                      itemIndex: index,
+                      contactActionItemType: contactActionItemType,
+                      contactEntity: listContactEntity![index],
+                      onClickIcon: (index) {
                         _onContactNumberTap(index, context);
                       },
-                      child: FcContactDetailsWidget(
-                        itemIndex: index,
-                        contactActionItemType: contactActionItemType,
-                        contactEntity: listContactEntity![index],
-                        onClickIcon: (index) {
-                          _onContactNumberTap(index, context);
-                        },
-                      ));
+                      isUnverified: isUnverified,
+                      onVerify: () => onVerify?.call(listContactEntity![index]),
+                    ),
+                  );
                 },
                 shrinkWrap: true,
                 // physics: NeverScrollableScrollPhysics(),
@@ -164,6 +174,8 @@ class ContactNumberListWidget extends StatelessWidget {
       ),
     );
   }
+
+  // void _onVerifyTap() {}
 
   void _onContactNumberTap(int index, BuildContext buildContext) {
     onTapContactItem?.call(listContactEntity![index], index);

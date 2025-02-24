@@ -85,7 +85,9 @@ void main() {
       mobileNo: "9678006780",
       isConsentRequired: true,
       reportingTo: "",
-      verticalCode: "",
+      verticalCode: "blm",
+      active: "A",
+      endDate: "",
       operationCategory: "");
   UserInfoResponseData userInfoResponseData = UserInfoResponseData(
       reporteesList: [], rolesData: [], userData: userData, directReports: []);
@@ -110,6 +112,9 @@ void main() {
         branchCode: "HO",
         reportingTo: "",
         userAccessType: "fieldExecutive",
+        active: "A",
+        endDate: "",
+        operationCategory: "",
         reporteesList: [])).thenAnswer((_) => Future.value(true));
 
     Result<UserInfoEntity> result =
@@ -136,6 +141,7 @@ void main() {
         designationCode: "L4DH",
         branchCode: "HO",
         reportingTo: "",
+        operationCategory: "",
         userAccessType: "fieldExecutive",
         reporteesList: [])).thenAnswer((_) => Future.value(false));
 
@@ -172,6 +178,9 @@ void main() {
         designationCode: "L4DH",
         branchCode: "HO",
         reportingTo: "",
+        active: "A",
+        endDate: "",
+        operationCategory: "",
         userAccessType: "fieldExecutive",
         reporteesList: [])).thenAnswer((_) => Future.value(true));
     when(() => mockUserInfoDataDBSource.queryUserInfo())

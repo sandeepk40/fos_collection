@@ -213,7 +213,10 @@ class AllocatedAccountsDbDataSourceImpl extends AllocatedAccountsDbDataSource {
           buildQuery = buildQuery.substring(0, buildQuery.length - 3);
         }
 
-        buildQuery += " AND ";
+        if (key.toString().toLowerCase() != "$kSortByKey" &&
+            key.toString().toLowerCase() != "$kCalendarDate") {
+          buildQuery += " AND ";
+        }
       }
     });
 
@@ -233,6 +236,7 @@ class AllocatedAccountsDbDataSourceImpl extends AllocatedAccountsDbDataSource {
     if (buildQuery.trim().endsWith("AND")) {
       buildQuery = buildQuery.substring(0, buildQuery.length - 4);
     }
+
     return buildQuery.trim();
   }
 

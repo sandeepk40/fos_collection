@@ -1,4 +1,5 @@
 import "package:equatable/equatable.dart";
+import "../../../../../core/utils/common_utils.dart";
 import "../../../../../core/collection_enums.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/entity/contact_number_entity.dart";
@@ -15,79 +16,82 @@ import "package:image_picker/image_picker.dart";
 import "package:collection/collection.dart";
 
 class RecordPtpEntity with EquatableMixin {
-  RecordPtpEntity(
-      {this.allocatedAccountEntity,
-      this.modeOfContact = const [],
-      this.selectModeOfContact,
-      this.transactionType,
-      this.personContactedEntities = const [],
-      this.selectPersonContactedEntity,
-      this.dispositionEntities = const [],
-      this.selectDispositionEntity,
-      this.subDispositionEntities = const [],
-      this.selectSubDispositionEntity,
-      this.amount,
-      this.date,
-      this.calenderDate,
-      this.time,
-      this.vehicleWithEntities = const [],
-      this.selectVehicleWithEntity,
-      this.proofOfVisitEntities = const [],
-      this.selectProofOfVisitEntity,
-      this.selectAddressEntity,
-      this.selectContactEntity,
-      this.comments,
-      this.mentionText,
-      this.haveYouSeenVehicleOptions = const [],
-      this.selectedVehicleSeenOption,
-      this.selectedHaveSeenFIROption,
-      this.selectedInsuranceClaimFormOption,
-      this.selectedVehicleImages = const [],
-      this.selectedVehicleInsuranceImages = const [],
-      this.selectedInsuranceClaimFormImages = const [],
-      this.selectedProofOfImages = const [],
-      this.selectedFIRImages = const [],
-      this.selectedDeathCertificateImages = const [],
-      this.uploadedVehicleImages,
-      this.uploadedVehicleInsuranceImages,
-      this.uploadedInsuranceClaimFormImages,
-      this.uploadedFIRImages,
-      this.uploadedProofOfImages,
-      this.uploadedDeathCertificateImages,
-      this.selectedSupervisorVisitStatus,
-      this.longitude,
-      this.latitude,
-      this.isSendPaymentLinkStatus,
-      this.isCollectPaymentStatus,
-      this.isModeOfContactEnable,
-      this.selectedAddressIndex = -1,
-      this.selectedPhoneIndex = -1,
-      this.contactNumberText = "",
-      this.contactAddressText = "",
-      this.contactFullAddress = "",
-      this.isAllocatedUser,
-      this.isOffline,
-      this.isAccountBadDebt,
-      this.isAccountDisposalLoss = false,
-      this.isSubmitEnable,
-      this.ptpDateList,
-      this.userId,
-      this.superVisorVisitStatus,
-      this.customerTraceableStatusTypes,
-      this.totalConsumedLimit,
-      this.selectedMedicalReportsImages = const [],
-      this.selectedNotaryAgreementImages = const [],
-      this.selectedGovtLetterImages = const [],
-      this.selectedConsentLetterImages = const [],
-      this.uploadedConsentLetterImages,
-      this.uploadMedicalReportsImages,
-      this.uploadNotaryAgreementImages,
-      this.uploadGovtLetterImages,
-      this.isSupervisor,
-      this.allowLinkedLoanDisposition,
-      this.linkedLoanCount,
-      this.isUserHasLimitedAccess = false,
-      this.consumedLimitType = ConsumedLimitType.withInLimit});
+  RecordPtpEntity({
+    this.allocatedAccountEntity,
+    this.modeOfContact = const [],
+    this.selectModeOfContact,
+    this.transactionType,
+    this.personContactedEntities = const [],
+    this.selectPersonContactedEntity,
+    this.dispositionEntities = const [],
+    this.selectDispositionEntity,
+    this.subDispositionEntities = const [],
+    this.selectSubDispositionEntity,
+    this.amount,
+    this.date,
+    this.calenderDate,
+    this.time,
+    this.vehicleWithEntities = const [],
+    this.selectVehicleWithEntity,
+    this.proofOfVisitEntities = const [],
+    this.selectProofOfVisitEntity,
+    this.selectAddressEntity,
+    this.selectContactEntity,
+    this.comments,
+    this.mentionText,
+    this.haveYouSeenVehicleOptions = const [],
+    this.selectedVehicleSeenOption,
+    this.selectedHaveSeenFIROption,
+    this.selectedInsuranceClaimFormOption,
+    this.selectedVehicleImages = const [],
+    this.selectedVehicleInsuranceImages = const [],
+    this.selectedInsuranceClaimFormImages = const [],
+    this.selectedProofOfImages = const [],
+    this.selectedFIRImages = const [],
+    this.selectedDeathCertificateImages = const [],
+    this.uploadedVehicleImages,
+    this.uploadedVehicleInsuranceImages,
+    this.uploadedInsuranceClaimFormImages,
+    this.uploadedFIRImages,
+    this.uploadedProofOfImages,
+    this.uploadedDeathCertificateImages,
+    this.selectedSupervisorVisitStatus,
+    this.longitude,
+    this.latitude,
+    this.isSendPaymentLinkStatus,
+    this.isCollectPaymentStatus,
+    this.isModeOfContactEnable,
+    this.selectedAddressIndex = -1,
+    this.selectedPhoneIndex = -1,
+    this.contactNumberText = "",
+    this.contactAddressText = "",
+    this.contactFullAddress = "",
+    this.isAllocatedUser,
+    this.isOffline,
+    this.isAccountBadDebt,
+    this.isAccountDisposalLoss = false,
+    this.isSubmitEnable,
+    this.ptpDateList,
+    this.userId,
+    this.superVisorVisitStatus,
+    this.customerTraceableStatusTypes,
+    this.totalConsumedLimit,
+    this.selectedMedicalReportsImages = const [],
+    this.selectedNotaryAgreementImages = const [],
+    this.selectedGovtLetterImages = const [],
+    this.selectedConsentLetterImages = const [],
+    this.uploadedConsentLetterImages,
+    this.uploadMedicalReportsImages,
+    this.uploadNotaryAgreementImages,
+    this.uploadGovtLetterImages,
+    this.isSupervisor,
+    this.allowLinkedLoanDisposition,
+    this.linkedLoanCount,
+    this.isUserHasLimitedAccess = false,
+    this.consumedLimitType = ConsumedLimitType.withInLimit,
+    this.isContactUnverified = false,
+    this.primaryContactNo = "",
+  });
 
   AllocatedAccountEntity? allocatedAccountEntity;
   List<String> modeOfContact;
@@ -161,6 +165,8 @@ class RecordPtpEntity with EquatableMixin {
   int? linkedLoanCount;
   ConsumedLimitType consumedLimitType;
   bool? isUserHasLimitedAccess;
+  bool isContactUnverified;
+  String primaryContactNo;
 
   @override
   List<Object?> get props => [
@@ -231,6 +237,8 @@ class RecordPtpEntity with EquatableMixin {
         allowLinkedLoanDisposition,
         linkedLoanCount,
         consumedLimitType,
+        isContactUnverified,
+        primaryContactNo,
       ];
 
   RecordPtpWhichForm? whichFormCase() {
@@ -349,6 +357,11 @@ class RecordPtpEntity with EquatableMixin {
       RecordPtpRequestMapper.allowLinkedLoanDisposition:
           allowLinkedLoanDisposition,
     };
+    data[RecordPtpRequestMapper.primaryContactNo] =
+        CommonUtils.getPrimaryContactNumber(
+      allocatedAccountEntity?.contactNumberList ?? [],
+    );
+    data[RecordPtpRequestMapper.isContactUnverified] = isContactUnverified;
     if (comments != null) {
       data[RecordPtpRequestMapper.comments] = comments;
     }

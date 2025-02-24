@@ -1,6 +1,7 @@
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:flutter_test/flutter_test.dart";
+import "package:fos_collection/core/constants/app_strings.dart";
 import "package:fos_collection/core/utils/file_handler/file_handler.dart";
 import "package:fos_collection/core/utils/file_handler/file_system.dart";
 import "package:fos_collection/features/accounts/account_details/presentation/ui/view_soa_screen.dart";
@@ -76,6 +77,7 @@ void main() {
         ],
         child: ViewSOAScreen(
           contractNo: "1005738",
+          contractType: kAutofin,
           empCode: "8619693261",
           webViewUrl: "https://www.google.com",
         ),

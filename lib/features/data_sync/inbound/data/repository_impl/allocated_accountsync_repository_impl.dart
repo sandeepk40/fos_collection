@@ -98,11 +98,8 @@ class AllocatedAccountSyncRepositoryImpl
                   response.offlineData?.allocatedAccounts?.length ?? 0,
               totalCount: response.offlineData?.totalCount));
         case APIStatus.failure:
-          FirebaseCrashlytics.instance.recordError(
-              Exception(
-                  "Allocated Accounts Offline Failed for ${UserSessionInfo().userInfoEntity.name}: ${CommonUtils.getEmpCodeLastFourCharacters()}"),
-              null,
-              fatal: true);
+          FirebaseCrashlytics.instance.log(
+              "Allocated Accounts Offline Failed for ${UserSessionInfo().userInfoEntity.name}: ${CommonUtils.getEmpCodeLastFourCharacters()}");
           return Result.failure(response.errorResponse);
       }
     } catch (e) {

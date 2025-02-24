@@ -1,6 +1,9 @@
+import "package:dls/assets/app_asset.dart";
 import "package:dls/assets/constants.dart";
 import "package:dls/assets/f_o_s_icons_icons.dart";
+import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_colors.dart";
+import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/fonts/app_fonts.dart";
 import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
 import "package:dls/widgets/buttons/filled_buttons/filled_button_widget.dart";
@@ -9,6 +12,8 @@ import "package:dls/widgets/drop_down/drop_down_widget.dart";
 import "package:dls/widgets/text_field/outlined_text_field_widget_v2.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
+import "../../../../../../core/collection_enums.dart";
+import "../../../../../../core/constants/app_constants.dart";
 import "../../../../../../core/components/custom_loading_indicator.dart";
 import "../../../../../../core/components/search_widget_component.dart";
 import "../../../../../../core/constants/allocated_accounts_widget_keys.dart";
@@ -134,11 +139,13 @@ class _AddContactScreenViewState extends State<AddContactScreenView> {
           }
           if (state.status == AddContactStatus.success) {
             widget.addContactScreenActions?.openOtpVerifictaionAddContactScreen(
-                hpaNumber: widget.hpaNumber,
-                contactNumberEntity: widget.contactNumberList,
-                primaryAddressEntity: widget.primaryAddressEntity,
-                primaryMobileNumber: state.data?.primaryMobileNumber ?? "",
-                mobileNumber: state.data?.mobileNumber ?? "");
+              addContactNumberOperations:  AddContactNumberOperations.addAndVerify,
+              hpaNumber: widget.hpaNumber,
+              contactNumberEntity: widget.contactNumberList,
+              primaryAddressEntity: widget.primaryAddressEntity,
+              primaryMobileNumber: state.data?.primaryMobileNumber ?? "",
+              mobileNumber: state.data?.mobileNumber ?? "",
+            );
           }
           if (state.alert == AddContactAlert.noValidNumber) {
             AddContactDialogHelper.showPopupForNoValidNumber(
@@ -146,6 +153,29 @@ class _AddContactScreenViewState extends State<AddContactScreenView> {
                 context.collectionCommonLocalization
                     .noValidNumberForAuthentication,
                 "");
+          }
+          if (state.status == AddContactStatus.failureWithoutOtp) {
+            AddContactDialogHelper.showDialogForWithoutOtpValidation(
+              context: context,
+              image: AppAsset.document_failed,
+              primaryButtonTitle: context.collectionCommonLocalization.ok,
+              title: context.collectionCommonLocalization.failureText,
+              subTitle: context.collectionCommonLocalization.tryAgain,
+            );
+          }
+
+          if (state.status == AddContactStatus.successWithoutOtp) {
+            AddContactDialogHelper.showDialogForWithoutOtpValidation(
+              context: context,
+              image: AppAsset.document_success,
+              primaryButtonTitle: context.collectionCommonLocalization.ok,
+              title: context.collectionCommonLocalization.newNumberAdded,
+              subTitle: context.collectionCommonLocalization.noCommunication,
+              onCloseClick: () =>
+                  collectionGlobalNavigatorKey.currentState?.pop(true),
+              onClickOk: () =>
+                  collectionGlobalNavigatorKey.currentState?.pop(true),
+            );
           }
         },
         builder: (context, state) {
@@ -157,71 +187,95 @@ class _AddContactScreenViewState extends State<AddContactScreenView> {
                   Expanded(
                     flex: 9,
                     child: Container(
-                        margin: EdgeInsets.only(
-                          left: Constants.kPadding20,
-                          right: Constants.kPadding20,
-                          top: Constants.kPadding16,
-                          bottom: Constants.kPadding40,
-                        ),
-                        padding: EdgeInsets.symmetric(
-                            vertical: Constants.kPadding12),
-                        decoration: BoxDecoration(
-                          color: AppColors.primaryWhite,
-                          borderRadius: BorderRadius.circular(10),
-                          boxShadow: [
-                            BoxShadow(
-                              color: Colors.grey.withOpacity(0.3),
-                              blurRadius: 10.0,
+                      margin: EdgeInsets.only(
+                        left: Constants.kPadding20,
+                        right: Constants.kPadding20,
+                        top: Constants.kPadding16,
+                        bottom: Constants.kPadding40,
+                      ),
+                      padding:
+                          EdgeInsets.symmetric(vertical: Constants.kPadding12),
+                      decoration: BoxDecoration(
+                        color: AppColors.primaryWhite,
+                        borderRadius: BorderRadius.circular(10),
+                        boxShadow: [
+                          BoxShadow(
+                            color: Colors.grey.withOpacity(0.3),
+                            blurRadius: 10.0,
+                          ),
+                        ],
+                      ),
+                      child: SingleChildScrollView(
+                        child: Column(
+                          children: [
+                            SearchWidgetComponent(
+                              isDisableSearch: true,
+                              key: ValueKey(kpaymentHpa),
+                              hpaNumber: widget.hpaNumber,
+                              label:
+                                  context.collectionCommonLocalization.hpaText,
+                              isOutLinedSearchBox: true,
+                            ),
+                            DropdownWidget(
+                              dropdownItems: [],
+                              selectedItem:
+                                  context.collectionCommonLocalization.mobile,
+                              labelText: context
+                                  .collectionCommonLocalization.phoneType,
+                              jsonKey: jsonFc,
+                              isEditable: false,
+                              isRemoveFloatingOverlay: true,
+                              onDropDownSelection: (String? selection) {},
+                              isMandatory: true,
+                            ),
+                            OutlinedTextFieldWidgetV2(
+                              key: AddContactWidgetKeys.numberTextField,
+                              helperIconData: FOSIcons.error_icon,
+                              isError: state.isNumberDuplicate ?? false,
+                              helperText: state.isNumberDuplicate ?? false
+                                  ? context.collectionCommonLocalization
+                                      .numberAlreadyExists
+                                  : "",
+                              hintText: "",
+                              maxChars: maxCharForInput,
+                              keyBoardType: TextInputType.number,
+                              labelText: context.collectionCommonLocalization
+                                  .mobileContactNumber,
+                              textEditingController: textEditingController,
+                              isMandatory: true,
+                              onChanged: (enterText) {
+                                context
+                                    .read<AddContactBloc>()
+                                    .add(OnNumberUpdated(number: enterText));
+                              },
+                            ),
+                            Padding(
+                              padding: const EdgeInsets.all(8.0),
+                              child: Row(
+                                children: [
+                                  Checkbox(
+                                    value: state.isSaveWithoutOtp,
+                                    activeColor: context
+                                        .getColor(AppColor.secondary_blue),
+                                    onChanged: (isChecked) {
+                                      context
+                                          .read<AddContactBloc>()
+                                          .add(ToggleSaveWithouOtpEvent());
+                                    },
+                                  ),
+                                  Text(
+                                    context.collectionCommonLocalization
+                                        .saveWithoutOTPVerification,
+                                    style:
+                                        Theme.of(context).textTheme.titleMedium,
+                                  ),
+                                ],
+                              ),
                             ),
                           ],
                         ),
-                        child: SingleChildScrollView(
-                          child: Column(
-                            children: [
-                              SearchWidgetComponent(
-                                isDisableSearch: true,
-                                key: ValueKey(kpaymentHpa),
-                                hpaNumber: widget.hpaNumber,
-                                label: context
-                                    .collectionCommonLocalization.hpaText,
-                                isOutLinedSearchBox: true,
-                              ),
-                              DropdownWidget(
-                                dropdownItems: [],
-                                selectedItem:
-                                    context.collectionCommonLocalization.mobile,
-                                labelText: context
-                                    .collectionCommonLocalization.phoneType,
-                                jsonKey: jsonFc,
-                                isEditable: false,
-                                isRemoveFloatingOverlay: true,
-                                onDropDownSelection: (String? selection) {},
-                                isMandatory: true,
-                              ),
-                              OutlinedTextFieldWidgetV2(
-                                key: AddContactWidgetKeys.numberTextField,
-                                helperIconData: FOSIcons.error_icon,
-                                isError: state.isNumberDuplicate ?? false,
-                                helperText: state.isNumberDuplicate ?? false
-                                    ? context.collectionCommonLocalization
-                                        .numberAlreadyExists
-                                    : "",
-                                hintText: "",
-                                maxChars: maxCharForInput,
-                                keyBoardType: TextInputType.number,
-                                labelText: context.collectionCommonLocalization
-                                    .mobileContactNumber,
-                                textEditingController: textEditingController,
-                                isMandatory: true,
-                                onChanged: (enterText) {
-                                  context
-                                      .read<AddContactBloc>()
-                                      .add(OnNumberUpdated(number: enterText));
-                                },
-                              )
-                            ],
-                          ),
-                        )),
+                      ),
+                    ),
                   ),
                   Padding(
                     padding: const EdgeInsets.only(
@@ -238,12 +292,18 @@ class _AddContactScreenViewState extends State<AddContactScreenView> {
                               ? () {
                                   context.read<AddContactBloc>().add(
                                         OnVerifyEvent(
-                                            contactNumberList:
-                                                widget.contactNumberList),
+                                          primaryAddressEntity:
+                                              widget.primaryAddressEntity,
+                                          hpaNumber: widget.hpaNumber,
+                                          mobileNumber:
+                                              state.data?.mobileNumber ?? "",
+                                          contactNumberList:
+                                              widget.contactNumberList,
+                                        ),
                                       );
                                 }
                               : null,
-                          title: context.collectionCommonLocalization.verify,
+                          title: context.collectionCommonLocalization.proceed,
                         );
                       },
                     ),

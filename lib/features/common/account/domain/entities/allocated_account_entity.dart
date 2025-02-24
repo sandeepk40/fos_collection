@@ -249,7 +249,6 @@ class AllocatedAccountEntity with EquatableMixin {
   }
 
   @override
-  // TODO: implement props
   List<Object?> get props => [
         accountName,
         loanAccountNumber,

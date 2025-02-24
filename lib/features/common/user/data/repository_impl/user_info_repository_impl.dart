@@ -94,6 +94,8 @@ class UserInfoRepositoryImpl extends UserInfoRepository {
                   operationCategory: userData?.operationCategory ?? "",
                   branchCode: userData?.branchCode ?? "",
                   reportingTo: userData?.reportingTo ?? "",
+                  active: userData?.active ?? "A",
+                  endDate: userData?.endDate ?? "",
                   userAccessType: userAccessType,
                   reporteesList: modelMapToDB(reporteesList));
           if (!userProfileData) {
@@ -160,6 +162,8 @@ class UserInfoRepositoryImpl extends UserInfoRepository {
         isConsentRequired: userData.isConsentRequired,
         userType: userType,
         userAccessType: userAccessType,
+        active: userData.active,
+        endDate: userData.endDate,
         reporteesList: dbMapToModel(userData.reporteesList));
   }
 

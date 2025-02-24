@@ -6,17 +6,21 @@ import "package:flutter_bloc/flutter_bloc.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/core/constants/allocated_accounts_widget_keys.dart";
 import "package:fos_collection/core/constants/app_strings.dart";
+import "package:fos_collection/core/entity/contact_number_entity.dart";
 import "package:fos_collection/core/utils/file_handler/file_system.dart";
 import "package:fos_collection/features/common/account/domain/entities/allocated_account_entity.dart";
 import "package:fos_collection/features/common/account/domain/entities/allocated_account_request_entity.dart";
 import "package:fos_collection/features/common/account/domain/repositories/allocated_accounts_repository.dart";
 import "package:fos_collection/features/common/master_config.dart";
+import "package:fos_collection/features/common/services/data/respository_impl/remote_config_repository_impl.dart";
 import "package:fos_collection/features/common/user/domain/entities/user_info_entity.dart";
 import "package:fos_collection/features/common/user/domain/repository/user_info_repository.dart";
 import "package:fos_collection/features/common/user_location/data/local/user_location_db_data_source.dart";
 import "package:fos_collection/features/disposition/record_ptp/data/repository_impl/record_ptp_repository_manager_impl.dart";
 import "package:fos_collection/features/payment/data/repository_impl/payment_repository_manager_impl.dart";
 import "package:fos_collection/features/payment/domain/entities/collect_payment_enum.dart";
+import "package:fos_collection/features/payment/domain/entities/denomination_entity.dart";
+import "package:fos_collection/features/payment/domain/entities/transaction_type_entity.dart";
 import "package:fos_collection/features/payment/presentation/bloc/collect_payment_bloc.dart";
 import "package:fos_collection/features/payment/presentation/ui/collect_payment_screen.dart";
 import "package:bloc_test/bloc_test.dart" as bloc_test;
@@ -26,6 +30,7 @@ import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
 
 import "../../../common/testable_widget_wrapper.dart";
+import "../../../disposition/record_ptp/presentation/ui/view_soa_screen_test.dart";
 import "../../mock_data/mock_collect_payment_remote_data_source.dart";
 
 class CollectPaymentBlocMock
@@ -97,6 +102,11 @@ class MockAllocatedAccountSyncDBSource implements AllocatedAccountSyncDBSource {
       {required AllocatedAccountDB allocatedAccount,
       required PaymentHistoryDB paymentHistoryDB}) {
     // TODO: implement addPaymentHistory
+    return Future.value(true);
+  }
+
+  @override
+  Future<bool> isAllocationAvailable({required String hpaNumber}) {
     return Future.value(true);
   }
 
@@ -210,6 +220,28 @@ class MockAllocatedAccountSyncDBSource implements AllocatedAccountSyncDBSource {
   void setLogs({required Function(String p1)? logs}) {
     // TODO: implement setLogs
   }
+
+  @override
+  Future<List<int?>> getContactNumber({required String hpaNumber}) {
+    // TODO: implement getContactNumber
+    throw UnimplementedError();
+  }
+
+  @override
+  Future<ContactNumberListDB?> getContactNumberById(
+      {required String hpaNumber, required int contactId}) {
+    // TODO: implement getContactNumberById
+    throw UnimplementedError();
+  }
+
+  @override
+  Future<bool> updateContactNumber(
+      {required String hpaNumber,
+      required int contactNumberId,
+      required ContactNumberListDB updatedContact}) {
+    // TODO: implement updateContactNumber
+    throw UnimplementedError();
+  }
 }
 
 class MockUserLocationDbDataSourceImpl extends Mock
@@ -217,6 +249,25 @@ class MockUserLocationDbDataSourceImpl extends Mock
 
 class MockMasterDatabaseConnector extends Mock
     implements MasterDatabaseConnector {}
+
+void sourceOfFund() {
+  MasterConfig.dataConfig.souceOfFund = [
+    NestedConfigDropdown(
+        code: "4", value: "Savings from salary ~ SAVINGS_FROM_SALARY"),
+    NestedConfigDropdown(
+        code: "3",
+        value:
+            "Savings from Business and profession income ~ SAVINGS_FROM_BUSINESS_PROFESSION_INCOME"),
+    NestedConfigDropdown(
+        code: "2",
+        value: "Savings from Agriculture income ~ SAVINGS_FROM_AGRI_INCOME"),
+    NestedConfigDropdown(value: "Sale of assets ~ SALE_OF_ASSET"),
+    NestedConfigDropdown(
+        code: "1",
+        value:
+            "Borrowing from employer/bank/FI’s ~ BORROW_FROM_EMPLOYER_BANK_FIS")
+  ];
+}
 
 void newPaymentDropdownList() {
   MasterConfig.paymentDropdown.autoFinCashTransactionList = [
@@ -298,10 +349,20 @@ void newPaymentDropdownList() {
     ]),
     NestedConfigDropdown(value: "Travel debt"),
   ];
+
+  MasterConfig.paymentDropdown.finOneNonDueChequeTransactionList = [
+    NestedConfigDropdown(value: "Vehicle release charges"),
+    NestedConfigDropdown(value: "Insurance", children: [
+      NestedConfigDropdown(value: "MLS"),
+      NestedConfigDropdown(value: "MAS"),
+      NestedConfigDropdown(value: "Motor"),
+    ]),
+    NestedConfigDropdown(value: "Travel debt"),
+  ];
 }
 
 void oldPaymentDropdownList() {
-  MasterConfig.paymentDropdown.autoFinTransactionList = [
+  MasterConfig.paymentDropdown.finOneCashTransactionList = [
     NestedConfigDropdown(value: "Installment amount"),
     NestedConfigDropdown(value: "AIC"),
     NestedConfigDropdown(value: "Legal charges"),
@@ -314,8 +375,12 @@ void oldPaymentDropdownList() {
     ]),
     NestedConfigDropdown(value: "Travel debt"),
   ];
-  MasterConfig.paymentDropdown.finOneTransactionList = [
-    NestedConfigDropdown(value: "Total overdue amount"),
+  MasterConfig.paymentDropdown.finOneChequeTransactionList = [
+    NestedConfigDropdown(value: "Installment amount"),
+    NestedConfigDropdown(value: "AIC"),
+    NestedConfigDropdown(value: "Legal charges"),
+    NestedConfigDropdown(value: "Cheque return charges"),
+    NestedConfigDropdown(value: "Vehicle release charges"),
     NestedConfigDropdown(value: "Insurance", children: [
       NestedConfigDropdown(value: "MLS"),
       NestedConfigDropdown(value: "MAS"),
@@ -323,18 +388,18 @@ void oldPaymentDropdownList() {
     ]),
     NestedConfigDropdown(value: "Travel debt"),
   ];
-  MasterConfig.paymentDropdown.autoFinCashBadDebtTransactioList = [
-    NestedConfigDropdown(value: "Bad Debts - Recovery"),
-    NestedConfigDropdown(value: "Closed Contract Balance"),
-  ];
-  MasterConfig.paymentDropdown.autoFinChequeBadDebtTransactioList = [
-    NestedConfigDropdown(value: "Closed Contract Balance"),
-  ];
-  MasterConfig.paymentDropdown.autoFinDDBadDebtTransactioList = [
-    NestedConfigDropdown(value: "Closed Contract Balance"),
-  ];
-  MasterConfig.paymentDropdown.autoFinDynamicQRBadDebtTransactioList = [
+  MasterConfig.paymentDropdown.finOneDDTransactionList = [
     NestedConfigDropdown(value: "Installment amount"),
+    NestedConfigDropdown(value: "AIC"),
+    NestedConfigDropdown(value: "Legal charges"),
+    NestedConfigDropdown(value: "Cheque return charges"),
+    NestedConfigDropdown(value: "Vehicle release charges"),
+    NestedConfigDropdown(value: "Insurance", children: [
+      NestedConfigDropdown(value: "MLS"),
+      NestedConfigDropdown(value: "MAS"),
+      NestedConfigDropdown(value: "Motor"),
+    ]),
+    NestedConfigDropdown(value: "Travel debt"),
   ];
 }
 
@@ -343,6 +408,7 @@ void main() {
   late MockUserLocationDbDataSourceImpl mockUserLocationDbDataSourceImpl;
 
   setUpAll(() async {
+    sourceOfFund();
     TestWidgetsFlutterBinding.ensureInitialized();
     mockAllocatedAccountSyncDBSource = MockAllocatedAccountSyncDBSource();
     mockUserLocationDbDataSourceImpl = MockUserLocationDbDataSourceImpl();
@@ -381,7 +447,8 @@ void main() {
         systemStatusManager: MockSystemStatusManager(),
         allocatedAccountsRepository: MockAllocatedAccountsRepository(),
         userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
-        paymentRepository: paymentRepositoryImpl);
+        paymentRepository: paymentRepositoryImpl,
+        remoteConfigRepository: MockRemoteConfigRepository());
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<CollectPaymentBloc>(
@@ -430,7 +497,8 @@ void main() {
         systemStatusManager: MockSystemStatusManager(),
         allocatedAccountsRepository: MockAllocatedAccountsRepository(),
         userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
-        paymentRepository: paymentRepositoryImpl);
+        paymentRepository: paymentRepositoryImpl,
+        remoteConfigRepository: MockRemoteConfigRepository());
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<CollectPaymentBloc>(
@@ -479,7 +547,8 @@ void main() {
         paymentRepository: paymentRepositoryImpl,
         userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
         allocatedAccountsRepository: MockAllocatedAccountsRepository(),
-        systemStatusManager: MockSystemStatusManager());
+        systemStatusManager: MockSystemStatusManager(),
+        remoteConfigRepository: MockRemoteConfigRepository());
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<CollectPaymentBloc>(
         create: (_) => collectPaymentBloc
@@ -489,6 +558,7 @@ void main() {
         child: CollectPaymentScreen(),
       ),
     );
+
     newPaymentDropdownList();
     await tester.pumpWidget(widget);
     await tester.binding.setSurfaceSize(Size(1064, 768));
@@ -555,7 +625,9 @@ void main() {
         paymentRepository: paymentRepositoryImpl,
         userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
         allocatedAccountsRepository: MockAllocatedAccountsRepository(),
-        systemStatusManager: MockSystemStatusManager());
+        systemStatusManager: MockSystemStatusManager(),
+        remoteConfigRepository: MockRemoteConfigRepository());
+
     oldPaymentDropdownList();
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<CollectPaymentBloc>(
@@ -574,9 +646,9 @@ void main() {
     collectPaymentBloc
         .add(getCollectionFieldChangeEvent(CollectPaymentEnum.contact));
 
-    collectPaymentBloc.paymentEntity.transactionList![0].value = 200;
-    collectPaymentBloc.paymentEntity.transactionList![0].selectedChildName =
-        "MLS";
+    // collectPaymentBloc.paymentEntity.transactionList![0].value = 200;
+    // collectPaymentBloc.paymentEntity.transactionList![0].selectedChildName =
+    //     "MLS";
 
     collectPaymentBloc
         .add(getCollectionFieldChangeEvent(CollectPaymentEnum.transactionList));
@@ -631,7 +703,9 @@ void main() {
         userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
         allocatedAccountsRepository: MockAllocatedAccountsRepository(),
         systemStatusManager: MockSystemStatusManager(),
-        paymentRepository: paymentRepositoryImpl);
+        paymentRepository: paymentRepositoryImpl,
+        remoteConfigRepository: MockRemoteConfigRepository());
+
     newPaymentDropdownList();
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<CollectPaymentBloc>(
@@ -700,7 +774,9 @@ void main() {
         userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
         systemStatusManager: MockSystemStatusManager(),
         allocatedAccountsRepository: MockAllocatedAccountsRepository(),
-        paymentRepository: paymentRepositoryImpl);
+        paymentRepository: paymentRepositoryImpl,
+        remoteConfigRepository: MockRemoteConfigRepository());
+
     newPaymentDropdownList();
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<CollectPaymentBloc>(
@@ -774,7 +850,8 @@ void main() {
         userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
         systemStatusManager: MockSystemStatusManager(),
         allocatedAccountsRepository: MockAllocatedAccountsRepository(),
-        paymentRepository: paymentRepositoryImpl);
+        paymentRepository: paymentRepositoryImpl,
+        remoteConfigRepository: MockRemoteConfigRepository());
     newPaymentDropdownList();
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<CollectPaymentBloc>(
@@ -848,7 +925,8 @@ void main() {
         userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
         systemStatusManager: MockSystemStatusManager(),
         allocatedAccountsRepository: MockAllocatedAccountsRepository(),
-        paymentRepository: paymentRepositoryImpl);
+        paymentRepository: paymentRepositoryImpl,
+        remoteConfigRepository: MockRemoteConfigRepository());
     newPaymentDropdownList();
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<CollectPaymentBloc>(
@@ -916,7 +994,102 @@ void main() {
         userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
         systemStatusManager: MockSystemStatusManager(),
         allocatedAccountsRepository: MockAllocatedAccountsRepository(),
-        paymentRepository: paymentRepositoryImpl);
+        paymentRepository: paymentRepositoryImpl,
+        remoteConfigRepository: MockRemoteConfigRepository());
+    newPaymentDropdownList();
+    final TestableWidgetWrapper widget = TestableWidgetWrapper(
+      childWidget: BlocProvider<CollectPaymentBloc>(
+        create: (_) => collectPaymentBloc
+          ..add(InitialCollectPaymentEvent(
+              recordPtpEntity:
+                  getRecordPtpEntity(type: kCheque, accountType: kFinnone))),
+        child: CollectPaymentScreen(),
+      ),
+    );
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+
+    collectPaymentBloc
+        .add(getCollectionFieldChangeEvent(CollectPaymentEnum.contact));
+
+    collectPaymentBloc.paymentEntity.transactionList![0].value = 200;
+    collectPaymentBloc.paymentEntity.transactionList![0].selectedChildName =
+        "MLS";
+
+    collectPaymentBloc
+        .add(getCollectionFieldChangeEvent(CollectPaymentEnum.transactionList));
+
+    collectPaymentBloc.paymentEntity.denominationList![0].value = "500";
+    collectPaymentBloc.paymentEntity.denominationList![0].quantity = 1;
+    collectPaymentBloc.paymentEntity.denominationList![0].total = 500;
+
+    collectPaymentBloc.add(
+        getCollectionFieldChangeEvent(CollectPaymentEnum.denominationList));
+
+    collectPaymentBloc.paymentEntity.accountNumber = "1234567890";
+    collectPaymentBloc
+        .add(getCollectionFieldChangeEvent(CollectPaymentEnum.accountNumber));
+
+    collectPaymentBloc.paymentEntity.accountHolderName = "Testing";
+    collectPaymentBloc.add(
+        getCollectionFieldChangeEvent(CollectPaymentEnum.accountHolderName));
+
+    collectPaymentBloc.paymentEntity.confirmAccountNumber = "1234567890";
+    collectPaymentBloc.add(
+        getCollectionFieldChangeEvent(CollectPaymentEnum.confirmAccountNumber));
+
+    collectPaymentBloc.paymentEntity.ifsc = "HDFC0004191";
+    collectPaymentBloc
+        .add(getCollectionFieldChangeEvent(CollectPaymentEnum.ifsc));
+
+    collectPaymentBloc.paymentEntity.chequeNumber = "123456789";
+    collectPaymentBloc
+        .add(getCollectionFieldChangeEvent(CollectPaymentEnum.ddChequeNumber));
+
+    collectPaymentBloc.paymentEntity.calenderDate = "12/10/2023";
+    collectPaymentBloc
+        .add(getCollectionFieldChangeEvent(CollectPaymentEnum.calenderDate));
+
+    collectPaymentBloc.add(SubmitCollectPaymentEvent());
+  });
+
+  testWidgets(
+      "renders CollectPaymentDataState State with Cheque flow with old dropdown",
+      (WidgetTester tester) async {
+    oldPaymentDropdownList();
+    final RecordPtpRepositoryManagerImpl recordPtpMomRepositoryImpl =
+        RecordPtpRepositoryManagerImpl(
+      allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSource(),
+      networkInfo: MockNetworkConnectivityInfo(),
+      recordPtpMomApi: MockRecordPtpApi(),
+      dataSource: MockOutboundSyncEventDBSourceImpl(),
+      fileHandler: MockFileHandler(fileSystem: FileSystem()),
+      uploadRepository: MockCloudUploadRepository(),
+      isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
+    );
+
+    final PaymentRepositoryManagerImpl paymentRepositoryImpl =
+        PaymentRepositoryManagerImpl(
+      networkInfo: MockNetworkConnectivityInfo(),
+      recordPtpApi: MockRecordPtpApi(),
+      internetConnection: MockInternetConnection(),
+      paymentApi: MockCollectPaymentApi(),
+      masterDatabaseConnector: MockMasterDatabaseConnector(),
+      masterDataRepository: MockPTPMOMMasterDataRepository(),
+      dataSource: MockOutboundSyncEventDBSourceImpl(),
+      fileHandler: MockFileHandler(fileSystem: FileSystem()),
+      accountSyncDb: mockAllocatedAccountSyncDBSource,
+      uploadRepository: MockCloudUploadRepository(),
+      isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
+    );
+    final CollectPaymentBloc collectPaymentBloc = CollectPaymentBloc(
+        recordPtpMomRepository: recordPtpMomRepositoryImpl,
+        userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
+        systemStatusManager: MockSystemStatusManager(),
+        allocatedAccountsRepository: MockAllocatedAccountsRepository(),
+        paymentRepository: paymentRepositoryImpl,
+        remoteConfigRepository: MockRemoteConfigRepository());
     newPaymentDropdownList();
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<CollectPaymentBloc>(
@@ -1009,7 +1182,8 @@ void main() {
         userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
         systemStatusManager: MockSystemStatusManager(),
         allocatedAccountsRepository: MockAllocatedAccountsRepository(),
-        paymentRepository: paymentRepositoryImpl);
+        paymentRepository: paymentRepositoryImpl,
+        remoteConfigRepository: MockRemoteConfigRepository());
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<CollectPaymentBloc>(
         create: (_) => collectPaymentBloc
@@ -1099,7 +1273,8 @@ void main() {
         userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
         systemStatusManager: MockSystemStatusManager(),
         allocatedAccountsRepository: MockAllocatedAccountsRepository(),
-        paymentRepository: paymentRepositoryImpl);
+        paymentRepository: paymentRepositoryImpl,
+        remoteConfigRepository: MockRemoteConfigRepository());
     newPaymentDropdownList();
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<CollectPaymentBloc>(
@@ -1197,7 +1372,9 @@ void main() {
         userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
         systemStatusManager: MockSystemStatusManager(),
         allocatedAccountsRepository: MockAllocatedAccountsRepository(),
-        paymentRepository: paymentRepositoryImpl);
+        paymentRepository: paymentRepositoryImpl,
+        remoteConfigRepository: MockRemoteConfigRepository());
+    sourceOfFund();
     newPaymentDropdownList();
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<CollectPaymentBloc>(
@@ -1215,12 +1392,9 @@ void main() {
     collectPaymentBloc
         .add(getCollectionFieldChangeEvent(CollectPaymentEnum.contact));
 
-    collectPaymentBloc
-        .add(getCollectionFieldChangeEvent(CollectPaymentEnum.contact));
-
-    collectPaymentBloc.paymentEntity.transactionList![0].value = 200;
-    collectPaymentBloc.paymentEntity.transactionList![0].selectedChildName =
-        "MLS";
+    // collectPaymentBloc.paymentEntity.transactionList![0].value = 200;
+    // collectPaymentBloc.paymentEntity.transactionList![0].selectedChildName =
+    //     "MLS";
 
     collectPaymentBloc
         .add(getCollectionFieldChangeEvent(CollectPaymentEnum.transactionList));
@@ -1268,7 +1442,8 @@ void main() {
         userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
         systemStatusManager: MockSystemStatusManager(),
         allocatedAccountsRepository: MockAllocatedAccountsRepository(),
-        paymentRepository: paymentRepositoryImpl);
+        paymentRepository: paymentRepositoryImpl,
+        remoteConfigRepository: MockRemoteConfigRepository());
     newPaymentDropdownList();
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<CollectPaymentBloc>(
@@ -1329,7 +1504,8 @@ void main() {
         paymentRepository: paymentRepositoryImpl,
         userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
         allocatedAccountsRepository: MockAllocatedAccountsRepository(),
-        systemStatusManager: MockSystemStatusManager());
+        systemStatusManager: MockSystemStatusManager(),
+        remoteConfigRepository: MockRemoteConfigRepository());
     newPaymentDropdownList();
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<CollectPaymentBloc>(
@@ -1404,7 +1580,8 @@ void main() {
         paymentRepository: paymentRepositoryImpl,
         userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
         allocatedAccountsRepository: MockAllocatedAccountsRepository(),
-        systemStatusManager: MockSystemStatusManager());
+        systemStatusManager: MockSystemStatusManager(),
+        remoteConfigRepository: MockRemoteConfigRepository());
     newPaymentDropdownList();
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<CollectPaymentBloc>(
@@ -1479,7 +1656,9 @@ void main() {
         userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
         systemStatusManager: MockSystemStatusManager(),
         allocatedAccountsRepository: MockAllocatedAccountsRepository(),
-        paymentRepository: paymentRepositoryImpl);
+        paymentRepository: paymentRepositoryImpl,
+        remoteConfigRepository: MockRemoteConfigRepository());
+    sourceOfFund();
     oldPaymentDropdownList();
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<CollectPaymentBloc>(
@@ -1496,7 +1675,6 @@ void main() {
 
     collectPaymentBloc
         .add(getCollectionFieldChangeEvent(CollectPaymentEnum.contact));
-
     collectPaymentBloc.paymentEntity.transactionList![0].value = 200;
     collectPaymentBloc.paymentEntity.transactionList![0].selectedChildName =
         "MLS";
@@ -1507,6 +1685,321 @@ void main() {
     collectPaymentBloc.paymentEntity.denominationList![0].value = "500";
     collectPaymentBloc.paymentEntity.denominationList![0].quantity = 1;
     collectPaymentBloc.paymentEntity.denominationList![0].total = 500;
+
+    collectPaymentBloc.add(
+        getCollectionFieldChangeEvent(CollectPaymentEnum.denominationList));
+
+    collectPaymentBloc.paymentEntity.accountNumber = "1234567890";
+    collectPaymentBloc
+        .add(getCollectionFieldChangeEvent(CollectPaymentEnum.accountNumber));
+
+    collectPaymentBloc.paymentEntity.accountHolderName = "Testing";
+    collectPaymentBloc.add(
+        getCollectionFieldChangeEvent(CollectPaymentEnum.accountHolderName));
+
+    collectPaymentBloc.paymentEntity.confirmAccountNumber = "1234567890";
+    collectPaymentBloc.add(
+        getCollectionFieldChangeEvent(CollectPaymentEnum.confirmAccountNumber));
+
+    collectPaymentBloc.paymentEntity.ifsc = "HDFC0004191";
+    collectPaymentBloc
+        .add(getCollectionFieldChangeEvent(CollectPaymentEnum.ifsc));
+
+    collectPaymentBloc.paymentEntity.chequeNumber = "123456789";
+    collectPaymentBloc
+        .add(getCollectionFieldChangeEvent(CollectPaymentEnum.ddChequeNumber));
+
+    collectPaymentBloc.paymentEntity.calenderDate = "12/10/2023";
+    collectPaymentBloc
+        .add(getCollectionFieldChangeEvent(CollectPaymentEnum.calenderDate));
+
+    collectPaymentBloc.add(SubmitCollectPaymentEvent());
+  });
+
+  testWidgets("Select Add and Delete transaction type",
+      (WidgetTester tester) async {
+    final RecordPtpRepositoryManagerImpl recordPtpMomRepositoryImpl =
+        RecordPtpRepositoryManagerImpl(
+      allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSource(),
+      networkInfo: MockNetworkConnectivityInfo(),
+      recordPtpMomApi: MockRecordPtpApi(),
+      dataSource: MockOutboundSyncEventDBSourceImpl(),
+      fileHandler: MockFileHandler(fileSystem: FileSystem()),
+      uploadRepository: MockCloudUploadRepository(),
+      isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
+    );
+
+    final PaymentRepositoryManagerImpl paymentRepositoryImpl =
+        PaymentRepositoryManagerImpl(
+      networkInfo: MockNetworkConnectivityInfo(),
+      recordPtpApi: MockRecordPtpApi(),
+      internetConnection: MockInternetConnection(),
+      paymentApi: MockCollectPaymentApi(),
+      masterDatabaseConnector: MockMasterDatabaseConnector(),
+      masterDataRepository: MockPTPMOMMasterDataRepository(),
+      dataSource: MockOutboundSyncEventDBSourceImpl(),
+      fileHandler: MockFileHandler(fileSystem: FileSystem()),
+      accountSyncDb: mockAllocatedAccountSyncDBSource,
+      uploadRepository: MockCloudUploadRepository(),
+      isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
+    );
+    final CollectPaymentBloc collectPaymentBloc = CollectPaymentBloc(
+        recordPtpMomRepository: recordPtpMomRepositoryImpl,
+        userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
+        systemStatusManager: MockSystemStatusManager(),
+        allocatedAccountsRepository: MockAllocatedAccountsRepository(),
+        paymentRepository: paymentRepositoryImpl,
+        remoteConfigRepository: MockRemoteConfigRepository());
+    newPaymentDropdownList();
+    final TestableWidgetWrapper widget = TestableWidgetWrapper(
+      childWidget: BlocProvider<CollectPaymentBloc>(
+        create: (_) => collectPaymentBloc
+          ..add(InitialCollectPaymentEvent(
+              recordPtpEntity:
+                  getRecordPtpEntity(type: kDynamicQR, accountType: kAutofin))),
+        child: CollectPaymentScreen(),
+      ),
+    );
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+
+    var totalOverdueAmount =
+        find.byKey(CollectPaymentWidgetKeys.totalOverdueAmount).first;
+
+    expect(totalOverdueAmount, findsOneWidget);
+    await tester.tap(totalOverdueAmount, warnIfMissed: false);
+    await tester.pumpAndSettle();
+
+    collectPaymentBloc.add(TransactionListEvent(
+        isAdd: true,
+        value: TransactionTypeData(name: "AIC", code: 0, value: 0),
+        listLength: 3));
+    await tester.pumpWidget(widget);
+    collectPaymentBloc.add(TransactionListEvent(
+        isDelete: true,
+        value: TransactionTypeData(name: "AIC", code: 0, value: 0),
+        listLength: 3));
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+  });
+
+  testWidgets(
+      "renders CollectPaymentDataState State with CASH flow - Exceed Bad debt amount",
+      (WidgetTester tester) async {
+    final RecordPtpRepositoryManagerImpl recordPtpMomRepositoryImpl =
+        RecordPtpRepositoryManagerImpl(
+      allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSource(),
+      networkInfo: MockNetworkConnectivityInfo(),
+      recordPtpMomApi: MockRecordPtpApi(),
+      dataSource: MockOutboundSyncEventDBSourceImpl(),
+      fileHandler: MockFileHandler(fileSystem: FileSystem()),
+      uploadRepository: MockCloudUploadRepository(),
+      isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
+    );
+
+    final PaymentRepositoryManagerImpl paymentRepositoryImpl =
+        PaymentRepositoryManagerImpl(
+      networkInfo: MockNetworkConnectivityInfo(),
+      recordPtpApi: MockRecordPtpApi(),
+      paymentApi: MockCollectPaymentApi(),
+      internetConnection: MockInternetConnection(),
+      masterDatabaseConnector: MockMasterDatabaseConnector(),
+      masterDataRepository: MockPTPMOMMasterDataRepository(),
+      dataSource: MockOutboundSyncEventDBSourceImpl(),
+      fileHandler: MockFileHandler(fileSystem: FileSystem()),
+      accountSyncDb: mockAllocatedAccountSyncDBSource,
+      uploadRepository: MockCloudUploadRepository(),
+      isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
+    );
+    final CollectPaymentBloc collectPaymentBloc = CollectPaymentBloc(
+        recordPtpMomRepository: recordPtpMomRepositoryImpl,
+        paymentRepository: paymentRepositoryImpl,
+        userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
+        allocatedAccountsRepository: MockAllocatedAccountsRepository(),
+        systemStatusManager: MockSystemStatusManager(),
+        remoteConfigRepository: MockRemoteConfigRepository());
+    newPaymentDropdownList();
+    final TestableWidgetWrapper widget = TestableWidgetWrapper(
+      childWidget: BlocProvider<CollectPaymentBloc>(
+        create: (_) => collectPaymentBloc
+          ..add(InitialCollectPaymentEvent(
+              recordPtpEntity:
+                  getRecordPtpEntity(type: kCash, accountType: kAutofin))),
+        child: CollectPaymentScreen(),
+      ),
+    );
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+    expect(find.byKey(CollectPaymentWidgetKeys.scaffold), findsOneWidget);
+
+    collectPaymentBloc
+        .add(getCollectionFieldChangeEvent(CollectPaymentEnum.contact));
+
+    collectPaymentBloc.paymentEntity.transactionList![0].value = 700;
+    collectPaymentBloc.paymentEntity.transactionList![0].name = kTravelDebt;
+
+    collectPaymentBloc
+        .add(getCollectionFieldChangeEvent(CollectPaymentEnum.transactionList));
+
+    collectPaymentBloc.paymentEntity.denominationList![0].value = "500";
+    collectPaymentBloc.paymentEntity.denominationList![0].quantity = 1;
+    collectPaymentBloc.paymentEntity.denominationList![0].total = 500;
+
+    collectPaymentBloc.add(
+        getCollectionFieldChangeEvent(CollectPaymentEnum.denominationList));
+
+    collectPaymentBloc.add(SubmitCollectPaymentEvent());
+
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+
+    expect(find.byKey(CollectPaymentWidgetKeys.successAlert).first,
+        findsOneWidget);
+  });
+
+  testWidgets(
+      "renders CollectPaymentDataState State with CASH flow - Exceed Cheque return charges",
+      (WidgetTester tester) async {
+    final RecordPtpRepositoryManagerImpl recordPtpMomRepositoryImpl =
+        RecordPtpRepositoryManagerImpl(
+      allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSource(),
+      networkInfo: MockNetworkConnectivityInfo(),
+      recordPtpMomApi: MockRecordPtpApi(),
+      dataSource: MockOutboundSyncEventDBSourceImpl(),
+      fileHandler: MockFileHandler(fileSystem: FileSystem()),
+      uploadRepository: MockCloudUploadRepository(),
+      isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
+    );
+
+    final PaymentRepositoryManagerImpl paymentRepositoryImpl =
+        PaymentRepositoryManagerImpl(
+      networkInfo: MockNetworkConnectivityInfo(),
+      recordPtpApi: MockRecordPtpApi(),
+      paymentApi: MockCollectPaymentApi(),
+      internetConnection: MockInternetConnection(),
+      masterDatabaseConnector: MockMasterDatabaseConnector(),
+      masterDataRepository: MockPTPMOMMasterDataRepository(),
+      dataSource: MockOutboundSyncEventDBSourceImpl(),
+      fileHandler: MockFileHandler(fileSystem: FileSystem()),
+      accountSyncDb: mockAllocatedAccountSyncDBSource,
+      uploadRepository: MockCloudUploadRepository(),
+      isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
+    );
+    final CollectPaymentBloc collectPaymentBloc = CollectPaymentBloc(
+        recordPtpMomRepository: recordPtpMomRepositoryImpl,
+        paymentRepository: paymentRepositoryImpl,
+        userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
+        allocatedAccountsRepository: MockAllocatedAccountsRepository(),
+        systemStatusManager: MockSystemStatusManager(),
+        remoteConfigRepository: MockRemoteConfigRepository());
+    newPaymentDropdownList();
+    final TestableWidgetWrapper widget = TestableWidgetWrapper(
+      childWidget: BlocProvider<CollectPaymentBloc>(
+        create: (_) => collectPaymentBloc
+          ..add(InitialCollectPaymentEvent(
+              recordPtpEntity:
+                  getRecordPtpEntity(type: kCash, accountType: kAutofin))),
+        child: CollectPaymentScreen(),
+      ),
+    );
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+    expect(find.byKey(CollectPaymentWidgetKeys.scaffold), findsOneWidget);
+
+    collectPaymentBloc
+        .add(getCollectionFieldChangeEvent(CollectPaymentEnum.contact));
+
+    collectPaymentBloc.paymentEntity.transactionList![0].value = 700;
+    collectPaymentBloc.paymentEntity.transactionList![0].name =
+        kChequeReturnCharges;
+
+    collectPaymentBloc
+        .add(getCollectionFieldChangeEvent(CollectPaymentEnum.transactionList));
+
+    collectPaymentBloc.paymentEntity.denominationList![0].value = "500";
+    collectPaymentBloc.paymentEntity.denominationList![0].quantity = 1;
+    collectPaymentBloc.paymentEntity.denominationList![0].total = 500;
+
+    collectPaymentBloc.add(
+        getCollectionFieldChangeEvent(CollectPaymentEnum.denominationList));
+
+    collectPaymentBloc.add(SubmitCollectPaymentEvent());
+
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+
+    expect(find.byKey(CollectPaymentWidgetKeys.successAlert).first,
+        findsOneWidget);
+  });
+
+  testWidgets("renders CollectPaymentDataState State with AutoFin Cheque flow",
+      (WidgetTester tester) async {
+    final RecordPtpRepositoryManagerImpl recordPtpMomRepositoryImpl =
+        RecordPtpRepositoryManagerImpl(
+      allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSource(),
+      networkInfo: MockNetworkConnectivityInfo(),
+      recordPtpMomApi: MockRecordPtpApi(),
+      dataSource: MockOutboundSyncEventDBSourceImpl(),
+      fileHandler: MockFileHandler(fileSystem: FileSystem()),
+      uploadRepository: MockCloudUploadRepository(),
+      isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
+    );
+
+    final PaymentRepositoryManagerImpl paymentRepositoryImpl =
+        PaymentRepositoryManagerImpl(
+      networkInfo: MockNetworkConnectivityInfo(),
+      recordPtpApi: MockRecordPtpApi(),
+      internetConnection: MockInternetConnection(),
+      paymentApi: MockCollectPaymentApi(),
+      masterDatabaseConnector: MockMasterDatabaseConnector(),
+      masterDataRepository: MockPTPMOMMasterDataRepository(),
+      dataSource: MockOutboundSyncEventDBSourceImpl(),
+      fileHandler: MockFileHandler(fileSystem: FileSystem()),
+      accountSyncDb: mockAllocatedAccountSyncDBSource,
+      uploadRepository: MockCloudUploadRepository(),
+      isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
+    );
+    final CollectPaymentBloc collectPaymentBloc = CollectPaymentBloc(
+        recordPtpMomRepository: recordPtpMomRepositoryImpl,
+        userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
+        systemStatusManager: MockSystemStatusManager(),
+        allocatedAccountsRepository: MockAllocatedAccountsRepository(),
+        paymentRepository: paymentRepositoryImpl,
+        remoteConfigRepository: MockRemoteConfigRepository());
+
+    oldPaymentDropdownList();
+
+    final TestableWidgetWrapper widget = TestableWidgetWrapper(
+      childWidget: BlocProvider<CollectPaymentBloc>(
+        create: (_) => collectPaymentBloc
+          ..add(InitialCollectPaymentEvent(
+              recordPtpEntity:
+                  getRecordPtpEntity(type: kCheque, accountType: kAutofin))),
+        child: CollectPaymentScreen(),
+      ),
+    );
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+
+    collectPaymentBloc
+        .add(getCollectionFieldChangeEvent(CollectPaymentEnum.contact));
+
+    collectPaymentBloc.paymentEntity.transactionList?[0].value = 200;
+    collectPaymentBloc.paymentEntity.transactionList?[0].selectedChildName =
+        "MLS";
+
+    collectPaymentBloc
+        .add(getCollectionFieldChangeEvent(CollectPaymentEnum.transactionList));
+
+    collectPaymentBloc.paymentEntity.denominationList?[0].value = "500";
+    collectPaymentBloc.paymentEntity.denominationList?[0].quantity = 1;
+    collectPaymentBloc.paymentEntity.denominationList?[0].total = 500;
 
     collectPaymentBloc.add(
         getCollectionFieldChangeEvent(CollectPaymentEnum.denominationList));

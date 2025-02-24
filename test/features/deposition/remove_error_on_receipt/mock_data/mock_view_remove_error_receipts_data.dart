@@ -146,6 +146,11 @@ class MockAllocatedAccountSyncDBSource implements AllocatedAccountSyncDBSource {
     return Future.value(true);
   }
 
+    @override
+  Future<bool> isAllocationAvailable({required String hpaNumber}) {
+    return Future.value(true);
+  }
+
   @override
   Future<bool> clearAllocatedAccountsOldThan(DateTime date) {
     // TODO: implement clearAllocatedAccountsOldThan
@@ -255,5 +260,27 @@ class MockAllocatedAccountSyncDBSource implements AllocatedAccountSyncDBSource {
   @override
   void setLogs({required Function(String p1)? logs}) {
     // TODO: implement setLogs
+  }
+
+  @override
+  Future<List<int?>> getContactNumber({required String hpaNumber}) {
+    // TODO: implement getContactNumber
+    throw UnimplementedError();
+  }
+
+  @override
+  Future<ContactNumberListDB?> getContactNumberById(
+      {required String hpaNumber, required int contactId}) {
+    // TODO: implement getContactNumberById
+    throw UnimplementedError();
+  }
+
+  @override
+  Future<bool> updateContactNumber(
+      {required String hpaNumber,
+      required int contactNumberId,
+      required ContactNumberListDB updatedContact}) {
+    // TODO: implement updateContactNumber
+    throw UnimplementedError();
   }
 }

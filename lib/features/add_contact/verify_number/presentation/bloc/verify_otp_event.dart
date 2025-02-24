@@ -5,10 +5,11 @@ sealed class VerifyOtpEvent extends Equatable {
 }
 
 final class OnOtpStartTimer extends VerifyOtpEvent {
-  OnOtpStartTimer();
+  final AddContactNumberOperations? addContactNumberOperations;
+  OnOtpStartTimer({this.addContactNumberOperations});
 
   @override
-  List<Object?> get props => [];
+  List<Object?> get props => [addContactNumberOperations];
 }
 
 final class OnResendOtp extends VerifyOtpEvent {
@@ -35,9 +36,18 @@ final class OnVerifyOtpForPrimaryNo extends VerifyOtpEvent {
   final String hpaNumber;
   final AddressEntity? primaryAddressEntity;
   final List<ContactNumberEntity> contactNumberEntity;
+  final bool isUnverified;
+  final bool verify;
 
-  OnVerifyOtpForPrimaryNo(this.pin, this.mobileNumber, this.hpaNumber,
-      this.primaryAddressEntity, this.contactNumberEntity);
+  OnVerifyOtpForPrimaryNo({
+    required this.pin,
+    required this.mobileNumber,
+    required this.hpaNumber,
+    required this.primaryAddressEntity,
+    required this.contactNumberEntity,
+    required this.isUnverified,
+    required this.verify,
+  });
 
   @override
   List<Object?> get props => [pin, mobileNumber];

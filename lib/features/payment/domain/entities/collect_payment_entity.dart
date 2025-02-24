@@ -1,15 +1,16 @@
 import "dart:core";
-
 import "package:equatable/equatable.dart";
+import "../../../common/master_config.dart";
 import "../../../disposition/record_ptp/domain/entities/record_ptp_entity.dart";
 import "collect_payment_enum.dart";
-import "transaction_type_entity.dart";
-
 import "denomination_entity.dart";
+import "source_of_fund_entity.dart";
+import "transaction_type_entity.dart";
 
 class CollectionPaymentEntity extends Equatable {
   List<TransactionTypeData>? transactionList = [];
   List<DenominationEntity>? denominationList = [];
+  List<NestedConfigDropdown>? sourceOfFund = [];
   int? totalNoteAndCoins = 0;
   double? totalReceivedAmount = 0;
   String? paymentReceiptNumber = "";
@@ -32,33 +33,45 @@ class CollectionPaymentEntity extends Equatable {
   bool? isSubmit = false;
   RecordPtpEntity recordPtpEntity;
   CollectionPaymentFieldError? collectionPaymentFieldError;
+  bool isContactUnverified;
+  String? primaryContactNo;
+  List<TransactionTypeData>? dueFinonetransactionList = [];
+  bool? isAddTransactionButtonVisible;
+  bool? isSourceOfFundEnable;
+  SourceOfFundEntity? sourceOfFundEntity;
 
-  CollectionPaymentEntity({
-    this.transactionList,
-    this.denominationList,
-    this.totalNoteAndCoins = 0,
-    this.totalReceivedAmount = 0,
-    this.totalTransactionAmount = 0,
-    this.amountToBeReturned,
-    this.paymentReceiptNumber,
-    this.isSubmit,
-    required this.recordPtpEntity,
-    this.accountHolderName = "",
-    this.accountNumber = "",
-    this.confirmAccountNumber = "",
-    this.ddNumber = "",
-    this.bankName = "",
-    this.branchName = "",
-    this.branchId = "",
-    this.chequeNumber = "",
-    this.calenderDate = "",
-    this.depositorMobileNumber = "",
-    this.customerState = "",
-    this.depositorName = "",
-    this.ifsc = "",
-    this.contactNumber,
-    this.collectionPaymentFieldError,
-  });
+  CollectionPaymentEntity(
+      {this.dueFinonetransactionList,
+      this.isAddTransactionButtonVisible = true,
+      this.transactionList,
+      this.denominationList,
+      this.totalNoteAndCoins = 0,
+      this.totalReceivedAmount = 0,
+      this.totalTransactionAmount = 0,
+      this.amountToBeReturned,
+      this.paymentReceiptNumber,
+      this.isSubmit,
+      required this.recordPtpEntity,
+      this.accountHolderName = "",
+      this.accountNumber = "",
+      this.confirmAccountNumber = "",
+      this.ddNumber = "",
+      this.bankName = "",
+      this.branchName = "",
+      this.branchId = "",
+      this.chequeNumber = "",
+      this.calenderDate = "",
+      this.depositorMobileNumber = "",
+      this.customerState = "",
+      this.depositorName = "",
+      this.ifsc = "",
+      this.contactNumber,
+      this.collectionPaymentFieldError,
+      this.isContactUnverified = false,
+      this.primaryContactNo,
+      this.sourceOfFund,
+      this.isSourceOfFundEnable = false,
+      this.sourceOfFundEntity});
 
   @override
   List<Object?> get props => [
@@ -86,6 +99,14 @@ class CollectionPaymentEntity extends Equatable {
         paymentReceiptNumber,
         contactNumber,
         collectionPaymentFieldError,
+        isContactUnverified,
+        primaryContactNo,
+        isContactUnverified,
+        dueFinonetransactionList,
+        isAddTransactionButtonVisible,
+        sourceOfFund,
+        isSourceOfFundEnable,
+        sourceOfFundEntity
       ];
 }
 

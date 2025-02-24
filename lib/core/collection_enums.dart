@@ -25,7 +25,8 @@ enum AccAccordionType {
   legalHistory,
   paymentHistory,
   locationHistory,
-  bureauHistory
+  bureauHistory,
+  fILocationHistory
 }
 
 enum PTPMoMHistoryFields {
@@ -164,6 +165,12 @@ enum NachCurrentStatusTypes {
   rejected,
   initiated,
   none;
+}
+
+enum AddContactNumberOperations {
+  verify,
+  add,
+  addAndVerify,
 }
 
 enum RectifyReceiptType { currentReceipt, rejectedReceipt, unBatchedReceipt }

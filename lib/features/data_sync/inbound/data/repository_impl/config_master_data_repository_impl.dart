@@ -261,20 +261,61 @@ class ConfigMasterDataRepositoryImpl implements ConfigMasterDataRepository {
         case "finOne transactions types - v2":
           for (var item in item.configValues ?? []) {
             if (item.value == kfinOneCashLowerCase && item.isChildPresent) {
-              MasterConfig.paymentDropdown.finOneCashTransactionList =
-                  getNestDropdownValueList(item.children);
+              for (var subItems in item.children) {
+                if (subItems.value == kfinOneNonDueCash &&
+                    subItems.isChildPresent) {
+                  MasterConfig.paymentDropdown.finOneNonDueCashTransactionList =
+                      getNestDropdownValueList(subItems.children);
+                }
+                if (subItems.value == kfinOneDueCash &&
+                    subItems.isChildPresent) {
+                  MasterConfig.paymentDropdown.finOneCashTransactionList =
+                      getNestDropdownValueList(subItems.children);
+                }
+              }
             } else if (item.value == kfinOneChequeLowerCase &&
                 item.isChildPresent) {
-              MasterConfig.paymentDropdown.finOneChequeTransactionList =
-                  getNestDropdownValueList(item.children);
+              for (var subItems in item.children) {
+                if (subItems.value == kfinOneNonDueCheque &&
+                    subItems.isChildPresent) {
+                  MasterConfig
+                          .paymentDropdown.finOneNonDueChequeTransactionList =
+                      getNestDropdownValueList(subItems.children);
+                }
+                if (subItems.value == kfinOneDueCheque &&
+                    subItems.isChildPresent) {
+                  MasterConfig.paymentDropdown.finOneChequeTransactionList =
+                      getNestDropdownValueList(subItems.children);
+                }
+              }
             } else if (item.value == kfinOneDDLowerCase &&
                 item.isChildPresent) {
-              MasterConfig.paymentDropdown.finOneDDTransactionList =
-                  getNestDropdownValueList(item.children);
+              for (var subItems in item.children) {
+                if (subItems.value == kfinOneNonDueDD &&
+                    subItems.isChildPresent) {
+                  MasterConfig.paymentDropdown.finOneNonDueDDTransactionList =
+                      getNestDropdownValueList(subItems.children);
+                }
+                if (subItems.value == kfinOneDueDD && subItems.isChildPresent) {
+                  MasterConfig.paymentDropdown.finOneDDTransactionList =
+                      getNestDropdownValueList(subItems.children);
+                }
+              }
             } else if (item.value == kfinOneDynamicQRLowerCase &&
                 item.isChildPresent) {
-              MasterConfig.paymentDropdown.finOneDynamicQRTransactionList =
-                  getNestDropdownValueList(item.children);
+              for (var subItems in item.children) {
+                if (subItems.value == kfinOneNonDueDynamicQR &&
+                    subItems.isChildPresent) {
+                  MasterConfig.paymentDropdown
+                          .finOneNonDueDynamicQRTransactionList =
+                      getNestDropdownValueList(subItems.children);
+                }
+                if (subItems.value == kfinOneDueDynamicQR &&
+                    subItems.isChildPresent) {
+                  MasterConfig.paymentDropdown.finOneDynamicQRTransactionList =
+                      getNestDropdownValueList(subItems.children);
+                }
+              }
             }
           }
           break;
@@ -610,6 +651,28 @@ class ConfigMasterDataRepositoryImpl implements ConfigMasterDataRepository {
               screenType: ScreenType.dashboard,
               values: getValues<DashboardDataValueEntity>(item.configValues)));
           break;
+
+        case "Performance-field-LGL":
+          MasterConfig.dataConfig.dashboardDataEntities.add(DashboardDataEntity(
+              item: DashboardItem.performance,
+              usertype: UserType.lgl,
+              values: getValues<DashboardDataValueEntity>(item.configValues)));
+          break;
+        case "Performance-field-LGL-ABM":
+          MasterConfig.dataConfig.dashboardDataEntities.add(DashboardDataEntity(
+              item: DashboardItem.performance,
+              usertype: UserType.lgl,
+              userMode: UserAccessType.abmOrACM,
+              values: getValues<DashboardDataValueEntity>(item.configValues)));
+          break;
+        case "Performance-field-LGL-ABM-Dashboard":
+          MasterConfig.dataConfig.dashboardDataEntities.add(DashboardDataEntity(
+              userMode: UserAccessType.abmOrACM,
+              item: DashboardItem.performance,
+              usertype: UserType.lgl,
+              screenType: ScreenType.dashboard,
+              values: getValues<DashboardDataValueEntity>(item.configValues)));
+          break;
         case "MyTasks-field-BSO":
           MasterConfig.dataConfig.dashboardDataEntities.add(DashboardDataEntity(
               item: DashboardItem.myTask,
@@ -795,6 +858,19 @@ class ConfigMasterDataRepositoryImpl implements ConfigMasterDataRepository {
               usertype: UserType.ldl,
               values: getValues<DashboardDataValueEntity>(item.configValues)));
           break;
+        case "MyTasks-field-LGL":
+          MasterConfig.dataConfig.dashboardDataEntities.add(DashboardDataEntity(
+              item: DashboardItem.myTask,
+              usertype: UserType.lgl,
+              values: getValues<DashboardDataValueEntity>(item.configValues)));
+          break;
+        case "MyTasks-field-LGL-ABM":
+          MasterConfig.dataConfig.dashboardDataEntities.add(DashboardDataEntity(
+              userMode: UserAccessType.abmOrACM,
+              item: DashboardItem.myTask,
+              usertype: UserType.lgl,
+              values: getValues<DashboardDataValueEntity>(item.configValues)));
+          break;
         case "Penny Drop Name Percentage":
           MasterConfig.dataConfig.pennyDropNameMatchingEntities =
               getPennyDropNameMatchingValues(item.configValues);
@@ -812,6 +888,10 @@ class ConfigMasterDataRepositoryImpl implements ConfigMasterDataRepository {
           if (value != null) {
             MasterConfig.dataConfig.nachUpiInstallmentAmountLimit = value;
           }
+          break;
+        case "Source-of-Fund":
+          MasterConfig.dataConfig.souceOfFund =
+              getNestDropdownValueWithCodeList(item.configValues);
           break;
         default:
           break;
@@ -903,6 +983,27 @@ class ConfigMasterDataRepositoryImpl implements ConfigMasterDataRepository {
                   ?.map((e2) =>
                       NestedConfigDropdown(value: e2.value?.trim() ?? ""))
                   .toList()));
+        }).toList() ??
+        [];
+  }
+
+  List<NestedConfigDropdown> getNestDropdownValueWithCodeList(
+      List<ConfigResponseDataValue>? configValues) {
+    return configValues?.map((e1) {
+          List<String> values =
+              e1.value?.split("~").map((e) => e.trim()).toList() ?? [];
+
+          String beforeTilde = values.safe(0) ?? "";
+          String afterTilde = values.safe(1) ?? "";
+
+          return NestedConfigDropdown(
+            value: beforeTilde,
+            children: (e1.children
+                ?.map(
+                    (e2) => NestedConfigDropdown(value: e2.value?.trim() ?? ""))
+                .toList()),
+            code: afterTilde,
+          );
         }).toList() ??
         [];
   }

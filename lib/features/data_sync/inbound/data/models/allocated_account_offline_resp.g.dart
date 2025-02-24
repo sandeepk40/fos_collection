@@ -244,6 +244,7 @@ ContactNumberListModel _$ContactNumberListModelFromJson(
       contactNumber: json['contactNumber'] as String? ?? '',
       invalidContactNumber: json['invalidContactNumber'] as bool? ?? false,
       isMobileNo: json['isMobileNo'] as bool? ?? false,
+      isUnverified: json['isUnverified'] as bool? ?? false,
     );
 
 Map<String, dynamic> _$ContactNumberListModelToJson(
@@ -255,6 +256,7 @@ Map<String, dynamic> _$ContactNumberListModelToJson(
       'contactNumber': instance.contactNumber,
       'invalidContactNumber': instance.invalidContactNumber,
       'isMobileNo': instance.isMobileNo,
+      'isUnverified': instance.isUnverified,
     };
 
 ContactAddressListModel _$ContactAddressListModelFromJson(

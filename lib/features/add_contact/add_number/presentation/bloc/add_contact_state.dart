@@ -2,6 +2,8 @@ part of "add_contact_bloc.dart";
 
 enum AddContactStatus {
   success,
+  successWithoutOtp,
+  failureWithoutOtp,
   popScreen,
   loading,
   none,
@@ -14,28 +16,6 @@ enum AddContactAlert {
 }
 
 final class AddContactDataState extends Equatable {
-  AddContactDataState copyWith({
-    final AddContactStatus? status,
-    final AddContactEntity? data,
-    final int? key,
-    final AddContactAlert? alert,
-    final AddContactToastMessage? toastMessage,
-    final bool? isShowLoader,
-    final bool? isNumberDuplicate,
-    final bool? isSearched,
-  }) {
-    return AddContactDataState(
-      key: key ?? this.key,
-      data: data ?? this.data,
-      status: status,
-      alert: alert,
-      toastMessage: toastMessage,
-      isShowLoader: isShowLoader ?? this.isShowLoader,
-      isNumberDuplicate: isNumberDuplicate ?? this.isNumberDuplicate,
-      isSearched: isSearched ?? this.isSearched,
-    );
-  }
-
   final AddContactEntity? data;
   final AddContactStatus? status;
   final int? key;
@@ -44,6 +24,8 @@ final class AddContactDataState extends Equatable {
   final bool? isShowLoader;
   final bool? isNumberDuplicate;
   final bool? isSearched;
+  final bool isSaveWithoutOtp;
+  final AddContactNumberOperations? addContactNumberOperations;
 
   const AddContactDataState({
     this.data,
@@ -54,7 +36,36 @@ final class AddContactDataState extends Equatable {
     this.isShowLoader,
     this.isNumberDuplicate,
     this.isSearched,
+    this.addContactNumberOperations,
+    this.isSaveWithoutOtp = false,
   });
+
+  AddContactDataState copyWith({
+    final AddContactStatus? status,
+    final AddContactEntity? data,
+    final int? key,
+    final AddContactAlert? alert,
+    final AddContactToastMessage? toastMessage,
+    final bool? isShowLoader,
+    final bool? isNumberDuplicate,
+    final bool? isSearched,
+    final bool? isSaveWithoutOtp,
+    final AddContactNumberOperations? addContactNumberOperations,
+  }) {
+    return AddContactDataState(
+      key: key ?? this.key,
+      data: data ?? this.data,
+      status: status,
+      alert: alert,
+      toastMessage: toastMessage,
+      isShowLoader: isShowLoader ?? this.isShowLoader,
+      isNumberDuplicate: isNumberDuplicate ?? this.isNumberDuplicate,
+      isSearched: isSearched ?? this.isSearched,
+      addContactNumberOperations: addContactNumberOperations ?? this.addContactNumberOperations,
+      isSaveWithoutOtp: isSaveWithoutOtp ?? this.isSaveWithoutOtp,
+    );
+  }
+
   @override
   List<Object?> get props => [
         data,
@@ -64,6 +75,8 @@ final class AddContactDataState extends Equatable {
         status,
         isShowLoader,
         isNumberDuplicate,
-        isSearched
+        isSearched,
+        isSaveWithoutOtp,
+        addContactNumberOperations
       ];
 }

@@ -5,9 +5,14 @@ import "package:fos_collection/features/add_contact/add_number/presentation/bloc
 void main() {
   group("AddContactEvent", () {
     test("OnVerifyEvent should be equatable", () {
-      final event1 = OnVerifyEvent(contactNumberList: []);
-      final event2 = OnVerifyEvent(contactNumberList: []);
-      final event3 = OnVerifyEvent(contactNumberList: [ContactNumberEntity()]);
+      final event1 =
+          OnVerifyEvent(contactNumberList: [], mobileNumber: "", hpaNumber: "");
+      final event2 =
+          OnVerifyEvent(contactNumberList: [], mobileNumber: "", hpaNumber: "");
+      final event3 = OnVerifyEvent(
+          contactNumberList: [ContactNumberEntity()],
+          mobileNumber: "",
+          hpaNumber: "");
 
       expect(event1, equals(event2)); // Same properties, should be equal
       expect(event1,

@@ -77,16 +77,21 @@ class CustomerContactDetails {
   @JsonKey(name: "updatedDt", defaultValue: "")
   late String? updatedDt;
 
-  CustomerContactDetails(
-      {this.phoneNumber,
-      this.loanaccountnumber,
-      this.clusterId,
-      this.contactid,
-      this.createdDt,
-      this.isContactInvalid,
-      this.isMobileNo,
-      this.phoneType,
-      this.updatedDt});
+  @JsonKey(name: "isUnverified", defaultValue: false)
+  late bool? isUnverified;
+
+  CustomerContactDetails({
+    this.phoneNumber,
+    this.loanaccountnumber,
+    this.clusterId,
+    this.contactid,
+    this.createdDt,
+    this.isContactInvalid,
+    this.isMobileNo,
+    this.phoneType,
+    this.updatedDt,
+    this.isUnverified,
+  });
 
   factory CustomerContactDetails.fromJson(Map<String, dynamic> json) =>
       _$CustomerContactDetailsFromJson(json);

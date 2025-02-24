@@ -27,6 +27,7 @@ const String kDemandLabel = "Demand Notice";
 const String kArbiLabel = "Arbitration Notice";
 const String kPaymentHistoryLabel = "Payment History";
 const String kLocationHistoryLabel = "Location History";
+const String kFILocationHistoryLabel = " FI Location History";
 const String kBureauHistoryLabel = "Bureau History";
 //TODO: Remove this string from bloc and repository_impl
 const String kFailedText = "Something went wrong !...";
@@ -110,6 +111,7 @@ const String kCurrentAddress = "Current address";
 const String kOfficeAddress = "Office address";
 const String kMobileNumber = "Mobile number";
 const String kAltMobileNumber = "Alternate mobile number";
+const String kUnverifiedContctNumbers = "Unverified contact numbers";
 const String kAlternateContact = "Alternate contact";
 const String kCustomerSegmentation = "Customer segmentation";
 const String kCustomerSegmentationSubtype = "Customer segmentation sub-type";
@@ -455,6 +457,7 @@ const String kAlphaNumericSpaceRegXText = "[0-9a-zA-Z, ]";
 const String kTotalOverDueAmountErrorMessage =
     "Total received amount cannot be lesser than total transaction amount";
 const String kTravelDebt = "Travel debt";
+const String kTravelDebit = "Travel debit";
 
 const String kCashLowerCase = "cash";
 const String kChequeLowerCase = "cheque";
@@ -479,8 +482,22 @@ const String kDynamicQRDisposalLossLowerCase = "dynamic qr - dl";
 const String kBadDebt = "Bad Debt";
 const String kDueAmountZero = "No due for this charge";
 
+const String kfinOneDueCash = "FIN - DUE - CASH";
+const String kfinOneDueCheque = "FIN - DUE - CHEQUE";
+const String kfinOneDueDD = "FIN - DUE - DD";
+const String kfinOneDueDynamicQR = "FIN - DUE - Dynamic QR";
+
+const String kfinOneNonDueCash = "FIN - NONDUE - CASH";
+const String kfinOneNonDueCheque = "FIN - NONDUE - CHEQUE";
+const String kfinOneNonDueDD = "FIN - NONDUE - DD";
+const String kfinOneNonDueDynamicQR = "FIN - NONDUE - Dynamic QR";
+
 String kTravelDebtErrorMessage() {
   return "Travel debit limit of ₹${MasterConfig.dataConfig.kTravelDebtExceedLimit} has exceeded";
+}
+
+String kTravelDebitErrorMessage() {
+  return "Travel debit limit of ₹${MasterConfig.dataConfig.kTravelDebitExceed200Limit} has exceeded";
 }
 
 String kCashDueDayErrorMessage(int cashDueDayMaxLimit) {
@@ -641,3 +658,5 @@ const String kMahindraFinanceWebsiteInformation =
 
 const String kMyTeamsDetailsScaffold = "k_my_teams_details_scaffold";
 const String kInfoKeyGesture = "info_key_gesture";
+const String kSettlementPreclosureAmount = "Settlement Preclosure Amount";
+const String kUnableToFetchPDF = "Unable to fetch the PDF";

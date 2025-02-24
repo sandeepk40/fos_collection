@@ -5,6 +5,8 @@ import "package:fos_collection/features/common/account/data/repository_imp/alloc
 import "package:mocktail/mocktail.dart";
 import "package:network/utils/connectivity_info.dart";
 
+import "../../../../common/add_address/mock_data/mock_add_address_datasource.dart";
+
 class MockGenerateOtpRepository extends Mock
     implements GenerateOtpRepositoryImpl {}
 
@@ -35,6 +37,7 @@ void main() {
     late MockGenerateOtpRepository mockGenerateOtpRepository;
     late MockAllocatedAccountsRepository mockAllocatedAccountsRepository;
     late MockNetworkConnectivityInfo mockNetworkConnectivityInfo;
+    late MockAddAddressRepository mockAddAddressRepository;
     //late MockIpAddress mockIpAddress;
 
     // List<AllocatedAccountEntity> getAllocatedAccounts() {
@@ -45,12 +48,14 @@ void main() {
       mockGenerateOtpRepository = MockGenerateOtpRepository();
       mockAllocatedAccountsRepository = MockAllocatedAccountsRepository();
       mockNetworkConnectivityInfo = MockNetworkConnectivityInfo();
+      mockAddAddressRepository = MockAddAddressRepository();
       //mockIpAddress=MockIpAddress();
 
       addContactBloc = AddContactBloc(
           generateOtpRepository: mockGenerateOtpRepository,
           allocatedAccountsRepository: mockAllocatedAccountsRepository,
-          connectivityInfo: mockNetworkConnectivityInfo);
+          connectivityInfo: mockNetworkConnectivityInfo,
+          addAddressRepository: mockAddAddressRepository);
     });
 
     test("initial state is correct", () {

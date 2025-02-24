@@ -5,6 +5,7 @@ import "package:flutter_bloc/flutter_bloc.dart";
 import "package:get_ip_address/get_ip_address.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
+import "../../../../../core/collection_enums.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/entity/contact_number_entity.dart";
@@ -47,6 +48,7 @@ class VerifyOtpBloc extends Bloc<VerifyOtpEvent, VerifyOtpDataState> {
   final AllocatedAccountSyncDBSource allocatedAccountSyncDBSource;
   final GenerateOtpRepository _generateOtpRepository;
   final String otpExpired = "OTPEXPIRED";
+  late AddContactNumberOperations? addContactNumberOperations;
 
   VerifyOtpBloc(
       {NetworkConnectivityInfo? connectivityInfo,
@@ -80,6 +82,9 @@ class VerifyOtpBloc extends Bloc<VerifyOtpEvent, VerifyOtpDataState> {
 
   Future<void> _eventOnOtpStartTimer(
       OnOtpStartTimer event, Emitter<VerifyOtpDataState> emit) async {
+    addContactNumberOperations = event.addContactNumberOperations == null
+        ? AddContactNumberOperations.verify
+        : AddContactNumberOperations.addAndVerify;
     await _startTimer(emit);
   }
 
@@ -121,8 +126,15 @@ class VerifyOtpBloc extends Bloc<VerifyOtpEvent, VerifyOtpDataState> {
     if (result is Success<VerifyOtpEntity>) {
       if (result.data.status ?? false) {
         if (state.isPrimaryOtpVerified ?? false) {
-          await _addContact(event.hpaNumber, event.mobileNumber, emit,
-              event.primaryAddressEntity, event.contactNumberEntity);
+          await _addContact(
+            hpaNumber: event.hpaNumber,
+            customerNumber: event.mobileNumber,
+            emit: emit,
+            primaryAddressEnity: event.primaryAddressEntity,
+            contactNumberEntity: event.contactNumberEntity,
+            isUnverified: event.isUnverified,
+            verify: event.verify,
+          );
         } else {
           emit(state.copyWith(
               key: generateCounter(),
@@ -222,13 +234,62 @@ class VerifyOtpBloc extends Bloc<VerifyOtpEvent, VerifyOtpDataState> {
     }
   }
 
-  FutureOr<void> _addContact(
-    String hpaNumber,
-    String? customerNumber,
-    Emitter<VerifyOtpDataState> emit,
-    AddressEntity? primaryAddressEnity,
-    List<ContactNumberEntity> contactNumberEntity,
-  ) async {
+  String getContactTypeLabel(
+      {required List<ContactNumberEntity> contactNumberEntity,
+      required String customerNumber}) {
+    try {
+      String getLatestType = "";
+      int number = 0;
+      List<ContactNumberEntity> verifiedContactEntity = [];
+
+      if (addContactNumberOperations ==
+          AddContactNumberOperations.addAndVerify) {
+        for (ContactNumberEntity value in contactNumberEntity) {
+          if (value.id != null && value.isUnverified == false) {
+            verifiedContactEntity.add(value);
+          }
+        }
+        if (verifiedContactEntity.isEmpty) {
+          return kPrimaryNumber;
+        } else if (verifiedContactEntity.length == 2) {
+          return "$kAlternateContact 1";
+        } else {
+          ContactNumberEntity lastContactNumberEntity =
+              verifiedContactEntity[verifiedContactEntity.length - 1];
+          if (lastContactNumberEntity.type?.startsWith(kAlternateContact) ==
+              true) {
+            getLatestType =
+                lastContactNumberEntity.type ?? "$kAlternateContact 1";
+            number =
+                int.parse(getLatestType.substring(getLatestType.length - 1));
+            number++;
+            return "$kAlternateContact $number";
+          }
+        }
+      }
+
+      if (addContactNumberOperations == AddContactNumberOperations.verify) {
+        for (ContactNumberEntity value in contactNumberEntity) {
+          if (value.phoneNumber == customerNumber) {
+            return value.type ?? "$kAlternateContact 1";
+          }
+        }
+      }
+      return "$kAlternateContact 1";
+    } catch (e) {
+      return "$kAlternateContact 1";
+    }
+  }
+
+  FutureOr<void> _addContact({
+    required String hpaNumber,
+    required String? customerNumber,
+    required Emitter<VerifyOtpDataState> emit,
+    required AddressEntity? primaryAddressEnity,
+    required List<ContactNumberEntity> contactNumberEntity,
+    required bool isUnverified,
+    required bool verify,
+  }) async {
     AddAddressEntity addAddressEntity = AddAddressEntity();
     String addressType = kPermanentAddressType;
     PinCodeAddressEnity? pinCodeAddressEnity = addAddressRepository
@@ -253,7 +314,13 @@ class VerifyOtpBloc extends Bloc<VerifyOtpEvent, VerifyOtpDataState> {
             phoneNumber: customerNumber ?? "",
             addAddressEntity: addAddressEntity,
             addressType: addressType,
-            contactNumberEntity: contactNumberEntity);
+            contactType: getContactTypeLabel(
+                contactNumberEntity: contactNumberEntity,
+                customerNumber: customerNumber ?? ""),
+            contactNumberEntity: contactNumberEntity,
+            isUnverified: isUnverified,
+            verify: verify,
+            addContactNumberOperations: addContactNumberOperations);
     if (result is Success<AddAddressResponseModel>) {
       emit(state.copyWith(
           key: generateCounter(),

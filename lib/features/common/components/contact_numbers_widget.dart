@@ -7,16 +7,19 @@ import "../../../core/extensions/string_extensions.dart";
 import "contact_number_list_widget.dart";
 
 class ContactNumbersWidget extends StatelessWidget {
-  ContactNumbersWidget(
-      {super.key,
-      this.contactNumberList,
-      this.contactNumberText,
-      required this.onSelectedContactNumber,
-      this.isContactVisible,
-      this.onSelectedNewNumber,
-      this.hintText,
-      this.isContactNumberMasked,
-      this.showAddContact});
+  ContactNumbersWidget({
+    super.key,
+    this.contactNumberList,
+    this.contactNumberText,
+    required this.onSelectedContactNumber,
+    this.isContactVisible,
+    this.onSelectedNewNumber,
+    this.hintText,
+    this.isContactNumberMasked,
+    this.showAddContact,
+    this.isUnverified = false,
+    this.onVerify,
+  });
 
   final List<ContactNumberEntity>? contactNumberList;
   final String? contactNumberText;
@@ -26,9 +29,13 @@ class ContactNumbersWidget extends StatelessWidget {
   final Function()? onSelectedNewNumber;
   final bool? isContactVisible;
   final bool? isContactNumberMasked;
+  final bool isUnverified;
+  final Function(ContactNumberEntity contactNumberEntity)? onVerify;
 
-  List<ContactNumberEntity>? getContactNumber(
-      {required List<ContactNumberEntity> contactNumberList}) {
+  List<ContactNumberEntity>? getContactNumber({
+    required List<ContactNumberEntity> contactNumberList,
+    required bool isUnverified,
+  }) {
     if (contactNumberList.isEmpty) {
       return contactNumberList;
     }
@@ -37,13 +44,24 @@ class ContactNumbersWidget extends StatelessWidget {
         value.isMobileMasked = true;
       }
     }
-    return contactNumberList;
+    if (isUnverified) {
+      return contactNumberList
+          .where((element) => element.isUnverified ?? false)
+          .toList();
+    } else {
+      return contactNumberList
+          .where((element) => !(element.isUnverified ?? false))
+          .toList();
+    }
   }
-
 
   @override
   Widget build(BuildContext context) {
     return BottomSheetDropDownWidget(
+      hasError: (contactNumberText?.isNotEmpty ?? false) && isUnverified,
+      errorText: (contactNumberText?.isNotEmpty ?? false)
+          ? "No communications will be triggered without verification"
+          : null,
       helperText: (contactNumberText?.isNotEmpty ?? false)
           ? hintText ?? context.collectionCommonLocalization.selectAContactText
           : "",
@@ -54,11 +72,15 @@ class ContactNumbersWidget extends StatelessWidget {
           hintText ?? context.collectionCommonLocalization.selectAContactText,
       isMandatoryField: true,
       openBottomSheet: () {
-       _showBottomSheetContact(
-            context,
-            getContactNumber(contactNumberList: contactNumberList ?? []),
-            showAddContact ?? false,
-            isContactVisible ?? false);
+        _showBottomSheetContact(
+          context,
+          getContactNumber(
+            contactNumberList: contactNumberList ?? [],
+            isUnverified: isUnverified,
+          ),
+          showAddContact ?? false,
+          isContactVisible ?? false,
+        );
       },
     );
   }
@@ -79,6 +101,7 @@ class ContactNumbersWidget extends StatelessWidget {
       context: buildContext,
       builder: (context) {
         return ContactNumberListWidget(
+          isUnverified: isUnverified,
           isContactVisible: isContactVisible,
           showAddContact: showAddContact,
           listContactEntity: listContactsEntity,
@@ -89,6 +112,7 @@ class ContactNumbersWidget extends StatelessWidget {
             Navigator.pop(context);
             onSelectedNewNumber?.call();
           },
+          onVerify: onVerify,
         );
       },
     );

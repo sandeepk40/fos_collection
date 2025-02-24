@@ -112,6 +112,7 @@ CollectPaymentFieldChangeEvent getCollectionFieldChangeEvent(
     CollectPaymentEnum collectPaymentEnum) {
   return CollectPaymentFieldChangeEvent(
       selectField: collectPaymentEnum,
+      selectedContactNumberIndex: 0,
       selectedFieldValue: "1234566789",
       denominationList: [
         DenominationEntity("500", 1, 500)
@@ -143,6 +144,7 @@ RecordPtpEntity getRecordPtpBadDebtEntity(
       contactNumberList: [
         ContactNumberEntity(
             id: 1,
+            isUnverified: false,
             phoneNumber: "1234566789",
             type: kPrimaryNumber,
             isInvalidContactNumber: true)
@@ -179,6 +181,7 @@ RecordPtpEntity getRecordPtpEntity(
       contactNumberList: [
         ContactNumberEntity(
             id: 1,
+            isUnverified: false,
             phoneNumber: "1234566789",
             type: kPrimaryNumber,
             isInvalidContactNumber: true)
@@ -192,6 +195,7 @@ RecordPtpEntity getRecordPtpEntity(
     ),
     latitude: 13.0,
     longitude: 13.0,
+    selectedPhoneIndex: 0,
     selectSubDispositionEntity: SubDispositionDataOfflineModelEntity(
         type, "", "", 0, false, false, false),
   );

@@ -2,6 +2,7 @@ import "package:dls/widgets/buttons/filled_buttons/filled_button_widget.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:flutter_test/flutter_test.dart";
+import "package:fos_collection/core/constants/app_strings.dart";
 import "package:fos_collection/core/utils/file_handler/file_handler.dart";
 import "package:fos_collection/core/utils/file_handler/file_system.dart";
 import "package:fos_collection/features/common/services/domain/entity/remote_config_entity.dart";
@@ -107,6 +108,7 @@ void main() {
         child: ViewSOAScreen(
           contractNo: "1005738",
           empCode: "8619693261",
+          contractType: kAutofin,
           webViewUrl: "https://www.google.com",
         ),
       ),
@@ -155,6 +157,7 @@ void main() {
         child: ViewSOAScreen(
           contractNo: "1005738",
           empCode: "8619693261",
+          contractType: kAutofin,
           webViewUrl: "https://www.google.com",
         ),
       ),
@@ -209,6 +212,7 @@ void main() {
         ],
         child: ViewSOAScreen(
           contractNo: "1005738",
+          contractType: kAutofin,
           empCode: "8619693261",
           webViewUrl: "https://www.google.com",
         ),
@@ -266,6 +270,7 @@ void main() {
         child: ViewSOAScreen(
           contractNo: "1005738",
           empCode: "8619693261",
+          contractType: kAutofin,
           webViewUrl: "https://www.google.com",
         ),
       ),
@@ -320,6 +325,7 @@ void main() {
         child: ViewSOAScreen(
           contractNo: "1005738",
           empCode: "8619693261",
+          contractType: kAutofin,
           webViewUrl: "https://www.google.com",
         ),
       ),

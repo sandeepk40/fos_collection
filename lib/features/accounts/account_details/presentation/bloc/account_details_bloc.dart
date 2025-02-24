@@ -359,6 +359,7 @@ class AccountDetailsBloc
         checkLimitedAccess(entity: accountDetailsEntity.guarantorEntity ?? []);
     contactNumberListEntity =
         accEntity.borrowerDetailsEntity?.contactNumbers ?? [];
+    accountDetailsEntity.fILocationHistory = accEntity.fILocationHistory ?? [];
     CustomerDetailsEntity? customerDetailsEntity =
         accountDetailsEntity.customerDetailsEntity;
     customerDetailsEntity = customerDetailsEntity?.copyWith(
@@ -375,7 +376,7 @@ class AccountDetailsBloc
         legalHistoryEntity: legalHistoryEntity,
         customerDetailsEntity: customerDetailsEntity,
         accordionsEntity: accountDetailsEntity.getAccordions(
-            paymentHistoryExpand: paymentHistoryExpand),
+            paymentHistoryExpand: paymentHistoryExpand,isOffline: accountDetailsEntity.isOffline),
         borrowerCoBorrowerTabs:
             accountDetailsEntity.getBorrowerCoBorrowerTabs());
     emit(state.copyWith(

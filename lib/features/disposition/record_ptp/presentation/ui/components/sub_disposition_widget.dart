@@ -100,6 +100,7 @@ class SubDispositionWidget extends StatelessWidget {
           .map((e) => e.name)
           .toList();
       if (state.userInfoEntity?.userType == UserType.ldl ||
+          state.userInfoEntity?.userType == UserType.lgl ||
           (state.recordPtpEntity?.isAccountDisposalLoss ?? false)) {
         nameList.remove(kCash);
         nameList.remove(kDynamicQR);

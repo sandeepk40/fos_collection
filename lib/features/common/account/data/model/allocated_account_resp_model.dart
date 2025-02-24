@@ -227,18 +227,23 @@ class ContactNumberListModel {
   @JsonKey(name: "invalidContactNumber", defaultValue: false)
   final bool? invalidContactNumber;
 
+  @JsonKey(name: "isUnverified", defaultValue: false)
+  late bool? isUnverified;
+
   @JsonKey(
     name: "isMobileNo",
     defaultValue: false,
   )
   final bool? isMobileNo;
 
-  ContactNumberListModel(
-      {this.primaryBorrowerContactNumberId,
-      this.primaryBorrowerContactNumberType,
-      this.contactNumber,
-      this.invalidContactNumber,
-      this.isMobileNo});
+  ContactNumberListModel({
+    this.primaryBorrowerContactNumberId,
+    this.primaryBorrowerContactNumberType,
+    this.contactNumber,
+    this.invalidContactNumber,
+    this.isMobileNo,
+    this.isUnverified,
+  });
 
   factory ContactNumberListModel.fromJson(Map<String, dynamic> json) =>
       _$ContactNumberListModelFromJson(json);

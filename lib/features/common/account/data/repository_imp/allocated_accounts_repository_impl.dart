@@ -150,30 +150,31 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
       String? sortOrder = AllocatedAccountsConstants.sortOrderMap[valueSortBy];
       AllocatedAccountRespModel response =
           await _allocatedAccountApi.fetchAllocatedAccounts(
-              pageNumber: accountListingReqModel?.pageNumber,
-              pageSize: accountListingReqModel?.pageSize,
-              calendarDate: accountListingReqModel?.calendarDate,
-              userDateId: accountListingReqModel?.sapCode,
-              collectionStatus: valueCollectionStatus,
-              ageing: valueAgeing,
-              rollRate: valueRollRate,
-              actions: valueActions,
-              filterByFE: valueFilterByFE,
-              frequencyOfPayments: valueFrequencyOfPayments,
-              riskRating: valueRiskRating,
-              sortBy: valueSortBy,
-              searchText: accountListingReqModel?.searchText,
-              globalSearch: accountListingReqModel?.globalSearch,
-              isStage3contract: isStage3contractValue,
-              isAgeing1FF: isAgeing1FFValue,
-              isAgeing2FF: isAgeing2FFValue,
-              isAgeing3FF: isAgeing3FFValue,
-              isAgeing412FF: isAgeing412FFValue,
-              is3BrokenPTP: is3BrokenPTP,
-              isLastCurrentMonthUnpaid: isLastCurrentMonthUnpaidValue,
-              repoStock: accountListingReqModel?.repoStock,
-              sortOrder: sortOrder,
-              supervisorReferred: valueSupervisorReferred);
+        pageNumber: accountListingReqModel?.pageNumber,
+        pageSize: accountListingReqModel?.pageSize,
+        calendarDate: accountListingReqModel?.calendarDate,
+        userDateId: accountListingReqModel?.sapCode,
+        collectionStatus: valueCollectionStatus,
+        ageing: valueAgeing,
+        rollRate: valueRollRate,
+        actions: valueActions,
+        filterByFE: valueFilterByFE,
+        frequencyOfPayments: valueFrequencyOfPayments,
+        riskRating: valueRiskRating,
+        sortBy: valueSortBy,
+        searchText: accountListingReqModel?.searchText,
+        globalSearch: accountListingReqModel?.globalSearch,
+        isStage3contract: isStage3contractValue,
+        isAgeing1FF: isAgeing1FFValue,
+        isAgeing2FF: isAgeing2FFValue,
+        isAgeing3FF: isAgeing3FFValue,
+        isAgeing412FF: isAgeing412FFValue,
+        is3BrokenPTP: is3BrokenPTP,
+        isLastCurrentMonthUnpaid: isLastCurrentMonthUnpaidValue,
+        repoStock: accountListingReqModel?.repoStock,
+        sortOrder: sortOrder,
+        supervisorReferred: valueSupervisorReferred,
+      );
 
       switch (checkResponseStatus(response.status)) {
         case APIStatus.success:
@@ -276,11 +277,13 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
               contactNumberList: account.contactNumberDBList
                   .map(
                     (e) => ContactNumberEntity(
-                        id: e.primaryBorrowerContactNumberId,
-                        type: e.primaryBorrowerContactNumberType,
-                        isInvalidContactNumber: e.invalidContactNumber ?? true,
-                        phoneNumber: e.contactNumber,
-                        isMobileNo: e.isMobileNo),
+                      id: e.primaryBorrowerContactNumberId,
+                      type: e.primaryBorrowerContactNumberType,
+                      isInvalidContactNumber: e.invalidContactNumber ?? true,
+                      phoneNumber: e.contactNumber,
+                      isMobileNo: e.isMobileNo,
+                      isUnverified: e.isUnverified,
+                    ),
                   )
                   .toList(),
               addressEntity: account.contactAddressDBList
@@ -376,11 +379,13 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
             contactNumberList: account.contactNumberList
                 ?.map(
                   (e) => ContactNumberEntity(
-                      id: e.primaryBorrowerContactNumberId,
-                      type: e.primaryBorrowerContactNumberType,
-                      isInvalidContactNumber: e.invalidContactNumber ?? true,
-                      phoneNumber: e.contactNumber,
-                      isMobileNo: e.isMobileNo),
+                    id: e.primaryBorrowerContactNumberId,
+                    type: e.primaryBorrowerContactNumberType,
+                    isInvalidContactNumber: e.invalidContactNumber ?? true,
+                    phoneNumber: e.contactNumber,
+                    isMobileNo: e.isMobileNo,
+                    isUnverified: e.isUnverified,
+                  ),
                 )
                 .toList()))
         .toList();

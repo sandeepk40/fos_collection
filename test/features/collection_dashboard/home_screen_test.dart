@@ -130,7 +130,13 @@ void setupFirebaseAuthMocks([Callback? customHandlers]) {
 
   setupFirebaseCoreMocks();
 }
-
+void setupFirebaseCoreMocks() {
+  setUp(() async {
+    await Firebase.initializeApp();
+    FirebaseCrashlytics.instance.setCrashlyticsCollectionEnabled(true);
+    FlutterError.onError = FirebaseCrashlytics.instance.recordFlutterFatalError;
+  });
+}
 Future<T> neverEndingFuture<T>() async {
   // ignore: literal_only_boolean_expressions
   while (true) {

@@ -1,6 +1,7 @@
 import "dart:convert";
 
 import "package:database/collection/data_sync/claims_config_master_data_db_source_impl.dart";
+import "package:database/collection/data_sync/outbound_sync_event_db_source_impl.dart";
 import "package:database/collection/data_sync/tables/api_response_db.dart";
 import "package:dls/widgets/buttons/filled_buttons/filled_button_widget.dart";
 import "package:dls/widgets/dialog_box/dialog_box_widget.dart";
@@ -47,6 +48,9 @@ class MockAddClaimsSuccessApi extends Mock implements AddClaimsApi {
     return Future.value(value);
   }
 }
+
+class MockOutboundSyncEventDBSource extends Mock
+    implements OutboundSyncEventDBSource {}
 
 class MockAddClaimsFailedApi extends Mock implements AddClaimsApi {
   @override
@@ -230,6 +234,7 @@ void main() {
     final AddClaimsRepositoryImpl addClaimsRepositoryImpl =
         AddClaimsRepositoryImpl(
             networkInfo: MockNetworkConnectivityInfo(),
+            dataSource: MockOutboundSyncEventDBSource(),
             addClaimsApi: MockAddClaimsSuccessApi());
 
     final ClaimsConfigMasterDataRepositoryImpl
@@ -264,6 +269,7 @@ void main() {
     final AddClaimsRepositoryImpl addClaimsRepositoryImpl =
         AddClaimsRepositoryImpl(
             networkInfo: MockNetworkConnectivityInfo(),
+            dataSource: MockOutboundSyncEventDBSource(),
             addClaimsApi: MockAddClaimsSuccessApi());
 
     final ClaimsConfigMasterDataRepositoryImpl
@@ -298,6 +304,7 @@ void main() {
     final AddClaimsRepositoryImpl addClaimsRepositoryImpl =
         AddClaimsRepositoryImpl(
             networkInfo: MockNetworkConnectivityInfo(),
+            dataSource: MockOutboundSyncEventDBSource(),
             addClaimsApi: MockAddClaimsSuccessApi());
 
     final ClaimsConfigMasterDataRepositoryImpl
@@ -386,6 +393,7 @@ void main() {
     final AddClaimsRepositoryImpl addClaimsRepositoryImpl =
         AddClaimsRepositoryImpl(
             networkInfo: MockNetworkConnectivityInfo(),
+            dataSource: MockOutboundSyncEventDBSource(),
             addClaimsApi: MockAddClaimsSuccessApi());
 
     final ClaimsConfigMasterDataRepositoryImpl
@@ -466,6 +474,7 @@ void main() {
     final AddClaimsRepositoryImpl addClaimsRepositoryImpl =
         AddClaimsRepositoryImpl(
             networkInfo: MockNetworkConnectivityInfo(),
+            dataSource: MockOutboundSyncEventDBSource(),
             addClaimsApi: MockAddClaimsFailedApi());
 
     final ClaimsConfigMasterDataRepositoryImpl

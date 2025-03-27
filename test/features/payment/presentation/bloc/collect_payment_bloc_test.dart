@@ -9,6 +9,8 @@ import "package:fos_collection/features/payment/presentation/bloc/collect_paymen
 import "package:fos_mobile_common/fos_mobile_common.dart";
 import "package:mocktail/mocktail.dart";
 
+import "../../../disposition/record_ptp/presentation/ui/view_soa_screen_test.dart";
+
 class MockSystemStatusManager extends Mock implements SystemStatusManagerImpl {}
 
 class MockRecordPtpRepository extends Mock
@@ -42,6 +44,7 @@ void main() {
           allocatedAccountsRepository: MockAllocatedAccountsRepository(),
           paymentRepository: mockPaymentRepository,
           userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
+          remoteConfigRepository: MockRemoteConfigRepository(),
           systemStatusManager: mockSystemStatusManager,
         )
       });

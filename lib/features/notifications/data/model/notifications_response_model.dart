@@ -95,6 +95,9 @@ class NotificationsListData {
   @JsonKey(name: "subdisposition", defaultValue: "")
   late String? subDisposition;
 
+  @JsonKey(name: "notificationtitle", defaultValue: "")
+  late String? notificationtitle;
+
   @JsonKey(name: "notificationsubtype", defaultValue: "")
   late String? notificationSubtype;
 
@@ -134,6 +137,7 @@ class NotificationsListData {
     this.addressOrContactType,
     this.nachStatus,
     this.nachMode,
+    this.notificationtitle,
     this.srVisitStatus,
     this.srVisitActDate,
   });

@@ -32,6 +32,7 @@ import "package:fos_collection/features/accounts/account_details/domain/reposito
 import "package:fos_collection/features/accounts/account_details/presentation/bloc/account_details_bloc.dart";
 import "package:fos_collection/features/common/account/domain/entities/allocated_account_entity.dart";
 import "package:fos_collection/features/common/services/domain/repository/battery_manager.dart";
+import "package:fos_collection/features/common/services/domain/repository/remote_config_repository.dart";
 import "package:fos_collection/features/common/user/domain/entities/user_info_entity.dart";
 import "package:fos_collection/features/common/user/domain/repository/user_info_repository.dart";
 import "package:fos_collection/features/common/account/domain/repositories/allocated_accounts_repository.dart";
@@ -82,6 +83,8 @@ class MockBatteryManager extends Mock implements BatteryManager {}
 
 class MockQrDataRepository extends Mock implements QrDataRepository {}
 
+class MockRemoteConfigRepository extends Mock implements RemoteConfigRepository{}
+
 void main() {
   late MockAccountDetailsRepository mockAccountDetailsRepository;
   late MockPaymentHistoryRepository mockPaymentHistoryRepository;
@@ -97,6 +100,7 @@ void main() {
   late MockGetStatCardRepository mockGetStatCardRepositoryImpl;
   late MockBatteryManager mockBatteryManager;
   late MockQrDataRepository mockQrDataRepository;
+  late MockRemoteConfigRepository mockRemoteConfigRepository;
 
   AccountDetailsRequestModel accountDetailsRequestModel =
       AccountDetailsRequestModel(hpaNumber: "12345");
@@ -350,6 +354,7 @@ void main() {
     mockUserLocationDbDataSourceImpl = MockUserLocationDbDataSourceImpl();
     mockGetStatCardRepositoryImpl = MockGetStatCardRepository();
     mockBatteryManager = MockBatteryManager();
+    mockRemoteConfigRepository = MockRemoteConfigRepository();
 
     mockQrDataRepository = MockQrDataRepository();
 
@@ -373,6 +378,7 @@ void main() {
         getStatCardRepository: mockGetStatCardRepositoryImpl,
         batteryManager: mockBatteryManager,
         qrDataRepo: mockQrDataRepository,
+        remoteConfigRepo: mockRemoteConfigRepository,
         pennyDropRepository: MockPennyDropRepository());
 
     accountDetailsEntity = getAccountDetails();

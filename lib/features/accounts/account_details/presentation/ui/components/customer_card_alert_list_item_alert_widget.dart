@@ -109,6 +109,7 @@ class CustomerCardAlertListItemWidget extends StatelessWidget {
             switch (alertEntity?.alertType ?? AlertType.none) {
               case AlertType.nachStatus:
               case AlertType.linkedLoans:
+              case AlertType.rcUpdateStatus:
                 onClickAlert?.call(alertEntity?.alertType ?? AlertType.none);
                 break;
 
@@ -193,6 +194,8 @@ class CustomerCardAlertListItemWidget extends StatelessWidget {
           return "$legalInitated ${context.allocatedAccountLocalization.on} ${alertEntity!.date}";
         }
         return legalInitated;
+      case AlertType.rcUpdateStatus:
+        return "${context.allocatedAccountLocalization.rcUpdatedText}";
       case AlertType.nachStatus:
         String value = CommonUtils.capitalizeEachWord(
             (alertEntity?.loanBankAccount?.nachStatus ?? kInActive)
@@ -237,6 +240,8 @@ class CustomerCardAlertListItemWidget extends StatelessWidget {
         break;
       case AlertType.nachStatus:
         break;
+      case AlertType.rcUpdateStatus:
+        break;
       case AlertType.linkedLoans:
         break;
       case AlertType.none:
@@ -253,6 +258,7 @@ class CustomerCardAlertListItemWidget extends StatelessWidget {
     switch (alertEntity?.alertType ?? AlertType.none) {
       case AlertType.legalInitiated:
       case AlertType.nachStatus:
+      case AlertType.rcUpdateStatus:
       case AlertType.repossessStatus:
         return AppColor.dark_error_red;
 

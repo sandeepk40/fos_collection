@@ -49,6 +49,9 @@ class VerifyAccountStatusDataModel {
   @JsonKey(name: "result", defaultValue: false)
   bool? result;
 
+  @JsonKey(name: "errorMessage", defaultValue: "")
+  String? errorMessage;
+
   VerifyAccountStatusDataModel(
       {this.statusAsPerSource,
       this.accountNumber,

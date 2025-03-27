@@ -85,8 +85,8 @@ void main() {
           .thenAnswer(
         (_) => Future.value(
           Success(AllocatedAccountDataEntity(
-            listAllocatedAccounts,
-            10,
+            allocatedAccounts: listAllocatedAccounts,
+            totalCount: 10,
           )),
         ),
       );
@@ -106,8 +106,8 @@ void main() {
           .thenAnswer(
         (_) => Future.value(
           Success(AllocatedAccountDataEntity(
-            listAllocatedAccounts,
-            10,
+            allocatedAccounts: listAllocatedAccounts,
+            totalCount: 10,
           )),
         ),
       );

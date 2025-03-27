@@ -39,6 +39,10 @@ AllocatedAccountDataResp _$AllocatedAccountDataRespFromJson(
               .toList() ??
           [],
       totalCount: (json['totalCount'] as num?)?.toInt() ?? 0,
+      focusFlags: (json['focusFlags'] as List<dynamic>?)
+              ?.map((e) => e as String)
+              .toList() ??
+          [],
     );
 
 Map<String, dynamic> _$AllocatedAccountDataRespToJson(
@@ -46,6 +50,7 @@ Map<String, dynamic> _$AllocatedAccountDataRespToJson(
     <String, dynamic>{
       'allocatedAccounts': instance.allocatedAccounts,
       'totalCount': instance.totalCount,
+      'focusFlags': instance.focusFlags,
     };
 
 AllocatedAccountModel _$AllocatedAccountModelFromJson(
@@ -99,6 +104,10 @@ AllocatedAccountModel _$AllocatedAccountModelFromJson(
       customerEmail: json['customerEmail'] as String? ?? '',
       isRepaymentAboveTwoLakh:
           json['isRepaymentAboveTwoLakh'] as bool? ?? false,
+      aum: (json['aum'] as num?)?.toDouble() ?? 0.0,
+      openingAgeing: (json['openingAgeing'] as num?)?.toInt() ?? 0,
+      focusFlag: json['focusFlag'] as String? ?? '',
+      currentAgeing: (json['currentAgeing'] as num?)?.toInt() ?? 0,
     );
 
 Map<String, dynamic> _$AllocatedAccountModelToJson(
@@ -135,6 +144,7 @@ Map<String, dynamic> _$AllocatedAccountModelToJson(
       'isFollowup': instance.isFollowup,
       'isPTP': instance.isPTP,
       'is3BrokenPTP': instance.is3BrokenPTP,
+      'focusFlag': instance.focusFlag,
       'isCycleDue': instance.isCycleDue,
       'entityName': instance.entityName,
       'clusterId': instance.clusterId,
@@ -142,6 +152,9 @@ Map<String, dynamic> _$AllocatedAccountModelToJson(
       'branchCode': instance.loanAccountBranchCode,
       'customerEmail': instance.customerEmail,
       'isRepaymentAboveTwoLakh': instance.isRepaymentAboveTwoLakh,
+      'aum': instance.aum,
+      'openingAgeing': instance.openingAgeing,
+      'currentAgeing': instance.currentAgeing,
     };
 
 ContactNumberListModel _$ContactNumberListModelFromJson(

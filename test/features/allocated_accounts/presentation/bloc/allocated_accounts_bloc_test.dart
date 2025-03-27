@@ -18,6 +18,7 @@ import "package:network/endpoints/common/error_response.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
 
+import "../../../account_details/presentation/bloc/account_details_bloc_test.dart";
 import "../../../common/account/mock_data/mock_allocated_accounts_remote_data_source.dart";
 
 class MockAllocatedAccountsRepository extends Mock
@@ -48,6 +49,7 @@ late AllocatedAccountsBloc allocatedAccountsBloc;
 late MockCallStatusStartedApi mockCallStatusStartedApi;
 late MockCallStatusCompletedApi mockCallStatusCompletedApi;
 late MockUserInfoRepository mockUserInfoRepository;
+late MockAccountDetailsRepository mockAccountDetailsRepository;
 List<SubCategoryEntity> subList = [SubCategoryEntity(name: "New Allocation")];
 UserInfoEntity userInfoEntity = UserInfoEntity(
     name: "Swapnil",
@@ -66,7 +68,9 @@ void init() {
   mockNetworkConnectivityInfo = MockNetworkConnectivityInfo();
   mockCallStatusCompletedApi = MockCallStatusCompletedApi();
   mockUserInfoRepository = MockUserInfoRepository();
+  mockAccountDetailsRepository = MockAccountDetailsRepository();
   allocatedAccountsBloc = AllocatedAccountsBloc(
+      accountDetailsRepository: mockAccountDetailsRepository,
       accountListingRepo: mockAllocatedAccountsRepository,
       filterRepositoryRepo: mockAllocatedAccountsFiltersRepository,
       onlineCallRepo: mockOnlineCallRepository,
@@ -141,8 +145,8 @@ void main() {
           .thenAnswer(
         (_) => Future.value(
           Success(AllocatedAccountDataEntity(
-            listAllocatedAccounts,
-            10,
+            allocatedAccounts: listAllocatedAccounts,
+            totalCount: 10,
           )),
         ),
       );
@@ -201,8 +205,8 @@ void main() {
           .thenAnswer(
         (_) => Future.value(
           Success(AllocatedAccountDataEntity(
-            listAllocatedAccounts,
-            10,
+            allocatedAccounts: listAllocatedAccounts,
+            totalCount: 10,
           )),
         ),
       );
@@ -247,8 +251,8 @@ void main() {
           .thenAnswer(
         (_) => Future.value(
           Success(AllocatedAccountDataEntity(
-            allocatedAccounts,
-            10,
+            allocatedAccounts: allocatedAccounts,
+            totalCount: 10,
           )),
         ),
       );
@@ -275,8 +279,8 @@ void main() {
           .thenAnswer(
         (_) => Future.value(
           Success(AllocatedAccountDataEntity(
-            listAllocatedAccounts,
-            10,
+            allocatedAccounts: listAllocatedAccounts,
+            totalCount: 10,
           )),
         ),
       );
@@ -333,8 +337,8 @@ void main() {
           .thenAnswer(
         (_) => Future.value(
           Success(AllocatedAccountDataEntity(
-            listAllocatedAccounts,
-            20,
+            allocatedAccounts: listAllocatedAccounts,
+            totalCount: 20,
           )),
         ),
       );
@@ -400,8 +404,8 @@ void main() {
           .thenAnswer(
         (_) => Future.value(
           Success(AllocatedAccountDataEntity(
-            listAllocatedAccounts,
-            10,
+            allocatedAccounts: listAllocatedAccounts,
+            totalCount: 10,
           )),
         ),
       );
@@ -425,8 +429,8 @@ void main() {
           .thenAnswer(
         (_) => Future.value(
           Success(AllocatedAccountDataEntity(
-            listAllocatedAccounts,
-            10,
+            allocatedAccounts: listAllocatedAccounts,
+            totalCount: 10,
           )),
         ),
       );
@@ -527,8 +531,8 @@ void main() {
     when(() => mockAllocatedAccountsRepository.fetchAllocatedAccounts(any()))
         .thenAnswer((_) => Future.value(
               Success(AllocatedAccountDataEntity(
-                listAllocatedAccounts,
-                10,
+                allocatedAccounts: listAllocatedAccounts,
+                totalCount: 10,
               )),
             ));
     // Act

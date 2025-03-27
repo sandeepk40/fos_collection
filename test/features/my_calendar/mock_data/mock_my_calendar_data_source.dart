@@ -315,7 +315,7 @@ class MockAllocatedAccountsDbSource extends Mock
       {String? searchText, String? calendarDate, bool? is3BrokenPTP}) {
     return [
       AllocatedAccountDB(
-        "",
+        "123",
         DateTime.now(),
         paymentHistoryDataDB: PaymentHistoryDataDB("123", paymentHistory: [
           PaymentHistoryDB(ObjectId(), receiptNo: "12"),
@@ -334,11 +334,17 @@ class MockAllocatedAccountSyncDBSource extends Mock
       AllocatedAccountDB(
         "",
         DateTime.now(),
+        // linkedLoanCount: 1,
         paymentHistoryDataDB: PaymentHistoryDataDB("123", paymentHistory: [
           PaymentHistoryDB(ObjectId(), receiptNo: "12"),
         ]),
       ),
     ];
+  }
+
+  @override
+  int getLinkedLoanCountFromAllocatedAccountDB(String hpaNo, String clusterId) {
+    return 1;
   }
 
   @override
@@ -348,6 +354,7 @@ class MockAllocatedAccountSyncDBSource extends Mock
       AllocatedAccountDB(
         "",
         DateTime.now(),
+        linkedLoanCount: 1,
         paymentHistoryDataDB: PaymentHistoryDataDB("123", paymentHistory: [
           PaymentHistoryDB(ObjectId(), receiptNo: "12"),
         ]),
@@ -591,7 +598,9 @@ class MockCallStatusStartedApi extends Mock implements CallStatusApi {
 class MockAllocatedAccountRepository extends Mock
     implements AllocatedAccountsRepository {
   @override
-  AllocatedAccountEntity? fetchAccountForSelectedHPA(String? hpaNumber) {}
+  AllocatedAccountEntity? fetchAccountForSelectedHPA(String? hpaNumber) {
+    return null;
+  }
 }
 
 class MockAllocatedAccountSuccessApiWithMultipleContacts extends Mock

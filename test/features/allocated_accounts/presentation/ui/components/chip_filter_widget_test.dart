@@ -56,7 +56,8 @@ void main() {
       width: 700.0,
       height: 40.0,
       child: ChipFilterWidget(filterCategory, filterSubCategory, 0, sfe,
-          (value) {}, (value) {}, () {}),
+          (value) {}, (value) {}, () {},
+          isSortByRequired: true),
     );
   }
 

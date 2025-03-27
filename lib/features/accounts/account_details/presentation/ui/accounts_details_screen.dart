@@ -203,6 +203,13 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
         duration: Duration(milliseconds: 500), curve: Curves.linear);
   }
 
+  void scrollToVehicleDetails(
+      BuildContext context, AccountDetailsDataState? state) {
+    final height = (state?.alerts?.length ?? 0) > 4 ? 400 : 500;
+    _scrollController.animateTo(height.toDouble(),
+        duration: Duration(milliseconds: 500), curve: Curves.linear);
+  }
+
   void _showCallInProgress(String message) {
     showDialog(
       useRootNavigator: false,
@@ -624,6 +631,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                     ],
                     child: BlocBuilder<AccountDetailsBloc,
                         AccountDetailsDataState>(
+                        
                       buildWhen: (preState, currentState) {
                         return (currentState.status != null &&
                             (currentState.status ==
@@ -787,7 +795,9 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                                         _openLinkedLoansPage(
                                             state.accountDetailsEntity);
                                         break;
-
+                                      case AlertType.rcUpdateStatus:
+                                        scrollToVehicleDetails(context, state);
+                                        break;
                                       case AlertType.nachStatus:
                                         if (state.accountDetailsEntity
                                                 ?.isOffline ??
@@ -1209,7 +1219,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                       NACHConstants.kValid
                   ? getPennyDropTitle(
                       nameMatchingType, errorMessage ?? "", context)
-                  : context.allocatedAccountLocalization.inactiveAccount,
+                  : nameMatchResponseEntity?.errorMessage ?? "",
           beneficiaryName:
               (nameMatchResponseEntity?.statusAsPerSource?.toLowerCase() ??
                           "") ==

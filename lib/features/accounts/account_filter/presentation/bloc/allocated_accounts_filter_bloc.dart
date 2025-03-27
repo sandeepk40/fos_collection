@@ -100,7 +100,10 @@ class AllocatedAccountsFilterBloc
                     : selectedCount;
               } else {
                 if (catFilter.viewType ==
-                    AllocatedAccountsConstants.kSortOptionViewTypeIndex) {
+                        AllocatedAccountsConstants.kSortOptionViewTypeIndex ||
+                    catFilter.viewType ==
+                        AllocatedAccountsConstants
+                            .kFocusCustomerOptionViewTypeIndex) {
                   element.isOptionSelected = false;
                   element.isApplied = false;
                 } else {

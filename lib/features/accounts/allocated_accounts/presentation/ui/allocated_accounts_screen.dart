@@ -6,9 +6,13 @@ import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
 import "package:dls/widgets/dialog_box/dialog_box_widget.dart";
 import "package:dls/widgets/filter/domain/category_entity.dart";
+import "package:dls/widgets/image_view/image_view_widget.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
+import "../../../../../core/constants/app_constants.dart";
 import "../../../../common/account_search/bloc/accounts_search_bloc.dart";
+import "../../../account_details/domain/entities/account_details_entity.dart";
+import "../../../linked_loan/presentation/ui/linked_loan_screen.dart";
 import "components/customer_search_drop_down_widget.dart";
 import "../../../../../core/components/contact_list_bottom_sheet.dart";
 import "../../../../../core/components/custom_loading_indicator.dart";
@@ -167,6 +171,22 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
     );
   }
 
+  void _showLoader(BuildContext context) {
+    showDialog(
+        useRootNavigator: false,
+        context: context,
+        barrierDismissible: false,
+        builder: (BuildContext context) {
+          return Center(
+            child: ImageViewWidget(
+              asset: AppAsset.circular_loader,
+              height: Constants.kSize60,
+              width: Constants.kSize60,
+            ),
+          );
+        });
+  }
+
   void _stopTimer() {
     debugPrint("timerService Allocated Account $timerService");
     timerService?.cancelTimer();
@@ -178,6 +198,24 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
   Widget build(BuildContext context) {
     return MultiBlocListener(
       listeners: [
+        BlocListener<AllocatedAccountsBloc,
+            AllocatedAccountsWithFilterDataState>(listener: (context, state) {
+          if (state.status == AllocatedAccountsStatus.linkedloanLoading) {
+            _showLoader(context);
+          }
+          if (state.status == AllocatedAccountsStatus.linkedloanCloseLoading) {
+            Navigator.pop(context);
+          }
+          if (state.status == AllocatedAccountsStatus.linkedLoan) {
+            Navigator.pop(context);
+            collectionGlobalNavigatorKey.currentState
+                ?.push(MaterialPageRoute(builder: (context) {
+              return LinkedLoanScreen(
+                  accountDetailsEntity:
+                      state.accountDetailsEntity ?? AccountDetailsEntity());
+            }));
+          }
+        }),
         BlocListener<CloudTelephonyBloc, CloudTelephonyDataState>(
           listener: (context, state) {
             if (state.status ==
@@ -377,7 +415,8 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
                               state.searchFilterModel!,
                               selectedFilterClosure,
                               applyFiltersClosure,
-                              onCloseFilter),
+                              onCloseFilter,
+                              isSortByRequired: true),
                         ),
                       ),
                       Visibility(
@@ -413,6 +452,7 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
                           : (state.listAccounts.isNotEmpty)
                               ? Expanded(
                                   child: AllocatedAccountsListWidget(
+                                    acceptanceAllocation: true,
                                     listAccounts: state.listAccounts,
                                     scrollController: _scrollController,
                                     loadMore: state.loadMore,

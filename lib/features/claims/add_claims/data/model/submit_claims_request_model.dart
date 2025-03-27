@@ -40,6 +40,8 @@ class SubmitClaimsRequest {
       this.visitPurpose,
       this.applicationId,
       this.customerName,
+      this.purposeCode,
+      this.subPurposeCode,
       this.purpose,
       this.subPurpose});
 

@@ -53,7 +53,8 @@ void main() {
       when(() => mockAllocatedAccountsRepository.fetchAllocatedAccounts(any()))
           .thenAnswer(
         (_) => Future.value(
-          Success(AllocatedAccountDataEntity(getAllocatedAccounts(), 2)),
+          Success(AllocatedAccountDataEntity(
+              allocatedAccounts: getAllocatedAccounts(), totalCount: 2)),
         ),
       );
       when(() => mockUserInfoRepository.getUserInfo())
@@ -71,7 +72,8 @@ void main() {
       when(() => mockAllocatedAccountsRepository.fetchAllocatedAccounts(any()))
           .thenAnswer(
         (_) => Future.value(
-          Success(AllocatedAccountDataEntity([], 0)),
+          Success(
+              AllocatedAccountDataEntity(allocatedAccounts: [], totalCount: 0)),
         ),
       );
       when(() => mockUserInfoRepository.getUserInfo())

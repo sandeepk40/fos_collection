@@ -65,7 +65,7 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
         mapAccountListingOfflineEntity(
             accountListing: accountList,
             calendarDate: accountListingReqModel?.calendarDate);
-    return AllocatedAccountDataEntity(accountListEntity, accountList.length);
+    return AllocatedAccountDataEntity(allocatedAccounts:  accountListEntity,totalCount:  accountList.length);
   }
 
   @override
@@ -181,7 +181,7 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
           List<AllocatedAccountEntity> accounts =
               mapAccountListingEntity(response.data?.allocatedAccounts ?? []);
           return Result.success(
-              AllocatedAccountDataEntity(accounts, response.data?.totalCount));
+              AllocatedAccountDataEntity(allocatedAccounts:  accounts,totalCount:  response.data?.totalCount));
         case APIStatus.failure:
           return Result.failure(response.errorResponse);
       }
@@ -209,6 +209,19 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
                 : false
             : false
         : false;
+  }
+
+  bool hasLinkedLoan({required String hpaNumber, required String clusterId}) {
+    if (getLinkedLoanCountFromDB(hpaNumber: hpaNumber, clusterId: clusterId) ==
+        0) {
+      return false;
+    }
+    return true;
+  }
+
+  int getLinkedLoanCountFromDB({String? hpaNumber, String? clusterId}) {
+    return _dbSource.getLinkedLoanCountFromAllocatedAccountDB(
+        hpaNumber ?? "", clusterId ?? "");
   }
 
   List<AllocatedAccountEntity> mapAccountListingOfflineEntity(
@@ -315,7 +328,8 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
               srVisitStatusDspDate: account.srVisitStatusDspDate,
               srVisitStatusExpDate: account.srVisitStatusExpDate,
               nachOfflineStatus: account.nachOfflineStatus,
-              isRepaymentAboveTwoLakh: account.isRepaymentAboveTwoLakh),
+              isRepaymentAboveTwoLakh: account.isRepaymentAboveTwoLakh,
+              aum: account.aum,openingAgeing: account.openingAgeing,currentAgeing: account.currentAgeing),
         )
         .toList();
   }
@@ -325,6 +339,9 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
     return accountListing
         .map((account) => AllocatedAccountEntity(
             loanAccountNumber: account.loanAccountNumber,
+            hasLinkedLoan: hasLinkedLoan(
+                hpaNumber: account.loanAccountNumber,
+                clusterId: account.clusterId ?? ""),
             accountName: account.firstName.toString().isNotEmpty
                 ? (account.firstName.toString().trim() +
                     CommonUtils.appendLeadingSpace(
@@ -369,6 +386,7 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
             isIndividual: account.isIndividual,
             isFollowup: account.isFollowup,
             isRepaymentAboveTwoLakh: account.isRepaymentAboveTwoLakh,
+            aum: account.aum,
             isPTP: account.isPTP,
             isCycleDue: account.isCycleDue,
             entityName: account.entityName,
@@ -387,7 +405,7 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
                     isUnverified: e.isUnverified,
                   ),
                 )
-                .toList()))
+                .toList(),currentAgeing: account.currentAgeing.toString(),openingAgeing:account.openingAgeing.toString() ))
         .toList();
   }
 

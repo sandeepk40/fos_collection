@@ -99,161 +99,171 @@ class HomeScreenSearch extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      key: const ValueKey("k_home_screen_search_scaffold"),
-      appBar: AppBarFullScreenWidget(
-        titleWidget: showSearchWidget(context),
-        centerTitle: false,
-        automaticallyImplyLeading: false,
-        trailingIcons: <Widget>[
-          kebabMenuButton(
-              key: GlobalKey(),
-              popList: [context.collectionCommonLocalization.raiseATicketText],
-              onItemSelected: (onItemSelected) {
-                switch (onItemSelected) {
-                  case 0:
-                    {
-                      homeScreenSearchActions?.onHelpDeskKebabMenuTap();
-                    }
-                }
-              }),
-        ],
-        leadingIcon: IconButton(
-          icon: Icon(
-            FOSIcons.back_icon,
-            size: Constants.kSize16,
-            color: context.getColor(AppColor.primary_dark_grey),
-            semanticLabel:
-                context.collectionCommonLocalization.backButtonLabelText,
+    return GestureDetector(
+      onTap: () {
+        FocusManager.instance.primaryFocus?.unfocus();
+      },
+      child: Scaffold(
+        key: const ValueKey("k_home_screen_search_scaffold"),
+        appBar: AppBarFullScreenWidget(
+          titleWidget: showSearchWidget(context),
+          centerTitle: false,
+          automaticallyImplyLeading: false,
+          trailingIcons: <Widget>[
+            kebabMenuButton(
+                key: GlobalKey(),
+                popList: [
+                  context.collectionCommonLocalization.raiseATicketText
+                ],
+                onItemSelected: (onItemSelected) {
+                  switch (onItemSelected) {
+                    case 0:
+                      {
+                        homeScreenSearchActions?.onHelpDeskKebabMenuTap();
+                      }
+                  }
+                }),
+          ],
+          leadingIcon: IconButton(
+            icon: Icon(
+              FOSIcons.back_icon,
+              size: Constants.kSize16,
+              color: context.getColor(AppColor.primary_dark_grey),
+              semanticLabel:
+                  context.collectionCommonLocalization.backButtonLabelText,
+            ),
+            onPressed: () {
+              context
+                  .read<CollectionDashboardBloc>()
+                  .add(FetchNotificationEvent());
+              Navigator.pop(context);
+            },
           ),
-          onPressed: () {
-            context
-                .read<CollectionDashboardBloc>()
-                .add(FetchNotificationEvent());
-            Navigator.pop(context);
-          },
         ),
-      ),
-      body: MultiBlocListener(
-          listeners: [
-            BlocListener<CloudTelephonyBloc, CloudTelephonyDataState>(
-                listener: (context, state) {
-              if (state.status ==
-                  CloudTelephonyStateStatus.contactListBottomSheet) {
-                showContactListBottomSheet(
-                    context, state.contactNumberListEntity);
-              } else if (state.status ==
-                  CloudTelephonyStateStatus.noDataFound) {
-                context.showSnackBarView(state.message.toString());
-              } else if (state.status ==
-                  CloudTelephonyStateStatus.callStarted) {
-                if (timerService == null) {
-                  timerService = TimerService();
-                }
-                _showCallInProgress(
-                    context.allocatedAccountLocalization.callInProgressText,
-                    context);
-                timerService?.startTimer(
-                    () => _timerCallBack(
-                        buildContext: context, callerId: state.callId),
-                    AllocatedAccountsConstants.kFrequencyForPeriodicCall);
-              } else if (state.status ==
-                  CloudTelephonyStateStatus.callInProgress) {
-              } else if (state.status ==
-                  CloudTelephonyStateStatus.callNotConnected) {
-                _stopTimer();
-                Navigator.pop(context);
-                context.showSnackBarView(state.message.toString());
-              } else if (state.status ==
-                  CloudTelephonyStateStatus.callCompleted) {
-                _stopTimer();
-                Navigator.pop(context);
-                _navigateToRecordPTP(state.hpaNumber ?? "");
-              } else if (state.status ==
-                  CloudTelephonyStateStatus.callStatusFailure) {
-                _stopTimer();
-                Navigator.pop(context);
-                if (state.hasMultipleContactNumbers ?? false) {
+        body: MultiBlocListener(
+            listeners: [
+              BlocListener<CloudTelephonyBloc, CloudTelephonyDataState>(
+                  listener: (context, state) {
+                if (state.status ==
+                    CloudTelephonyStateStatus.contactListBottomSheet) {
                   showContactListBottomSheet(
                       context, state.contactNumberListEntity);
-                } else {
+                } else if (state.status ==
+                    CloudTelephonyStateStatus.noDataFound) {
+                  context.showSnackBarView(state.message.toString());
+                } else if (state.status ==
+                    CloudTelephonyStateStatus.callStarted) {
+                  if (timerService == null) {
+                    timerService = TimerService();
+                  }
+                  _showCallInProgress(
+                      context.allocatedAccountLocalization.callInProgressText,
+                      context);
+                  timerService?.startTimer(
+                      () => _timerCallBack(
+                          buildContext: context, callerId: state.callId),
+                      AllocatedAccountsConstants.kFrequencyForPeriodicCall);
+                } else if (state.status ==
+                    CloudTelephonyStateStatus.callInProgress) {
+                } else if (state.status ==
+                    CloudTelephonyStateStatus.callNotConnected) {
+                  _stopTimer();
+                  Navigator.pop(context);
+                  context.showSnackBarView(state.message.toString());
+                } else if (state.status ==
+                    CloudTelephonyStateStatus.callCompleted) {
+                  _stopTimer();
+                  Navigator.pop(context);
                   _navigateToRecordPTP(state.hpaNumber ?? "");
+                } else if (state.status ==
+                    CloudTelephonyStateStatus.callStatusFailure) {
+                  _stopTimer();
+                  Navigator.pop(context);
+                  if (state.hasMultipleContactNumbers ?? false) {
+                    showContactListBottomSheet(
+                        context, state.contactNumberListEntity);
+                  } else {
+                    _navigateToRecordPTP(state.hpaNumber ?? "");
+                  }
                 }
-              }
-            }),
-            BlocListener<HomeScreenBloc, HomeScreenCompletedState>(
-                listener: (context, state) {
-              if (state.status == HomeScreenStatus.failure) {
-                CommonUtils.showSnackBar(state.errorMessage, context);
-              }
-            })
-          ],
-          child: BlocBuilder<HomeScreenBloc, HomeScreenCompletedState>(
-              builder: (context, state) {
-            if (state.status == HomeScreenStatus.initial) {
-              return IgnorePointer(
-                key: const ValueKey("k_home_screen_search_initial"),
-              );
-            } else if (state.status == HomeScreenStatus.searchLoading) {
-              return Center(
-                  child: const CustomLoadingIndicator(
-                key: const ValueKey("k_home_screen_search_loading_indicator"),
-              ));
-            } else if (state.listAccounts.isNotEmpty) {
-              return Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Visibility(
-                      key: const ValueKey("k_home_screen_search_count_text"),
-                      visible: state.isSearched && state.listAccounts.isNotEmpty,
-                      child: Padding(
-                        padding: EdgeInsets.only(
-                            top: Constants.kPadding20,
-                            left: Constants.kPadding16,
-                            bottom: Constants.kPadding10),
-                        child: Text.rich(
-                          TextSpan(
-                            text:
-                                "${state.listAccounts.length} ${context.collectionCommonLocalization.allocatedAccountSearchResultText1Text} ",
-                            style: Theme.of(context)
-                                .textTheme
-                                .bodyMedium
-                                ?.copyWith(fontWeight: FontWeight.w600),
-                            children: <InlineSpan>[
-                              TextSpan(
-                                text:
-                                    "${context.collectionCommonLocalization.allocatedAccountSearchResultText2Text} ",
-                                style: Theme.of(context).textTheme.bodyMedium,
-                              ),
-                              TextSpan(
-                                text: "\'${state.searchText}\'",
-                                style: Theme.of(context)
-                                    .textTheme
-                                    .bodyMedium
-                                    ?.copyWith(fontWeight: FontWeight.w600),
-                              ),
-                            ],
+              }),
+              BlocListener<HomeScreenBloc, HomeScreenCompletedState>(
+                  listener: (context, state) {
+                if (state.status == HomeScreenStatus.failure) {
+                  CommonUtils.showSnackBar(state.errorMessage, context);
+                }
+              })
+            ],
+            child: BlocBuilder<HomeScreenBloc, HomeScreenCompletedState>(
+                builder: (context, state) {
+              if (state.status == HomeScreenStatus.initial) {
+                return IgnorePointer(
+                  key: const ValueKey("k_home_screen_search_initial"),
+                );
+              } else if (state.status == HomeScreenStatus.searchLoading) {
+                return Center(
+                    child: const CustomLoadingIndicator(
+                  key: const ValueKey("k_home_screen_search_loading_indicator"),
+                ));
+              } else if (state.listAccounts.isNotEmpty) {
+                return Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Visibility(
+                        key: const ValueKey("k_home_screen_search_count_text"),
+                        visible:
+                            state.isSearched && state.listAccounts.isNotEmpty,
+                        child: Padding(
+                          padding: EdgeInsets.only(
+                              top: Constants.kPadding20,
+                              left: Constants.kPadding16,
+                              bottom: Constants.kPadding10),
+                          child: Text.rich(
+                            TextSpan(
+                              text:
+                                  "${state.listAccounts.length} ${context.collectionCommonLocalization.allocatedAccountSearchResultText1Text} ",
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .bodyMedium
+                                  ?.copyWith(fontWeight: FontWeight.w600),
+                              children: <InlineSpan>[
+                                TextSpan(
+                                  text:
+                                      "${context.collectionCommonLocalization.allocatedAccountSearchResultText2Text} ",
+                                  style: Theme.of(context).textTheme.bodyMedium,
+                                ),
+                                TextSpan(
+                                  text: "\'${state.searchText}\'",
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .bodyMedium
+                                      ?.copyWith(fontWeight: FontWeight.w600),
+                                ),
+                              ],
+                            ),
+                            style: Theme.of(context).textTheme.bodySmall,
+                            textAlign: TextAlign.left,
                           ),
-                          style: Theme.of(context).textTheme.bodySmall,
-                          textAlign: TextAlign.left,
-                        ),
-                      )),
-                  AccountsListSearchWidget(
-                    accountListKey:
-                        const ValueKey("k_home_screen_search_accountList"),
-                    listAccounts: state.listAccounts,
-                    actions: homeScreenSearchActions,
-                    isSupervisor: state.userInfoEntity?.isSupervisor() ?? false,
-                  )
-                ],
-              );
-            } else {
-              return NoDataFoundWidget(
-                noDataWidgetKey: const ValueKey("k_home_screen_search_no_data"),
-                searchText: state.searchText,
-              );
-            }
-          })),
+                        )),
+                    AccountsListSearchWidget(
+                      accountListKey:
+                          const ValueKey("k_home_screen_search_accountList"),
+                      listAccounts: state.listAccounts,
+                      actions: homeScreenSearchActions,
+                      isSupervisor:
+                          state.userInfoEntity?.isSupervisor() ?? false,
+                    )
+                  ],
+                );
+              } else {
+                return NoDataFoundWidget(
+                  noDataWidgetKey:
+                      const ValueKey("k_home_screen_search_no_data"),
+                  searchText: state.searchText,
+                );
+              }
+            })),
+      ),
     );
   }
 
@@ -295,6 +305,7 @@ class AccountsListSearchWidget extends StatelessWidget {
         if (index < listAccounts.length) {
           return AllocatedAccountCard(
             isGlobalSearch: true,
+            hasLinkedLoan: listAccounts[index].hasLinkedLoan ?? false,
             isAllocatedToMyReportee:
                 listAccounts[index].isAllocatedToMyReportee,
             accountName: listAccounts[index].accountName,

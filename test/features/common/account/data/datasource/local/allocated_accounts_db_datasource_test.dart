@@ -18,6 +18,11 @@ class MockAllocatedAccountSyncDBSource extends Mock
       String? superVisorVisitStatus}) {
     return Future.value(true);
   }
+
+  @override
+  int getLinkedLoanCountFromAllocatedAccountDB(String hpaNo, String clusterId) {
+    return 1;
+  }
 }
 
 class MockAllocatedAccountsDbDataSource extends Mock

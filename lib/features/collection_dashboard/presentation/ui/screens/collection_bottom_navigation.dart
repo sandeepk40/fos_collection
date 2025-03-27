@@ -1,4 +1,5 @@
 import "dart:io";
+import 'package:url_launcher/url_launcher.dart' as urlLauncher;
 import "package:dls/assets/app_asset.dart";
 import "package:dls/assets/constants.dart";
 import "package:dls/assets/f_o_s_icons_icons.dart";
@@ -10,10 +11,13 @@ import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/fonts/app_fonts.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
+import "package:url_launcher/url_launcher.dart";
 import "../../../../../core/components/section_container.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../claims/add_claims/presentation/ui/add_claims_screen.dart";
+import "../../../../common/services/data/respository_impl/remote_config_repository_impl.dart";
+import "../../../../common/services/domain/repository/remote_config_repository.dart";
 import "../../../../deposition/unbatched_deposition/presentation/bloc/deposition_bloc.dart";
 import "../../../../deposition/unbatched_deposition/presentation/ui/unbatched_deposition_screen.dart";
 import "../../../../helpdesk/helpdesk/presentation/ui/helpdesk_ticket_screen.dart";
@@ -45,8 +49,9 @@ class CollectionBottomNavigationView extends StatefulWidget {
 
 class _CollectionBottomNavigationViewState
     extends State<CollectionBottomNavigationView>
-    with SingleTickerProviderStateMixin {
+    with  TickerProviderStateMixin  {
   late TabController _tabController;
+  late final TabController _utilitiesTabController;
   final _currentPageNotifier = ValueNotifier<int>(0);
   late double screenSizeWidth;
   int previousTabIndex = 0;
@@ -54,6 +59,7 @@ class _CollectionBottomNavigationViewState
   final GlobalKey<ScaffoldState> _key = GlobalKey<ScaffoldState>();
   PersistentBottomSheetController? sheetController;
   List<BottomNavigationBarItem> bottomList = <BottomNavigationBarItem>[];
+  late RemoteConfigRepository remoteConfigRepository;
 
   @override
   void initState() {
@@ -64,6 +70,8 @@ class _CollectionBottomNavigationViewState
 
     _tabController = TabController(
         length: 5, vsync: this, initialIndex: _currentPageNotifier.value);
+    _utilitiesTabController = TabController(length: 2, vsync: this);
+    this.remoteConfigRepository = RemoteConfigRepositoryImpl();
   }
 
   @override
@@ -92,6 +100,12 @@ class _CollectionBottomNavigationViewState
         if (toastMessage != null) {
           context.showSnackBarView(
               getToastMessage(message: toastMessage, context: context));
+        }
+        if (state.visitToBaseStatus == VisitToBaseStatus.success) {
+          showVisitToBaseStatusDialog(buildContext: context, isSuccess: true);
+        }
+        if (state.visitToBaseStatus == VisitToBaseStatus.failure) {
+          showVisitToBaseStatusDialog(buildContext: context);
         }
         if (state.alert == CollectionDashboardAlert.uploadSuccess) {
           UserRestrictionsDialogHelper.showPopupForMoreScreen(
@@ -356,6 +370,7 @@ class _CollectionBottomNavigationViewState
   @override
   void dispose() {
     _tabController.dispose();
+    _utilitiesTabController.dispose();
     super.dispose();
   }
 
@@ -365,6 +380,12 @@ class _CollectionBottomNavigationViewState
       FOSIcons.support_agent_black,
       FOSIcons.upload_icon,
       FOSIcons.link,
+      FOSIcons.pending_actions_black,
+      FOSIcons.ep_location,
+    ];
+
+    final List<IconData> utilitiesSecondPage = [
+      FOSIcons.handshake_black
     ];
 
     final List<String> gridFirstTitleList = [
@@ -372,12 +393,20 @@ class _CollectionBottomNavigationViewState
       context.collectionCommonLocalization.helpdeskText,
       context.collectionCommonLocalization.uploadDebugText,
       context.collectionCommonLocalization.quickLink,
+      context.collectionCommonLocalization.pdd,
+      context.collectionCommonLocalization.visitToBase,
+    ];
+
+    final List<String> gridSecondTitleList = [
+      context.collectionCommonLocalization.referToWin
     ];
 
     final List<String> networkSensitiveMenuOptions = [
       context.collectionCommonLocalization.suggestedRoutePlan,
       context.collectionCommonLocalization.helpdeskText,
       context.collectionCommonLocalization.quickLink,
+      context.collectionCommonLocalization.pdd,
+      context.collectionCommonLocalization.referToWin
     ];
 
     return ClipRRect(
@@ -430,54 +459,97 @@ class _CollectionBottomNavigationViewState
                 height: Constants.kSize4,
               ),
               Expanded(
-                child: UtilitiesGrid(
-                  isOnline: isOnline,
-                  networkSensitiveMenuOptions: networkSensitiveMenuOptions,
-                  gridFirstTitle: gridFirstTitleList,
-                  gridOneIconList: utilitiesFirstPage,
-                  onTap: (index) {
-                    switch (index) {
-                      case 0:
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(builder: (context) => SRPScreen()),
-                        );
-                        break;
-                      case 1:
-                        {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                                builder: (context) => const HelpDeskScreen()),
-                          );
-                        }
-                        break;
-                      case 2:
-                        {
-                          context
-                              .read<CollectionDashboardBloc>()
-                              .add(UploadDebugEvent());
-                        }
-                        break;
-                      case 3:
-                        {
-                          collectionGlobalNavigatorKey.currentState
-                              ?.push(MaterialPageRoute(builder: (context) {
-                            return QuickLinksScreen();
-                          }));
-                        }
-                        break;
-                      case 4:
-                        {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                                builder: (context) => const AddClaimsScreen()),
-                          );
-                        }
-                        break;
-                    }
-                  },
+                child: Column(
+                  children: [
+                    Expanded(
+                      flex: 9,
+                      child: Column(
+                        children: [
+                          Expanded(
+                            child:TabBarView(
+                                controller: _utilitiesTabController,
+                                children:
+                                [
+                            UtilitiesGrid(
+                              isOnline: isOnline,
+                              networkSensitiveMenuOptions: networkSensitiveMenuOptions,
+                              gridFirstTitle: gridFirstTitleList,
+                              gridOneIconList: utilitiesFirstPage,
+                              onTap: (index) {
+                                switch (index) {
+                                  case 0:
+                                    Navigator.push(
+                                      context,
+                                      MaterialPageRoute(builder: (context) => SRPScreen()),
+                                    );
+                                    break;
+                                  case 1:
+                                    {
+                                      Navigator.push(
+                                        context,
+                                        MaterialPageRoute(
+                                            builder: (context) => const HelpDeskScreen()),
+                                      );
+                                    }
+                                    break;
+                                  case 2:
+                                    {
+                                      context
+                                          .read<CollectionDashboardBloc>()
+                                          .add(UploadDebugEvent());
+                                    }
+                                    break;
+                                  case 3:
+                                    {
+                                      collectionGlobalNavigatorKey.currentState
+                                          ?.push(MaterialPageRoute(builder: (context) {
+                                        return QuickLinksScreen();
+                                      }));
+                                    }
+                                    break;
+                                  case 4:
+                                    {
+                                      launchPDDUrl();
+                                    }
+                                  case 5:
+                                    {
+                                      showVisitToBaseDialog(context);
+                                    }
+                                    break;
+                                }
+                              },
+                            ),
+                                  UtilitiesGrid(
+                                    isOnline: isOnline,
+                                    networkSensitiveMenuOptions: networkSensitiveMenuOptions,
+                                    gridOneIconList: utilitiesSecondPage,
+                                    gridFirstTitle:gridSecondTitleList,
+                                    onTap: (index){
+                                      switch (index) {
+                                        case 0:
+                                          context
+                                              .read<CollectionDashboardBloc>()
+                                              .add(HandleReferToWin());
+                                          break;
+                                      }
+                                    },
+                                  )
+
+                          ]),
+                            ),
+                        ],
+                      ),
+                    ),
+                    Expanded(
+                      child: TabPageSelector(
+                        controller: _utilitiesTabController,
+                        selectedColor:
+                        context.getColor(AppColor.secondary_blue),
+                        borderStyle: BorderStyle.none,
+                        color: context.getColor(AppColor.primary_light_grey1),
+                      ),
+                    ),
+                  ],
                 ),
               )
             ],
@@ -511,6 +583,109 @@ class _CollectionBottomNavigationViewState
                 context,
                 MaterialPageRoute(builder: (context) => const HelpDeskScreen()),
               );
+            },
+          ),
+        );
+      },
+      barrierDismissible: false,
+    );
+  }
+  Future<void> launchPDDUrl() async {
+    String? pdd = (await remoteConfigRepository.getRemoteConfigData()).pddUrl;
+    if (pdd!.isNotEmpty) {
+      String redirectUri = pdd;
+      var parsedUrl = Uri.parse(redirectUri);
+      if (await urlLauncher.canLaunchUrl(parsedUrl)) {
+        await urlLauncher.launchUrl(parsedUrl,
+            mode: LaunchMode.externalApplication);
+      }
+    } else {
+      return;
+    }
+  }
+  Future showVisitToBaseDialog(BuildContext buildContext) {
+    return showDialog(
+      context: buildContext,
+      builder: (BuildContext context) {
+        bool isButtonEnabled = true;
+        return StatefulBuilder(builder: (context, setState) {
+          return PopScope(
+            onPopInvoked: (didPop) => false,
+            child: CustomDialogBoxWidget(
+              image: AppAsset.lead_warning,
+              title: context.collectionCommonLocalization.visitToBaseTitle,
+              subTitle: RichText(
+                  textAlign: TextAlign.center,
+                  text: TextSpan(children: [
+                    TextSpan(
+                        text: context
+                            .collectionCommonLocalization.visitToBaseSubtitle,
+                        style: AppFonts.georamaRegular14)
+                  ])),
+              primaryButtonTitle: context.allocatedAccountLocalization.noText,
+              onPrimaryButtonClick: () {
+                Navigator.pop(context);
+                tabIndexOnChanged = 0;
+                _currentPageNotifier.value = 0;
+                collectionGlobalNavigatorKey.currentState?.pop();
+                _tabController.animateTo(0);
+              },
+              secondaryButtonTitle:
+                  context.allocatedAccountLocalization.yesText,
+              onSecondaryButtonClick: isButtonEnabled
+                  ? () {
+                      setState(() {
+                        isButtonEnabled = false;
+                      });
+                      buildContext
+                          .read<CollectionDashboardBloc>()
+                          .add(VisitToBaseUploadEvent(callbackFunction: () {
+                        Navigator.pop(context);
+                      }));
+                    }
+                  : null,
+              isCloseButtonVisible: true,
+              onCloseButtonClick: () {
+                Navigator.pop(context);
+              },
+            ),
+          );
+        });
+      },
+      barrierDismissible: false,
+    );
+  }
+
+  Future showVisitToBaseStatusDialog(
+      {required BuildContext buildContext, bool isSuccess = false}) {
+    return showDialog(
+      context: buildContext,
+      builder: (BuildContext context) {
+        return PopScope(
+          onPopInvoked: (didPop) => false,
+          child: CustomDialogBoxWidget(
+            image: isSuccess
+                ? AppAsset.document_success
+                : AppAsset.document_failed,
+            title: isSuccess
+                ? context.collectionCommonLocalization.visitToBaseSuccess
+                : context.collectionCommonLocalization.visitToBaseFailure,
+            subTitle: !isSuccess
+                ? RichText(
+                    textAlign: TextAlign.center,
+                    text: TextSpan(children: [
+                      TextSpan(
+                          text: context.collectionCommonLocalization.tryAgain,
+                          style: AppFonts.georamaRegular14)
+                    ]))
+                : null,
+            primaryButtonTitle: context.allocatedAccountLocalization.okText,
+            onPrimaryButtonClick: () {
+              Navigator.pop(context);
+              tabIndexOnChanged = 0;
+              _currentPageNotifier.value = 0;
+              collectionGlobalNavigatorKey.currentState?.pop();
+              _tabController.animateTo(0);
             },
           ),
         );

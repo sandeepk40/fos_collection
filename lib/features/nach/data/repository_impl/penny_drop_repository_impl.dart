@@ -44,6 +44,8 @@ class PennyDropRepositoryImpl extends PennyDropRepository {
               response.data?.statusAsPerSource;
           verifyBankAccountStatusEntity.score = response.data?.score;
           verifyBankAccountStatusEntity.result = response.data?.result;
+          verifyBankAccountStatusEntity.errorMessage =
+              response.data?.errorMessage;
           return Result.success(verifyBankAccountStatusEntity);
         case APIStatus.failure:
           return Result.failure(response.errorResponse);

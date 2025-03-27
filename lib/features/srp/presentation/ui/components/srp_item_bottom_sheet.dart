@@ -220,6 +220,7 @@ class _SRPItemBottomSheetState extends State<SRPItemBottomSheet> {
                                                     index];
                                             return AllocatedAccountCard(
                                               accountName: entity.accountName,
+                                              hasLinkedLoan: false,
                                               loanAccountNumber:
                                                   entity.loanAccountNumber,
                                               amount: entity.amount,

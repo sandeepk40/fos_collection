@@ -268,7 +268,7 @@ class NotificationListingScreenViewState
       case kRejectedPisForAbmAcmNotificationType:
         await launchUrlString("tel://${item.contactNo}");
         break;
-      case kNACHNotificationType:
+      case kNACHNotificationType || kFocuCustomerNotificationType:
         if (isOnline == true) {
           widget.notificationListingScreenActions
               ?.navigateToAccountDetailsScreen(

@@ -1272,7 +1272,16 @@ abstract class CollectionCommonLocalizations {
   /// In en, this message translates to:
   /// **'This message is to confirm that we have resolved and closed your ticket Number'**
   String get ticketResolvedSubtitle;
-
+  /// No description provided for @pdd.
+  ///
+  /// In en, this message translates to:
+  /// **'PDD'**
+  String get pdd;
+  /// No description provided for @rcUpdateNo.
+  ///
+  /// In en, this message translates to:
+  /// **'Register rcUpdateNo'**
+  String get rcUpdateNo;
   /// No description provided for @nachInActive.
   ///
   /// In en, this message translates to:
@@ -2160,6 +2169,36 @@ abstract class CollectionCommonLocalizations {
   /// In en, this message translates to:
   /// **'No communications will be triggered without verification'**
   String get noCommunication;
+
+  /// No description provided for @visitToBase.
+  ///
+  /// In en, this message translates to:
+  /// **'Visit to base'**
+  String get visitToBase;
+
+  /// No description provided for @visitToBaseTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Additional information required'**
+  String get visitToBaseTitle;
+
+  /// No description provided for @visitToBaseSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your location will be captured for conveyance purpose, Are you sure?'**
+  String get visitToBaseSubtitle;
+
+  /// No description provided for @visitToBaseSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Geo-coordinates captured successfully!'**
+  String get visitToBaseSuccess;
+
+  /// No description provided for @visitToBaseFailure.
+  ///
+  /// In en, this message translates to:
+  /// **'Geo-coordinated capture failed'**
+  String get visitToBaseFailure;
 }
 
 class _CollectionCommonLocalizationsDelegate extends LocalizationsDelegate<CollectionCommonLocalizations> {

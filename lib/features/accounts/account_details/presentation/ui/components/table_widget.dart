@@ -33,12 +33,16 @@ class _TableWidgetState extends State<TableWidget> {
     try {
       widget.callBacksMap?.forEach((rowKey, valueMap) {
         List<TableCell>? tableCells = dataRows[rowKey];
-        valueMap?.forEach((key, value) {
-          var tableCell = tableCells![key].copyWith(onTap: value);
-          tableCells.removeAt(key);
-          tableCells.insert(key, tableCell);
-          dataRows[rowKey] = tableCells;
-        });
+        if (tableCells != null) {
+          valueMap?.forEach((key, value) {
+            if (key >= 0 && key < tableCells.length) {
+              var tableCell = tableCells[key].copyWith(onTap: value);
+              tableCells.removeAt(key);
+              tableCells.insert(key, tableCell);
+              dataRows[rowKey] = tableCells;
+            }
+          });
+        }
       });
     } on Exception catch (_) {}
   }

@@ -16,16 +16,21 @@ class CollateralDetailsEntity {
       this.vehicleColor,
       this.vehicleManufacturingYear});
 
-  LinkedHashMap<String, List<TableCell>> getVehicleDetails() {
+  LinkedHashMap<String, List<TableCell>> getVehicleDetails( {bool isOffline = false}) {
     LinkedHashMap<String, List<TableCell>> data = LinkedHashMap();
-    data[kRCNoSerialNo] = [TableCell(cellText: serialNumber ?? "")];
-    data[kMakeAndModel] = [TableCell(cellText: makeAndModel ?? "")];
+    data[kRCNoSerialNo] = [TableCell(cellText: serialNumber ?? ""),
+      TableCell(cellText: "")];
+    data[kMakeAndModel] = [TableCell(cellText: makeAndModel ?? ""),
+      TableCell(cellText: "")];
     data[kRCUpdated] = [
-      TableCell(cellText: ((rcUpdated ?? false) ? kYes : kNo))
-    ];
-    data[kColorOfVehicle] = [TableCell(cellText: vehicleColor ?? "")];
+      TableCell(cellText: ((rcUpdated ?? false) ? kYes : kNo)),
+      TableCell(cellText: ((rcUpdated ?? false) ? " " : kVehicleRcUpdate),
+        isHyperLink: isOffline ? false : true,)];
+    data[kColorOfVehicle] = [TableCell(cellText: vehicleColor ?? ""),
+      TableCell(cellText: "")];
     data[kManufacturingYear] = [
-      TableCell(cellText: vehicleManufacturingYear ?? "")
+      TableCell(cellText: vehicleManufacturingYear ?? ""),
+      TableCell(cellText: "")
     ];
     return data;
   }

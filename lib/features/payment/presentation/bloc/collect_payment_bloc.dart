@@ -782,8 +782,10 @@ class CollectPaymentBloc
       return paymentEntity
           .recordPtpEntity.allocatedAccountEntity?.contactNumberList
           ?.where(
-            (element) => !(element.isUnverified ??
-                false == paymentEntity.isContactUnverified),
+            (element) =>
+                element.isUnverified == null ||
+                !(element.isUnverified ??
+                    false == paymentEntity.isContactUnverified),
           )
           .toList();
     }
@@ -1044,7 +1046,6 @@ class CollectPaymentBloc
 
   TransactionErrorData validateTransactionTypeAmount(
       {required String transactionType, required double amount}) {
-
     if (transactionType == kTravelDebt) {
       if (paymentEntity.recordPtpEntity.allocatedAccountEntity?.accountType ==
           kFinnone) {

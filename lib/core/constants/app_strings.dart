@@ -28,6 +28,7 @@ const String kArbiLabel = "Arbitration Notice";
 const String kPaymentHistoryLabel = "Payment History";
 const String kLocationHistoryLabel = "Location History";
 const String kFILocationHistoryLabel = " FI Location History";
+const String kVehicleLocationHistoryLabel = "  Vehicle Location History";
 const String kBureauHistoryLabel = "Bureau History";
 //TODO: Remove this string from bloc and repository_impl
 const String kFailedText = "Something went wrong !...";
@@ -69,6 +70,7 @@ const String kRegister = "Register";
 const String kContinue = "Continue";
 const String kSwap = "Swap";
 const String kRectify = "Rectify";
+const String kVehicleRcUpdate = "Update";
 //bureau_history_entity.dart
 const String kOffUsLastPaymentDate = "Off-us last payment date";
 const String kOffUsPaymentAmount = "Off-us payment amount";
@@ -305,6 +307,7 @@ const String kColumnPtpDate = "ptpDate";
 const String kColumnFollowUpDate = "followupDate";
 const String kColumnDueDay = "dDay";
 const String kColumnAmount = "amount";
+const String kColumnAUM = "aum";
 const String kColumnCcReferred = "ccReferred";
 const String kColumnBranchCode = "loanAccountBranchCode";
 const String kColumnIs3BrokenPTP = "is3BrokenPTP";
@@ -353,6 +356,7 @@ const String kDueDateAscendingSort = "Duedate";
 const String kDueDayAscendingSort = "Dueday";
 const String kAgeingHighToLowSort = "Ageing";
 const String kTotalOverdueAmountHighToLowSort = "TotalOverdueAmt";
+const String kAUMDescendingSort = "AUM";
 
 const String kMapKeyCollectionStatus = "CollectionStatus";
 const String kMapKeyAgeing = "Ageing";
@@ -535,6 +539,7 @@ const String kPaymentLinkedLoanNotificationType = "PAYMENT_LINKED_LOANS";
 const String kAccountLinkedLoanNotificationType = "ACCOUNT_LINKED_LOANS";
 const String kSupervisorVisitAbmAcmNotificationType = "SUPERVISOR_VISIT";
 const String kNACHNotificationType = "NACH_NOTIFICATIONS";
+const String kFocuCustomerNotificationType = "focus_customer_notifications";
 const String kFESRVisitNotificationType = "FE_SR_VISIT";
 const String kABMACMSRVisitNotificationType = "ABM_ACM_SR_VISIT";
 const String kRejectedPisNotificationType = "REJECTED_PIS";
@@ -638,6 +643,7 @@ const String kSettlementRequest = "isSettlementRequest";
 const String kVisitRequests = "isVisitRequest";
 const String kRepoSuggested = "isRepoSuggested";
 const String kLegalSuggested = "isLegalSuggested";
+const String kFocusCustomer = "focusCustomer";
 
 const String kSettlementRequestValue = "Settlement Request";
 const String kVisitRequestsValue = "Supervisor Visit Needed";

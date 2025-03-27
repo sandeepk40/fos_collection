@@ -2,7 +2,7 @@ enum CaseType { pd, sbc, hbc, npc, bd, dl }
 
 enum RiskType { veryLowRisk, lowRisk, mediumRisk, highRisk, veryHighRisk, none }
 
-enum APIName { recordPrint }
+enum APIName { recordPrint, addClaims }
 
 enum ContactActionItemType {
   call,
@@ -26,7 +26,8 @@ enum AccAccordionType {
   paymentHistory,
   locationHistory,
   bureauHistory,
-  fILocationHistory
+  fILocationHistory,
+  vehicleLocationHistory
 }
 
 enum PTPMoMHistoryFields {
@@ -154,6 +155,7 @@ enum AlertType {
   aicPendingStatus,
   linkedLoans,
   nachStatus,
+  rcUpdateStatus,
   none,
 }
 

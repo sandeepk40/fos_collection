@@ -21,4 +21,5 @@ class RemoteConfigConstants {
   static const String ksourceOfFundAmountDD = "source_of_fund_amount_DD";
   static const String ksourceOfFundAmountcheque = "source_of_fund_amount_Cheque";
   static const String ksourceOfFundAmountDynamicQR = "source_of_fund_amount_DynamicQR";
+  static const String kpddUrl = "pdd_url";
 }

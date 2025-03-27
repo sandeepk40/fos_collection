@@ -1040,4 +1040,25 @@ class CollectionCommonLocalizationsEn extends CollectionCommonLocalizations {
 
   @override
   String get noCommunication => 'No communications will be triggered without verification';
+
+  @override
+  String get pdd => 'PDD';
+
+  @override
+  String get rcUpdateNo => 'Update RC';
+
+  @override
+  String get visitToBase => 'Visit to base';
+
+  @override
+  String get visitToBaseTitle => 'Additional information required';
+
+  @override
+  String get visitToBaseSubtitle => 'Your location will be captured for conveyance purpose, Are you sure?';
+
+  @override
+  String get visitToBaseSuccess => 'Geo-coordinates captured successfully!';
+
+  @override
+  String get visitToBaseFailure => 'Geo-coordinated capture failed';
 }

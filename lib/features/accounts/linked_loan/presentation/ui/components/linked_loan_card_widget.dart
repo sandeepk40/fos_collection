@@ -82,10 +82,7 @@ class LinkedLoanCardWidget extends StatelessWidget {
                   KeyValueWidget(
                       "${context.collectionCommonLocalization.hpaText}: ",
                       linkedLoanItem.hpaNo ?? ""),
-                  Visibility(
-                    visible: accountDetailsEntity.allocatedUser !=
-                        linkedLoanItem.allocationUser,
-                    child: Column(
+                  Column(
                       children: [
                         const SizedBox(height: Constants.kPadding20),
                         Padding(
@@ -154,7 +151,6 @@ class LinkedLoanCardWidget extends StatelessWidget {
                         ),
                       ],
                     ),
-                  ),
                   const SizedBox(height: Constants.kPadding8),
                   Visibility(
                     visible:

@@ -285,6 +285,15 @@ class AllocatedAccountOfflineModel {
   @JsonKey(name: "isRepaymentAboveTwoLakh", defaultValue: false)
   final bool? isRepaymentAboveTwoLakh;
 
+  @JsonKey(name: "aum", defaultValue: 0.0)
+  final double? aum;
+
+  @JsonKey(name: "openingAgeing", defaultValue: 0)
+  final int? openingAgeing;
+
+  @JsonKey(name: "currentAgeing", defaultValue: 0)
+  final int? currentAgeing;
+
   AllocatedAccountOfflineModel(
       {required this.firstName,
       this.middleName,
@@ -363,7 +372,8 @@ class AllocatedAccountOfflineModel {
       this.srVisitStatusDspDate,
       this.srVisitStatusExpDate,
       this.nachOfflineStatus,
-      this.isRepaymentAboveTwoLakh});
+      this.isRepaymentAboveTwoLakh,
+      this.aum,this.currentAgeing,this.openingAgeing});
 
   factory AllocatedAccountOfflineModel.fromJson(Map<String, dynamic> json) =>
       _$AllocatedAccountOfflineModelFromJson(json);

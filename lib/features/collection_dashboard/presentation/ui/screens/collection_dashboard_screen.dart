@@ -2,6 +2,7 @@ import "dart:core";
 
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
+import "package:fos_mobile_common/fos_mobile_common.dart";
 import "../../../../../core/components/section_container.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/utils/user_session_info.dart";
@@ -36,7 +37,9 @@ class CollectionDashboard extends StatelessWidget {
     updateAppInfo();
     return CollectionDashboardWidget(
         childWidget: BlocProvider(
-      create: (context) => CollectionDashboardBloc(),
+      create: (context) => CollectionDashboardBloc(
+          urlLauncherHelper: URLLauncherHelper()
+      ),
       child: CollectionBottomNavigationView(onLogout: () {
         onLogout();
       }, onCollectionToggleCallback: (val) {

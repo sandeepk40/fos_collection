@@ -24,6 +24,7 @@ import "package:fos_collection/features/accounts/account_details/presentation/ui
 import "package:fos_collection/features/accounts/account_details/presentation/ui/components/customer_card_alert_list_item_alert_widget.dart";
 import "package:fos_collection/features/accounts/account_details/presentation/ui/components/no_contact_number_found_bottomsheet.dart";
 import "package:fos_collection/features/common/account/data/repository_imp/allocated_accounts_repository_impl.dart";
+import "package:fos_collection/features/common/account/domain/repositories/allocated_accounts_repository.dart";
 import "package:fos_collection/features/common/cloud_telephony/widget/call_widget.dart";
 import "package:fos_collection/features/common/latlong/domain/repositories/lat_long_repository.dart";
 import "package:fos_collection/features/accounts/account_details/domain/repositories/qr_data_repository.dart";
@@ -37,6 +38,7 @@ import "package:fos_collection/features/common/account/data/repository_imp/call_
 import "package:fos_collection/features/common/account/data/repository_imp/online_call_repository_impl.dart";
 import "package:fos_collection/features/common/cloud_telephony/bloc/cloud_telephony_bloc.dart";
 import "package:fos_collection/features/common/services/domain/repository/battery_manager.dart";
+import "package:fos_collection/features/common/services/domain/repository/remote_config_repository.dart";
 import "package:fos_collection/features/common/user/user_info_imports.dart";
 import "package:fos_collection/features/common/user_location/data/local/user_location_db_data_source.dart";
 import "package:fos_collection/features/nach/domain/entities/verify_account_status_request_entity.dart";
@@ -102,6 +104,10 @@ class MockRecordPaymentPrintRepository extends Mock
     implements RecordPaymentPrintRepository {}
 
 class MockGetStatCardRepository extends Mock implements GetStatCardRepository {}
+
+class MockAllocatedAccountsRepository extends Mock
+    implements AllocatedAccountsRepository {}
+class MockRemoteConfigRepository extends Mock implements RemoteConfigRepository{}
 
 class MockPennyDropRepository extends Mock implements PennyDropRepository {
   @override
@@ -169,6 +175,7 @@ void main() async {
   late MockBatteryManager mockBatteryManager;
   late MockQrDataRepository mockQrDataRepository;
   late UserSessionInfo userSessionInfo;
+  late MockRemoteConfigRepository mockRemoteConfigRepository;
 
   final CloudTelephonyBloc cloudTelephonyBloc = CloudTelephonyBloc(
       onlineCallRepo: OnlineCallRepositoryImpl(
@@ -202,6 +209,7 @@ void main() async {
     mockBatteryManager = MockBatteryManager();
     mockQrDataRepository = MockQrDataRepository();
     userSessionInfo = UserSessionInfo();
+    mockRemoteConfigRepository = MockRemoteConfigRepository();
 
     userSessionInfo.userInfoEntity = UserInfoEntity(mobileNo: "9876543211");
 
@@ -232,6 +240,7 @@ void main() async {
         allocatedAccountsRepository: mockAllocatedAccountsRepository,
         batteryManager: mockBatteryManager,
         qrDataRepo: mockQrDataRepository,
+        remoteConfigRepo: mockRemoteConfigRepository,
         pennyDropRepository: MockPennyDropRepository());
   }
 
@@ -280,6 +289,7 @@ void main() async {
         getStatCardRepository: mockGetStatCardRepository,
         latLongRepo: mockLatLongRepository,
         batteryManager: mockBatteryManager,
+        remoteConfigRepo: mockRemoteConfigRepository,
         pennyDropRepository: MockPennyDropRepository(),
         qrDataRepo: mockQrDataRepository);
 
@@ -329,6 +339,7 @@ void main() async {
       pennyDropRepository: MockPennyDropRepository(),
       batteryManager: mockBatteryManager,
       qrDataRepo: mockQrDataRepository,
+      remoteConfigRepo: mockRemoteConfigRepository,
     );
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
@@ -376,6 +387,7 @@ void main() async {
       pennyDropRepository: MockPennyDropRepository(),
       batteryManager: mockBatteryManager,
       qrDataRepo: mockQrDataRepository,
+      remoteConfigRepo: mockRemoteConfigRepository,
     );
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
@@ -468,6 +480,7 @@ void main() async {
       batteryManager: MockDangerBatteryManager(),
       pennyDropRepository: MockPennyDropRepository(),
       qrDataRepo: mockQrDataRepository,
+      remoteConfigRepo: mockRemoteConfigRepository,
     );
     mockNavigatorObserver = MockNavigatorObserver();
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
@@ -522,6 +535,7 @@ void main() async {
       pennyDropRepository: MockPennyDropRepository(),
       batteryManager: mockBatteryManager,
       qrDataRepo: mockQrDataRepository,
+      remoteConfigRepo: mockRemoteConfigRepository,
     );
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
@@ -586,6 +600,7 @@ void main() async {
       pennyDropRepository: MockPennyDropRepository(),
       batteryManager: mockBatteryManager,
       qrDataRepo: mockQrDataRepository,
+      remoteConfigRepo: mockRemoteConfigRepository,
     );
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
@@ -669,6 +684,7 @@ void main() async {
       pennyDropRepository: MockPennyDropRepository(),
       batteryManager: mockBatteryManager,
       qrDataRepo: mockQrDataRepository,
+      remoteConfigRepo: mockRemoteConfigRepository,
     );
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
@@ -798,6 +814,7 @@ void main() async {
       pennyDropRepository: MockPennyDropRepository(),
       batteryManager: mockBatteryManager,
       qrDataRepo: mockQrDataRepository,
+      remoteConfigRepo: mockRemoteConfigRepository,
     );
 
     final widget = getTestableWidgetWrapper(accountDetailsBloc);
@@ -840,6 +857,7 @@ void main() async {
       pennyDropRepository: MockPennyDropRepository(),
       batteryManager: mockBatteryManager,
       qrDataRepo: mockQrDataRepository,
+      remoteConfigRepo: mockRemoteConfigRepository,
     );
 
     final widget = getTestableWidgetWrapper(accountDetailsBloc);
@@ -882,6 +900,7 @@ void main() async {
       pennyDropRepository: MockPennyDropRepository(),
       batteryManager: mockBatteryManager,
       qrDataRepo: mockQrDataRepository,
+      remoteConfigRepo: mockRemoteConfigRepository,
     );
 
     final widget = getTestableWidgetWrapper(accountDetailsBloc);
@@ -910,6 +929,7 @@ void main() async {
       pennyDropRepository: MockPennyDropRepository(),
       batteryManager: mockBatteryManager,
       qrDataRepo: mockQrDataRepository,
+      remoteConfigRepo: mockRemoteConfigRepository,
     );
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
@@ -959,6 +979,7 @@ void main() async {
       pennyDropRepository: MockPennyDropRepository(),
       batteryManager: mockBatteryManager,
       qrDataRepo: mockQrDataRepository,
+      remoteConfigRepo: mockRemoteConfigRepository,
     );
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
@@ -1021,6 +1042,7 @@ void main() async {
       batteryManager: MockWarningBatteryManager(),
       pennyDropRepository: MockPennyDropRepository(),
       qrDataRepo: mockQrDataRepository,
+      remoteConfigRepo: mockRemoteConfigRepository,
     );
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
@@ -1079,6 +1101,7 @@ void main() async {
       batteryManager: MockDangerBatteryManager(),
       pennyDropRepository: MockPennyDropRepository(),
       qrDataRepo: mockQrDataRepository,
+      remoteConfigRepo: mockRemoteConfigRepository,
     );
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
@@ -1141,6 +1164,7 @@ void main() async {
       batteryManager: MockDangerBatteryManager(),
       pennyDropRepository: MockPennyDropRepository(),
       qrDataRepo: mockQrDataRepository,
+      remoteConfigRepo: mockRemoteConfigRepository,
     );
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
@@ -1201,6 +1225,7 @@ void main() async {
       batteryManager: MockDangerBatteryManager(),
       pennyDropRepository: MockPennyDropRepository(),
       qrDataRepo: mockQrDataRepository,
+      remoteConfigRepo: mockRemoteConfigRepository,
     );
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
@@ -1295,6 +1320,7 @@ void main() async {
       batteryManager: MockDangerBatteryManager(),
       pennyDropRepository: MockPennyDropRepository(),
       qrDataRepo: mockQrDataRepository,
+      remoteConfigRepo: mockRemoteConfigRepository,
     );
 
     mockNavigatorObserver = MockNavigatorObserver();
@@ -1396,6 +1422,7 @@ void main() async {
       batteryManager: MockDangerBatteryManager(),
       pennyDropRepository: MockPennyDropRepository(),
       qrDataRepo: mockQrDataRepository,
+      remoteConfigRepo: mockRemoteConfigRepository,
     );
 
     mockNavigatorObserver = MockNavigatorObserver();
@@ -1494,6 +1521,7 @@ void main() async {
       batteryManager: MockDangerBatteryManager(),
       pennyDropRepository: MockPennyDropRepository(),
       qrDataRepo: mockQrDataRepository,
+      remoteConfigRepo: mockRemoteConfigRepository,
     );
 
     mockNavigatorObserver = MockNavigatorObserver();
@@ -1619,6 +1647,7 @@ void main() async {
       batteryManager: MockDangerBatteryManager(),
       pennyDropRepository: MockPennyDropRepository(),
       qrDataRepo: mockQrDataRepository,
+      remoteConfigRepo: mockRemoteConfigRepository,
     );
 
     mockNavigatorObserver = MockNavigatorObserver();
@@ -1743,6 +1772,7 @@ void main() async {
       batteryManager: MockDangerBatteryManager(),
       pennyDropRepository: MockPennyDropRepository(),
       qrDataRepo: mockQrDataRepository,
+      remoteConfigRepo: mockRemoteConfigRepository,
     );
 
     mockNavigatorObserver = MockNavigatorObserver();
@@ -1867,6 +1897,7 @@ void main() async {
       batteryManager: MockDangerBatteryManager(),
       pennyDropRepository: MockPennyDropRepository(),
       qrDataRepo: mockQrDataRepository,
+      remoteConfigRepo: mockRemoteConfigRepository,
     );
 
     mockNavigatorObserver = MockNavigatorObserver();

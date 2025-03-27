@@ -464,27 +464,24 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                                         ],
                                         selectedOption:
                                             _typeOfMobileNumber.name,
-                                        onSelected: (mobileNumber) {
+                                        onSelected: (isVerifiedValue) {
                                           setState(() {
-                                            if (mobileNumber == "verified") {
+                                            if (isVerifiedValue == "verified") {
                                               _typeOfMobileNumber =
                                                   TypeOfMobileNumber.verified;
-                                              state
-                                                  .paymentEntity
-                                                  ?.recordPtpEntity
-                                                  .contactNumberText = null;
-                                            } else if (mobileNumber ==
+                                            } else if (isVerifiedValue ==
                                                 "unverified") {
                                               _typeOfMobileNumber =
                                                   TypeOfMobileNumber.unverified;
-                                              state
-                                                  .paymentEntity
-                                                  ?.recordPtpEntity
-                                                  .contactNumberText = null;
                                             } else {
                                               _typeOfMobileNumber =
                                                   TypeOfMobileNumber.verified;
                                             }
+                                            state.paymentEntity?.recordPtpEntity
+                                                .contactNumberText = "";
+                                            state.paymentEntity?.recordPtpEntity
+                                                .selectedPhoneIndex = -1;
+                                            state.isSubmitEnable = false;
                                           });
                                         },
                                       ),
@@ -501,6 +498,7 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                                       isContactVisible:
                                           state.addContact ?? false,
                                       hintText: kMobileNumber,
+                                      jsonKey: JsonKey.paymentMobileNumber.name,
                                       contactNumberList: state
                                               .paymentEntity
                                               ?.recordPtpEntity

@@ -78,6 +78,10 @@ class HpaSearchBloc extends Bloc<HpaSearchEvent, HpaSearchDataState> {
         event.navigationFrom == NavigationFrom.ptpMomBottomTab) {
       event.allocatedAccountsReqEntity?.globalSearch = true;
     }
+
+    if (userInfoEntity.verticalCode == UserType.ccc) {
+      event.allocatedAccountsReqEntity?.globalSearch = false;
+    }
     emit(HpaSearchDataState(hpaSearchStatus: HpaSearchStatus.loading));
     final Result<AllocatedAccountDataEntity> result =
         await allocatedAccountsRepository

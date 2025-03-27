@@ -1,4 +1,5 @@
 import "package:dls/assets/constants.dart";
+import "package:dls/assets/json_key.dart";
 import "package:flutter/material.dart";
 import "../../../core/components/bottom_sheet_dropdown_widget.dart";
 import "../../../core/entity/contact_number_entity.dart";
@@ -19,6 +20,7 @@ class ContactNumbersWidget extends StatelessWidget {
     this.showAddContact,
     this.isUnverified = false,
     this.onVerify,
+    this.jsonKey,
   });
 
   final List<ContactNumberEntity>? contactNumberList;
@@ -31,6 +33,7 @@ class ContactNumbersWidget extends StatelessWidget {
   final bool? isContactNumberMasked;
   final bool isUnverified;
   final Function(ContactNumberEntity contactNumberEntity)? onVerify;
+  final String? jsonKey;
 
   List<ContactNumberEntity>? getContactNumber({
     required List<ContactNumberEntity> contactNumberList,
@@ -58,7 +61,9 @@ class ContactNumbersWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BottomSheetDropDownWidget(
-      hasError: (contactNumberText?.isNotEmpty ?? false) && isUnverified,
+      hasError: (contactNumberText?.isNotEmpty ?? false) &&
+          isUnverified &&
+          jsonKey != JsonKey.paymentMobileNumber.name,
       errorText: (contactNumberText?.isNotEmpty ?? false)
           ? "No communications will be triggered without verification"
           : null,

@@ -235,12 +235,11 @@ class CollectPaymentBloc
       Emitter<CollectPaymentDataState> emit) async {
     if (paymentEntity.recordPtpEntity.longitude == null ||
         paymentEntity.recordPtpEntity.latitude == null) {
-      await CommonUtils.getCurrentPosition().then((position) {
-        if (position != null) {
+     final position = await CommonUtils.getCurrentPosition();
+     if (position != null) {
           paymentEntity.recordPtpEntity.latitude = position.latitude;
           paymentEntity.recordPtpEntity.longitude = position.longitude;
         }
-      });
     }
     final UserInfoEntity userInfoEntity = UserSessionInfo().userInfoEntity;
     paymentEntity.branchId = userInfoEntity.branchCode;
@@ -344,14 +343,13 @@ class CollectPaymentBloc
   }
 
   FutureOr<void> callSubmitApi(Emitter<CollectPaymentDataState> emit) async {
-    CommonUtils.getCurrentPosition().then((position) {
-      if (position != null) {
+    final position = await CommonUtils.getCurrentPosition();
+    if (position != null) {
         userLocationDbDataSourceImpl.storeUserLocationData(
             latitude: position.latitude,
             longitude: position.longitude,
             currentDate: DateTime.now());
       }
-    });
     final Result result =
         await paymentRepository.submitCollectPayment(paymentEntity);
     if (result is Success<CollectPaymentResponseModel>) {

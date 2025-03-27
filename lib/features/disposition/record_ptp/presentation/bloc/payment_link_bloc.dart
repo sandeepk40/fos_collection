@@ -123,12 +123,11 @@ class PaymentLinkBloc extends Bloc<PaymentLinkEvent, PaymentLinkDataState> {
     emit(state.copyWith(showLoader: true));
     if (ptpEntity?.selectModeOfContact == kVisit &&
         (ptpEntity?.longitude == null || ptpEntity?.latitude == null)) {
-      await CommonUtils.getCurrentPosition().then((position) {
-        if (position != null) {
+     final position = await CommonUtils.getCurrentPosition();
+     if (position != null) {
           ptpEntity?.latitude = position.latitude;
           ptpEntity?.longitude = position.longitude;
         }
-      });
     }
     final Result<RecordPtpResponseModel> result =
         await recordPtpMomRepository.recordPtpMom(recordPtpEntity: ptpEntity);

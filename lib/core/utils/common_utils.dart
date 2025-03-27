@@ -768,6 +768,8 @@ class CommonUtils {
     final hasPermission = await handleLocationPermission();
     if (!hasPermission) return null;
     Position position = await Geolocator.getCurrentPosition(
+      forceAndroidLocationManager: true,
+      timeLimit: Duration(seconds: 10),
         desiredAccuracy: LocationAccuracy.high);
     return position;
   }

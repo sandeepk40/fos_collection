@@ -48,8 +48,9 @@ Map<String, dynamic> _$NotificationsDataToJson(NotificationsData instance) =>
 NotificationsListData _$NotificationsListDataFromJson(
         Map<String, dynamic> json) =>
     NotificationsListData(
-      notificationId: json['notificationid'] as int? ?? 0,
-      notificationDateEpoch: json['notificationdateepoch'] as int? ?? 0,
+      notificationId: (json['notificationid'] as num?)?.toInt() ?? 0,
+      notificationDateEpoch:
+          (json['notificationdateepoch'] as num?)?.toInt() ?? 0,
       loanAccountNumber: json['loanaccountnumber'] as String? ?? '',
       notificationDateTime: json['notificationdatetime'] == null
           ? null
@@ -60,7 +61,7 @@ NotificationsListData _$NotificationsListDataFromJson(
       ticketid: json['ticketid'] as String? ?? '',
       ticketstatus: json['ticketstatus'] as String? ?? '',
       errorReportedDate: json['errorreporteddate'] as String? ?? '',
-      noOfReceipts: json['noofreceipts'] as int? ?? 0,
+      noOfReceipts: (json['noofreceipts'] as num?)?.toInt() ?? 0,
       userName: json['username'] as String? ?? '',
       contactNo: json['contactno'] as String? ?? '',
       pisNumber: json['pisnumber'] as String? ?? '',
@@ -70,6 +71,7 @@ NotificationsListData _$NotificationsListDataFromJson(
       addressOrContactType: json['addressorcontacttype'] as String? ?? '',
       nachStatus: json['nachstatus'] as String? ?? '',
       nachMode: json['nachmode'] as String? ?? '',
+      notificationtitle: json['notificationtitle'] as String? ?? '',
       srVisitStatus: json['srVisitStatus'] as String? ?? '',
       srVisitActDate: json['srVisitActDate'] as String? ?? '',
     );
@@ -93,6 +95,7 @@ Map<String, dynamic> _$NotificationsListDataToJson(
       'pisnumber': instance.pisNumber,
       'rejecteddate': instance.rejectedDate,
       'subdisposition': instance.subDisposition,
+      'notificationtitle': instance.notificationtitle,
       'notificationsubtype': instance.notificationSubtype,
       'addressorcontacttype': instance.addressOrContactType,
       'nachstatus': instance.nachStatus,

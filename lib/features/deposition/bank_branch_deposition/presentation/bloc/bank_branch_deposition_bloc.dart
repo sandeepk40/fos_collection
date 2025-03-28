@@ -224,7 +224,7 @@ class BankBranchDepositionBloc
     bankBranchDepositionEntity = event.bankBranchDepositionEntity;
     final UserInfoEntity userInfoEntity = UserSessionInfo().userInfoEntity;
     if (bankBranchDepositionEntity.paymentMode == kDD ||
-        userInfoEntity.verticalCode == UserType.cas.name ||
+        userInfoEntity.userType == UserType.cas ||
         bankBranchDepositionEntity.paymentMode == kCheque.toUpperCase()) {
       bankBranchDepositionEntity.placeOfDepositType =
           PlaceOfDepositType.mmfslBranch;

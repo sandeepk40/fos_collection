@@ -76,6 +76,7 @@ class RemoteConfigRepositoryImpl extends RemoteConfigRepository {
             remoteConfigValues[RemoteConfigConstants.ksourceOfFundAmountDD],
         sourceOfFundAmountDynamicQR: remoteConfigValues[
             RemoteConfigConstants.ksourceOfFundAmountDynamicQR],
+                  pddUrl: remoteConfigValues[RemoteConfigConstants.kpddUrl],
       ));
       kOTPExpiryDuration =
           remoteConfigValues[RemoteConfigConstants.kOtpTimeOut];
@@ -124,6 +125,8 @@ class RemoteConfigRepositoryImpl extends RemoteConfigRepository {
             remoteConfigData?.sourceOfFundAmountCheque?.toInt(),
         sourceOfFundAmountDD: remoteConfigData?.sourceOfFundAmountDD?.toInt(),
         sourceOfFundAmountDynamicQR:
-            remoteConfigData?.sourceOfFundAmountDynamicQR?.toInt());
+            remoteConfigData?.sourceOfFundAmountDynamicQR?.toInt(),
+        pddUrl: remoteConfigData?.pddUrl);
+
   }
 }

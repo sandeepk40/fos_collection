@@ -201,6 +201,7 @@ class CustomerDetailsWidget extends StatelessWidget {
         (alertType == AlertType.repossessStatus) ||
         (alertType == AlertType.legalInitiated) ||
         (alertType == AlertType.settlement) ||
+        (alertType == AlertType.rcUpdateStatus) ||
         (alertType == AlertType.preApprovedSettlement);
   }
 
@@ -218,7 +219,8 @@ class CustomerDetailsWidget extends StatelessWidget {
 
       case AlertType.linkedLoans:
         return status ? FOSIcons.error_icon : null;
-      case AlertType.none:
+      case AlertType.rcUpdateStatus:
+        case AlertType.none:
         return null;
     }
   }
@@ -234,6 +236,7 @@ class CustomerDetailsWidget extends StatelessWidget {
       case AlertType.repossessStatus:
       case AlertType.aicPendingStatus:
       case AlertType.legalInitiated:
+      case AlertType.rcUpdateStatus:
       case AlertType.none:
         return null;
     }

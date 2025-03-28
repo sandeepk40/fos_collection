@@ -39,10 +39,13 @@ class AllocatedAccountDataResp {
   @JsonKey(name: "totalCount", defaultValue: 0)
   late int? totalCount;
 
-  AllocatedAccountDataResp({
-    required this.allocatedAccounts,
-    required this.totalCount,
-  });
+  @JsonKey(name: "focusFlags", defaultValue: [])
+  late List<String>? focusFlags;
+
+  AllocatedAccountDataResp(
+      {required this.allocatedAccounts,
+      required this.totalCount,
+      this.focusFlags});
 
   factory AllocatedAccountDataResp.fromJson(Map<String, dynamic> json) =>
       _$AllocatedAccountDataRespFromJson(json);
@@ -145,6 +148,9 @@ class AllocatedAccountModel {
   @JsonKey(name: "is3BrokenPTP", defaultValue: false)
   final bool? is3BrokenPTP;
 
+  @JsonKey(name: "focusFlag", defaultValue: "")
+  final String? focusFlag;
+
   @JsonKey(name: "isCycleDue", defaultValue: false)
   final bool? isCycleDue;
 
@@ -166,46 +172,58 @@ class AllocatedAccountModel {
   @JsonKey(name: "isRepaymentAboveTwoLakh", defaultValue: false)
   final bool? isRepaymentAboveTwoLakh;
 
-  AllocatedAccountModel({
-    required this.loanAccountNumber,
-    required this.accountType,
-    this.firstName,
-    this.middleName,
-    this.fatherName,
-    this.lastName,
-    this.accountStatus,
-    this.overdueDemand,
-    this.currentDemand,
-    this.riskRating,
-    this.openingDPD,
-    this.currentDPD,
-    this.isCCReferred,
-    this.dueDate,
-    this.badDebtDate,
-    this.lastEMIDate,
-    this.dlDate,
-    this.disposalLossAmount,
-    this.disposalLossDate,
-    this.allocatedUser,
-    this.isAllocatedToMyReportee,
-    this.totalOutstanding,
-    this.chequeReturnCharges,
-    this.vehicleReleaseCharges,
-    this.cashHandlingCharges,
-    this.legalCharges,
-    this.aic,
-    this.entityName,
-    this.isIndividual,
-    this.isFollowup,
-    this.isPTP,
-    this.isCycleDue,
-    this.clusterId,
-    this.contactNumberList,
-    this.loanAccountBranchCode,
-    this.is3BrokenPTP,
-    this.customerEmail,
-    this.isRepaymentAboveTwoLakh,
-  });
+  @JsonKey(name: "aum", defaultValue: 0.00)
+  late double? aum;
+
+  @JsonKey(name: "openingAgeing", defaultValue: 0)
+  late int? openingAgeing;
+
+  @JsonKey(name: "currentAgeing", defaultValue: 0)
+  late int? currentAgeing;
+
+  AllocatedAccountModel(
+      {required this.loanAccountNumber,
+      required this.accountType,
+      this.firstName,
+      this.middleName,
+      this.fatherName,
+      this.lastName,
+      this.accountStatus,
+      this.overdueDemand,
+      this.currentDemand,
+      this.riskRating,
+      this.openingDPD,
+      this.currentDPD,
+      this.isCCReferred,
+      this.dueDate,
+      this.badDebtDate,
+      this.lastEMIDate,
+      this.dlDate,
+      this.disposalLossAmount,
+      this.disposalLossDate,
+      this.allocatedUser,
+      this.isAllocatedToMyReportee,
+      this.totalOutstanding,
+      this.chequeReturnCharges,
+      this.vehicleReleaseCharges,
+      this.cashHandlingCharges,
+      this.legalCharges,
+      this.aic,
+      this.entityName,
+      this.isIndividual,
+      this.isFollowup,
+      this.isPTP,
+      this.isCycleDue,
+      this.clusterId,
+      this.contactNumberList,
+      this.loanAccountBranchCode,
+      this.is3BrokenPTP,
+      this.customerEmail,
+      this.isRepaymentAboveTwoLakh,
+      this.aum,
+      this.openingAgeing,
+      this.focusFlag,
+      this.currentAgeing});
 
   factory AllocatedAccountModel.fromJson(Map<String, dynamic> json) =>
       _$AllocatedAccountModelFromJson(json);

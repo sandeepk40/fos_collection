@@ -52,6 +52,8 @@ class NotificationsRepositoryImpl extends NotificationsRepository {
                   notification.notificationType ==
                       kRejectedPisForAbmAcmNotificationType ||
                   notification.notificationType == kNACHNotificationType ||
+                  notification.notificationType ==
+                      kFocuCustomerNotificationType ||
                   notification.notificationType == kFESRVisitNotificationType ||
                   notification.notificationType ==
                       kABMACMSRVisitNotificationType ||

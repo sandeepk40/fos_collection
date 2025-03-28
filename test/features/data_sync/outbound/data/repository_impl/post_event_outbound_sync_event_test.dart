@@ -12,6 +12,7 @@ import "package:fos_collection/features/data_sync/outbound/domain/repository/out
 import "package:test/test.dart";
 import "package:mocktail/mocktail.dart";
 
+import "../../../../claims/add_claims/data/repository_imp/add_claims_repository_impl_test.dart";
 import "../../mock_data/mock_outbound_sync_event.dart";
 
 class MockRecordPrintApi extends Mock implements RecordPrintApi {}
@@ -36,6 +37,7 @@ void main() {
     postEventOutboundSyncEvent = PostEventOutboundSyncEventImpl(
       dbSource: mockDBSource,
       recordPrintApi: mockRecordPrintApi,
+      addClaimsApi: MockAddClaimsApi(MockDio()),
       commonServiceRepository: mockCommonServiceRepository,
     );
   });

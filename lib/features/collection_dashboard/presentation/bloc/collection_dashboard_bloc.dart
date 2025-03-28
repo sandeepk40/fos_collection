@@ -1,14 +1,18 @@
 import "dart:async";
+import "dart:io";
 
 import "package:clock/clock.dart";
 
 import "package:database/user/user_account_database_connector_impl.dart";
 
 import "package:equatable/equatable.dart";
+import "package:external_app_launcher/external_app_launcher.dart";
 import "package:flutter/foundation.dart";
 import "package:flutter/material.dart";
 import "package:flutter/services.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
+import "package:fos_mobile_common/fos_mobile_common.dart";
+import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
 import "package:storage/assets/local_storage_constants.dart";
 import "package:storage/storage_manager.dart";
@@ -18,8 +22,13 @@ import "../../../../core/collection_enums.dart";
 import "../../../../core/constants/app_constants.dart";
 import "../../../../core/constants/app_strings.dart";
 import "package:database/collection/data_sync/ptp_mom_master_data_db_source_impl.dart";
+import "../../../../core/utils/common_utils.dart";
 import "../../../../core/utils/user_session_info.dart";
 import "../../../../core/utils/worker.dart";
+import "../../../claims/add_claims/data/model/submit_claims_request_model.dart";
+import "../../../claims/add_claims/data/model/submit_claims_response_model.dart";
+import "../../../claims/add_claims/data/repository_impl/add_claims_repository_impl.dart";
+import "../../../claims/add_claims/domain/repositories/add_claims_repository.dart";
 import "../../../common/master_config.dart";
 import "../../../common/services/data/respository_impl/remote_config_repository_impl.dart";
 import "../../../common/services/domain/repository/remote_config_repository.dart";
@@ -37,6 +46,7 @@ import "../../../notifications/domain/repositories/notifications_repository.dart
 import "../../../common/services/data/datasource/common_service_api.dart";
 import "../../../common/services/data/respository_impl/common_service_repository_impl.dart";
 import "../../../common/services/domain/repository/common_service_repository.dart";
+import "../../../quick_links/presentation/constants/quick_links_contants.dart";
 
 part "collection_dashboard_event.dart";
 
@@ -55,9 +65,12 @@ class CollectionDashboardBloc
   late Storage localStorage;
   late UserInfoRepository userInfoRepository;
   late RemoteConfigRepository remoteConfigRepository;
+  late AddClaimsRepository addClaimsRepository;
+  URLLauncherHelper _urlLauncherHelper;
 
   CollectionDashboardBloc(
-      {NetworkConnectivityInfo? connectivityInfo,
+      {required URLLauncherHelper urlLauncherHelper,
+        NetworkConnectivityInfo? connectivityInfo,
       AllocatedAccountSyncManager? accountSyncManager,
       PTPMOMMasterDataRepository? ptpmomMasterDataRepository,
       NotificationsRepository? notificationsRepository,
@@ -66,8 +79,10 @@ class CollectionDashboardBloc
       ConfigMasterDataRepository? configMasterDataRepository,
       UserInfoRepository? userInfoRepository,
       RemoteConfigRepository? remoteConfigRepository,
+      AddClaimsRepository? addClaimsRepository,
       Storage? localStorage})
-      : super(const CollectionDashboardDataState(
+      : _urlLauncherHelper = urlLauncherHelper,
+        super(const CollectionDashboardDataState(
             tabIndex: 0, status: CollectionDashboardStatus.initial)) {
     this.connectivityInfo = connectivityInfo ?? NetworkConnectivityInfo();
     this.accountSyncManager =
@@ -100,11 +115,15 @@ class CollectionDashboardBloc
                 buildNumber: databaseSchemaVersion));
     this.remoteConfigRepository =
         remoteConfigRepository ?? RemoteConfigRepositoryImpl();
+    this.addClaimsRepository = addClaimsRepository ??
+        AddClaimsRepositoryImpl(networkInfo: this.connectivityInfo);
 
     on<TabChangeEvent>(_onTabChange);
     on<StartAccountSyncEvent>(_onDataSyncStart);
     on<FetchNotificationEvent>(_onFetchNotification);
     on<UploadDebugEvent>(_onUploadDebug);
+    on<VisitToBaseUploadEvent>(_onVisitToBaseUpload);
+    on<HandleReferToWin>(_onNavigateToReferToWin);
   }
 
   @override
@@ -197,6 +216,37 @@ class CollectionDashboardBloc
     }
   }
 
+  FutureOr<void> _onVisitToBaseUpload(VisitToBaseUploadEvent event,
+      Emitter<CollectionDashboardDataState> emit) async {
+    emit(state.copyWith(isShowLoader: true));
+    SubmitClaimsRequest submitClaimsRequest = SubmitClaimsRequest(
+      modeOfTravel: ClaimsConstants.k2Wheeler,
+      visitPurpose: ClaimsConstants.kReturnToBase,
+      purposeCode: ClaimsConstants.k7Purpose,
+      subPurposeCode: ClaimsConstants.k21SubPurpose,
+      purpose: ClaimsConstants.kReturnToBase,
+      subPurpose: ClaimsConstants.kReturnToOffice,
+    );
+    await CommonUtils.getCurrentPosition().then((position) {
+      if (position != null) {
+        submitClaimsRequest.latitude = position.latitude.toString();
+        submitClaimsRequest.longitude = position.longitude.toString();
+      }
+    });
+
+    final Result<SubmitClaimsResponseModel> result = await addClaimsRepository
+        .addUserClaimsData(submitClaimsRequestModel: submitClaimsRequest);
+    if (result is Success<SubmitClaimsResponseModel>) {
+      event.callbackFunction();
+      emit(state.copyWith(
+          visitToBaseStatus: VisitToBaseStatus.success, isShowLoader: false));
+    } else {
+      event.callbackFunction();
+      emit(state.copyWith(
+          visitToBaseStatus: VisitToBaseStatus.failure, isShowLoader: false));
+    }
+  }
+
   Future<bool> getNetworkStatus() async {
     return NetworkConnectivityInfo().isInternetAvailable();
   }
@@ -250,5 +300,23 @@ class CollectionDashboardBloc
   DateTime getOnlyDate(DateTime date) {
     return date.copyWith(
         hour: 0, minute: 0, second: 0, millisecond: 0, microsecond: 0);
+  }
+
+  FutureOr<void> _onNavigateToReferToWin(
+      HandleReferToWin event, Emitter<CollectionDashboardState> emit) async {
+    if (Platform.isAndroid) {
+      bool isAppInstalled = await LaunchApp.isAppInstalled(
+        androidPackageName: QuickLinksConstants.kRTWAndroidPackageName,
+        iosUrlScheme: "",
+      );
+      if (isAppInstalled) {
+        await LaunchApp.openApp(
+            androidPackageName: QuickLinksConstants.kRTWAndroidPackageName);
+      } else {
+        _urlLauncherHelper.launchUri(Uri.parse(QuickLinksConstants.kRTWUrl));
+      }
+    } else {
+      _urlLauncherHelper.launchUri(Uri.parse(QuickLinksConstants.kRTWiOSUrl));
+    }
   }
 }

@@ -4,6 +4,7 @@ import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
+import "package:dls/widgets/buttons/filled_buttons/filled_button_widget.dart";
 import "package:dls/widgets/cards/deferred_card/kebab_menu_button.dart";
 import "package:dls/widgets/chips/applications_chip_widget.dart";
 import "package:flutter/material.dart";
@@ -109,7 +110,9 @@ class DepositionScreen extends StatelessWidget {
             : UnBatchedDepositionScreen(
                 unbatchedDepositionActions: unbatchedDepositionActions,
                 isFromNotification: isFromNotification,
-              ),
+                hasReceiptError:
+                    state.unBatchedPaymentEntity?.selectedFilterType ==
+                        DepositionChipFilterType.receiptsWithError),
       );
     });
   }
@@ -234,12 +237,14 @@ class UnBatchedDepositionScreen extends StatelessWidget {
   UnBatchedDepositionScreen(
       {Key? key,
       this.unbatchedDepositionActions,
+      this.hasReceiptError,
       this.isFromNotification = false});
 
   UnBatchedPaymentTypeEntity? unBatchedPaymentListEntity;
   CreatePayInSlipEntity? createPayInSlipEntity;
   final UnbatchedDepositionActions? unbatchedDepositionActions;
   final bool isFromNotification;
+  final bool? hasReceiptError;
   @override
   Widget build(BuildContext context) {
     return VisibilityDetector(
@@ -262,6 +267,32 @@ class UnBatchedDepositionScreen extends StatelessWidget {
           centerTitle: false,
           automaticallyImplyLeading: false,
           trailingIcons: <Widget>[
+            hasReceiptError == false
+                ? Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 12),
+                    child: ElevatedButton(
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: Colors.white,
+                          elevation: 0,
+                          side: BorderSide(color: Colors.red),
+                          shape: RoundedRectangleBorder(
+                      
+                            borderRadius: BorderRadius.circular(4.0),
+                          ),
+                        ),
+                        onPressed: () {
+                          unbatchedDepositionActions
+                              ?.onReportErrorKebabMenuTap(context);
+                        },
+                        child: Text(
+                          kCancelReceipt,
+                          style: TextStyle(
+                              color: Colors.red,
+                              fontSize: 12,
+                              fontWeight: FontWeight.w500),
+                        )),
+                  )
+                : SizedBox(),
             kebabMenuButton(
                 key: GlobalKey(),
                 popList: [
@@ -403,9 +434,47 @@ class UnBatchedDepositionScreen extends StatelessWidget {
                                       ?.receiptsWithError?.keys.isNotEmpty ??
                                   false)
                               ? Expanded(
-                                  child: ReceiptsWithErrorWidget(
-                                      unBatchedPaymentListEntity:
-                                          unBatchedPaymentListEntity),
+                                  child: Column(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
+                                    children: [
+                                      Expanded(
+                                          child: ReceiptsWithErrorWidget(
+                                              unBatchedPaymentListEntity:
+                                                  unBatchedPaymentListEntity)),
+                                      Container(
+                                        decoration: BoxDecoration(
+                                          color: context
+                                              .getColor(AppColor.primary_white),
+                                          borderRadius: BorderRadius.circular(
+                                              Constants.kSize10),
+                                          boxShadow: [
+                                            BoxShadow(
+                                              color: context
+                                                  .getColor(AppColor
+                                                      .primary_background_grey)
+                                                  .withOpacity(0.13),
+                                              spreadRadius: 2,
+                                              blurRadius: 5,
+                                              offset: Offset(0, 0),
+                                            ),
+                                          ],
+                                        ),
+                                        child: Padding(
+                                          padding: const EdgeInsets.all(
+                                              Constants.kSize16),
+                                          child: FilledButtonWidget(
+                                            onButtonPress: () {
+                                              unbatchedDepositionActions
+                                                  ?.onRemoveErrReceiptsKebabMenuTap(
+                                                      context);
+                                            },
+                                            title: kRemoveCancelledReceipts,
+                                          ),
+                                        ),
+                                      )
+                                    ],
+                                  ),
                                 )
                               : Center(child: NoDataFoundWidget())
                           : _isReceiptsNotEmpty(receiptsList,
@@ -544,6 +613,7 @@ class UnBatchedDepositionScreen extends StatelessWidget {
                                                 ),
                                               ),
                                             )
+
                                           //Normal deposition widget
                                           : Expanded(
                                               flex: 8,

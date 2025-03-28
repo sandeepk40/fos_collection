@@ -330,15 +330,14 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
   }
 
   Future<void> _getLocationDetails(Emitter<RecordPtpDataState> emit) async {
-    CommonUtils.getCurrentPosition().then((position) {
-      if (position != null) {
+   final position = await CommonUtils.getCurrentPosition();
+   if (position != null) {
         recordPtpMomEntity.latitude = position.latitude;
         recordPtpMomEntity.longitude = position.longitude;
       } else {
         handleLocationPermissionFailure(
             kLocationPermissionPermanentlyDenied, emit);
       }
-    });
   }
 
   void handleLocationPermissionFailure(

@@ -14,6 +14,7 @@ import "package:network/repository/models/result.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:mocktail/mocktail.dart";
 import "package:network/utils/connectivity_info.dart";
+import "package:realm/realm.dart";
 import "../../../../data_sync/inbound/data/repository_impl/allocated_accountsync_repository_impl_test.dart";
 
 class MockAllocatedAccountApi extends Mock implements AllocatedAccountApi {
@@ -21,7 +22,24 @@ class MockAllocatedAccountApi extends Mock implements AllocatedAccountApi {
 }
 
 class MockAllocatedAccountsDbDataSource extends Mock
-    implements AllocatedAccountsDbDataSource {}
+    implements AllocatedAccountsDbDataSource {
+  @override
+  List<AllocatedAccountDB> fetchAccountListing(
+      int currentPage, int itemsPerPage, Map? filterSortSearch,
+      {String? searchText, String? calendarDate, bool? is3BrokenPTP}) {
+    return [
+      AllocatedAccountDB("1234567", DateTime.now(),
+          accountStatus: "SBC",
+          contactNumberDBList: [
+            ContactNumberListDB(ObjectId(),
+                primaryBorrowerContactNumberId: 3,
+                primaryBorrowerContactNumberType: "PRIMARYMOBILENO",
+                contactNumber: "1234567890",
+                invalidContactNumber: false)
+          ])
+    ];
+  }
+}
 
 class MockNetworkConnectivityInfo extends Mock
     implements NetworkConnectivityInfo {}
@@ -280,12 +298,14 @@ void main() {
           amount: 0, accountStatus: "PD");
       list.add(allocatedAccountDB);
       AllocatedAccountsReqEntity allocatedAccountsReqEntity =
-          AllocatedAccountsReqEntity();
+      AllocatedAccountsReqEntity(
+        pageNumber: 1,
+        pageSize: 10,
+      );
+      Map<String, String?>? query = {};
       // Stub the `sound` method.
       when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(false));
-      when(() => mockAllocatedAccountsDbDataSource.fetchAccountListing(
-          0, 10, null)).thenReturn(list);
       //Assert
       Result<AllocatedAccountDataEntity> result =
           await allocatedAccountsRepositoryImpl

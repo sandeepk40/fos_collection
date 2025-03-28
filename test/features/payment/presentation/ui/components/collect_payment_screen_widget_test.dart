@@ -202,6 +202,7 @@ void main() {
               isInvalidContactNumber: true,
               type: kPrimaryNumber,
               phoneNumber: "123457891",
+              isUnverified: false,
               id: 1)
         ]);
     recordPtpEntity.selectSubDispositionEntity =
@@ -360,6 +361,7 @@ void main() {
 
   testWidgets("Collect Payment Screen - Select Contact Number",
       (WidgetTester tester) async {
+    recordPtpEntity.isContactUnverified = false;
     recordPtpEntity.selectSubDispositionEntity =
         SubDispositionDataOfflineModelEntity(
             kCash, "CNC_NT_ANS_CALL", "Call", 0, false, false, false);

@@ -4,8 +4,11 @@ enum AllocatedAccountsStatus {
   initial,
   success,
   loading,
+  linkedloanLoading,
+  linkedloanCloseLoading,
   filterSearchLoading,
   searchStarted,
+  linkedLoan,
   noDataFound,
   failure,
   none,
@@ -35,6 +38,7 @@ final class AllocatedAccountsWithFilterDataState
     this.contactNumberListEntity = const [],
     this.status = AllocatedAccountsStatus.none,
     this.callId = "",
+    this.accountDetailsEntity,
     this.key,
     this.hasMultipleContactNumbers = false,
     this.hpaNumber = "",
@@ -56,6 +60,7 @@ final class AllocatedAccountsWithFilterDataState
   final Key? key;
   final bool? hasMultipleContactNumbers;
   final String? hpaNumber;
+  final AccountDetailsEntity? accountDetailsEntity;
 
   AllocatedAccountsWithFilterDataState copyWith(
       {List<AllocatedAccountEntity>? listAccounts,
@@ -74,6 +79,7 @@ final class AllocatedAccountsWithFilterDataState
       String? callId,
       bool? hasMultipleContactNumbers,
       String? hpaNumber,
+      AccountDetailsEntity? accountDetailsEntity,
       Key? key}) {
     return AllocatedAccountsWithFilterDataState(
         listAccounts: listAccounts ?? this.listAccounts,
@@ -96,6 +102,7 @@ final class AllocatedAccountsWithFilterDataState
         hasMultipleContactNumbers:
             hasMultipleContactNumbers ?? this.hasMultipleContactNumbers,
         hpaNumber: hpaNumber ?? this.hpaNumber,
+        accountDetailsEntity: accountDetailsEntity ?? this.accountDetailsEntity,
         key: key ?? this.key);
   }
 
@@ -117,6 +124,7 @@ final class AllocatedAccountsWithFilterDataState
         callId,
         hasMultipleContactNumbers,
         hpaNumber,
+        accountDetailsEntity,
         key
       ];
 }

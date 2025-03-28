@@ -11,6 +11,7 @@ import "package:firebase_crashlytics/firebase_crashlytics.dart";
 import "package:flutter/material.dart";
 import "package:flutter/services.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
+import "package:fos_collection/features/accounts/focus_allocated_accounts/presentation/ui/focus_allocated_accounts_screen.dart";
 import "package:network/utils/connectivity_info.dart";
 import "package:storage/storage_manager.dart";
 
@@ -472,6 +473,18 @@ class _HomeScreenViewState extends State<HomeScreenView> {
                                             builder: (context) {
                                       return MyCalendarScreen();
                                     }));
+                                    break;
+                                  case QuickUtilMenu.focusCustomer:
+                                    collectionGlobalNavigatorKey.currentState
+                                        ?.push(MaterialPageRoute(
+                                            builder: (context) {
+                                      return FocusAllocatedAccountsPage(
+                                        allocatedAccountsActions:
+                                            AllocatedAccountsActions(),
+                                      );
+                                    })).then((value) => context
+                                            .read<HomeScreenBloc>()
+                                            .add(GetLandingCollectionsEvent()));
                                     break;
 
                                   case QuickUtilMenu.feTracking:

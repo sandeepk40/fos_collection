@@ -118,6 +118,9 @@ class UnReadNotificationCardWidget extends StatelessWidget {
         return _getPaymentMadeTitle(
             notificationEntity.notificationSubtype, context);
 
+      case kFocuCustomerNotificationType:
+        return notificationEntity.notificationTitle;
+
       case kAccountLinkedLoanNotificationType:
         return _getAccountChangeTitle(
             notificationEntity.notificationSubtype, context);
@@ -158,6 +161,9 @@ class UnReadNotificationCardWidget extends StatelessWidget {
         return "${context.collectionCommonLocalization.ccNotificationBodyPrefix} $count ${context.collectionCommonLocalization.ccNotificationBodySuffix}";
       case kHelpdeskNotificationType:
         return "${context.collectionCommonLocalization.helpdeskNotificationSubtitlePrefix} ${notificationEntity.ticketid} ${context.collectionCommonLocalization.helpdeskNotificationSubtitleSuffix}";
+
+      case kFocuCustomerNotificationType:
+        return notificationEntity.notificationSubtype;
 
       case kReceiptWithErrorNotificationType:
         int noOfDays =

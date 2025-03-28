@@ -14,6 +14,7 @@ import "package:flutter/foundation.dart";
 import "package:flutter/services.dart";
 import "package:logger/logger.dart";
 import "package:network/networkmanager/http_override.dart";
+import "../../../../claims/add_claims/data/datasource/add_claims_api.dart";
 import "../../../../common/services/data/respository_impl/remote_config_repository_impl.dart";
 import "../../../../common/services/domain/repository/remote_config_repository.dart";
 import "../../../../common/services/remote_config/remote_config_manager.dart";
@@ -224,6 +225,7 @@ class InitiateOutboundSync {
     var dio = CollectionNetworkClient().dio;
     RecordPtpApi recordPtpApi = RecordPtpApi(dio);
     RecordPrintApi recordPrintApi = RecordPrintApi(dio);
+    AddClaimsApi addClaimsApi = AddClaimsApi(dio);
     CollectPaymentApi collectPaymentApi = CollectPaymentApi(dio);
     FileHandler fileHandler = FileHandler(fileSystem: FileSystem());
     var commonServiceRepository = CommonServiceRepositoryImpl(
@@ -241,6 +243,7 @@ class InitiateOutboundSync {
       postEventOutboundSyncEvent: PostEventOutboundSyncEventImpl(
         dbSource: dataSource,
         recordPrintApi: recordPrintApi,
+        addClaimsApi: addClaimsApi,
         commonServiceRepository: commonServiceRepository,
       ),
       ptpOutboundSyncEvent: PtpOutboundSyncEventImpl(

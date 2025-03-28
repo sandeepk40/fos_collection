@@ -150,6 +150,9 @@ AllocatedAccountOfflineModel _$AllocatedAccountOfflineModelFromJson(
       nachOfflineStatus: json['nachOfflineStatus'] as String? ?? '',
       isRepaymentAboveTwoLakh:
           json['isRepaymentAboveTwoLakh'] as bool? ?? false,
+      aum: (json['aum'] as num?)?.toDouble() ?? 0.0,
+      currentAgeing: (json['currentAgeing'] as num?)?.toInt() ?? 0,
+      openingAgeing: (json['openingAgeing'] as num?)?.toInt() ?? 0,
     );
 
 Map<String, dynamic> _$AllocatedAccountOfflineModelToJson(
@@ -232,6 +235,9 @@ Map<String, dynamic> _$AllocatedAccountOfflineModelToJson(
       'srVisitStatusExpDate': instance.srVisitStatusExpDate,
       'nachOfflineStatus': instance.nachOfflineStatus,
       'isRepaymentAboveTwoLakh': instance.isRepaymentAboveTwoLakh,
+      'aum': instance.aum,
+      'openingAgeing': instance.openingAgeing,
+      'currentAgeing': instance.currentAgeing,
     };
 
 ContactNumberListModel _$ContactNumberListModelFromJson(

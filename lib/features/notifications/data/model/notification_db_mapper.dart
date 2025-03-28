@@ -74,6 +74,22 @@ class NotificationDbMapper {
                 );
               }
             }
+          } else if (element == kFocuCustomerNotificationType) {
+            for (var item in categorisedNotifications) {
+              for (NotificationsListData data
+                  in (item.notificationsListData ?? [])) {
+                notificationDBDataList.add(
+                  CollectionsNotificationsDB(ObjectId().toString(),
+                      notificationTime: data.notificationDateTime,
+                      notificationType: element,
+                      notificationTitle: data.notificationtitle,
+                      notificationSubtype: data.notificationSubtype,
+                      loanAccountNumber: data.loanAccountNumber,
+                      allocateduser: data.allocateduser,
+                      isNotificationRead: false),
+                );
+              }
+            }
           } else if (element == kDispositionLinkedLoanNotificationType) {
             for (var item in categorisedNotifications) {
               for (NotificationsListData data

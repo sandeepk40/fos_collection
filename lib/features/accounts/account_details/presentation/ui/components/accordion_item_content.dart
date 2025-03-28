@@ -13,6 +13,7 @@ import "loan_details_widget.dart";
 import "location_history_widget.dart";
 import "payment_history_widget.dart";
 import "vehicle_collateral_details_widget.dart";
+import "vehicle_location_history_widget.dart";
 
 class AccordionItemContent extends StatelessWidget {
   final int index;
@@ -43,6 +44,7 @@ class AccordionItemContent extends StatelessWidget {
       case AccAccordionType.vehicleCollateralDetails:
         return VehicleCollateralDetailsWidget(
           collateralDetailsEntity: entity.collateralDetailsEntity,
+          isOffline: entity.isOffline ?? false,
         );
       case AccAccordionType.linkedLoanDetails:
         return LinkedLoanDetailsWidget(accountDetailsEntity: entity);
@@ -72,6 +74,9 @@ class AccordionItemContent extends StatelessWidget {
       case AccAccordionType.fILocationHistory:
         return FILocationHistoryWidget(
             fILocationHistory: entity.fILocationHistory ?? []);
+      case AccAccordionType.vehicleLocationHistory:
+        return VehicleLocationHistoryWidget(
+            vehicleLocationEntity: entity.vehicleLocationEntity);
       case AccAccordionType.bureauHistory:
         return BureauHistoryWidget(
           bureauHistoryEntity: entity.bureauHistoryEntity,

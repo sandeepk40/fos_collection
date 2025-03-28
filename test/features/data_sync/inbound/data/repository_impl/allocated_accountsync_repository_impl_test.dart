@@ -17,7 +17,12 @@ class MockAllocatedAccountSyncApi extends Mock
 class MockPaymentHistoryApi extends Mock implements PaymentHistoryApi {}
 
 class MockAllocatedAccountSyncDBSource extends Mock
-    implements AllocatedAccountSyncDBSource {}
+    implements AllocatedAccountSyncDBSource {
+  @override
+  int getLinkedLoanCountFromAllocatedAccountDB(String hpaNo, String clusterId) {
+    return 1;
+  }
+}
 
 class MockAccountLastSyncApi extends Mock implements AccountLastSyncApi {}
 

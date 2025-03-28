@@ -7,9 +7,11 @@ import "../../../allocated_accounts_constants.dart";
 class AccountCountWidget extends StatelessWidget {
   const AccountCountWidget(
       {Key? key,
+      this.title,
       this.casesCount = AllocatedAccountsConstants.kDefaultCaseValue})
       : super(key: key);
   final int? casesCount;
+  final String? title;
 
   @override
   Widget build(BuildContext context) {
@@ -17,7 +19,7 @@ class AccountCountWidget extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          context.allocatedAccountLocalization.allocatedAccountsText,
+          title ?? context.allocatedAccountLocalization.allocatedAccountsText,
           style: AppFonts.georamaMedium16,
         ),
         casesCount != AllocatedAccountsConstants.kDefaultCaseValue

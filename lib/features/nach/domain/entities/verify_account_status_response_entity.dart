@@ -5,21 +5,30 @@ import "../../nach_constants.dart";
 import "nach_enums.dart";
 
 class VerifyBankAccountStatusResponseEntity with EquatableMixin {
-  VerifyBankAccountStatusResponseEntity(
-      {this.statusAsPerSource,
-      this.accountName,
-      this.accountNumber,
-      this.score,
-      this.result});
+  VerifyBankAccountStatusResponseEntity({
+    this.statusAsPerSource,
+    this.accountName,
+    this.accountNumber,
+    this.score,
+    this.result,
+    this.errorMessage,
+  });
   String? statusAsPerSource;
   String? accountNumber;
   String? accountName;
   double? score;
   bool? result;
+  String? errorMessage;
 
   @override
-  List<Object?> get props =>
-      [statusAsPerSource, accountNumber, accountName, score, result];
+  List<Object?> get props => [
+        statusAsPerSource,
+        accountNumber,
+        accountName,
+        score,
+        result,
+        errorMessage
+      ];
 
   PennyDropNameMatchingType? getPennyDropNameMatchCase() {
     List<PennyDropAndNameMatchingEntity> nameMatchingEntity =

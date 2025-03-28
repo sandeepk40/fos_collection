@@ -17,6 +17,7 @@ import "../../domain/entities/bureau_history_entity.dart";
 import "../../domain/entities/guarantor_entity.dart";
 import "../../domain/entities/linked_loan_entity.dart";
 import "../../domain/entities/loan_details_entity.dart";
+import "../../domain/entities/vehicle_location_entity.dart";
 import "../../presentation/account_details_constants.dart";
 import "../datasource/remote/account_details_api.dart";
 import "../model/account_details_request_model.dart";
@@ -28,6 +29,8 @@ import "../../domain/entities/customer_details_entity.dart";
 import "../../domain/repositories/account_details_repository.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
+
+import "../model/vehicle_location_history_response_model.dart";
 
 class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
   final NetworkConnectivityInfo networkInfo;
@@ -104,6 +107,10 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
               .toList(),
         ),
         loanDetails: LoanDetails(
+          currentAgeing: int.parse(offlineAllocatedDbData.first.currentAgeing??""),
+          openingAgeing: int.parse(offlineAllocatedDbData.first.openingAgeing??""),
+          currentDPD: offlineAllocatedDbData.first.currentDpd.toString(),
+          openingDPD: offlineAllocatedDbData.first.openingDpd.toString(),
           loanAccountNumber:
               offlineAllocatedDbData.first.loanDetails?.hpaNo ?? "",
           installmentAmount: offlineAllocatedDbData
@@ -135,6 +142,10 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
         coBorrowerEntity: [],
         guarantorEntity: [],
         loanDetailsEntity: LoanDetailsEntity(
+          currentAgeing: accountDetailsData.loanDetails?.currentAgeing??0,
+          openingAgeing: accountDetailsData.loanDetails?.openingAgeing??0,
+          currentDPD: accountDetailsData.loanDetails?.currentDPD??"",
+          openingDPD: accountDetailsData.loanDetails?.openingDPD??"",
           hpa: accountDetailsData.loanDetails?.loanAccountNumber ?? "",
           installmentAmount: accountDetailsData.loanDetails?.installmentAmount
               ?.toInt()
@@ -503,6 +514,10 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
           hpaNumber: accountDetailsData.loanDetails?.loanAccountNumber,
           alertType: AlertType.linkedLoans));
     }
+    if(accountDetailsData.vehicleDetails!.rcUpdated == false)
+    {
+      accountAlerts.add(AccountDetailsAlertEntity( status: true,alertType: AlertType.rcUpdateStatus));
+    }
 
     String nachCurrentStatus =
         accountDetailsData.loanBankAccount?.nachStatus ?? kInActive;
@@ -541,5 +556,37 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
       }
     }
     return nachCurrentStatusTypes;
+  }
+
+  @override
+  Future<Result<VehicleLocationEntity>> fetchVehicleLocationHistory(
+      {String? hpaNumber}) async {
+    try {
+      VehicleLocationHistoryResponseModel response = await _accountDetailsApi
+          .fetchVehicleLocationHistory(hpaNumber: hpaNumber);
+
+      switch (checkResponseStatus(response.status.toLowerCase())) {
+        case APIStatus.success:
+          return Result.success(mapVehicleDetail(response.data));
+
+        case APIStatus.failure:
+          return Result.failure(response.errorResponse);
+      }
+    } catch (e) {
+      return Result.apiFailure(e);
+    }
+  }
+
+  VehicleLocationEntity mapVehicleDetail(List<VehicleLocationDetails> data) {
+    return VehicleLocationEntity(
+      isLoading: false,
+      vehicleLocationDetails: data
+          .map((e) => VehicleLocationDetails(
+                latitude: e.latitude,
+                longitude: e.longitude,
+                createdDt: e.createdDt,
+              ))
+          .toList(),
+    );
   }
 }

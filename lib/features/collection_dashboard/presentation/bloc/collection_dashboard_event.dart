@@ -30,6 +30,17 @@ final class UploadDebugEvent extends CollectionDashboardEvent {
   List<Object?> get props => [];
 }
 
+final class VisitToBaseUploadEvent extends CollectionDashboardEvent {
+  final Function callbackFunction;
+
+  VisitToBaseUploadEvent({required this.callbackFunction});
+  @override
+  List<Object?> get props => [callbackFunction];
+}
+final class HandleReferToWin extends CollectionDashboardEvent {
+  @override
+  List<Object?> get props => [];
+}
 final class FetchNotificationEvent extends CollectionDashboardEvent {
   const FetchNotificationEvent();
   @override

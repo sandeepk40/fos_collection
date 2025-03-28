@@ -53,9 +53,7 @@ class UserInfoRepositoryImpl extends UserInfoRepository {
       return verticalCode.toLowerCase();
     }
 
-    return operationCatergory.toLowerCase() == UserType.cas.name
-        ? UserType.cas.name
-        : UserType.unavailable.name;
+    return _getVerticalCodeFromOperationCategory(operationCatergory);
   }
 
   @override
@@ -86,7 +84,7 @@ class UserInfoRepositoryImpl extends UserInfoRepository {
           final userProfileData =
               await _userAccountDatabaseConnector.updateUserProfileData(
                   sub: userData?.empCode ?? "",
-                  verticalCode: userType.name.toLowerCase(),
+                  verticalCode: verticalCode.toLowerCase(),
                   userRole: userRole,
                   isConsentRequired: userData?.isConsentRequired ?? true,
                   mobileNo: userData?.mobileNo ?? "",
@@ -139,11 +137,9 @@ class UserInfoRepositoryImpl extends UserInfoRepository {
       userRole = UserRole.values
           .firstWhere((element) => element.name == userData.userRole);
     }
-    if (UserType.values
-        .any((element) => element.name == userData.verticalCode)) {
-      userType = UserType.values
-          .firstWhere((element) => element.name == userData.verticalCode);
-    }
+
+    userType = _getUserType(userData.verticalCode ?? "");
+
     if (UserAccessType.values
         .any((element) => element.name == userData.userAccessType)) {
       userAccessType = UserAccessType.values
@@ -168,9 +164,67 @@ class UserInfoRepositoryImpl extends UserInfoRepository {
   }
 
   UserType _getUserType(String typeOfUser) {
-    var userType = UserType.values
-        .firstWhere((element) => element.name == typeOfUser.toLowerCase());
-    return userType;
+    switch (typeOfUser.toLowerCase()) {
+      case "bau":
+        return UserType.bau;
+      case "bcv":
+        return UserType.bcv;
+      case "bfe":
+        return UserType.bfe;
+      case "blm":
+        return UserType.blm;
+      case "bre":
+        return UserType.bre;
+      case "bso":
+        return UserType.bso;
+      case "cnp":
+        return UserType.cnp;
+      case "chb":
+        return UserType.chb;
+      case "cbd":
+        return UserType.cbd;
+      case "cas":
+        return UserType.cas;
+      case "bdm":
+        return UserType.bdm;
+      case "b2w":
+        return UserType.b2w;
+      case "rpv":
+        return UserType.rpv;
+      case "rtl":
+        return UserType.rtl;
+      case "rcv":
+        return UserType.rcv;
+      case "ccc":
+      case "cam":
+        return UserType.ccc;
+      case "ldl":
+        return UserType.ldl;
+      case "lgl":
+        return UserType.lgl;
+      default:
+        return UserType.unavailable;
+    }
+
+    // var userType = UserType.values.firstWhere((element) {
+    //   if (typeOfUser.toLowerCase() == UserType.cam.name) {
+    //     return element.name == UserType.ccc.name;
+    //   }
+    //   return element.name == typeOfUser.toLowerCase();
+    // });
+    // return userType;
+  }
+
+  String _getVerticalCodeFromOperationCategory(String operationCategory) {
+    switch (operationCategory.toLowerCase()) {
+      case "cas":
+      case "brh":
+      case "bops":
+      case "crm":
+        return UserType.cas.name;
+      default:
+        return UserType.unavailable.name;
+    }
   }
 
   List<Reportee> dbMapToModel(List<ReporteeModel> dbModels) {

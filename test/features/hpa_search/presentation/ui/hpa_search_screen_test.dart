@@ -309,8 +309,10 @@ void main() {
       //arrange
       when(() => mockAllocatedAccountsRepository.fetchAllocatedAccounts(
           AllocatedAccountsReqEntity(
-              pageNumber: 1, pageSize: 10, searchText: "123456"))).thenAnswer(
-          (_) => Future.value(Success(AllocatedAccountDataEntity([], 0))));
+              pageNumber: 1,
+              pageSize: 10,
+              searchText: "123456"))).thenAnswer((_) => Future.value(Success(
+          AllocatedAccountDataEntity(allocatedAccounts: [], totalCount: 0))));
 
       //act
       await tester.pumpWidget(makeTestableWidget(
@@ -356,8 +358,9 @@ void main() {
               pageNumber: 1,
               pageSize: 10,
               searchText: "123456",
-              globalSearch: true))).thenAnswer((_) => Future.value(
-          Success(AllocatedAccountDataEntity([getHpaSearchentity()], 1))));
+              globalSearch: true))).thenAnswer((_) => Future.value(Success(
+          AllocatedAccountDataEntity(
+              allocatedAccounts: [getHpaSearchentity()], totalCount: 1))));
 
       //act
       await tester.pumpWidget(makeTestableWidget(
@@ -399,8 +402,9 @@ void main() {
               pageNumber: 1,
               pageSize: 10,
               searchText: "123456",
-              globalSearch: true))).thenAnswer((_) => Future.value(
-          Success(AllocatedAccountDataEntity([getHpaSearchentity()], 1))));
+              globalSearch: true))).thenAnswer((_) => Future.value(Success(
+          AllocatedAccountDataEntity(
+              allocatedAccounts: [getHpaSearchentity()], totalCount: 1))));
 
       //act
       await tester.pumpWidget(makeTestableWidget(

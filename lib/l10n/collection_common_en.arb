@@ -352,7 +352,12 @@
  "facingSomeTechnicalIssue":"Facing Some Technical Issue",
   "proceed": "Proceed",
   "saveWithoutOTPVerification": "Save without OTP verification",
-  "noCommunication": "No communications will be triggered without verification"
+  "noCommunication": "No communications will be triggered without verification",
+  "visitToBase": "Visit to base",
+  "visitToBaseTitle":"Additional information required",
+  "visitToBaseSubtitle":"Your location will be captured for conveyance purpose, Are you sure?",
+  "visitToBaseSuccess":"Geo-coordinates captured successfully!",
+  "visitToBaseFailure":"Geo-coordinated capture failed"
 }
 
 

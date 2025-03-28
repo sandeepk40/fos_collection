@@ -5,6 +5,7 @@ import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/fonts/app_fonts.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
+import "package:fos_collection/features/accounts/allocated_accounts/presentation/ui/components/banner_widget.dart";
 import "../../../../../../core/collection_enums.dart";
 import "../../../../../../core/constants/allocated_accounts_widget_keys.dart";
 import "../../../../../../core/constants/app_colors.dart";
@@ -33,14 +34,21 @@ class AllocatedAccountCard extends StatelessWidget {
       required this.riskRatingText,
       required this.riskRatingColor,
       required this.contactNumberEntity,
+      required this.hasLinkedLoan,
+      this.acceptanceAllocation,
       this.onTapCard,
+      this.isFocusCustomer,
       this.isAllocatedToMyReportee = false,
       this.isGlobalSearch = false,
-      this.is3BrokenPTP = false});
+      this.is3BrokenPTP = false,
+      this.currentAgeing,
+      this.openAgeing,
+      this.focusCustomerTag});
 
   final Function()? onTapCard;
   final bool? isGlobalSearch;
   final String accountName;
+  final String? focusCustomerTag;
   final String loanAccountNumber;
   final String amount;
   final String? currentDemand;
@@ -55,7 +63,12 @@ class AllocatedAccountCard extends StatelessWidget {
   final String riskRatingText;
   final Color riskRatingColor;
   final bool? isAllocatedToMyReportee;
+  final bool? acceptanceAllocation;
   final List<ContactNumberEntity> contactNumberEntity;
+  final bool hasLinkedLoan;
+  final String? openAgeing;
+  final String? currentAgeing;
+  final bool? isFocusCustomer;
 
   @override
   Widget build(BuildContext context) {
@@ -142,6 +155,8 @@ class AllocatedAccountCard extends StatelessWidget {
                             lastEmiDate: lastEmiDate)
                         : _BottomDueDateSection(
                             dDate: dDate,
+                            currentAgeing: currentAgeing,
+                            openAgeing: openAgeing,
                             openingDPD: openingDPD,
                             currentDPD: currentDPD),
                   ),
@@ -153,23 +168,50 @@ class AllocatedAccountCard extends StatelessWidget {
                             bottom: Constants.kPadding8),
                         child: const _DividerLineWidget()),
                     Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Icon(
-                          Icons.warning,
-                          color: AppColors.darkErrorRed,
-                          size: Constants.kSize16,
+                        Row(
+                          children: [
+                            Icon(
+                              Icons.warning,
+                              color: AppColors.darkErrorRed,
+                              size: Constants.kSize16,
+                            ),
+                            SizedBox(width: Constants.kPadding4),
+                            Text(
+                              context.allocatedAccountLocalization
+                                  .threePlusBrokenPTPs,
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .labelMedium
+                                  ?.copyWith(color: AppColors.darkErrorRed),
+                            ),
+                          ],
                         ),
-                        SizedBox(width: Constants.kPadding4),
-                        Text(
-                          context
-                              .allocatedAccountLocalization.threePlusBrokenPTPs,
-                          style: Theme.of(context)
-                              .textTheme
-                              .labelMedium
-                              ?.copyWith(color: AppColors.darkErrorRed),
+                        Visibility(
+                          visible: isFocusCustomer ?? false,
+                          child: CustomBannerWdiegt(
+                            text: focusCustomerTag ?? "",
+                          ),
                         )
                       ],
                     ),
+                  ],
+                  if (!is3BrokenPTP && isFocusCustomer == true) ...[
+                    Padding(
+                        padding: const EdgeInsets.only(
+                            right: Constants.kPadding20,
+                            top: Constants.kPadding8,
+                            bottom: Constants.kPadding8),
+                        child: const _DividerLineWidget()),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.end,
+                      children: [
+                        CustomBannerWdiegt(
+                          text: focusCustomerTag ?? "",
+                        )
+                      ],
+                    )
                   ]
                 ],
               ),
@@ -177,7 +219,10 @@ class AllocatedAccountCard extends StatelessWidget {
           ),
           CallWidget(
             contactNumberEntity: contactNumberEntity,
+            hasLinkedLoan: hasLinkedLoan,
             hpaNumber: loanAccountNumber,
+            isGlobalSearch: isGlobalSearch,
+            acceptanceAllocation: acceptanceAllocation,
             onTap: isCallOptionEnable()
                 ? () {
                     context.read<CloudTelephonyBloc>().add(
@@ -245,9 +290,11 @@ class _DividerLineWidget extends StatelessWidget {
 }
 
 class _KeyValueColumn extends StatelessWidget {
-  const _KeyValueColumn({required this.fieldKey, required this.fieldValue});
+  const _KeyValueColumn(
+      {required this.fieldKey, required this.fieldValue, this.fieldValue2});
 
   final String fieldValue;
+  final String? fieldValue2;
   final String fieldKey;
 
   @override
@@ -261,10 +308,21 @@ class _KeyValueColumn extends StatelessWidget {
           style: AppFonts.georamaRegular12,
         ),
         const SizedBox(height: Constants.kSize5),
-        Text(
-          fieldValue,
-          style: AppFonts.georamaSemiBold12,
-        ),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Text(
+              fieldValue,
+              style: AppFonts.georamaSemiBold12,
+            ),
+            (fieldValue2?.isNotEmpty ?? false)
+                ? Text(
+                    "(${fieldValue2 ?? ""})",
+                    style: AppFonts.georamaSemiBold12,
+                  )
+                : SizedBox(),
+          ],
+        )
       ],
     );
   }
@@ -274,9 +332,15 @@ class _BottomDueDateSection extends StatelessWidget {
   final String dDate;
   final String? openingDPD;
   final String? currentDPD;
+  final String? openAgeing;
+  final String? currentAgeing;
 
   const _BottomDueDateSection(
-      {required this.dDate, this.openingDPD, this.currentDPD});
+      {required this.dDate,
+      this.openingDPD,
+      this.currentDPD,
+      this.openAgeing,
+      this.currentAgeing});
 
   @override
   Widget build(BuildContext context) {
@@ -288,11 +352,15 @@ class _BottomDueDateSection extends StatelessWidget {
             fieldKey: context.allocatedAccountLocalization.dueDateText,
             fieldValue: dDate),
         _KeyValueColumn(
-            fieldKey: context.allocatedAccountLocalization.openingDPDText,
-            fieldValue: openingDPD.toString()),
+          fieldKey: context.allocatedAccountLocalization.openingDPDText,
+          fieldValue: openingDPD.toString(),
+          fieldValue2: openAgeing,
+        ),
         _KeyValueColumn(
-            fieldKey: context.allocatedAccountLocalization.currentDPDText,
-            fieldValue: currentDPD.toString()),
+          fieldKey: context.allocatedAccountLocalization.currentDPDText,
+          fieldValue: currentDPD.toString(),
+          fieldValue2: currentAgeing,
+        ),
       ],
     );
   }

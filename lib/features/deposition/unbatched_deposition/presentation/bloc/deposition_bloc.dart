@@ -196,14 +196,13 @@ class DepositionBloc extends Bloc<DepositionEvent, DepositionDataState> {
   FutureOr<void> _confirmDepositionUnBatchedPaymentsEvent(
       ConfirmDepositionUnBatchedPaymentsEvent event,
       Emitter<DepositionDataState> emit) async {
-    CommonUtils.getCurrentPosition().then((position) {
-      if (position != null) {
+    final position = await CommonUtils.getCurrentPosition();
+    if (position != null) {
         userLocationDbDataSourceImpl.storeUserLocationData(
             latitude: position.latitude,
             longitude: position.longitude,
             currentDate: DateTime.now());
       }
-    });
     final Result<CreatePayInSlipEntity> result = await createPayInSlipRepository
         .createPayInSlip(event.createPayInSlipRequestModel);
     if (result is Success<CreatePayInSlipEntity>) {

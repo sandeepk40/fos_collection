@@ -131,11 +131,17 @@ class FilterScreen extends StatelessWidget {
                           Expanded(
                               // Right sublist container
                               child: state
-                                          .filterList[
-                                              state.currentSelectedFilterIndex]
-                                          .viewType ==
-                                      AllocatedAccountsConstants
-                                          .kSortOptionViewTypeIndex
+                                              .filterList[state
+                                                  .currentSelectedFilterIndex]
+                                              .viewType ==
+                                          AllocatedAccountsConstants
+                                              .kSortOptionViewTypeIndex ||
+                                      state
+                                              .filterList[state
+                                                  .currentSelectedFilterIndex]
+                                              .viewType ==
+                                          AllocatedAccountsConstants
+                                              .kFocusCustomerOptionViewTypeIndex
                                   ? RadioButtonView(
                                       state
                                           .filterList[

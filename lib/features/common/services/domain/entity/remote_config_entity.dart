@@ -22,6 +22,7 @@ class RemoteConfigEntity with EquatableMixin {
   final int? sourceOfFundAmountDD;
   final int? sourceOfFundAmountDynamicQR;
   final String? pddUrl;
+  final bool? shouldEnableLockUser;
 
   RemoteConfigEntity(
       {this.forceUpdateTitle,
@@ -44,7 +45,8 @@ class RemoteConfigEntity with EquatableMixin {
       this.sourceOfFundAmountCheque,
       this.sourceOfFundAmountDD,
       this.sourceOfFundAmountDynamicQR,
-        this.pddUrl});
+      this.pddUrl,
+      this.shouldEnableLockUser});
 
   RemoteConfigEntity copyWith({
     String? forceUpdateTitle,
@@ -67,7 +69,8 @@ class RemoteConfigEntity with EquatableMixin {
     int? sourceOfFundAmountCheque,
     int? sourceOfFundAmountDD,
     int? sourceOfFundAmountDynamicQR,
-  String? pddUrl
+    String? pddUrl,
+    bool? shouldEnableLockUser,
   }) {
     return RemoteConfigEntity(
         forceUpdateTitle: forceUpdateTitle ?? this.forceUpdateTitle,
@@ -95,7 +98,9 @@ class RemoteConfigEntity with EquatableMixin {
         sourceOfFundAmountDD: sourceOfFundAmountDD ?? this.sourceOfFundAmountDD,
         sourceOfFundAmountDynamicQR:
             sourceOfFundAmountDynamicQR ?? this.sourceOfFundAmountDynamicQR,
-        pddUrl: pddUrl ?? this.pddUrl);
+        pddUrl: pddUrl ?? this.pddUrl,
+        shouldEnableLockUser:
+            shouldEnableLockUser ?? this.shouldEnableLockUser);
   }
 
   @override
@@ -120,6 +125,7 @@ class RemoteConfigEntity with EquatableMixin {
         sourceOfFundAmountCheque,
         sourceOfFundAmountDD,
         sourceOfFundAmountDynamicQR,
-    pddUrl
+        pddUrl,
+        shouldEnableLockUser
       ];
 }

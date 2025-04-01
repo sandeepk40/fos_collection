@@ -12,6 +12,7 @@ import "../../../../../core/utils/user_session_info.dart";
 import "../../../../../network/network_service.dart";
 import "../../../../common/master_config.dart";
 import "../../../../common/user/domain/entities/user_info_entity.dart";
+import "../../../../data_sync/inbound/domain/repository/config_master_data_repository.dart";
 import "../../../../disposition/record_ptp/presentation/bloc/record_ptp_bloc.dart";
 import "../../data/datasource/raise_helpdesk_ticket_api.dart";
 import "../../data/model/helpdesk_issue_data_model.dart";
@@ -31,9 +32,11 @@ class RaiseTicketHelpDeskBloc extends Bloc<HelpDeskEvent, HelpDeskLoadedState> {
   var data = RaiseATicketData();
   late RaiseTicketHelpdeskRepository repository;
   int count = 0;
+  String? source;
 
   RaiseTicketHelpDeskBloc({
     RaiseTicketHelpdeskRepository? helpdeskRepository,
+    ConfigMasterDataRepository? configMasterDataRespository,
   }) : super(HelpDeskLoadedState()) {
     repository = helpdeskRepository ??
         RaiseTicketHelpdeskRepositoryImpl(
@@ -52,8 +55,9 @@ class RaiseTicketHelpDeskBloc extends Bloc<HelpDeskEvent, HelpDeskLoadedState> {
 
   Future<void> _getInitialValues(
       GetInitialValues event, Emitter<HelpDeskLoadedState> emit) async {
-    await _addDataForIssueList();
+    await _addDataForIssueList(isBusiness: event.isBusiness ?? false);
     _checkSubmitValid();
+    data.applicationName = event.isBusiness == true ? kBusiness : kCollection;
     emit(state.copyWith(
         data: data,
         key: ValueKey(count),
@@ -153,9 +157,9 @@ class RaiseTicketHelpDeskBloc extends Bloc<HelpDeskEvent, HelpDeskLoadedState> {
     if (userInfoEntity.emailId != "") {
       var request = HelpdeskCreateTicketRequestModel(
           email: userInfoEntity.emailId ?? "",
-          applicationName: "FOS - Collections",
+          applicationName: data.applicationName,
           subCategory1: data.selectedIssue,
-          subCategory2: data.selectedSubIssue,
+          subCategory2: data.selectedSubIssue.replaceAll("&", "&amp;"),
           briefDescription: data.comments.isEmpty ? "None" : data.comments,
           uploadTicketAttachmentsList: uploadAttachments);
 
@@ -174,15 +178,26 @@ class RaiseTicketHelpDeskBloc extends Bloc<HelpDeskEvent, HelpDeskLoadedState> {
     }
   }
 
-  Future<void> _addDataForIssueList() async {
-    data.issueList.addAll(
-      MasterConfig.helpdeskIssueTypesDropDropdownList.map((entry) {
-        return IssueSubIssueData(
-          issueName: entry.value,
-          subIssues: entry.children!.map((child) => child.value).toList(),
-        );
-      }),
-    );
+  Future<void> _addDataForIssueList({required bool isBusiness}) async {
+    if (isBusiness) {
+      data.issueList.addAll(
+        MasterConfig.businessHelpdeskIssueTypesDropDropdownList.map((entry) {
+          return IssueSubIssueData(
+            issueName: entry.value,
+            subIssues: entry.children!.map((child) => child.value).toList(),
+          );
+        }),
+      );
+    } else {
+      data.issueList.addAll(
+        MasterConfig.helpdeskIssueTypesDropDropdownList.map((entry) {
+          return IssueSubIssueData(
+            issueName: entry.value,
+            subIssues: entry.children!.map((child) => child.value).toList(),
+          );
+        }),
+      );
+    }
   }
 
   void _checkSubmitValid() {
@@ -193,7 +208,16 @@ class RaiseTicketHelpDeskBloc extends Bloc<HelpDeskEvent, HelpDeskLoadedState> {
     if (data.selectedSubIssue == kOtherIssue && data.comments.isEmpty) {
       isValid = false;
     }
+
+    if (containsOnlySpaces(data.comments)) {
+      isValid = false;
+    }
+
     data.isSubmitEnabled = isValid;
+  }
+
+  bool containsOnlySpaces(String str) {
+    return str.trim().isEmpty;
   }
 
   void handleCreateTicketFailure(

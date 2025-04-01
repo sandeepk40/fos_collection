@@ -6,6 +6,7 @@ final class RaiseATicketData extends Equatable {
   List<IssueSubIssueData> issueList = [];
   String selectedIssue = "";
   String comments = "";
+  String applicationName = "";
   int selectedIssuePosition = -1;
   String selectedSubIssue = "";
   String ticketId = "";
@@ -17,6 +18,7 @@ final class RaiseATicketData extends Equatable {
         issueList,
         selectedIssue,
         selectedSubIssue,
+        applicationName,
         comments,
         ticketId,
         isSubmitEnabled,

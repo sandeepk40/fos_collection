@@ -38,6 +38,8 @@ const String kChooseAddress = "Choose Address";
 const String kCallNotConnectedText = "Call not connected";
 //loan_details_entity
 const String kHpa = "HPA";
+const String kBusiness = "FOS - Onboarding";
+const String kCollection = "FOS - Collections";
 const String kLineOfBusiness = "Line of business";
 const String kContractType = "Contract type";
 const String kLoanDate = "Loan date";

@@ -20,6 +20,21 @@ class ListOfDocumentWidget extends StatelessWidget {
                 imageName: value.name ?? "",
                 imagePath: value.attachmentUrl ?? "",
                 onTapAttachment: (imageName, imagePath) {
+                  if (collectionGlobalNavigatorKey.currentState == null) {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                          builder: (context) => AttachmentViewerScreen(
+                                fileType:
+                                    imageName.contains(HelpdeskConstants.kPdf)
+                                        ? FileType.pdf
+                                        : FileType.image,
+                                base64Data: imagePath,
+                                fileName: imageName,
+                              )),
+                    );
+                  }
+
                   collectionGlobalNavigatorKey.currentState
                       ?.push(MaterialPageRoute(builder: (context) {
                     return AttachmentViewerScreen(

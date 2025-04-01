@@ -55,7 +55,7 @@ class MockHelpdeskActions extends Mock implements HelpdeskActions {
   }
 
   @override
-  Future<void> navigateToTicketDetail(String ticketId) async {
+  Future<void> navigateToTicketDetail(BuildContext context, String ticketId) async {
     collectionGlobalNavigatorKey.currentState?.push(ticketDetailScreen);
   }
 }

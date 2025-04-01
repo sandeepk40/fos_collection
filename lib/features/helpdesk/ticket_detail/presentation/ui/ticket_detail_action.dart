@@ -5,7 +5,16 @@ import "../../../helpdesk/presentation/ui/helpdesk_ticket_screen.dart";
 
 class TicketDetailActions {
   TicketDetailActions();
-  Future<void> onHelpDeskKebabMenuTap() async {
+  Future<void> onHelpDeskKebabMenuTap(BuildContext context,
+      {required bool isBusiness}) async {
+    if (collectionGlobalNavigatorKey.currentState == null) {
+      Navigator.push(
+        context,
+        MaterialPageRoute(
+            builder: (context) => RaiseATicketScreen(isBusiness: isBusiness)),
+      );
+    }
+
     collectionGlobalNavigatorKey.currentState
         ?.push(MaterialPageRoute(builder: (context) {
       return RaiseATicketScreen();

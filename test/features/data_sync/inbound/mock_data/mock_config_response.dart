@@ -3444,6 +3444,69 @@ final configRespJsonStringSuccess = '''{
       ]
     },
     {
+            "configName": "Helpdesk issue Types ~ Business",
+            "configValues": [
+                {
+                    "children": [
+                        {
+                            "value": "Log in",
+                            "isChildPresent": false
+                        },
+                        {
+                            "value": "Lead Not Reflecting",
+                            "isChildPresent": false
+                        },
+                        {
+                            "value": "KYC",
+                            "isChildPresent": false
+                        },
+                        {
+                            "value": "Consent",
+                            "isChildPresent": false
+                        },
+                        {
+                            "value": "Document Upload",
+                            "isChildPresent": false
+                        },
+                        {
+                            "value": "Deviation",
+                            "isChildPresent": false
+                        },
+                        {
+                            "value": "Offer & Sanction",
+                            "isChildPresent": false
+                        },
+                        {
+                            "value": "Sendback & CPC",
+                            "isChildPresent": false
+                        },
+                        {
+                            "value": "Sync",
+                            "isChildPresent": false
+                        },
+                        {
+                            "value": "Combined Document",
+                            "isChildPresent": false
+                        },
+                        {
+                            "value": "E-Sign",
+                            "isChildPresent": false
+                        },
+                        {
+                            "value": "E-Mandate",
+                            "isChildPresent": false
+                        },
+                        {
+                            "value": "Other Issues",
+                            "isChildPresent": false
+                        }
+                    ],
+                    "value": "Technical issue",
+                    "isChildPresent": true
+                }
+            ]
+        },
+    {
       "configName": "kDailyCashCollectionLimit",
       "configValues": [
         {

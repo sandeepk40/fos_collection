@@ -5,10 +5,11 @@ sealed class HelpDeskEvent extends Equatable {
 }
 
 final class GetInitialValues extends HelpDeskEvent {
-  GetInitialValues();
+  final bool? isBusiness;
+  GetInitialValues({this.isBusiness});
 
   @override
-  List<Object?> get props => [];
+  List<Object?> get props => [isBusiness];
 }
 
 final class OnSelectedIssue extends HelpDeskEvent {

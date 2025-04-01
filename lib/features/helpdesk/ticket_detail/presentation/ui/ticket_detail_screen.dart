@@ -33,9 +33,11 @@ import "ticket_detail_action.dart";
 class TicketDetailScreen extends StatelessWidget {
   final String ticketId;
   final TicketDetailActions? ticketDetailActions;
+  final bool? isBussiness;
 
   const TicketDetailScreen({
     super.key,
+    this.isBussiness,
     this.ticketDetailActions,
     required this.ticketId,
   });
@@ -46,6 +48,7 @@ class TicketDetailScreen extends StatelessWidget {
       create: (context) => TicketDetailBloc(),
       child: TicketDetailView(
         ticketId: ticketId,
+        isBusiness: isBussiness ?? false,
         ticketDetailActions: ticketDetailActions ?? TicketDetailActions(),
       ),
     );
@@ -54,9 +57,13 @@ class TicketDetailScreen extends StatelessWidget {
 
 class TicketDetailView extends StatefulWidget {
   TicketDetailView(
-      {super.key, required this.ticketId, this.ticketDetailActions});
+      {super.key,
+      required this.ticketId,
+      this.ticketDetailActions,
+      this.isBusiness});
   final TicketDetailActions? ticketDetailActions;
   final String ticketId;
+  final bool? isBusiness;
 
   @override
   State<TicketDetailView> createState() => _TicketDetailViewState();
@@ -93,16 +100,21 @@ class _TicketDetailViewState extends State<TicketDetailView> {
           trailingIcons: <Widget>[
             kebabMenuButton(
                 key: GlobalKey(),
-                popList: [
-                  context.collectionCommonLocalization.raiseATicketText,
-                  context.allocatedAccountLocalization.addContactNumberText,
-                  context.allocatedAccountLocalization.addAddressText
-                ],
+                popList: widget.isBusiness == false
+                    ? [
+                        context.collectionCommonLocalization.raiseATicketText,
+                        context
+                            .allocatedAccountLocalization.addContactNumberText,
+                        context.allocatedAccountLocalization.addAddressText
+                      ]
+                    : [context.collectionCommonLocalization.raiseATicketText],
                 onItemSelected: (onItemSelected) {
                   switch (onItemSelected) {
                     case 0:
                       {
-                        widget.ticketDetailActions?.onHelpDeskKebabMenuTap();
+                        widget.ticketDetailActions?.onHelpDeskKebabMenuTap(
+                            context,
+                            isBusiness: widget.isBusiness ?? false);
                       }
                   }
                 }),

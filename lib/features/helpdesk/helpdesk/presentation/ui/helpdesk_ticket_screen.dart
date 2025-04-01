@@ -20,23 +20,26 @@ import "components/helpdesk_ticket_widget.dart";
 import "helpdesk_ticket_actions.dart";
 
 class HelpDeskScreen extends StatelessWidget {
-  const HelpDeskScreen({super.key, this.helpdeskActions});
+  const HelpDeskScreen({super.key, this.helpdeskActions, this.isBussiness});
   final HelpdeskActions? helpdeskActions;
+  final bool? isBussiness;
 
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (context) => HelpDeskTicketBloc(),
-      child:
-          HelpDeskView(helpdeskActions: helpdeskActions ?? HelpdeskActions()),
+      child: HelpDeskView(
+        helpdeskActions: helpdeskActions ?? HelpdeskActions(),
+        isBusiness: isBussiness ?? false,
+      ),
     );
   }
 }
 
 class HelpDeskView extends StatefulWidget {
   final HelpdeskActions? helpdeskActions;
-
-  const HelpDeskView({super.key, this.helpdeskActions});
+  final bool? isBusiness;
+  const HelpDeskView({super.key, this.helpdeskActions, this.isBusiness});
 
   @override
   State<HelpDeskView> createState() => _HelpDeskViewState();
@@ -63,16 +66,20 @@ class _HelpDeskViewState extends State<HelpDeskView> {
           trailingIcons: <Widget>[
             kebabMenuButton(
                 key: GlobalKey(),
-                popList: [
-                  context.collectionCommonLocalization.raiseATicketText,
-                  context.allocatedAccountLocalization.addContactNumberText,
-                  context.allocatedAccountLocalization.addAddressText
-                ],
+                popList: widget.isBusiness == false
+                    ? [
+                        context.collectionCommonLocalization.raiseATicketText,
+                        context
+                            .allocatedAccountLocalization.addContactNumberText,
+                        context.allocatedAccountLocalization.addAddressText
+                      ]
+                    : [context.collectionCommonLocalization.raiseATicketText],
                 onItemSelected: (onItemSelected) {
                   switch (onItemSelected) {
                     case 0:
                       {
-                        widget.helpdeskActions?.onHelpDeskKebabMenuTap();
+                        widget.helpdeskActions?.onHelpDeskKebabMenuTap(context,
+                            isBusiness: widget.isBusiness ?? false);
                       }
                   }
                 }),
@@ -113,9 +120,19 @@ class _HelpDeskViewState extends State<HelpDeskView> {
                       height: Constants.kSize40,
                       width: Constants.kSize128,
                       onButtonPress: () {
+                        if (collectionGlobalNavigatorKey.currentState == null) {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                                builder: (context) => RaiseATicketScreen(
+                                    isBusiness: widget.isBusiness ?? false)),
+                          );
+                        }
                         collectionGlobalNavigatorKey.currentState
                             ?.push(MaterialPageRoute(builder: (context) {
-                          return RaiseATicketScreen();
+                          return RaiseATicketScreen(
+                            isBusiness: widget.isBusiness ?? false,
+                          );
                         }));
                       },
                     ),
@@ -246,12 +263,17 @@ class _HelpDeskViewState extends State<HelpDeskView> {
                                                 "",
                                             onTapCard: () {
                                               widget.helpdeskActions
-                                                  ?.navigateToTicketDetail(state
-                                                          .listHelpdeskTicketOpen?[
-                                                              index]
-                                                          .ticketId
-                                                          .toString() ??
-                                                      "");
+                                                  ?.navigateToTicketDetail(
+                                                      context,
+                                                      state
+                                                              .listHelpdeskTicketOpen?[
+                                                                  index]
+                                                              .ticketId
+                                                              .toString() ??
+                                                          "",
+                                                      isBusiness:
+                                                          widget.isBusiness ??
+                                                              false);
                                             },
                                           );
                                         },
@@ -297,12 +319,17 @@ class _HelpDeskViewState extends State<HelpDeskView> {
                                                   "",
                                               onTapCard: () {
                                                 widget.helpdeskActions
-                                                    ?.navigateToTicketDetail(state
-                                                            .listHelpdeskTicketResolved?[
-                                                                index]
-                                                            .ticketId
-                                                            .toString() ??
-                                                        "");
+                                                    ?.navigateToTicketDetail(
+                                                        context,
+                                                        state
+                                                                .listHelpdeskTicketResolved?[
+                                                                    index]
+                                                                .ticketId
+                                                                .toString() ??
+                                                            "",
+                                                        isBusiness:
+                                                            widget.isBusiness ??
+                                                                false);
                                               });
                                         },
                                       )

@@ -9,6 +9,7 @@ class MasterConfig {
   static final dispositionDropdown = _MasterDispositionDropdown();
   static final paymentDropdown = _MasterPaymentDropdown();
   static List<NestedConfigDropdown> helpdeskIssueTypesDropDropdownList = [];
+  static List<NestedConfigDropdown> businessHelpdeskIssueTypesDropDropdownList = [];
   static final _MasterClaimsDropdown masterClaimsDropdown =
       _MasterClaimsDropdown();
 }

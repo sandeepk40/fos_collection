@@ -170,6 +170,11 @@ class ConfigMasterDataRepositoryImpl implements ConfigMasterDataRepository {
               getNestDropdownValueList(item.configValues);
           break;
 
+        case "Helpdesk issue Types - Business":
+          MasterConfig.businessHelpdeskIssueTypesDropDropdownList =
+              getNestDropdownValueList(item.configValues);
+          break;
+
         case "supportedFormat":
           break;
 

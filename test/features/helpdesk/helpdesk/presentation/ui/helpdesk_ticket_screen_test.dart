@@ -50,12 +50,14 @@ class MockHelpdeskTicketNoDataApi extends Mock implements HelpdeskTicketApi {
 
 class MockHelpdeskActions extends Mock implements HelpdeskActions {
   @override
-  Future<void> onHelpDeskKebabMenuTap() async {
+  Future<void> onHelpDeskKebabMenuTap(BuildContext context,
+      {required bool isBusiness}) async {
     collectionGlobalNavigatorKey.currentState?.push(raiseATicketScreen);
   }
 
   @override
-  Future<void> navigateToTicketDetail(BuildContext context, String ticketId) async {
+  Future<void> navigateToTicketDetail(BuildContext context, String ticketId,
+      {required bool isBusiness}) async {
     collectionGlobalNavigatorKey.currentState?.push(ticketDetailScreen);
   }
 }

@@ -7,7 +7,8 @@ import "../../../common/testable_widget_wrapper.dart";
 
 class MockTicketDetailActions extends Mock implements TicketDetailActions {
   @override
-  Future<void> onHelpDeskKebabMenuTap() async {}
+  Future<void> onHelpDeskKebabMenuTap(BuildContext context,
+      {required bool isBusiness}) async {}
 
   @override
   Future<void> onBackTap(BuildContext context) async {}

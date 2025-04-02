@@ -48,9 +48,7 @@ class LinkedLoanDetailsWidget extends StatelessWidget {
                               text:
                                   "${accountDetailsEntity.customerDetailsEntity?.clusterId} (${accountDetailsEntity.getLinkedLoanDetailsCount()})",
                               style: TextStyle(
-                                color: context.getColor(accountDetailsEntity
-                                            .getLinkedLoanDetailsCount() >
-                                        1
+                                color: context.getColor(handleLinkedLoanLabel()
                                     ? AppColor.secondary_blue
                                     : AppColor.primary_dark_grey),
                               )),
@@ -66,6 +64,19 @@ class LinkedLoanDetailsWidget extends StatelessWidget {
             ),
           )
         : const NoDataFoundWidget();
+  }
+
+  bool handleLinkedLoanLabel() {
+    if (accountDetailsEntity.getLinkedLoanDetailsCount() > 1 &&
+        isLinkedLoanDisable()) {
+      return false;
+    }
+
+    if (accountDetailsEntity.getLinkedLoanDetailsCount() > 1) {
+      return true;
+    }
+
+    return true;
   }
 
   bool isLinkedLoanDisable() {

@@ -65,7 +65,15 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
         mapAccountListingOfflineEntity(
             accountListing: accountList,
             calendarDate: accountListingReqModel?.calendarDate);
-    return AllocatedAccountDataEntity(allocatedAccounts:  accountListEntity,totalCount:  accountList.length);
+    return AllocatedAccountDataEntity(
+        allocatedAccounts: accountListEntity, totalCount: accountList.length);
+  }
+
+  bool verifyVerticalGlobalSearch({required bool isGlobalSearch}) {
+    if (CommonUtils.isUserHaveLimitedAccess()) {
+      return false;
+    }
+    return isGlobalSearch;
   }
 
   @override
@@ -163,7 +171,8 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
         riskRating: valueRiskRating,
         sortBy: valueSortBy,
         searchText: accountListingReqModel?.searchText,
-        globalSearch: accountListingReqModel?.globalSearch,
+        globalSearch: verifyVerticalGlobalSearch(
+            isGlobalSearch: accountListingReqModel?.globalSearch ?? true),
         isStage3contract: isStage3contractValue,
         isAgeing1FF: isAgeing1FFValue,
         isAgeing2FF: isAgeing2FFValue,
@@ -212,6 +221,10 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
   }
 
   bool hasLinkedLoan({required String hpaNumber, required String clusterId}) {
+    if (CommonUtils.isUserHaveLimitedAccess()) {
+      return false;
+    }
+
     if (getLinkedLoanCountFromDB(hpaNumber: hpaNumber, clusterId: clusterId) ==
         0) {
       return false;

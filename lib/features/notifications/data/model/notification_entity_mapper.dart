@@ -22,6 +22,7 @@ class NotificationEntityMapper {
             errorReportedDate: dbNotification.errorReportedDate ?? "",
             receiptNo: dbNotification.receiptNumber ?? "",
             isNotificationReadByUser: dbNotification.isNotificationRead,
+            notificationTitle: dbNotification.notificationTitle,
             ticketid: dbNotification.ticketid,
             allocateduser: dbNotification.allocateduser,
             ticketstatus: dbNotification.ticketstatus,

@@ -35,7 +35,7 @@ import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
 import "package:storage/storage_manager.dart";
 
-import "../../../../collection_dashboard/presentation/bloc/home_screen_bloc_test.dart";
+import "../../../../collection_dashboard/presentation/bloc/collection_home_bloc_test.dart";
 
 class MockRecordPtpMomRepository extends Mock
     implements RecordPtpRepositoryManager {}
@@ -218,8 +218,8 @@ void main() {
       userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
       systemStatusManager: mockSystemStatusManager,
       storage: mockStorage,
-      configMasterDataRepository: mockConfigMasterDataRepository,
       remoteConfigRepository: MockRemoteConfigRepository(),
+      configMasterDataRepository: mockConfigMasterDataRepository,
     );
     recordPtpMomBloc.recordPtpMomEntity = RecordPtpEntity();
     recordPtpMomBloc.recordPtpMomEntity.modeOfContact = modeOfContact;
@@ -251,10 +251,6 @@ void main() {
         personContactedDataEntity;
     locationPluginMethod();
     checkNetwork();
-  });
-
-  tearDown(() {
-    recordPtpMomBloc.close();
   });
 
   void setFormData() {
@@ -325,7 +321,7 @@ void main() {
   }
 
   group("RecordPtpMomBloc", () {
-    /* test(
+    test(
         "emit RecordPtpDataState when RecordPtpFieldChangeEvent is added "
         "with selectField as modeOfContact", () async {
       recordPtpMomBloc.add(RecordPtpFieldChangeEvent(
@@ -339,6 +335,7 @@ void main() {
             showLoader: false,
             isAddNumber: false,
             isAddAddress: false,
+            userInfoEntity: UserInfoEntity(),
             recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
@@ -358,6 +355,7 @@ void main() {
             showLoader: false,
             isAddNumber: false,
             isAddAddress: false,
+            userInfoEntity: UserInfoEntity(),
             recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
@@ -377,6 +375,7 @@ void main() {
             showLoader: false,
             isAddNumber: false,
             isAddAddress: false,
+            userInfoEntity: UserInfoEntity(),
             recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
@@ -396,6 +395,7 @@ void main() {
             showLoader: false,
             isAddNumber: false,
             isAddAddress: false,
+            userInfoEntity: UserInfoEntity(),
             recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
@@ -414,6 +414,7 @@ void main() {
             showLoader: false,
             isAddNumber: false,
             isAddAddress: false,
+            userInfoEntity: UserInfoEntity(),
             recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
@@ -432,17 +433,18 @@ void main() {
             showLoader: false,
             isAddNumber: false,
             isAddAddress: false,
+            userInfoEntity: UserInfoEntity(),
             recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
     });
 
-    //TODO:- Need to Fix it
-    /*test(
+    test(
         "emit RecordPtpDataState when RecordPtpFieldChangeEvent is added "
         "with selectField as calender date", () async {
       recordPtpMomBloc.add(RecordPtpFieldChangeEvent(
-          selectField: RecordPtpFieldSelect.calenderDate, calenderDate: ""));
+          selectField: RecordPtpFieldSelect.calenderDate,
+          calenderDate: "10/11/2024"));
       final expectedStates = [
         RecordPtpDataState(
             stateCounter: 1,
@@ -451,10 +453,11 @@ void main() {
             showLoader: false,
             isAddNumber: false,
             isAddAddress: false,
+            userInfoEntity: UserInfoEntity(),
             recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
-    });*/
+    });
 
     test(
         "emit RecordPtpDataState when RecordPtpFieldChangeEvent is added "
@@ -469,6 +472,7 @@ void main() {
             showLoader: false,
             isAddNumber: false,
             isAddAddress: false,
+            userInfoEntity: UserInfoEntity(),
             recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
@@ -488,6 +492,7 @@ void main() {
             showLoader: false,
             isAddNumber: false,
             isAddAddress: false,
+            userInfoEntity: UserInfoEntity(),
             recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
@@ -509,6 +514,7 @@ void main() {
             showLoader: false,
             isAddNumber: false,
             isAddAddress: false,
+            userInfoEntity: UserInfoEntity(),
             recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
@@ -528,6 +534,7 @@ void main() {
             showLoader: false,
             isAddNumber: false,
             isAddAddress: false,
+            userInfoEntity: UserInfoEntity(),
             recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
@@ -547,6 +554,7 @@ void main() {
             showLoader: false,
             isAddNumber: false,
             isAddAddress: false,
+            userInfoEntity: UserInfoEntity(),
             recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
@@ -566,6 +574,7 @@ void main() {
             showLoader: false,
             isAddNumber: false,
             isAddAddress: false,
+            userInfoEntity: UserInfoEntity(),
             recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
@@ -585,6 +594,7 @@ void main() {
             showLoader: false,
             isAddNumber: false,
             isAddAddress: false,
+            userInfoEntity: UserInfoEntity(),
             recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
@@ -605,6 +615,7 @@ void main() {
             showLoader: false,
             isAddNumber: false,
             isAddAddress: false,
+            userInfoEntity: UserInfoEntity(),
             recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
@@ -625,6 +636,7 @@ void main() {
             showLoader: false,
             isAddNumber: false,
             isAddAddress: false,
+            userInfoEntity: UserInfoEntity(),
             recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
@@ -645,6 +657,7 @@ void main() {
             showLoader: false,
             isAddNumber: false,
             isAddAddress: false,
+            userInfoEntity: UserInfoEntity(),
             recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
@@ -665,6 +678,7 @@ void main() {
             showLoader: false,
             isAddNumber: false,
             isAddAddress: false,
+            userInfoEntity: UserInfoEntity(),
             recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
@@ -685,6 +699,7 @@ void main() {
             showLoader: false,
             isAddNumber: false,
             isAddAddress: false,
+            userInfoEntity: UserInfoEntity(),
             recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
@@ -705,6 +720,7 @@ void main() {
             showLoader: false,
             isAddNumber: false,
             isAddAddress: false,
+            userInfoEntity: UserInfoEntity(),
             recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
@@ -725,6 +741,7 @@ void main() {
             showLoader: false,
             isAddNumber: false,
             isAddAddress: false,
+            userInfoEntity: UserInfoEntity(),
             recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
@@ -745,6 +762,7 @@ void main() {
             showLoader: false,
             isAddNumber: false,
             isAddAddress: false,
+            userInfoEntity: UserInfoEntity(),
             recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
@@ -765,6 +783,7 @@ void main() {
             showLoader: false,
             isAddNumber: false,
             isAddAddress: false,
+            userInfoEntity: UserInfoEntity(),
             recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
@@ -802,10 +821,14 @@ void main() {
       var loadingState = recordPtpMomBloc.state.copyWith(
           stateCounter: 0,
           showLoader: true,
+          submitButtonEnable: false,
+          userInfoEntity: UserInfoEntity(),
           ptpMomState: RecordPtpStateStatus.loading);
       var updatedState = recordPtpMomBloc.state.copyWith(
           stateCounter: 1,
           showLoader: false,
+          submitButtonEnable: true,
+          userInfoEntity: UserInfoEntity(),
           recordPtpMomAlert: successRecordPtpMomAlert,
           ptpMomState: RecordPtpStateStatus.submittedSuccessfully);
       final expectedStates = [loadingState, updatedState];
@@ -844,10 +867,14 @@ void main() {
       var loadingState = recordPtpMomBloc.state.copyWith(
           stateCounter: 0,
           showLoader: true,
+          submitButtonEnable: false,
+          userInfoEntity: UserInfoEntity(),
           ptpMomState: RecordPtpStateStatus.loading);
       var updatedState = recordPtpMomBloc.state.copyWith(
           stateCounter: 1,
           showLoader: false,
+          submitButtonEnable: true,
+          userInfoEntity: UserInfoEntity(),
           recordPtpMomAlert: successRecordPtpMomAlert,
           ptpMomState: RecordPtpStateStatus.submittedSuccessfully);
       final expectedStates = [loadingState, updatedState];
@@ -885,10 +912,14 @@ void main() {
       var loadingState = recordPtpMomBloc.state.copyWith(
           stateCounter: 0,
           showLoader: true,
+          submitButtonEnable: false,
+          userInfoEntity: UserInfoEntity(),
           ptpMomState: RecordPtpStateStatus.loading);
       var updatedState = recordPtpMomBloc.state.copyWith(
           stateCounter: 1,
           showLoader: false,
+          submitButtonEnable: true,
+          userInfoEntity: UserInfoEntity(),
           recordPtpMomAlert: successRecordPtpMomAlert,
           ptpMomState: RecordPtpStateStatus.submittedSuccessfully);
       final expectedStates = [loadingState, updatedState];
@@ -934,10 +965,14 @@ void main() {
       var loadingState = recordPtpMomBloc.state.copyWith(
           stateCounter: 0,
           showLoader: true,
+          submitButtonEnable: false,
+          userInfoEntity: UserInfoEntity(),
           ptpMomState: RecordPtpStateStatus.loading);
       var updatedState = recordPtpMomBloc.state.copyWith(
           stateCounter: 1,
           showLoader: false,
+          submitButtonEnable: true,
+          userInfoEntity: UserInfoEntity(),
           recordPtpMomAlert: successRecordPtpMomAlert,
           ptpMomState: RecordPtpStateStatus.submittedSuccessfully);
       final expectedStates = [loadingState, updatedState];
@@ -983,10 +1018,14 @@ void main() {
       var loadingState = recordPtpMomBloc.state.copyWith(
           stateCounter: 0,
           showLoader: true,
+          submitButtonEnable: false,
+          userInfoEntity: UserInfoEntity(),
           ptpMomState: RecordPtpStateStatus.loading);
       var updatedState = recordPtpMomBloc.state.copyWith(
           stateCounter: 1,
           showLoader: false,
+          submitButtonEnable: true,
+          userInfoEntity: UserInfoEntity(),
           recordPtpMomAlert: successRecordPtpMomAlert,
           ptpMomState: RecordPtpStateStatus.submittedSuccessfully);
       final expectedStates = [loadingState, updatedState];
@@ -1032,10 +1071,14 @@ void main() {
       var loadingState = recordPtpMomBloc.state.copyWith(
           stateCounter: 0,
           showLoader: true,
+          submitButtonEnable: false,
+          userInfoEntity: UserInfoEntity(),
           ptpMomState: RecordPtpStateStatus.loading);
       var updatedState = recordPtpMomBloc.state.copyWith(
           stateCounter: 1,
           showLoader: false,
+          submitButtonEnable: true,
+          userInfoEntity: UserInfoEntity(),
           recordPtpMomAlert: successRecordPtpMomAlert,
           ptpMomState: RecordPtpStateStatus.submittedSuccessfully);
       final expectedStates = [loadingState, updatedState];
@@ -1076,10 +1119,14 @@ void main() {
       var loadingState = recordPtpMomBloc.state.copyWith(
           stateCounter: 0,
           showLoader: true,
+          submitButtonEnable: false,
+          userInfoEntity: UserInfoEntity(),
           ptpMomState: RecordPtpStateStatus.loading);
       var updatedState = recordPtpMomBloc.state.copyWith(
           stateCounter: 1,
           showLoader: false,
+          submitButtonEnable: true,
+          userInfoEntity: UserInfoEntity(),
           recordPtpMomAlert: successRecordPtpMomAlert,
           ptpMomState: RecordPtpStateStatus.submittedSuccessfully);
       final expectedStates = [loadingState, updatedState];
@@ -1130,10 +1177,14 @@ void main() {
       var loadingState = recordPtpMomBloc.state.copyWith(
           stateCounter: 0,
           showLoader: true,
+          userInfoEntity: UserInfoEntity(),
+          submitButtonEnable: false,
           ptpMomState: RecordPtpStateStatus.loading);
       var updatedState = recordPtpMomBloc.state.copyWith(
           stateCounter: 1,
           showLoader: false,
+          userInfoEntity: UserInfoEntity(),
+          submitButtonEnable: true,
           recordPtpMomAlert: successRecordPtpMomAlert,
           ptpMomState: RecordPtpStateStatus.submittedSuccessfully);
       final expectedStates = [loadingState, updatedState];
@@ -1179,10 +1230,14 @@ void main() {
       var loadingState = recordPtpMomBloc.state.copyWith(
           stateCounter: 0,
           showLoader: true,
+          userInfoEntity: UserInfoEntity(),
+          submitButtonEnable: false,
           ptpMomState: RecordPtpStateStatus.loading);
       var updatedState = recordPtpMomBloc.state.copyWith(
           stateCounter: 1,
           showLoader: false,
+          submitButtonEnable: true,
+          userInfoEntity: UserInfoEntity(),
           recordPtpMomAlert: successRecordPtpMomAlert,
           ptpMomState: RecordPtpStateStatus.submittedSuccessfully);
       final expectedStates = [loadingState, updatedState];
@@ -1221,10 +1276,14 @@ void main() {
       var loadingState = recordPtpMomBloc.state.copyWith(
           stateCounter: 0,
           showLoader: true,
+          submitButtonEnable: false,
+          userInfoEntity: UserInfoEntity(),
           ptpMomState: RecordPtpStateStatus.loading);
       var updatedState = recordPtpMomBloc.state.copyWith(
           stateCounter: 1,
           showLoader: false,
+          submitButtonEnable: true,
+          userInfoEntity: UserInfoEntity(),
           recordPtpMomAlert: successRecordPtpMomAlert,
           ptpMomState: RecordPtpStateStatus.submittedSuccessfully);
       final expectedStates = [loadingState, updatedState];
@@ -1268,10 +1327,14 @@ void main() {
       var loadingState = recordPtpMomBloc.state.copyWith(
           stateCounter: 0,
           showLoader: true,
+          submitButtonEnable: false,
+          userInfoEntity: UserInfoEntity(),
           ptpMomState: RecordPtpStateStatus.loading);
       var updatedState = recordPtpMomBloc.state.copyWith(
           stateCounter: 1,
           showLoader: false,
+          submitButtonEnable: true,
+          userInfoEntity: UserInfoEntity(),
           recordPtpMomAlert: successRecordPtpMomAlert,
           ptpMomState: RecordPtpStateStatus.submittedSuccessfully);
       final expectedStates = [loadingState, updatedState];
@@ -1312,10 +1375,14 @@ void main() {
       var loadingState = recordPtpMomBloc.state.copyWith(
           stateCounter: 0,
           showLoader: true,
+          submitButtonEnable: false,
+          userInfoEntity: UserInfoEntity(),
           ptpMomState: RecordPtpStateStatus.loading);
       var updatedState = recordPtpMomBloc.state.copyWith(
           stateCounter: 1,
           showLoader: false,
+          submitButtonEnable: true,
+          userInfoEntity: UserInfoEntity(),
           recordPtpMomAlert: failureRecordPtpMomAlert,
           ptpMomState: RecordPtpStateStatus.loading);
       final expectedStates = [loadingState, updatedState];
@@ -1356,10 +1423,14 @@ void main() {
       var loadingState = recordPtpMomBloc.state.copyWith(
           stateCounter: 0,
           showLoader: true,
+          submitButtonEnable: false,
+          userInfoEntity: UserInfoEntity(),
           ptpMomState: RecordPtpStateStatus.loading);
       var updatedState = recordPtpMomBloc.state.copyWith(
           stateCounter: 1,
           showLoader: false,
+          submitButtonEnable: true,
+          userInfoEntity: UserInfoEntity(),
           recordPtpMomAlert: successRecordPtpMomAlert,
           ptpMomState: RecordPtpStateStatus.submittedSuccessfully);
       final expectedStates = [loadingState, updatedState];
@@ -1409,10 +1480,14 @@ void main() {
       var loadingState = recordPtpMomBloc.state.copyWith(
           stateCounter: 0,
           showLoader: true,
+          submitButtonEnable: false,
+          userInfoEntity: UserInfoEntity(),
           ptpMomState: RecordPtpStateStatus.loading);
       var updatedState = recordPtpMomBloc.state.copyWith(
           stateCounter: 1,
           showLoader: false,
+          submitButtonEnable: true,
+          userInfoEntity: UserInfoEntity(),
           recordPtpMomAlert: successRecordPtpMomAlert,
           ptpMomState: RecordPtpStateStatus.submittedSuccessfully);
       final expectedStates = [loadingState, updatedState];
@@ -1458,10 +1533,14 @@ void main() {
       var loadingState = recordPtpMomBloc.state.copyWith(
           stateCounter: 0,
           showLoader: true,
+          submitButtonEnable: false,
+          userInfoEntity: UserInfoEntity(),
           ptpMomState: RecordPtpStateStatus.loading);
       var updatedState = recordPtpMomBloc.state.copyWith(
           stateCounter: 1,
           showLoader: false,
+          submitButtonEnable: true,
+          userInfoEntity: UserInfoEntity(),
           recordPtpMomAlert: successRecordPtpMomAlert,
           ptpMomState: RecordPtpStateStatus.submittedSuccessfully);
       final expectedStates = [loadingState, updatedState];
@@ -1502,10 +1581,14 @@ void main() {
       var loadingState = recordPtpMomBloc.state.copyWith(
           stateCounter: 0,
           showLoader: true,
+          submitButtonEnable: false,
+          userInfoEntity: UserInfoEntity(),
           ptpMomState: RecordPtpStateStatus.loading);
       var updatedState = recordPtpMomBloc.state.copyWith(
           stateCounter: 1,
           showLoader: false,
+          submitButtonEnable: true,
+          userInfoEntity: UserInfoEntity(),
           recordPtpMomAlert: successRecordPtpMomAlert,
           ptpMomState: RecordPtpStateStatus.submittedSuccessfully);
       final expectedStates = [loadingState, updatedState];
@@ -1551,10 +1634,14 @@ void main() {
       var loadingState = recordPtpMomBloc.state.copyWith(
           stateCounter: 0,
           showLoader: true,
+          submitButtonEnable: false,
+          userInfoEntity: UserInfoEntity(),
           ptpMomState: RecordPtpStateStatus.loading);
       var updatedState = recordPtpMomBloc.state.copyWith(
           stateCounter: 1,
           showLoader: false,
+          submitButtonEnable: true,
+          userInfoEntity: UserInfoEntity(),
           recordPtpMomAlert: successRecordPtpMomAlert,
           ptpMomState: RecordPtpStateStatus.submittedSuccessfully);
       final expectedStates = [loadingState, updatedState];
@@ -1585,6 +1672,7 @@ void main() {
             showLoader: false,
             isAddNumber: false,
             isAddAddress: false,
+            userInfoEntity: UserInfoEntity(),
             recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
@@ -1613,6 +1701,7 @@ void main() {
             showLoader: false,
             isAddNumber: false,
             isAddAddress: false,
+            userInfoEntity: UserInfoEntity(),
             recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
@@ -1641,6 +1730,7 @@ void main() {
             showLoader: false,
             isAddNumber: false,
             isAddAddress: false,
+            userInfoEntity: UserInfoEntity(),
             recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
@@ -1671,6 +1761,7 @@ void main() {
             showLoader: false,
             isAddNumber: false,
             isAddAddress: false,
+            userInfoEntity: UserInfoEntity(),
             recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
@@ -1701,6 +1792,7 @@ void main() {
             showLoader: false,
             isAddNumber: false,
             isAddAddress: false,
+            userInfoEntity: UserInfoEntity(),
             recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
@@ -1731,6 +1823,7 @@ void main() {
             showLoader: false,
             isAddNumber: false,
             isAddAddress: false,
+            userInfoEntity: UserInfoEntity(),
             recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
@@ -1761,6 +1854,7 @@ void main() {
             showLoader: false,
             isAddNumber: false,
             isAddAddress: false,
+            userInfoEntity: UserInfoEntity(),
             recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
@@ -1793,6 +1887,7 @@ void main() {
             showLoader: false,
             isAddNumber: false,
             isAddAddress: false,
+            userInfoEntity: UserInfoEntity(),
             recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
@@ -1821,6 +1916,7 @@ void main() {
             showLoader: false,
             isAddNumber: false,
             isAddAddress: false,
+            userInfoEntity: UserInfoEntity(),
             recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
@@ -1855,6 +1951,7 @@ void main() {
             showLoader: false,
             isAddNumber: false,
             isAddAddress: false,
+            userInfoEntity: UserInfoEntity(),
             recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
@@ -1885,6 +1982,7 @@ void main() {
             showLoader: false,
             isAddNumber: false,
             isAddAddress: false,
+            userInfoEntity: UserInfoEntity(),
             recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
@@ -1913,6 +2011,7 @@ void main() {
             showLoader: false,
             isAddNumber: false,
             isAddAddress: false,
+            userInfoEntity: UserInfoEntity(),
             recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
@@ -1947,6 +2046,7 @@ void main() {
             showLoader: false,
             isAddNumber: false,
             isAddAddress: false,
+            userInfoEntity: UserInfoEntity(),
             recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
@@ -1981,6 +2081,7 @@ void main() {
             showLoader: false,
             isAddNumber: false,
             isAddAddress: false,
+            userInfoEntity: UserInfoEntity(),
             recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
@@ -2015,6 +2116,7 @@ void main() {
             showLoader: false,
             isAddNumber: false,
             isAddAddress: false,
+            userInfoEntity: UserInfoEntity(),
             recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
@@ -2049,6 +2151,7 @@ void main() {
             showLoader: false,
             isAddNumber: false,
             isAddAddress: false,
+            userInfoEntity: UserInfoEntity(),
             recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
@@ -2083,6 +2186,7 @@ void main() {
             showLoader: false,
             isAddNumber: false,
             isAddAddress: false,
+            userInfoEntity: UserInfoEntity(),
             recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
@@ -2117,6 +2221,7 @@ void main() {
             showLoader: false,
             isAddNumber: false,
             isAddAddress: false,
+            userInfoEntity: UserInfoEntity(),
             recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
@@ -2151,6 +2256,7 @@ void main() {
             showLoader: false,
             isAddNumber: false,
             isAddAddress: false,
+            userInfoEntity: UserInfoEntity(),
             recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
@@ -2185,6 +2291,7 @@ void main() {
             showLoader: false,
             isAddNumber: false,
             isAddAddress: false,
+            userInfoEntity: UserInfoEntity(),
             recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
@@ -2219,6 +2326,7 @@ void main() {
             showLoader: false,
             isAddNumber: false,
             isAddAddress: false,
+            userInfoEntity: UserInfoEntity(),
             recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
@@ -2253,6 +2361,7 @@ void main() {
             showLoader: false,
             isAddNumber: false,
             isAddAddress: false,
+            userInfoEntity: UserInfoEntity(),
             recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
@@ -2283,6 +2392,7 @@ void main() {
             showLoader: false,
             isAddNumber: false,
             isAddAddress: false,
+            userInfoEntity: UserInfoEntity(),
             recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
@@ -2313,6 +2423,7 @@ void main() {
             showLoader: false,
             isAddNumber: false,
             isAddAddress: false,
+            userInfoEntity: UserInfoEntity(),
             recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
@@ -2341,6 +2452,7 @@ void main() {
             showLoader: false,
             isAddNumber: false,
             isAddAddress: false,
+            userInfoEntity: UserInfoEntity(),
             recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity)
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
@@ -2371,6 +2483,7 @@ void main() {
             showLoader: false,
             isAddNumber: false,
             isAddAddress: false,
+            userInfoEntity: UserInfoEntity(),
             recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
@@ -2398,6 +2511,7 @@ void main() {
             showLoader: false,
             isAddNumber: false,
             isAddAddress: false,
+            userInfoEntity: UserInfoEntity(),
             recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity)
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
@@ -2427,6 +2541,7 @@ void main() {
             showLoader: false,
             isAddNumber: false,
             isAddAddress: false,
+            userInfoEntity: UserInfoEntity(),
             recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
@@ -2454,6 +2569,7 @@ void main() {
             showLoader: false,
             isAddNumber: false,
             isAddAddress: false,
+            userInfoEntity: UserInfoEntity(),
             recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity)
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
@@ -2483,6 +2599,7 @@ void main() {
             showLoader: false,
             isAddNumber: false,
             isAddAddress: false,
+            userInfoEntity: UserInfoEntity(),
             recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
@@ -2498,11 +2615,19 @@ void main() {
       when(() => mockUserInfoRepository.getUserInfo()).thenAnswer((_) =>
           Future.value(UserInfoEntity(branchCode: "Code", empCode: "userId")));
       recordPtpMomBloc.add(RecordPtpCollectPaymentProceedEvent());
-      var loadingState = recordPtpMomBloc.state.copyWith(showLoader: true);
+      var loadingState = recordPtpMomBloc.state.copyWith(
+        showLoader: true,
+        submitButtonEnable: false,
+        ptpMomState: RecordPtpStateStatus.loading,
+        userInfoEntity: UserInfoEntity(),
+      );
 
       var successState = recordPtpMomBloc.state.copyWith(
         stateCounter: 0,
         showLoader: false,
+        ptpMomState: RecordPtpStateStatus.loading,
+        submitButtonEnable: false,
+        userInfoEntity: UserInfoEntity(),
         collectPaymentScreenNavigation: true,
       );
       final expectedStates = [loadingState, successState];
@@ -2520,8 +2645,13 @@ void main() {
       when(() => mockUserInfoRepository.getUserInfo()).thenAnswer((_) =>
           Future.value(UserInfoEntity(branchCode: "Code", empCode: "userId")));
       recordPtpMomBloc.add(RecordPtpCollectPaymentProceedEvent());
-      var loadingState =
-          recordPtpMomBloc.state.copyWith(stateCounter: 0, showLoader: true);
+      var loadingState = recordPtpMomBloc.state.copyWith(
+        stateCounter: 0,
+        showLoader: true,
+        ptpMomState: RecordPtpStateStatus.loading,
+        submitButtonEnable: false,
+        userInfoEntity: UserInfoEntity(),
+      );
       var description = "";
       description = kReceiptLimitExceededMsg.replaceAll("{1}",
           "${MasterConfig.dataConfig.kFEsOfflineNoOfRecipeCollectionLimit}");
@@ -2529,6 +2659,9 @@ void main() {
       var failureState = recordPtpMomBloc.state.copyWith(
           stateCounter: 1,
           showLoader: false,
+          submitButtonEnable: true,
+          ptpMomState: RecordPtpStateStatus.loading,
+          userInfoEntity: UserInfoEntity(),
           recordPtpMomAlert: RecordPtpAlert(
             image: AppAsset.withdraw_prompt,
             title: kLimitExceeded,
@@ -2550,8 +2683,12 @@ void main() {
       when(() => mockUserInfoRepository.getUserInfo()).thenAnswer((_) =>
           Future.value(UserInfoEntity(branchCode: "Code", empCode: "userId")));
       recordPtpMomBloc.add(RecordPtpCollectPaymentProceedEvent());
-      var loadingState =
-          recordPtpMomBloc.state.copyWith(stateCounter: 0, showLoader: true);
+      var loadingState = recordPtpMomBloc.state.copyWith(
+          stateCounter: 0,
+          submitButtonEnable: false,
+          ptpMomState: RecordPtpStateStatus.loading,
+          userInfoEntity: UserInfoEntity(),
+          showLoader: true);
       var description = "";
       description = kCashLimitExceededMsg.replaceAll("{1}",
           "${MasterConfig.dataConfig.kFEsOfflineAmountCollectionLimit.amountInLacsString()}");
@@ -2559,6 +2696,9 @@ void main() {
       var failureState = recordPtpMomBloc.state.copyWith(
           stateCounter: 1,
           showLoader: false,
+          ptpMomState: RecordPtpStateStatus.loading,
+          submitButtonEnable: true,
+          userInfoEntity: UserInfoEntity(),
           recordPtpMomAlert: RecordPtpAlert(
             image: AppAsset.withdraw_prompt,
             title: kLimitExceeded,
@@ -2586,17 +2726,25 @@ void main() {
       );
 
       recordPtpMomBloc.add(RecordPtpCollectPaymentProceedEvent());
-
+      var loadingState = recordPtpMomBloc.state.copyWith(
+          stateCounter: 0,
+          submitButtonEnable: false,
+          ptpMomState: RecordPtpStateStatus.loading,
+          userInfoEntity: UserInfoEntity(),
+          showLoader: true);
       var alertState = recordPtpMomBloc.state.copyWith(
           showLoader: false,
           stateCounter: 1,
+          submitButtonEnable: true,
+          ptpMomState: RecordPtpStateStatus.loading,
+          userInfoEntity: UserInfoEntity(),
           recordPtpMomAlert: RecordPtpAlert(
             image: AppAsset.withdraw_prompt,
             title: noInternetConnection,
             description: kDynamicQRCodeNotAvailableInOffline,
             isPopToPrevious: false,
           ));
-      final expectedStates = [alertState];
+      final expectedStates = [loadingState, alertState];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
     });
 
@@ -2693,9 +2841,13 @@ void main() {
       recordPtpMomBloc.add(RecordPtpFieldSubmitEvent(hpaNumber: "123456"));
 
       var updatedState = recordPtpMomBloc.state.copyWith(
-          stateCounter: 1, ptpMomState: RecordPtpStateStatus.showBottomSheet);
+        stateCounter: 0,
+        ptpMomState: RecordPtpStateStatus.loading,
+        showLoader: true,
+        submitButtonEnable: false,
+      );
       final expectedStates = [updatedState];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
-    });*/
+    });
   });
 }

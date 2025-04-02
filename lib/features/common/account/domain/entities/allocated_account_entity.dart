@@ -10,8 +10,12 @@ import "../../../../../core/entity/contact_number_entity.dart";
 class AllocatedAccountDataEntity {
   final List<AllocatedAccountEntity> allocatedAccounts;
   final int? totalCount;
+  final List<String>? focusCustomerFilterList;
 
-  AllocatedAccountDataEntity(this.allocatedAccounts, this.totalCount);
+  AllocatedAccountDataEntity(
+      {required this.allocatedAccounts,
+      this.totalCount,
+      this.focusCustomerFilterList});
 }
 
 class AllocatedAccountEntity with EquatableMixin {
@@ -68,9 +72,17 @@ class AllocatedAccountEntity with EquatableMixin {
       this.srVisitReqStat,
       this.srVisitStatusDspDate,
       this.srVisitStatusExpDate,
-      this.nachOfflineStatus});
+      this.nachOfflineStatus,
+      this.hasLinkedLoan,
+      this.isRepaymentAboveTwoLakh,
+      this.aum,
+      this.currentAgeing,
+      this.openingAgeing,
+      this.focusCustomerTag,
+      });
 
   final String accountName;
+  final String? focusCustomerTag;
   final String loanAccountNumber;
   final String amount;
   final double? currentDemand;
@@ -123,10 +135,16 @@ class AllocatedAccountEntity with EquatableMixin {
   final DateTime? srVisitStatusDspDate;
   final DateTime? srVisitStatusExpDate;
   final String? nachOfflineStatus;
+  final bool? isRepaymentAboveTwoLakh;
+  final bool? hasLinkedLoan;
+  final double? aum;
+  final String? openingAgeing;
+  final String? currentAgeing;
 
   AllocatedAccountEntity copyWith({
     String? accountName,
     String? loanAccountNumber,
+    String? focusCustomerTag,
     String? amount,
     double? currentDemand,
     String? lastEmiDate,
@@ -179,6 +197,11 @@ class AllocatedAccountEntity with EquatableMixin {
     DateTime? srVisitStatusDspDate,
     DateTime? srVisitStatusExpDate,
     String? nachOfflineStatus,
+    bool? isRepaymentAboveTwoLakh,
+    bool? hasLinkedLoan,
+    double? aum,
+    String? openingAgeing,
+    String? currentAgeing,
   }) {
     return AllocatedAccountEntity(
         accountName: accountName ?? this.accountName,
@@ -240,11 +263,17 @@ class AllocatedAccountEntity with EquatableMixin {
         srVisitReqStat: srVisitReqStat ?? this.srVisitReqStat,
         srVisitStatusDspDate: srVisitStatusDspDate ?? this.srVisitStatusDspDate,
         srVisitStatusExpDate: srVisitStatusExpDate ?? this.srVisitStatusExpDate,
-        nachOfflineStatus: nachOfflineStatus ?? this.nachOfflineStatus);
+        nachOfflineStatus: nachOfflineStatus ?? this.nachOfflineStatus,
+        hasLinkedLoan: hasLinkedLoan ?? this.hasLinkedLoan,
+        isRepaymentAboveTwoLakh:
+            isRepaymentAboveTwoLakh ?? this.isRepaymentAboveTwoLakh,
+        aum: aum ?? this.aum,
+        currentAgeing: currentAgeing ?? this.currentAgeing,
+        openingAgeing: openingAgeing ?? this.openingAgeing,
+        focusCustomerTag: focusCustomerTag ?? this.focusCustomerTag);
   }
 
   @override
-  // TODO: implement props
   List<Object?> get props => [
         accountName,
         loanAccountNumber,
@@ -257,6 +286,7 @@ class AllocatedAccountEntity with EquatableMixin {
         riskType,
         caseType,
         ccReferred,
+        hasLinkedLoan,
         riskRatingText,
         riskRatingColor,
         allocatedUser,
@@ -287,6 +317,11 @@ class AllocatedAccountEntity with EquatableMixin {
         srVisitReqStat,
         srVisitStatusDspDate,
         srVisitStatusExpDate,
-        nachOfflineStatus
+        nachOfflineStatus,
+        isRepaymentAboveTwoLakh,
+        aum,
+        currentAgeing,
+        openingAgeing,
+        focusCustomerTag
       ];
 }

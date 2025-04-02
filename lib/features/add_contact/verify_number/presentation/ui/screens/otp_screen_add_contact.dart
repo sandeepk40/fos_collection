@@ -11,6 +11,7 @@ import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "../../../../../../../core/constants/app_constants.dart";
 import "../../../../../../../core/extensions/collection_localization_extension.dart";
+import "../../../../../../core/collection_enums.dart";
 import "../../../../../../core/components/custom_loading_indicator.dart";
 import "../../../../../../core/constants/allocated_accounts_widget_keys.dart";
 import "../../../../../../core/entity/contact_number_entity.dart";
@@ -21,49 +22,66 @@ import "../../../../../helpdesk/raise_ticket/presentation/ui/raise_a_ticket_scre
 import "../../bloc/verify_otp_bloc.dart";
 
 class OtpForAddContactScreen extends StatelessWidget {
-  OtpForAddContactScreen(
-      {super.key,
-      required this.mobileNumber,
-      required this.hpaNumber,
-      required this.contactNumberEntity,
-      required this.primaryAddressEntity,
-      required this.primaryMobileNumber});
+  OtpForAddContactScreen({
+    super.key,
+    required this.mobileNumber,
+    required this.hpaNumber,
+    required this.contactNumberEntity,
+    required this.primaryAddressEntity,
+    required this.primaryMobileNumber,
+    required this.verify,
+    required this.isUnverified,
+    this.addContactNumberOperations,
+  });
 
   final String mobileNumber;
   final String hpaNumber;
   final String primaryMobileNumber;
   final AddressEntity? primaryAddressEntity;
   final List<ContactNumberEntity>? contactNumberEntity;
+  final bool verify;
+  final bool isUnverified;
+  final AddContactNumberOperations? addContactNumberOperations;
 
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (context) => VerifyOtpBloc()..add(OnOtpStartTimer()),
+      create: (context) => VerifyOtpBloc()..add(OnOtpStartTimer(addContactNumberOperations: addContactNumberOperations)),
       child: OtpForAddContactScreenView(
-          contactNumberEntity: contactNumberEntity,
-          primaryAddressEntity: primaryAddressEntity,
-          hpaNumber: hpaNumber,
-          mobileNumber: mobileNumber,
-          primaryMobileNumber: primaryMobileNumber),
+        contactNumberEntity: contactNumberEntity,
+        primaryAddressEntity: primaryAddressEntity,
+        hpaNumber: hpaNumber,
+        mobileNumber: mobileNumber,
+        primaryMobileNumber: primaryMobileNumber,
+        isUnverified: isUnverified,
+        verify: verify,
+        addContactNumberOperations: addContactNumberOperations,
+      ),
     );
   }
 }
 
 class OtpForAddContactScreenView extends StatefulWidget {
-  OtpForAddContactScreenView(
-      {super.key,
-      required this.mobileNumber,
-      required this.contactNumberEntity,
-      required this.hpaNumber,
-      required this.primaryAddressEntity,
-      required this.primaryMobileNumber});
+  OtpForAddContactScreenView({
+    super.key,
+    required this.mobileNumber,
+    required this.contactNumberEntity,
+    required this.hpaNumber,
+    required this.primaryAddressEntity,
+    required this.primaryMobileNumber,
+    required this.verify,
+    required this.isUnverified,
+    this.addContactNumberOperations,
+  });
 
   final String mobileNumber;
   final String hpaNumber;
   final AddressEntity? primaryAddressEntity;
   final String primaryMobileNumber;
   final List<ContactNumberEntity>? contactNumberEntity;
-
+  final bool verify;
+  final bool isUnverified;
+  final AddContactNumberOperations? addContactNumberOperations;
   @override
   State<OtpForAddContactScreenView> createState() =>
       _OtpForAddContactScreenViewState();
@@ -255,14 +273,21 @@ class _OtpForAddContactScreenViewState
                             onCompleted: (pin) {
                               pinFocusNode.unfocus();
                               context.read<VerifyOtpBloc>().add(
-                                  OnVerifyOtpForPrimaryNo(
-                                      pin,
-                                      state.isPrimaryOtpVerified ?? false
-                                          ? widget.mobileNumber
-                                          : widget.primaryMobileNumber,
-                                      widget.hpaNumber,
-                                      widget.primaryAddressEntity,
-                                      widget.contactNumberEntity ?? []));
+                                    OnVerifyOtpForPrimaryNo(
+                                      pin: pin,
+                                      mobileNumber:
+                                          state.isPrimaryOtpVerified ?? false
+                                              ? widget.mobileNumber
+                                              : widget.primaryMobileNumber,
+                                      hpaNumber: widget.hpaNumber,
+                                      primaryAddressEntity:
+                                          widget.primaryAddressEntity,
+                                      contactNumberEntity:
+                                          widget.contactNumberEntity ?? [],
+                                      isUnverified: widget.isUnverified,
+                                      verify: widget.verify,
+                                    ),
+                                  );
                             },
                             onChanged: (value) {},
                             focusNode: pinFocusNode,

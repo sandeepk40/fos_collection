@@ -55,6 +55,11 @@ class OutboundSyncManagerImpl implements OutboundSyncManager {
         Future<bool> value =
             postEventOutboundSyncEvent.execute(id: syncEvent.id);
         awaitList.add(value);
+      } else if (syncEvent.recordType ==
+          OutboundSyncEventDBConstants.postEvent) {
+        Future<bool> value =
+            postEventOutboundSyncEvent.execute(id: syncEvent.id);
+        awaitList.add(value);
       }
       if (awaitList.length == awaitCount ||
           (index + 1) == pendingSyncEvents.length) {

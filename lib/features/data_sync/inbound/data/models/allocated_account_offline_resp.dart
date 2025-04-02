@@ -282,6 +282,18 @@ class AllocatedAccountOfflineModel {
   @JsonKey(name: "nachOfflineStatus", defaultValue: "")
   late String? nachOfflineStatus;
 
+  @JsonKey(name: "isRepaymentAboveTwoLakh", defaultValue: false)
+  final bool? isRepaymentAboveTwoLakh;
+
+  @JsonKey(name: "aum", defaultValue: 0.0)
+  final double? aum;
+
+  @JsonKey(name: "openingAgeing", defaultValue: 0)
+  final int? openingAgeing;
+
+  @JsonKey(name: "currentAgeing", defaultValue: 0)
+  final int? currentAgeing;
+
   AllocatedAccountOfflineModel(
       {required this.firstName,
       this.middleName,
@@ -359,7 +371,9 @@ class AllocatedAccountOfflineModel {
       this.srVisitReqStat,
       this.srVisitStatusDspDate,
       this.srVisitStatusExpDate,
-      this.nachOfflineStatus});
+      this.nachOfflineStatus,
+      this.isRepaymentAboveTwoLakh,
+      this.aum,this.currentAgeing,this.openingAgeing});
 
   factory AllocatedAccountOfflineModel.fromJson(Map<String, dynamic> json) =>
       _$AllocatedAccountOfflineModelFromJson(json);
@@ -384,12 +398,17 @@ class ContactNumberListModel {
   @JsonKey(name: "isMobileNo", defaultValue: false)
   final bool? isMobileNo;
 
-  ContactNumberListModel(
-      {this.primaryBorrowerContactNumberId,
-      this.primaryBorrowerContactNumberType,
-      this.contactNumber,
-      this.invalidContactNumber,
-      this.isMobileNo});
+  @JsonKey(name: "isUnverified", defaultValue: false)
+  final bool? isUnverified;
+
+  ContactNumberListModel({
+    this.primaryBorrowerContactNumberId,
+    this.primaryBorrowerContactNumberType,
+    this.contactNumber,
+    this.invalidContactNumber,
+    this.isMobileNo,
+    this.isUnverified,
+  });
 
   factory ContactNumberListModel.fromJson(Map<String, dynamic> json) =>
       _$ContactNumberListModelFromJson(json);

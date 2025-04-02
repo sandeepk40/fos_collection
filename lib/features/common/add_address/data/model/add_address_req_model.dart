@@ -61,26 +61,38 @@ class AddAddressRequestModel {
   @JsonKey(name: "email")
   String? email;
 
-  AddAddressRequestModel(
-      {this.isPrimaryNumber,
-      this.isPrimaryAddress,
-      this.isAddContact,
-      this.city,
-      this.state,
-      this.zipCode,
-      this.addressType,
-      this.contactType,
-      this.addressLine1,
-      this.addressLine2,
-      this.addressLine3,
-      this.latitude,
-      this.longitude,
-      this.phoneNumber,
-      this.cityCode,
-      this.taluka,
-      this.hpaNo,
-      this.clusterId,
-      this.email});
+  @JsonKey(name: "isUnverified")
+  bool? isUnverified;
+
+  @JsonKey(name: "verify")
+  bool? verify;
+
+  AddAddressRequestModel({
+    this.isPrimaryNumber,
+    this.isPrimaryAddress,
+    this.isAddContact,
+    this.city,
+    this.state,
+    this.zipCode,
+    this.addressType,
+    this.contactType,
+    this.addressLine1,
+    this.addressLine2,
+    this.addressLine3,
+    this.latitude,
+    this.longitude,
+    this.phoneNumber,
+    this.cityCode,
+    this.taluka,
+    this.hpaNo,
+    this.clusterId,
+    this.email,
+    this.isUnverified,
+    this.verify,
+  });
+
+  factory AddAddressRequestModel.fromJson(Map<String, dynamic> json) =>
+      _$AddAddressRequestModelFromJson(json);
 
   Map<String, dynamic> toJson() => _$AddAddressRequestModelToJson(this);
 }

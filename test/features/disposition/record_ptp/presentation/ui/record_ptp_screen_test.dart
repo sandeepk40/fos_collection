@@ -19,6 +19,8 @@ import "package:fos_collection/features/common/account/data/datasource/local/all
 import "package:fos_collection/features/common/account/data/repository_imp/allocated_accounts_repository_impl.dart";
 import "package:fos_collection/features/common/account/domain/entities/allocated_account_entity.dart";
 import "package:fos_collection/features/common/components/contact_number_list_widget.dart";
+import "package:fos_collection/features/common/services/domain/entity/remote_config_entity.dart";
+import "package:fos_collection/features/common/services/domain/repository/remote_config_repository.dart";
 import "package:fos_collection/features/common/user_location/data/local/user_location_db_data_source.dart";
 import "package:fos_collection/features/data_sync/inbound/data/repository_impl/record_ptp_master_data_repository_impl.dart";
 import "package:fos_collection/features/data_sync/inbound/domain/entities/ptp_mom_config_collections_data_entity.dart";
@@ -41,15 +43,45 @@ import "package:fos_collection/features/disposition/record_ptp/presentation/ui/r
 import "package:fos_mobile_common/fos_mobile_common.dart";
 import "package:image_picker/image_picker.dart";
 import "package:mocktail/mocktail.dart";
+import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
 import "../../../../account_details/mock_data/mock_account_details_remote_data_source.dart";
-import "../../../../collection_dashboard/presentation/bloc/home_screen_bloc_test.dart";
+import "../../../../account_details/presentation/ui/components/view_soa_screen_widget_test.dart";
 import "../../../../common/account/mock_data/mock_allocated_accounts_remote_data_source.dart";
 import "../../../../common/testable_widget_wrapper.dart";
 import "../../../../deposition/bank_branch_deposition/mock_data/mock_bank_branch_deposition_remote_data_source.dart";
 import "../../mock_data/mock_ptp_record_remote_data_source.dart";
 
 class MockBuildContext extends Mock implements BuildContext {}
+
+class MockRemoteConfigRepository extends Mock
+    implements RemoteConfigRepository {
+  @override
+  Future<Result<bool>> storeRemoteConfigData() {
+    return Future.value(Success(true));
+  }
+
+  @override
+  Future<RemoteConfigEntity> getRemoteConfigData() {
+    // TODO: implement getRemoteConfigData
+    return Future.value(RemoteConfigEntity(
+        forceUpdate: true,
+        forceUpdateTitle: "",
+        maintanceTitle: "",
+        refreshCollectionData: false,
+        offlineMode: true,
+        fosAppMaintanceMode: false,
+        enableRootDetection: false,
+        enableDaemonApp: false,
+        clientId: "",
+        clientSecret: "",
+        smsNumber: "",
+        demonAppVersion: 1,
+        cashDueDayMaxLimit: 2,
+        chequeDdDueDayMaxLimit: 4,
+        isAppInaccessible: false));
+  }
+}
 
 class MockUserLocationDbDataSourceImpl extends Mock
     implements UserLocationDbDataSourceImpl {
@@ -236,9 +268,9 @@ void main() {
       unDepositedPaymentsRepository: unDepositedPaymentsRepositoryImpl,
       userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
       systemStatusManager: MockSystemStatusManagerData(),
+      remoteConfigRepository: MockRemoteConfigRepository(),
       storage: mockStorage,
       configMasterDataRepository: mockConfigMasterDataRepository,
-      remoteConfigRepository: MockRemoteConfigRepository(),
     );
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
@@ -308,9 +340,9 @@ void main() {
       unDepositedPaymentsRepository: unDepositedPaymentsRepositoryImpl,
       userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
       systemStatusManager: MockSystemStatusManagerData(),
+      remoteConfigRepository: MockRemoteConfigRepository(),
       storage: mockStorage,
       configMasterDataRepository: mockConfigMasterDataRepository,
-      remoteConfigRepository: MockRemoteConfigRepository(),
     );
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
@@ -404,9 +436,9 @@ void main() {
       unDepositedPaymentsRepository: unDepositedPaymentsRepositoryImpl,
       userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
       systemStatusManager: MockSystemStatusManagerData(),
+      remoteConfigRepository: MockRemoteConfigRepository(),
       storage: mockStorage,
       configMasterDataRepository: mockConfigMasterDataRepository,
-      remoteConfigRepository: MockRemoteConfigRepository(),
     );
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
@@ -498,10 +530,10 @@ void main() {
       allocatedAccountsRepository: accountsRepositoryImpl,
       unDepositedPaymentsRepository: unDepositedPaymentsRepositoryImpl,
       userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
+      remoteConfigRepository: MockRemoteConfigRepository(),
       systemStatusManager: MockSystemStatusManagerData(),
       storage: mockStorage,
       configMasterDataRepository: mockConfigMasterDataRepository,
-      remoteConfigRepository: MockRemoteConfigRepository(),
     );
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
@@ -572,10 +604,10 @@ void main() {
       allocatedAccountsRepository: accountsRepositoryImpl,
       unDepositedPaymentsRepository: unDepositedPaymentsRepositoryImpl,
       userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
+      remoteConfigRepository: MockRemoteConfigRepository(),
       systemStatusManager: MockSystemStatusManagerData(),
       storage: mockStorage,
       configMasterDataRepository: mockConfigMasterDataRepository,
-      remoteConfigRepository: MockRemoteConfigRepository(),
     );
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
@@ -702,10 +734,10 @@ void main() {
       allocatedAccountsRepository: accountsRepositoryImpl,
       unDepositedPaymentsRepository: unDepositedPaymentsRepositoryImpl,
       userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
+      remoteConfigRepository: MockRemoteConfigRepository(),
       systemStatusManager: MockSystemStatusManagerData(),
       storage: mockStorage,
       configMasterDataRepository: mockConfigMasterDataRepository,
-      remoteConfigRepository: MockRemoteConfigRepository(),
     );
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
@@ -826,10 +858,10 @@ void main() {
       allocatedAccountsRepository: accountsRepositoryImpl,
       unDepositedPaymentsRepository: unDepositedPaymentsRepositoryImpl,
       userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
+      remoteConfigRepository: MockRemoteConfigRepository(),
       systemStatusManager: MockSystemStatusManagerData(),
       storage: mockStorage,
       configMasterDataRepository: mockConfigMasterDataRepository,
-      remoteConfigRepository: MockRemoteConfigRepository(),
     );
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
@@ -958,10 +990,10 @@ void main() {
       allocatedAccountsRepository: accountsRepositoryImpl,
       unDepositedPaymentsRepository: unDepositedPaymentsRepositoryImpl,
       userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
+      remoteConfigRepository: MockRemoteConfigRepository(),
       systemStatusManager: MockRecordPtpSystemStatusManagerDataWithOption(),
       storage: mockStorage,
       configMasterDataRepository: mockConfigMasterDataRepository,
-      remoteConfigRepository: MockRemoteConfigRepository(),
     );
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
@@ -1090,10 +1122,10 @@ void main() {
       allocatedAccountsRepository: accountsRepositoryImpl,
       unDepositedPaymentsRepository: unDepositedPaymentsRepositoryImpl,
       userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
+      remoteConfigRepository: MockRemoteConfigRepository(),
       systemStatusManager: MockRecordPtpSystemStatusManagerData(),
       storage: mockStorage,
       configMasterDataRepository: mockConfigMasterDataRepository,
-      remoteConfigRepository: MockRemoteConfigRepository(),
     );
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
@@ -1255,10 +1287,10 @@ void main() {
       allocatedAccountsRepository: accountsRepositoryImpl,
       unDepositedPaymentsRepository: unDepositedPaymentsRepositoryImpl,
       userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
+      remoteConfigRepository: MockRemoteConfigRepository(),
       systemStatusManager: MockSystemStatusManagerData(),
       storage: mockStorage,
       configMasterDataRepository: mockConfigMasterDataRepository,
-      remoteConfigRepository: MockRemoteConfigRepository(),
     );
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
@@ -1381,10 +1413,10 @@ void main() {
       allocatedAccountsRepository: accountsRepositoryImpl,
       unDepositedPaymentsRepository: unDepositedPaymentsRepositoryImpl,
       userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
+      remoteConfigRepository: MockRemoteConfigRepository(),
       systemStatusManager: MockRecordPtpSystemStatusManagerDataWithOption(),
       storage: mockStorage,
       configMasterDataRepository: mockConfigMasterDataRepository,
-      remoteConfigRepository: MockRemoteConfigRepository(),
     );
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
@@ -1504,10 +1536,10 @@ void main() {
       allocatedAccountsRepository: accountsRepositoryImpl,
       unDepositedPaymentsRepository: unDepositedPaymentsRepositoryImpl,
       userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
+      remoteConfigRepository: MockRemoteConfigRepository(),
       systemStatusManager: MockSystemStatusManagerData(),
       storage: mockStorage,
       configMasterDataRepository: mockConfigMasterDataRepository,
-      remoteConfigRepository: MockRemoteConfigRepository(),
     );
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
@@ -1879,10 +1911,10 @@ void main() {
       allocatedAccountsRepository: accountsRepositoryImpl,
       unDepositedPaymentsRepository: unDepositedPaymentsRepositoryImpl,
       userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
+      remoteConfigRepository: MockRemoteConfigRepository(),
       systemStatusManager: MockRecordPtpSystemStatusManagerData(),
       storage: mockStorage,
       configMasterDataRepository: mockConfigMasterDataRepository,
-      remoteConfigRepository: MockRemoteConfigRepository(),
     );
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
@@ -2020,10 +2052,10 @@ void main() {
       allocatedAccountsRepository: accountsRepositoryImpl,
       unDepositedPaymentsRepository: unDepositedPaymentsRepositoryImpl,
       userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
+      remoteConfigRepository: MockRemoteConfigRepository(),
       systemStatusManager: MockRecordPtpSystemStatusManagerData(),
       storage: mockStorage,
       configMasterDataRepository: mockConfigMasterDataRepository,
-      remoteConfigRepository: MockRemoteConfigRepository(),
     );
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
@@ -2161,10 +2193,10 @@ void main() {
       allocatedAccountsRepository: accountsRepositoryImpl,
       unDepositedPaymentsRepository: unDepositedPaymentsRepositoryImpl,
       userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
+      remoteConfigRepository: MockRemoteConfigRepository(),
       systemStatusManager: MockRecordPtpSystemStatusManagerData(),
       storage: mockStorage,
       configMasterDataRepository: mockConfigMasterDataRepository,
-      remoteConfigRepository: MockRemoteConfigRepository(),
     );
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
@@ -2303,10 +2335,10 @@ void main() {
       allocatedAccountsRepository: accountsRepositoryImpl,
       unDepositedPaymentsRepository: unDepositedPaymentsRepositoryImpl,
       userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
+      remoteConfigRepository: MockRemoteConfigRepository(),
       systemStatusManager: MockRecordPtpSystemStatusManagerData(),
       storage: mockStorage,
       configMasterDataRepository: mockConfigMasterDataRepository,
-      remoteConfigRepository: MockRemoteConfigRepository(),
     );
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
@@ -2445,10 +2477,10 @@ void main() {
       allocatedAccountsRepository: accountsRepositoryImpl,
       unDepositedPaymentsRepository: unDepositedPaymentsRepositoryImpl,
       userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
+      remoteConfigRepository: MockRemoteConfigRepository(),
       systemStatusManager: MockRecordPtpSystemStatusManagerData(),
       storage: mockStorage,
       configMasterDataRepository: mockConfigMasterDataRepository,
-      remoteConfigRepository: MockRemoteConfigRepository(),
     );
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
@@ -2591,10 +2623,10 @@ void main() {
       allocatedAccountsRepository: accountsRepositoryImpl,
       unDepositedPaymentsRepository: unDepositedPaymentsRepositoryImpl,
       userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
+      remoteConfigRepository: MockRemoteConfigRepository(),
       systemStatusManager: MockRecordPtpSystemStatusManagerData(),
       storage: mockStorage,
       configMasterDataRepository: mockConfigMasterDataRepository,
-      remoteConfigRepository: MockRemoteConfigRepository(),
     );
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
@@ -2720,10 +2752,10 @@ void main() {
       allocatedAccountsRepository: accountsRepositoryImpl,
       unDepositedPaymentsRepository: unDepositedPaymentsRepositoryImpl,
       userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
+      remoteConfigRepository: MockRemoteConfigRepository(),
       systemStatusManager: MockRecordPtpSystemStatusManagerData(),
       storage: mockStorage,
       configMasterDataRepository: mockConfigMasterDataRepository,
-      remoteConfigRepository: MockRemoteConfigRepository(),
     );
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(

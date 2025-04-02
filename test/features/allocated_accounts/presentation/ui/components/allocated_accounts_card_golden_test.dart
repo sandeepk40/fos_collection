@@ -33,6 +33,7 @@ void main() async {
       ccReferred: isCCReferred,
       openingDPD: "10",
       currentDPD: "10",
+      hasLinkedLoan: true,
       dDate: "05 Jun 23",
       lastEmiDate: "05 Jun 23",
       caseType: caseType,
@@ -158,6 +159,7 @@ void main() async {
     return AllocatedAccountCard(
         onTapCard: () {},
         accountName: "Rakesh Nair",
+        hasLinkedLoan: true,
         loanAccountNumber: "LOREM123456354",
         amount: "10000.0",
         currentDemand: "10000.0",

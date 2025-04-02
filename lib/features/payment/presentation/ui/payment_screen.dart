@@ -235,6 +235,8 @@ class PaymentScreenView extends StatelessWidget {
                           AllocatedAccountCard(
                             key: PaymentScreenWidgetKeys.accountCardKey,
                             accountName: allocatedAccountEntity.accountName,
+                            hasLinkedLoan:
+                                allocatedAccountEntity.hasLinkedLoan ?? false,
                             loanAccountNumber:
                                 allocatedAccountEntity.loanAccountNumber,
                             amount: allocatedAccountEntity.amount,

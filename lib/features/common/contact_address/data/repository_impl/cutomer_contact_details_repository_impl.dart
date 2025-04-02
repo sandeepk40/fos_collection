@@ -64,17 +64,20 @@ class CustomerContactDetailsRepositoryImpl
             .toList(),
         customerContacts: customerContactDetailsResponseModel
             .customerContactAddressDetails?.customerContactDetails
-            ?.map((e) => CustomerContacts(
-                  contactid: e.contactid,
-                  loanaccountnumber: e.loanaccountnumber,
-                  clusterId: e.clusterId,
-                  phoneNumber: e.phoneNumber,
-                  phoneType: e.phoneType,
-                  isMobileNo: e.isMobileNo,
-                  isContactInvalid: e.isContactInvalid,
-                  createdDt: e.createdDt,
-                  updatedDt: e.updatedDt,
-                ))
+            ?.map(
+              (e) => CustomerContacts(
+                contactid: e.contactid,
+                loanaccountnumber: e.loanaccountnumber,
+                clusterId: e.clusterId,
+                phoneNumber: e.phoneNumber,
+                phoneType: e.phoneType,
+                isMobileNo: e.isMobileNo,
+                isContactInvalid: e.isContactInvalid,
+                createdDt: e.createdDt,
+                updatedDt: e.updatedDt,
+                isUnverified: e.isUnverified,
+              ),
+            )
             .toList());
   }
 }

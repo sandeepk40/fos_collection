@@ -24,6 +24,14 @@ final class OnSearchIconTapEvent extends AllocatedAccountsEvent {
   const OnSearchIconTapEvent({this.searchText});
 }
 
+final class OnLinkedLoanTapEvent extends AllocatedAccountsEvent {
+  final String hpa;
+  const OnLinkedLoanTapEvent({required this.hpa});
+
+  @override
+  List<Object> get props => [hpa];
+}
+
 final class UpdateDataOnApplyFilterEvent extends AllocatedAccountsEvent {
   final List<CategoryEntity> filterData;
   const UpdateDataOnApplyFilterEvent(this.filterData);

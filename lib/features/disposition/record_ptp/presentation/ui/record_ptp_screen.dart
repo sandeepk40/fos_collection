@@ -496,6 +496,11 @@ class _RecordPtpViewState extends State<RecordPtpView> {
                                         widget.recordPtpScreenActions
                                             ?.viewSOANavigation(
                                                 context: context,
+                                                contractType: state
+                                                        .recordPtpEntity
+                                                        ?.allocatedAccountEntity
+                                                        ?.accountType ??
+                                                    "",
                                                 hpaNumber: hpaNo ?? "",
                                                 userID: state.recordPtpEntity
                                                         ?.userId ??

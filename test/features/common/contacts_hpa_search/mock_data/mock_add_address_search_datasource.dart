@@ -180,7 +180,8 @@ class MockAllocatedAccountsRepositorySuccess extends Mock
   @override
   Future<Result<AllocatedAccountDataEntity>> fetchAllocatedAccounts(
       AllocatedAccountsReqEntity? accountListingReqModel) {
-    return Future.value(Result.success(AllocatedAccountDataEntity([
+    return Future.value(
+        Result.success(AllocatedAccountDataEntity(allocatedAccounts: [
       AllocatedAccountEntity(
         accountName: "Balram",
         loanAccountNumber: "LOREM123456354",
@@ -197,7 +198,7 @@ class MockAllocatedAccountsRepositorySuccess extends Mock
                 AllocatedAccountsConstants.kVeryLowRisk)
             .riskTypeText,
       )
-    ], 100)));
+    ], totalCount: 100)));
   }
 }
 
@@ -206,7 +207,8 @@ class MockAllocatedAccountsRepository extends Mock
   @override
   Future<Result<AllocatedAccountDataEntity>> fetchAllocatedAccounts(
       AllocatedAccountsReqEntity? accountListingReqModel) {
-    return Future.value(Result.success(AllocatedAccountDataEntity([], 100)));
+    return Future.value(Result.success(
+        AllocatedAccountDataEntity(allocatedAccounts: [], totalCount: 100)));
   }
 }
 

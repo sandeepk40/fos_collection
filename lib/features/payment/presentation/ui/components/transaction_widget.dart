@@ -10,6 +10,7 @@ import "package:flutter/material.dart";
 import "package:flutter/services.dart";
 import "package:localization/localization.dart";
 
+import "../../../../../core/components/dropdown_scroll_widget.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
@@ -17,38 +18,55 @@ import "../../../../../core/utils/common_utils.dart";
 import "../../../../common/user/user_info_imports.dart";
 import "../../../../disposition/record_ptp/domain/entities/record_ptp_entity.dart";
 import "../../../../widgets/custom_dialog_box_widget.dart";
+import "../../../domain/entities/collect_payment_add_dropdown_entity.dart";
 import "../../../domain/entities/transaction_type_entity.dart";
 
 class TransactionWidget extends StatelessWidget {
   final List<TransactionTypeData> transactionList;
   final Function onValueChanged;
   final Function(TransactionTypeData) onDeletePressed;
-  final Function(TransactionTypeData) onAddPressed;
+  final Function(AddTransactionListDropdownEntity) onAddPressed;
   final String accountType;
   final String subDispostion;
   final RecordPtpEntity? recordPtpEntity;
   final UserInfoEntity? userInfoEntity;
-  final List<TransactionTypeData> list =
-      CommonUtils.getAutoFinTransactionList();
-  final List<TransactionTypeData> finOneList =
-      CommonUtils.getFinOneTransactionList();
+  final List<TransactionTypeData> list;
+  final List<TransactionTypeData> finOneList;
+  final List<TransactionTypeData> dueFinonetransactionList;
+  final bool? isAddButtonVisible;
 
   TransactionWidget(
       {super.key,
+      this.isAddButtonVisible,
       required this.accountType,
       required this.subDispostion,
       required this.transactionList,
       required this.onValueChanged,
       required this.onDeletePressed,
       required this.recordPtpEntity,
+      required this.list,
+      required this.finOneList,
       required this.onAddPressed,
+      required this.dueFinonetransactionList,
       required this.userInfoEntity});
 
   @override
   Widget build(BuildContext context) {
+    if (list.isEmpty) {
+      list.addAll(CommonUtils.getAutoFinTransactionList());
+    }
+
+    if (finOneList.isEmpty) {
+      finOneList.addAll(CommonUtils.getFinOneTransactionList());
+    }
     if (!accountType.contains(kAutofin)) {
       list.clear();
       list.addAll(finOneList);
+    }
+
+    if (accountType.contains(kFinnone) && transactionList.length >= 2) {
+      list.clear();
+      list.addAll(dueFinonetransactionList);
     }
 
     if ((accountType.contains(kAutofin)) &&
@@ -60,8 +78,7 @@ class TransactionWidget extends StatelessWidget {
     }
 
     if ((accountType.contains(kAutofin)) &&
-        (recordPtpEntity?.isAccountDisposalLoss ?? false) &&
-        userInfoEntity?.userType == UserType.lrm) {
+        (recordPtpEntity?.isAccountDisposalLoss ?? false)) {
       list.clear();
       list.addAll(CommonUtils.getAutoFinTransactionListForDisposalLoss(
           transactionMode:
@@ -96,9 +113,7 @@ class TransactionWidget extends StatelessWidget {
               subDispostion: subDispostion,
               recordPtpEntity: recordPtpEntity,
               isEditable: index == transactionList.length - 1,
-              onValueChanged: () {
-                onValueChanged.call();
-              },
+              onValueChanged: onValueChanged,
               onDeletePressed: (value) {
                 onDeletePressed(value);
               },
@@ -126,9 +141,7 @@ class TransactionWidget extends StatelessWidget {
             );
           },
         ),
-        (accountType.contains(kAutofin) &&
-                    (transactionList.length) < list.length) &&
-                !subDispostion.contains(kDynamicQR)
+        (isAddButtonVisible ?? true)
             ? Padding(
                 padding: const EdgeInsets.only(bottom: Constants.kSize16),
                 child: TextButton(
@@ -139,11 +152,17 @@ class TransactionWidget extends StatelessWidget {
                       filterList
                           .removeWhere((e) => e.name.startsWith(element.name));
                     }
+
                     TransactionTypeData temp = filterList.first;
                     temp.value = CommonUtils.getAmount(
                         transactionType: temp.name,
                         recordPtpEntity: recordPtpEntity!);
-                    onAddPressed(filterList.first);
+
+                    onAddPressed(AddTransactionListDropdownEntity(
+                      listLength: list.length,
+                      transactionListLenth: transactionList.length,
+                      value: filterList.first,
+                    ));
                   },
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.end,
@@ -224,13 +243,20 @@ class _TransactionRowState extends State<_TransactionRow> {
     });
   }
 
-  List<String> getTransactionDropdownList(List value) {
+  List<String> getTransactionDropdownList(List<String> value) {
     if (value.isNotEmpty && value.contains(kAIC)) {
       value[value.indexWhere((element) => element == kAIC)] = kPenalCharges;
-      return value.cast<String>();
+      return value;
     } else {
-      return value.cast<String>();
+      return value;
     }
+  }
+
+  String getTransactionText(String value) {
+    if (value == kAIC) {
+      return kPenalCharges;
+    }
+    return value;
   }
 
   @override
@@ -287,45 +313,40 @@ class _TransactionRowState extends State<_TransactionRow> {
         SizedBox(
           width: 1,
         ),
-      Padding(
-        padding: const EdgeInsets.symmetric(horizontal: Constants.kPadding20),
-        child: DropdownMenuWidget(
-            hintText:
-                (widget.subDispostion.contains(kDynamicQR) ? false : true) &&
-                        widget.isEditable
-                    ? context.dispositionAndDepositionLocalization
-                        .transactionTypeText
-                    : widget.transactionTypeEntity.name,
-            isMandatory: true,
-            enable:
-                (widget.subDispostion.contains(kDynamicQR) ? false : true) &&
-                    widget.isEditable,
-            selectedItem: widget.transactionTypeEntity.name,
-            errorIcon: FOSIcons.error_icon,
-            errorText: kRequiredFieldMsg,
-            dropdownItems: getTransactionDropdownList(
-                widget.list.map((e) => e.name).toList()),
-            width: CommonUtils.getDropDownWidth(context),
-            onSelected: (String value) {
-              setState(() {
-                if (value == kPenalCharges) {
-                  value = kAIC;
-                }
-                TransactionTypeData? temp = widget.insurancelist
-                    .firstWhereOrNull((e) => e.name.contains(value));
-                if (temp != null) {
-                  widget.transactionTypeEntity.name = temp.name;
-                  widget.transactionTypeEntity.children = temp.children;
-                  widget.transactionTypeEntity.selectedChildName =
-                      widget.transactionTypeEntity.children?.first.name ?? "";
-                }
-                amountController.text = CommonUtils.getAmount(
-                        transactionType: value,
-                        recordPtpEntity: widget.recordPtpEntity!)
-                    .round()
-                    .toString();
-              });
-            }),
+      DropdownScrollWidget(
+        key: Key("transactionType"),
+        labelText: (widget.subDispostion.contains(kDynamicQR) ? false : true) &&
+                widget.isEditable
+            ? context.dispositionAndDepositionLocalization.transactionTypeText
+            : widget.transactionTypeEntity.name,
+        isMandatory: true,
+        isEditable:
+            (widget.subDispostion.contains(kDynamicQR) ? false : true) &&
+                widget.isEditable,
+        selectedItem: getTransactionText(widget.transactionTypeEntity.name),
+        dropdownItems:
+            getTransactionDropdownList(widget.list.map((e) => e.name).toList()),
+        onDropDownSelection: (selectedValue) {
+          setState(() {
+            widget.onValueChanged.call();
+            if (selectedValue == kPenalCharges) {
+              selectedValue = kAIC;
+            }
+            TransactionTypeData? temp = widget.insurancelist
+                .firstWhereOrNull((e) => e.name.contains(selectedValue ?? ""));
+            if (temp != null) {
+              widget.transactionTypeEntity.name = temp.name;
+              widget.transactionTypeEntity.children = temp.children;
+              widget.transactionTypeEntity.selectedChildName =
+                  widget.transactionTypeEntity.children?.first.name ?? "";
+            }
+            amountController.text = CommonUtils.getAmount(
+                    transactionType: selectedValue ?? "",
+                    recordPtpEntity: widget.recordPtpEntity!)
+                .round()
+                .toString();
+          });
+        },
       ),
       widget.transactionTypeEntity.children?.isNotEmpty == true
           ? Padding(
@@ -370,13 +391,10 @@ class _TransactionRowState extends State<_TransactionRow> {
             .dispositionAndDepositionLocalization.amountToBeCollectedText,
         textEditingController: amountController,
         isMandatory: true,
-        isError: widget.transactionTypeEntity.transactionErrorMessage != null &&
+        isError:
             (widget.transactionTypeEntity.transactionErrorMessage?.isNotEmpty ??
-                false) &&
-            (widget.transactionTypeEntity.name == kTravelDebt),
-        helperText: (widget.transactionTypeEntity.name == kTravelDebt)
-            ? widget.transactionTypeEntity.transactionErrorMessage ?? ""
-            : "",
+                false),
+        helperText: widget.transactionTypeEntity.transactionErrorMessage ?? "",
       ),
       SizedBox(
         height: Constants.kSize80,

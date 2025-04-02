@@ -340,7 +340,8 @@ void main() {
     when(() => mockAllocatedAccountsRepository.fetchAllocatedAccounts(any()))
         .thenAnswer(
       (_) => Future.value(
-        Success(AllocatedAccountDataEntity(listAllocatedAccounts, 1)),
+        Success(AllocatedAccountDataEntity(
+            allocatedAccounts: listAllocatedAccounts, totalCount: 1)),
       ),
     );
 
@@ -377,8 +378,8 @@ void main() {
         .thenAnswer(
       (_) => Future.value(
         Success(AllocatedAccountDataEntity(
-          allocatedAccounts,
-          10,
+          allocatedAccounts: allocatedAccounts,
+          totalCount: 10,
         )),
       ),
     );

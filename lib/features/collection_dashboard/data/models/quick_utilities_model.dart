@@ -6,4 +6,4 @@ final class QuickUtilitiesModel {
   final String? badgeCount;
 }
 
-enum QuickUtilMenu { feTracking, account, rollRate, calendar }
+enum QuickUtilMenu { feTracking, account, rollRate, calendar, focusCustomer }

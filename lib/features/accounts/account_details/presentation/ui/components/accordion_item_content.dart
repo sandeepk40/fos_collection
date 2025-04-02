@@ -6,12 +6,14 @@ import "../../../domain/entities/account_details_entity.dart";
 import "../../../domain/entities/payment_history_entity.dart";
 import "borrower_coborrower_widget.dart";
 import "bureau_history_widget.dart";
+import "fi_location_history.dart";
 import "legal_history_widget.dart";
 import "linked_loan_details_widget.dart";
 import "loan_details_widget.dart";
 import "location_history_widget.dart";
 import "payment_history_widget.dart";
 import "vehicle_collateral_details_widget.dart";
+import "vehicle_location_history_widget.dart";
 
 class AccordionItemContent extends StatelessWidget {
   final int index;
@@ -42,6 +44,7 @@ class AccordionItemContent extends StatelessWidget {
       case AccAccordionType.vehicleCollateralDetails:
         return VehicleCollateralDetailsWidget(
           collateralDetailsEntity: entity.collateralDetailsEntity,
+          isOffline: entity.isOffline ?? false,
         );
       case AccAccordionType.linkedLoanDetails:
         return LinkedLoanDetailsWidget(accountDetailsEntity: entity);
@@ -58,6 +61,7 @@ class AccordionItemContent extends StatelessWidget {
           printData: printData,
           borrowerDetailsEntity: entity.borrowerDetailsEntity,
           coBorrowerEntity: entity.coBorrowerEntity,
+          contractType: entity.accountType ?? "",
           onPennyDropYesButtonTapped: () {
             onPennyDropYesButtonTapped.call(entity.paymentHistoryEntity);
           },
@@ -67,6 +71,12 @@ class AccordionItemContent extends StatelessWidget {
       case AccAccordionType.locationHistory:
         return LocationHistoryWidget(
             locationHistoryEntity: entity.locationHistoryEntity);
+      case AccAccordionType.fILocationHistory:
+        return FILocationHistoryWidget(
+            fILocationHistory: entity.fILocationHistory ?? []);
+      case AccAccordionType.vehicleLocationHistory:
+        return VehicleLocationHistoryWidget(
+            vehicleLocationEntity: entity.vehicleLocationEntity);
       case AccAccordionType.bureauHistory:
         return BureauHistoryWidget(
           bureauHistoryEntity: entity.bureauHistoryEntity,

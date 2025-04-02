@@ -545,7 +545,7 @@ class SelectBankAccountView extends StatelessWidget {
                       NACHConstants.kValid
                   ? getPennyDropTitle(
                       nameMatchingType, errorMessage ?? "", context)
-                  : context.allocatedAccountLocalization.inactiveAccount,
+                  : nameMatchResponseEntity?.errorMessage ?? "",
           beneficiaryName:
               (nameMatchResponseEntity?.statusAsPerSource?.toLowerCase() ??
                           "") ==

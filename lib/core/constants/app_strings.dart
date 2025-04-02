@@ -27,6 +27,8 @@ const String kDemandLabel = "Demand Notice";
 const String kArbiLabel = "Arbitration Notice";
 const String kPaymentHistoryLabel = "Payment History";
 const String kLocationHistoryLabel = "Location History";
+const String kFILocationHistoryLabel = " FI Location History";
+const String kVehicleLocationHistoryLabel = "  Vehicle Location History";
 const String kBureauHistoryLabel = "Bureau History";
 //TODO: Remove this string from bloc and repository_impl
 const String kFailedText = "Something went wrong !...";
@@ -36,6 +38,8 @@ const String kChooseAddress = "Choose Address";
 const String kCallNotConnectedText = "Call not connected";
 //loan_details_entity
 const String kHpa = "HPA";
+const String kBusiness = "FOS - Onboarding";
+const String kCollection = "FOS - Collections";
 const String kLineOfBusiness = "Line of business";
 const String kContractType = "Contract type";
 const String kLoanDate = "Loan date";
@@ -68,6 +72,7 @@ const String kRegister = "Register";
 const String kContinue = "Continue";
 const String kSwap = "Swap";
 const String kRectify = "Rectify";
+const String kVehicleRcUpdate = "Update";
 //bureau_history_entity.dart
 const String kOffUsLastPaymentDate = "Off-us last payment date";
 const String kOffUsPaymentAmount = "Off-us payment amount";
@@ -110,6 +115,7 @@ const String kCurrentAddress = "Current address";
 const String kOfficeAddress = "Office address";
 const String kMobileNumber = "Mobile number";
 const String kAltMobileNumber = "Alternate mobile number";
+const String kUnverifiedContctNumbers = "Unverified contact numbers";
 const String kAlternateContact = "Alternate contact";
 const String kCustomerSegmentation = "Customer segmentation";
 const String kCustomerSegmentationSubtype = "Customer segmentation sub-type";
@@ -303,6 +309,7 @@ const String kColumnPtpDate = "ptpDate";
 const String kColumnFollowUpDate = "followupDate";
 const String kColumnDueDay = "dDay";
 const String kColumnAmount = "amount";
+const String kColumnAUM = "aum";
 const String kColumnCcReferred = "ccReferred";
 const String kColumnBranchCode = "loanAccountBranchCode";
 const String kColumnIs3BrokenPTP = "is3BrokenPTP";
@@ -351,6 +358,7 @@ const String kDueDateAscendingSort = "Duedate";
 const String kDueDayAscendingSort = "Dueday";
 const String kAgeingHighToLowSort = "Ageing";
 const String kTotalOverdueAmountHighToLowSort = "TotalOverdueAmt";
+const String kAUMDescendingSort = "AUM";
 
 const String kMapKeyCollectionStatus = "CollectionStatus";
 const String kMapKeyAgeing = "Ageing";
@@ -455,11 +463,22 @@ const String kAlphaNumericSpaceRegXText = "[0-9a-zA-Z, ]";
 const String kTotalOverDueAmountErrorMessage =
     "Total received amount cannot be lesser than total transaction amount";
 const String kTravelDebt = "Travel debt";
+const String kTravelDebit = "Travel debit";
 
 const String kCashLowerCase = "cash";
 const String kChequeLowerCase = "cheque";
 const String kDDLowerCase = "dd";
 const String kDymamicQRLowerCase = "dynamic qr";
+
+const String kfinOneCashLowerCase = "FIN - CASH";
+const String kfinOneChequeLowerCase = "FIN - CHEQUE";
+const String kfinOneDDLowerCase = "FIN - DD";
+const String kfinOneDynamicQRLowerCase = "FIN - Dynamic QR";
+
+const String kAutofinCashLowerCase = "AUTO - CASH";
+const String kAutofinChequeLowerCase = "AUTO - CHEQUE";
+const String kAutofinDDLowerCase = "AUTO - DD";
+const String kAutofinDynamicQRLowerCase = "AUTO - Dynamic QR";
 
 const String kCashDisposalLossLowerCase = "cash - dl";
 const String kChequeDisposalLossLowerCase = "cheque - dl";
@@ -467,13 +486,33 @@ const String kDDDisposalLossLowerCase = "dd - dl";
 const String kDynamicQRDisposalLossLowerCase = "dynamic qr - dl";
 
 const String kBadDebt = "Bad Debt";
+const String kDueAmountZero = "No due for this charge";
+
+const String kfinOneDueCash = "FIN - DUE - CASH";
+const String kfinOneDueCheque = "FIN - DUE - CHEQUE";
+const String kfinOneDueDD = "FIN - DUE - DD";
+const String kfinOneDueDynamicQR = "FIN - DUE - Dynamic QR";
+
+const String kfinOneNonDueCash = "FIN - NONDUE - CASH";
+const String kfinOneNonDueCheque = "FIN - NONDUE - CHEQUE";
+const String kfinOneNonDueDD = "FIN - NONDUE - DD";
+const String kfinOneNonDueDynamicQR = "FIN - NONDUE - Dynamic QR";
 
 String kTravelDebtErrorMessage() {
   return "Travel debit limit of ₹${MasterConfig.dataConfig.kTravelDebtExceedLimit} has exceeded";
 }
 
+String kTravelDebitErrorMessage() {
+  return "Travel debit limit of ₹${MasterConfig.dataConfig.kTravelDebitExceed200Limit} has exceeded";
+}
+
 String kCashDueDayErrorMessage(int cashDueDayMaxLimit) {
   return "Since Cash was not deposited within $cashDueDayMaxLimit days, the Cash/Cheque/DD payment is blocked.";
+}
+
+String kExcessDueErrorMessage(
+    {required String transactionType, required int amount}) {
+  return "$transactionType should not exceed the amount due ₹$amount";
 }
 
 String kChequeDdDueDayErrorMessage(int chequeDdDueDayMaxLimit) {
@@ -502,6 +541,7 @@ const String kPaymentLinkedLoanNotificationType = "PAYMENT_LINKED_LOANS";
 const String kAccountLinkedLoanNotificationType = "ACCOUNT_LINKED_LOANS";
 const String kSupervisorVisitAbmAcmNotificationType = "SUPERVISOR_VISIT";
 const String kNACHNotificationType = "NACH_NOTIFICATIONS";
+const String kFocuCustomerNotificationType = "focus_customer_notifications";
 const String kFESRVisitNotificationType = "FE_SR_VISIT";
 const String kABMACMSRVisitNotificationType = "ABM_ACM_SR_VISIT";
 const String kRejectedPisNotificationType = "REJECTED_PIS";
@@ -605,6 +645,7 @@ const String kSettlementRequest = "isSettlementRequest";
 const String kVisitRequests = "isVisitRequest";
 const String kRepoSuggested = "isRepoSuggested";
 const String kLegalSuggested = "isLegalSuggested";
+const String kFocusCustomer = "focusCustomer";
 
 const String kSettlementRequestValue = "Settlement Request";
 const String kVisitRequestsValue = "Supervisor Visit Needed";
@@ -622,3 +663,8 @@ const String kStatusCode408 = "408";
 const String kHDR = "HDR";
 const String kMahindraFinanceWebsiteInformation =
     "*** Kindly login to www.mahindrafinance.com for detailed Bill of Supply/Tax Invoice";
+
+const String kMyTeamsDetailsScaffold = "k_my_teams_details_scaffold";
+const String kInfoKeyGesture = "info_key_gesture";
+const String kSettlementPreclosureAmount = "Settlement Preclosure Amount";
+const String kUnableToFetchPDF = "Unable to fetch the PDF";

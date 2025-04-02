@@ -77,6 +77,9 @@ class AccountDetailsData {
   @JsonKey(name: "branchCode", defaultValue: "")
   late String? loanAccountBranchCode;
 
+  @JsonKey(name: "fiLocationHistory", defaultValue: [])
+  List<FILocationHistory>? fILocationHistory;
+
   @JsonKey(name: "allocatedUser", defaultValue: "")
   String? allocatedUser;
 
@@ -97,6 +100,9 @@ class AccountDetailsData {
 
   @JsonKey(name: "loanBankAccount")
   LoanBankAccount? loanBankAccount;
+
+  @JsonKey(name: "isRepaymentAboveTwoLakh")
+  final bool? isRepaymentAboveTwoLakh;
 
   @JsonKey(name: "srVisitReqStat", defaultValue: "")
   final String? srVisitReqStat;
@@ -126,8 +132,10 @@ class AccountDetailsData {
       this.isSettlementApproved,
       this.settlementValidTill,
       this.loanBankAccount,
+      this.isRepaymentAboveTwoLakh,
       this.srVisitReqStat,
       this.srVisitStatusDspDate,
+      this.fILocationHistory,
       this.srVisitStatusExpDate});
 
   factory AccountDetailsData.fromJson(Map<String, dynamic> json) =>
@@ -230,12 +238,17 @@ class ContactNumber {
   @JsonKey(name: "isMobileNo", defaultValue: false)
   late bool? isMobileNo;
 
-  ContactNumber(
-      {this.primaryBorrowerContactNumberId,
-      this.phoneNumber,
-      this.type,
-      this.isMobileNo,
-      this.isContactNumberValid});
+  @JsonKey(name: "isUnverified", defaultValue: false)
+  late bool? isUnverified;
+
+  ContactNumber({
+    this.primaryBorrowerContactNumberId,
+    this.phoneNumber,
+    this.type,
+    this.isMobileNo,
+    this.isContactNumberValid,
+    this.isUnverified,
+  });
   factory ContactNumber.fromJson(Map<String, dynamic> json) =>
       _$ContactNumberFromJson(json);
 
@@ -508,6 +521,21 @@ class RepaymentSchedule {
       _$RepaymentScheduleFromJson(json);
 
   Map<String, dynamic> toJson() => _$RepaymentScheduleToJson(this);
+}
+
+@JsonSerializable()
+class FILocationHistory {
+  @JsonKey(name: "latitude", defaultValue: 0.0)
+  late double? latitude;
+
+  @JsonKey(name: "longitude", defaultValue: 0.0)
+  late double? longitude;
+
+  FILocationHistory({this.latitude, this.longitude});
+  factory FILocationHistory.fromJson(Map<String, dynamic> json) =>
+      _$FILocationHistoryFromJson(json);
+
+  Map<String, dynamic> toJson() => _$FILocationHistoryToJson(this);
 }
 
 @JsonSerializable()

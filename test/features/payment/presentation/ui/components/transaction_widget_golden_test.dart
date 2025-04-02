@@ -56,16 +56,20 @@ void main() {
               height: 420,
               width: 300,
               child: TransactionWidget(
+                isAddButtonVisible: false,
                 userInfoEntity: UserInfoEntity(
-                  userType: UserType.lrm,
+                  userType: UserType.ldl,
                 ),
                 accountType: kAutofin,
                 transactionList: transactionList,
                 onValueChanged: () {},
+                list: [],
+                finOneList: [],
                 onDeletePressed: (val) {},
                 onAddPressed: (val) {},
                 subDispostion: "",
                 recordPtpEntity: null,
+                dueFinonetransactionList: [],
               ),
             ))
         ..addScenario(
@@ -74,16 +78,21 @@ void main() {
               height: 420,
               width: 300,
               child: TransactionWidget(
+              
+                isAddButtonVisible: true,
                 userInfoEntity: UserInfoEntity(
-                  userType: UserType.lrm,
+                  userType: UserType.ldl,
                 ),
                 recordPtpEntity: null,
+                list: [],
+                finOneList: [],
                 accountType: kAutofin,
                 transactionList: multiTransactionList,
                 onValueChanged: () {},
                 onDeletePressed: (val) {},
                 onAddPressed: (val) {},
                 subDispostion: "",
+                dueFinonetransactionList: [],
               ),
             ));
       await tester.pumpWidgetBuilder(builder.build(),

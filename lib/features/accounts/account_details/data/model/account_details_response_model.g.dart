@@ -89,8 +89,14 @@ AccountDetailsData _$AccountDetailsDataFromJson(Map<String, dynamic> json) =>
           ? null
           : LoanBankAccount.fromJson(
               json['loanBankAccount'] as Map<String, dynamic>),
+      isRepaymentAboveTwoLakh: json['isRepaymentAboveTwoLakh'] as bool?,
       srVisitReqStat: json['srVisitReqStat'] as String? ?? '',
       srVisitStatusDspDate: json['srVisitStatusDspDate'] as String? ?? '',
+      fILocationHistory: (json['fiLocationHistory'] as List<dynamic>?)
+              ?.map(
+                  (e) => FILocationHistory.fromJson(e as Map<String, dynamic>))
+              .toList() ??
+          [],
       srVisitStatusExpDate: json['srVisitStatusExpDate'] as String? ?? '',
     );
 
@@ -107,6 +113,7 @@ Map<String, dynamic> _$AccountDetailsDataToJson(AccountDetailsData instance) =>
       'vehicleDetails': instance.vehicleDetails,
       'locationHistory': instance.locationHistory,
       'branchCode': instance.loanAccountBranchCode,
+      'fiLocationHistory': instance.fILocationHistory,
       'allocatedUser': instance.allocatedUser,
       'allocatedToCurrentUser': instance.allocatedToCurrentUser,
       'isPresettlementApproved': instance.isPresettlementApproved,
@@ -114,6 +121,7 @@ Map<String, dynamic> _$AccountDetailsDataToJson(AccountDetailsData instance) =>
       'isSettlementApproved': instance.isSettlementApproved,
       'settlementvalidtill': instance.settlementValidTill,
       'loanBankAccount': instance.loanBankAccount,
+      'isRepaymentAboveTwoLakh': instance.isRepaymentAboveTwoLakh,
       'srVisitReqStat': instance.srVisitReqStat,
       'srVisitStatusDspDate': instance.srVisitStatusDspDate,
       'srVisitStatusExpDate': instance.srVisitStatusExpDate,
@@ -171,11 +179,12 @@ Map<String, dynamic> _$PrimaryBorrowerToJson(PrimaryBorrower instance) =>
 ContactNumber _$ContactNumberFromJson(Map<String, dynamic> json) =>
     ContactNumber(
       primaryBorrowerContactNumberId:
-          json['primaryBorrowerContactNumberId'] as int? ?? 0,
+          (json['primaryBorrowerContactNumberId'] as num?)?.toInt() ?? 0,
       phoneNumber: json['phoneNumber'] as String? ?? '',
       type: json['type'] as String? ?? '',
       isMobileNo: json['isMobileNo'] as bool? ?? false,
       isContactNumberValid: json['invalidContactNumber'] as bool? ?? false,
+      isUnverified: json['isUnverified'] as bool? ?? false,
     );
 
 Map<String, dynamic> _$ContactNumberToJson(ContactNumber instance) =>
@@ -185,6 +194,7 @@ Map<String, dynamic> _$ContactNumberToJson(ContactNumber instance) =>
       'type': instance.type,
       'invalidContactNumber': instance.isContactNumberValid,
       'isMobileNo': instance.isMobileNo,
+      'isUnverified': instance.isUnverified,
     };
 
 Address _$AddressFromJson(Map<String, dynamic> json) => Address(
@@ -260,20 +270,20 @@ LoanDetails _$LoanDetailsFromJson(Map<String, dynamic> json) => LoanDetails(
       loanAmount: (json['loanAmount'] as num?)?.toDouble() ?? 0.0,
       loanDate: json['loanDate'] as String? ?? '',
       loanRate: json['loanRate'] as String? ?? '',
-      loanTenure: json['loanTenure'] as int? ?? 0,
+      loanTenure: (json['loanTenure'] as num?)?.toInt() ?? 0,
       nextInstallmentAmount:
           (json['nextInstallmentAmout'] as num?)?.toDouble() ?? 0.0,
       nextInstallmentDate: json['nextInstallmentDate'] as String? ?? '',
-      noOfInstallments: json['noOfInstallments'] as int? ?? 0,
-      noOfInstallmentsPaid: json['noOfInstallmentPaid'] as int? ?? 0,
+      noOfInstallments: (json['noOfInstallments'] as num?)?.toInt() ?? 0,
+      noOfInstallmentsPaid: (json['noOfInstallmentPaid'] as num?)?.toInt() ?? 0,
       npaCategory: json['npaCategory'] as String? ?? '',
       openingDPD: json['openingDPD'] as String? ?? '',
-      peakAgeing: json['peakAgeing'] as int? ?? 0,
+      peakAgeing: (json['peakAgeing'] as num?)?.toInt() ?? 0,
       totalOverdue: (json['totalOverdue'] as num?)?.toDouble() ?? 0.0,
       currentDemand: (json['currentDemand'] as num?)?.toDouble() ?? 0.0,
       overdueDemand: (json['overdueDemand'] as num?)?.toDouble() ?? 0.0,
-      currentAgeing: json['currentAgeing'] as int? ?? 0,
-      openingAgeing: json['openingAgeing'] as int? ?? 0,
+      currentAgeing: (json['currentAgeing'] as num?)?.toInt() ?? 0,
+      openingAgeing: (json['openingAgeing'] as num?)?.toInt() ?? 0,
       vehicleReleaseCharges:
           (json['vehicleReleaseCharges'] as num?)?.toDouble() ?? 0.0,
       repoStatus: json['repoStatus'] as String? ?? '',
@@ -330,7 +340,7 @@ Map<String, dynamic> _$LoanDetailsToJson(LoanDetails instance) =>
 
 RepaymentSchedule _$RepaymentScheduleFromJson(Map<String, dynamic> json) =>
     RepaymentSchedule(
-      installmentNo: json['installmentNo'] as int? ?? 0,
+      installmentNo: (json['installmentNo'] as num?)?.toInt() ?? 0,
       installmentDate: json['installmentDate'] as String? ?? '',
       installmentAmount: (json['installmentAmount'] as num?)?.toDouble() ?? 0.0,
     );
@@ -340,6 +350,18 @@ Map<String, dynamic> _$RepaymentScheduleToJson(RepaymentSchedule instance) =>
       'installmentNo': instance.installmentNo,
       'installmentDate': instance.installmentDate,
       'installmentAmount': instance.installmentAmount,
+    };
+
+FILocationHistory _$FILocationHistoryFromJson(Map<String, dynamic> json) =>
+    FILocationHistory(
+      latitude: (json['latitude'] as num?)?.toDouble() ?? 0.0,
+      longitude: (json['longitude'] as num?)?.toDouble() ?? 0.0,
+    );
+
+Map<String, dynamic> _$FILocationHistoryToJson(FILocationHistory instance) =>
+    <String, dynamic>{
+      'latitude': instance.latitude,
+      'longitude': instance.longitude,
     };
 
 Guarantors _$GuarantorsFromJson(Map<String, dynamic> json) => Guarantors(
@@ -370,8 +392,8 @@ Map<String, dynamic> _$GuarantorsToJson(Guarantors instance) =>
 LinkedLoanDetails _$LinkedLoanDetailsFromJson(Map<String, dynamic> json) =>
     LinkedLoanDetails(
       businessLine: json['businessLine'] as String? ?? '',
-      noOfAccounts: json['noOfAccounts'] as int? ?? 0,
-      npcBdDlCaseCount: json['npcBdDl'] as int? ?? 0,
+      noOfAccounts: (json['noOfAccounts'] as num?)?.toInt() ?? 0,
+      npcBdDlCaseCount: (json['npcBdDl'] as num?)?.toInt() ?? 0,
       amountOverdue: (json['amountOverdue'] as num?)?.toDouble() ?? 0.0,
     );
 
@@ -390,7 +412,7 @@ BureauHistory _$BureauHistoryFromJson(Map<String, dynamic> json) =>
       offUsLastPaymentAmount:
           (json['offusLastPaymentAmount'] as num?)?.toDouble() ?? 0.0,
       offUsDefaultDate: json['offusDefaultDate'] as String? ?? '',
-      offUsDefaultDPD: json['offusDefaultDPD'] as int? ?? 0,
+      offUsDefaultDPD: (json['offusDefaultDPD'] as num?)?.toInt() ?? 0,
       productType: json['productType'] as String? ?? '',
       writtenOff: json['writtenoff'] as bool? ?? false,
       suitFiledAndWilfulDefaulter:
@@ -425,7 +447,8 @@ VehicleDetails _$VehicleDetailsFromJson(Map<String, dynamic> json) =>
       makeAndModel: json['vehicleMakeAndModel'] as String? ?? '',
       rcUpdated: json['rcUpdated'] as bool? ?? false,
       vehicleColour: json['vehicleColour'] as String? ?? '',
-      vehicleManufacturingYear: json['vehicleManufacturingYear'] as int? ?? 0,
+      vehicleManufacturingYear:
+          (json['vehicleManufacturingYear'] as num?)?.toInt() ?? 0,
     );
 
 Map<String, dynamic> _$VehicleDetailsToJson(VehicleDetails instance) =>
@@ -473,7 +496,8 @@ Map<String, dynamic> _$LocationHistoryDetailsToJson(
 
 LoanBankAccount _$LoanBankAccountFromJson(Map<String, dynamic> json) =>
     LoanBankAccount(
-      loanBankAccountDetailsId: json['loanbankaccountdetailsid'] as int? ?? 0,
+      loanBankAccountDetailsId:
+          (json['loanbankaccountdetailsid'] as num?)?.toInt() ?? 0,
       loanAccountNumber: json['loanaccountnumber'] as String? ?? '',
       accountHolderName: json['accountholdername'] as String? ?? '',
       bankAccountNumber: json['bankaccountnumber'] as String? ?? '',

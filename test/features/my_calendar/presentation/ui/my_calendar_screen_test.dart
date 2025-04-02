@@ -19,6 +19,7 @@ import "package:fos_collection/features/common/cloud_telephony/widget/call_widge
 import "package:fos_collection/features/common/user/data/models/user_info_response_model.dart";
 import "package:fos_collection/features/common/user/user_info_imports.dart";
 import "package:fos_collection/features/my_calendar/data/repository_impl/week_view_calendar_repository_impl.dart";
+import "package:fos_collection/features/my_calendar/domain/entities/reportee_entity.dart";
 import "package:fos_collection/features/my_calendar/domain/repositories/week_view_calendar_repository.dart";
 import "package:fos_collection/features/my_calendar/my_calendar_widget_keys.dart";
 import "package:fos_collection/features/my_calendar/presentation/bloc/my_calendar_bloc.dart";
@@ -41,7 +42,7 @@ void checkNetwork() {
     if (methodCall.method == "isConnected") {
       return true; // set initial values here if desired
     }
-    return "isConnected";
+    return ["isConnected"];
   });
 
   final networkConnectivityInfoChannel =
@@ -52,7 +53,7 @@ void checkNetwork() {
     if (methodCall.method == "isConnected") {
       return true; // set initial values here if desired
     }
-    return "isConnected";
+    return ["isConnected"];
   });
 }
 
@@ -474,7 +475,7 @@ void main() {
       connectivityInfo: MockNetworkConnectivityInfoConnected(),
       allocatedAccountsRepository: accountsRepositoryImpl,
     );
-
+    myCalendarBloc.state.selectedReportee = ReporteeEntity(sapCode: "123");
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
         childWidget: MultiBlocProvider(
       providers: [

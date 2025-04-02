@@ -102,14 +102,17 @@ class AllocatedAccountOfflineEntityMapper {
                   .toList() ??
               [],
           contactNumberDBList: e.contactNumberList
-                  ?.map((e) => ContactNumberListDB(ObjectId(),
-                      isMobileNo: e.isMobileNo,
-                      primaryBorrowerContactNumberId:
-                          e.primaryBorrowerContactNumberId,
-                      primaryBorrowerContactNumberType:
-                          e.primaryBorrowerContactNumberType,
-                      contactNumber: e.contactNumber,
-                      invalidContactNumber: e.invalidContactNumber))
+                  ?.map((e) => ContactNumberListDB(
+                        ObjectId(),
+                        isMobileNo: e.isMobileNo,
+                        primaryBorrowerContactNumberId:
+                            e.primaryBorrowerContactNumberId,
+                        primaryBorrowerContactNumberType:
+                            e.primaryBorrowerContactNumberType,
+                        contactNumber: e.contactNumber,
+                        invalidContactNumber: e.invalidContactNumber,
+                        isUnverified: e.isUnverified,
+                      ))
                   .toList() ??
               [],
           isPTP: e.isPTP,
@@ -129,7 +132,9 @@ class AllocatedAccountOfflineEntityMapper {
           srVisitReqStat: e.srVisitReqStat,
           srVisitStatusDspDate: srVisitStatusDspDate,
           srVisitStatusExpDate: srVisitStatusExpDate,
-          nachOfflineStatus: e.nachOfflineStatus);
+          nachOfflineStatus: e.nachOfflineStatus,
+          isRepaymentAboveTwoLakh: e.isRepaymentAboveTwoLakh,
+          aum: e.aum,openingAgeing: e.openingAgeing.toString(),currentAgeing: e.currentAgeing.toString());
     }).toList();
   }
 

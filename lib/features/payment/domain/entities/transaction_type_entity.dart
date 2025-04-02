@@ -5,6 +5,7 @@ class TransactionTypeData {
   double value;
   String? transactionErrorMessage;
   String? selectedChildName;
+  double? dueAmount;
 
   TransactionTypeData(
       {required this.name,
@@ -12,5 +13,6 @@ class TransactionTypeData {
       required this.code,
       required this.value,
       this.selectedChildName,
+      this.dueAmount,
       this.transactionErrorMessage});
 }

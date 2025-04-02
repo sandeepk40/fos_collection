@@ -213,7 +213,10 @@ class AllocatedAccountsDbDataSourceImpl extends AllocatedAccountsDbDataSource {
           buildQuery = buildQuery.substring(0, buildQuery.length - 3);
         }
 
-        buildQuery += " AND ";
+        if (key.toString().toLowerCase() != "$kSortByKey" &&
+            key.toString().toLowerCase() != "$kCalendarDate") {
+          buildQuery += " AND ";
+        }
       }
     });
 
@@ -233,6 +236,7 @@ class AllocatedAccountsDbDataSourceImpl extends AllocatedAccountsDbDataSource {
     if (buildQuery.trim().endsWith("AND")) {
       buildQuery = buildQuery.substring(0, buildQuery.length - 4);
     }
+
     return buildQuery.trim();
   }
 
@@ -273,6 +277,9 @@ class AllocatedAccountsDbDataSourceImpl extends AllocatedAccountsDbDataSource {
     } else if (value.toString().toLowerCase() ==
         "$kTotalOverdueAmountHighToLowSort".toLowerCase()) {
       return " TRUEPREDICATE SORT ($kColumnAmount DESC)";
+    } else if (value.toString().toLowerCase() ==
+        "$kAUMDescendingSort".toLowerCase()) {
+      return " TRUEPREDICATE SORT ($kColumnAUM DESC)";
     } else {
       return "";
     }

@@ -63,6 +63,8 @@ class RecordPtpRequestMapper {
   static const String vehicleSeizeImageData = "vehicleSeizeImageData";
   static const String isSupervisor = "abm";
   static const String allowLinkedLoanDisposition = "allowLinkedLoanDisposition";
+  static const String isContactUnverified = "isContactUnverified";
+  static const String primaryContactNo = "primaryContactNo";
 
   Future<Map<String, dynamic>> toJson({required RecordPtpDB dbModel}) async {
     Map<String, dynamic> data = {
@@ -74,7 +76,9 @@ class RecordPtpRequestMapper {
       clusterId: dbModel.clusterId ?? "",
       customerName: dbModel.customerName ?? "",
       allowLinkedLoanDisposition: dbModel.allowLinkedLoanDisposition,
-      isSupervisor: dbModel.isSupervisor
+      isSupervisor: dbModel.isSupervisor,
+      isContactUnverified: dbModel.isContactUnverified,
+      primaryContactNo: dbModel.primaryContactNo,
     };
     if (dbModel.ptpAmount != null) {
       data[ptpAmount] = dbModel.ptpAmount;
@@ -290,6 +294,8 @@ class RecordPtpRequestMapper {
 
     return RecordPtpDB(
       ObjectId().toString(),
+      primaryContactNo: json[primaryContactNo],
+      isContactUnverified: json[isContactUnverified],
       hpaNumber: json[hpaNo] as String? ?? "",
       contactMode: json[contactMode] as String? ?? "",
       disposition: json[disposition] as String? ?? "",

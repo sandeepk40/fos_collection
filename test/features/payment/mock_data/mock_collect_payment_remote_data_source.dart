@@ -112,6 +112,7 @@ CollectPaymentFieldChangeEvent getCollectionFieldChangeEvent(
     CollectPaymentEnum collectPaymentEnum) {
   return CollectPaymentFieldChangeEvent(
       selectField: collectPaymentEnum,
+      selectedContactNumberIndex: 0,
       selectedFieldValue: "1234566789",
       denominationList: [
         DenominationEntity("500", 1, 500)
@@ -119,6 +120,8 @@ CollectPaymentFieldChangeEvent getCollectionFieldChangeEvent(
       transactionList: [
         TransactionTypeData(
             name: "Insurance", value: 200, selectedChildName: "MLS", code: 1),
+        TransactionTypeData(
+            name: "Cheque return charges", value: 3738, code: 1),
       ]);
 }
 
@@ -141,6 +144,7 @@ RecordPtpEntity getRecordPtpBadDebtEntity(
       contactNumberList: [
         ContactNumberEntity(
             id: 1,
+            isUnverified: false,
             phoneNumber: "1234566789",
             type: kPrimaryNumber,
             isInvalidContactNumber: true)
@@ -173,9 +177,11 @@ RecordPtpEntity getRecordPtpEntity(
       openingDPD: "10",
       currentDPD: "20",
       totalOverdue: 200,
+      chequeReturnCharges: 120,
       contactNumberList: [
         ContactNumberEntity(
             id: 1,
+            isUnverified: false,
             phoneNumber: "1234566789",
             type: kPrimaryNumber,
             isInvalidContactNumber: true)
@@ -189,6 +195,7 @@ RecordPtpEntity getRecordPtpEntity(
     ),
     latitude: 13.0,
     longitude: 13.0,
+    selectedPhoneIndex: 0,
     selectSubDispositionEntity: SubDispositionDataOfflineModelEntity(
         type, "", "", 0, false, false, false),
   );

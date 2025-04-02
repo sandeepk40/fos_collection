@@ -9,6 +9,7 @@ class MasterConfig {
   static final dispositionDropdown = _MasterDispositionDropdown();
   static final paymentDropdown = _MasterPaymentDropdown();
   static List<NestedConfigDropdown> helpdeskIssueTypesDropDropdownList = [];
+  static List<NestedConfigDropdown> businessHelpdeskIssueTypesDropDropdownList = [];
   static final _MasterClaimsDropdown masterClaimsDropdown =
       _MasterClaimsDropdown();
 }
@@ -37,6 +38,18 @@ class _MasterPaymentDropdown {
   List<NestedConfigDropdown> autoFinChequeDisposalLossTransactionList = [];
   List<NestedConfigDropdown> autoFinDDDisposalLossTransactionList = [];
   List<NestedConfigDropdown> autoFinDynamicQRDisposalLossTransactionList = [];
+  List<NestedConfigDropdown> autoFinCashTransactionList = [];
+  List<NestedConfigDropdown> autoFinChequeTransactionList = [];
+  List<NestedConfigDropdown> autoFinDDTransactionList = [];
+  List<NestedConfigDropdown> autoFinDynamicQRTransactionList = [];
+  List<NestedConfigDropdown> finOneCashTransactionList = [];
+  List<NestedConfigDropdown> finOneChequeTransactionList = [];
+  List<NestedConfigDropdown> finOneDDTransactionList = [];
+  List<NestedConfigDropdown> finOneDynamicQRTransactionList = [];
+  List<NestedConfigDropdown> finOneNonDueCashTransactionList = [];
+  List<NestedConfigDropdown> finOneNonDueChequeTransactionList = [];
+  List<NestedConfigDropdown> finOneNonDueDDTransactionList = [];
+  List<NestedConfigDropdown> finOneNonDueDynamicQRTransactionList = [];
 }
 
 class _MasterDataConfig {
@@ -46,6 +59,7 @@ class _MasterDataConfig {
   int kFEsOfflineAmountCollectionLimit = 300000;
   int kFEsOfflineNoOfRecipeCollectionLimit = 7;
   int kTravelDebtExceedLimit = 500;
+  int kTravelDebitExceed200Limit = 200;
   String viewSOASuccessFileName = "Success.html";
   String viewSOAContractNotExist = "ContractNotExist.html";
   String viewSOAUnderMaintenance = "ContrLvlMainatInProg.html";
@@ -55,6 +69,7 @@ class _MasterDataConfig {
   int kPhoneNumberMaxLength = 10;
   int kNextPTPFollowDaysValue = 8;
   List<DashboardDataEntity> dashboardDataEntities = [];
+  List<NestedConfigDropdown> souceOfFund = [];
   List<PennyDropAndNameMatchingEntity> pennyDropNameMatchingEntities = [];
   double nachUpiInstallmentAmountLimit = 15000;
   List<String> nachRectifiableRejectReasonList = [];

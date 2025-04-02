@@ -36,22 +36,17 @@ class SubDispositionWidget extends StatelessWidget {
               state.recordPtpEntity?.selectSubDispositionEntity?.name ?? "",
           errorIcon: FOSIcons.error_icon,
           hasError: (state.recordPtpEntity?.selectSubDispositionEntity?.name ==
-                      kCash &&
-                  state.recordPtpEntity?.consumedLimitType !=
-                      ConsumedLimitType.withInLimit)
+                          kCash &&
+                      state.recordPtpEntity?.consumedLimitType !=
+                          ConsumedLimitType.withInLimit) ||
+                  (state.recordPtpEntity?.selectDispositionEntity?.name ==
+                          kCollectPayment &&
+                      state.recordPtpEntity?.allocatedAccountEntity
+                              ?.isRepaymentAboveTwoLakh ==
+                          true)
               ? true
               : false,
-          errorText: (state.recordPtpEntity?.selectSubDispositionEntity?.name ==
-                      kCash &&
-                  state.recordPtpEntity?.consumedLimitType !=
-                      ConsumedLimitType.withInLimit)
-              ? state.recordPtpEntity?.consumedLimitType ==
-                      ConsumedLimitType.exceedLimit
-                  ? context.dispositionAndDepositionLocalization
-                      .consumedLimitErrorText
-                  : context.dispositionAndDepositionLocalization
-                      .consumedLimitAPIFailureText
-              : kRequiredFieldMsg,
+          errorText: _getSubDispositionErrorMessage(context),
           dropdownItems: _getSubDispositionList(),
           width: CommonUtils.getDropDownWidth(context),
           onSelected: (String value) {
@@ -66,6 +61,27 @@ class SubDispositionWidget extends StatelessWidget {
                 );
           }),
     );
+  }
+
+  String _getSubDispositionErrorMessage(BuildContext context) {
+    if (state.recordPtpEntity?.allocatedAccountEntity
+                ?.isRepaymentAboveTwoLakh ==
+            true &&
+        state.recordPtpEntity?.selectDispositionEntity?.name ==
+            kCollectPayment) {
+      return context
+          .dispositionAndDepositionLocalization.cashPaymentModeNotAllowed;
+    }
+    if (state.recordPtpEntity?.selectSubDispositionEntity?.name == kCash &&
+        state.recordPtpEntity?.consumedLimitType !=
+            ConsumedLimitType.withInLimit) {
+      return state.recordPtpEntity?.consumedLimitType ==
+              ConsumedLimitType.exceedLimit
+          ? context.dispositionAndDepositionLocalization.consumedLimitErrorText
+          : context
+              .dispositionAndDepositionLocalization.consumedLimitAPIFailureText;
+    }
+    return kRequiredFieldMsg;
   }
 
   List<String> _getSubDispositionList() {
@@ -83,9 +99,16 @@ class SubDispositionWidget extends StatelessWidget {
               element.contactMode == state.recordPtpEntity?.selectModeOfContact)
           .map((e) => e.name)
           .toList();
-      if (state.userInfoEntity?.userType == UserType.lrm) {
+      if (state.userInfoEntity?.userType == UserType.ldl ||
+          state.userInfoEntity?.userType == UserType.lgl ||
+          (state.recordPtpEntity?.isAccountDisposalLoss ?? false)) {
         nameList.remove(kCash);
         nameList.remove(kDynamicQR);
+      }
+      if (state.recordPtpEntity?.allocatedAccountEntity
+              ?.isRepaymentAboveTwoLakh ==
+          true) {
+        nameList.remove(kCash);
       }
       if ((state.recordPtpEntity?.selectDispositionEntity?.name ==
                   kWillNotPay ||

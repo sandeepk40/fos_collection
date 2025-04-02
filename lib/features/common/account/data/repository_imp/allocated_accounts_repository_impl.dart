@@ -52,7 +52,7 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
 
     List<AllocatedAccountDB> accountList =
         accountListingDbDataSource.fetchAccountListing(
-            accountListingReqModel?.pageNumber ?? 0,
+            accountListingReqModel?.pageNumber ?? 1,
             accountListingReqModel?.pageSize ??
                 AllocatedAccountsConstants.kPageSize,
             query,
@@ -65,7 +65,15 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
         mapAccountListingOfflineEntity(
             accountListing: accountList,
             calendarDate: accountListingReqModel?.calendarDate);
-    return AllocatedAccountDataEntity(accountListEntity, accountList.length);
+    return AllocatedAccountDataEntity(
+        allocatedAccounts: accountListEntity, totalCount: accountList.length);
+  }
+
+  bool verifyVerticalGlobalSearch({required bool isGlobalSearch}) {
+    if (CommonUtils.isUserHaveLimitedAccess()) {
+      return false;
+    }
+    return isGlobalSearch;
   }
 
   @override
@@ -150,37 +158,39 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
       String? sortOrder = AllocatedAccountsConstants.sortOrderMap[valueSortBy];
       AllocatedAccountRespModel response =
           await _allocatedAccountApi.fetchAllocatedAccounts(
-              pageNumber: accountListingReqModel?.pageNumber,
-              pageSize: accountListingReqModel?.pageSize,
-              calendarDate: accountListingReqModel?.calendarDate,
-              userDateId: accountListingReqModel?.sapCode,
-              collectionStatus: valueCollectionStatus,
-              ageing: valueAgeing,
-              rollRate: valueRollRate,
-              actions: valueActions,
-              filterByFE: valueFilterByFE,
-              frequencyOfPayments: valueFrequencyOfPayments,
-              riskRating: valueRiskRating,
-              sortBy: valueSortBy,
-              searchText: accountListingReqModel?.searchText,
-              globalSearch: accountListingReqModel?.globalSearch,
-              isStage3contract: isStage3contractValue,
-              isAgeing1FF: isAgeing1FFValue,
-              isAgeing2FF: isAgeing2FFValue,
-              isAgeing3FF: isAgeing3FFValue,
-              isAgeing412FF: isAgeing412FFValue,
-              is3BrokenPTP: is3BrokenPTP,
-              isLastCurrentMonthUnpaid: isLastCurrentMonthUnpaidValue,
-              repoStock: accountListingReqModel?.repoStock,
-              sortOrder: sortOrder,
-              supervisorReferred: valueSupervisorReferred);
+        pageNumber: accountListingReqModel?.pageNumber,
+        pageSize: accountListingReqModel?.pageSize,
+        calendarDate: accountListingReqModel?.calendarDate,
+        userDateId: accountListingReqModel?.sapCode,
+        collectionStatus: valueCollectionStatus,
+        ageing: valueAgeing,
+        rollRate: valueRollRate,
+        actions: valueActions,
+        filterByFE: valueFilterByFE,
+        frequencyOfPayments: valueFrequencyOfPayments,
+        riskRating: valueRiskRating,
+        sortBy: valueSortBy,
+        searchText: accountListingReqModel?.searchText,
+        globalSearch: verifyVerticalGlobalSearch(
+            isGlobalSearch: accountListingReqModel?.globalSearch ?? true),
+        isStage3contract: isStage3contractValue,
+        isAgeing1FF: isAgeing1FFValue,
+        isAgeing2FF: isAgeing2FFValue,
+        isAgeing3FF: isAgeing3FFValue,
+        isAgeing412FF: isAgeing412FFValue,
+        is3BrokenPTP: is3BrokenPTP,
+        isLastCurrentMonthUnpaid: isLastCurrentMonthUnpaidValue,
+        repoStock: accountListingReqModel?.repoStock,
+        sortOrder: sortOrder,
+        supervisorReferred: valueSupervisorReferred,
+      );
 
       switch (checkResponseStatus(response.status)) {
         case APIStatus.success:
           List<AllocatedAccountEntity> accounts =
               mapAccountListingEntity(response.data?.allocatedAccounts ?? []);
           return Result.success(
-              AllocatedAccountDataEntity(accounts, response.data?.totalCount));
+              AllocatedAccountDataEntity(allocatedAccounts:  accounts,totalCount:  response.data?.totalCount));
         case APIStatus.failure:
           return Result.failure(response.errorResponse);
       }
@@ -208,6 +218,23 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
                 : false
             : false
         : false;
+  }
+
+  bool hasLinkedLoan({required String hpaNumber, required String clusterId}) {
+    if (CommonUtils.isUserHaveLimitedAccess()) {
+      return false;
+    }
+
+    if (getLinkedLoanCountFromDB(hpaNumber: hpaNumber, clusterId: clusterId) ==
+        0) {
+      return false;
+    }
+    return true;
+  }
+
+  int getLinkedLoanCountFromDB({String? hpaNumber, String? clusterId}) {
+    return _dbSource.getLinkedLoanCountFromAllocatedAccountDB(
+        hpaNumber ?? "", clusterId ?? "");
   }
 
   List<AllocatedAccountEntity> mapAccountListingOfflineEntity(
@@ -276,11 +303,13 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
               contactNumberList: account.contactNumberDBList
                   .map(
                     (e) => ContactNumberEntity(
-                        id: e.primaryBorrowerContactNumberId,
-                        type: e.primaryBorrowerContactNumberType,
-                        isInvalidContactNumber: e.invalidContactNumber ?? true,
-                        phoneNumber: e.contactNumber,
-                        isMobileNo: e.isMobileNo),
+                      id: e.primaryBorrowerContactNumberId,
+                      type: e.primaryBorrowerContactNumberType,
+                      isInvalidContactNumber: e.invalidContactNumber ?? true,
+                      phoneNumber: e.contactNumber,
+                      isMobileNo: e.isMobileNo,
+                      isUnverified: e.isUnverified,
+                    ),
                   )
                   .toList(),
               addressEntity: account.contactAddressDBList
@@ -311,7 +340,9 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
               srVisitReqStat: account.srVisitReqStat,
               srVisitStatusDspDate: account.srVisitStatusDspDate,
               srVisitStatusExpDate: account.srVisitStatusExpDate,
-              nachOfflineStatus: account.nachOfflineStatus),
+              nachOfflineStatus: account.nachOfflineStatus,
+              isRepaymentAboveTwoLakh: account.isRepaymentAboveTwoLakh,
+              aum: account.aum,openingAgeing: account.openingAgeing,currentAgeing: account.currentAgeing),
         )
         .toList();
   }
@@ -321,6 +352,9 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
     return accountListing
         .map((account) => AllocatedAccountEntity(
             loanAccountNumber: account.loanAccountNumber,
+            hasLinkedLoan: hasLinkedLoan(
+                hpaNumber: account.loanAccountNumber,
+                clusterId: account.clusterId ?? ""),
             accountName: account.firstName.toString().isNotEmpty
                 ? (account.firstName.toString().trim() +
                     CommonUtils.appendLeadingSpace(
@@ -364,6 +398,8 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
             accountType: account.accountType,
             isIndividual: account.isIndividual,
             isFollowup: account.isFollowup,
+            isRepaymentAboveTwoLakh: account.isRepaymentAboveTwoLakh,
+            aum: account.aum,
             isPTP: account.isPTP,
             isCycleDue: account.isCycleDue,
             entityName: account.entityName,
@@ -374,13 +410,15 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
             contactNumberList: account.contactNumberList
                 ?.map(
                   (e) => ContactNumberEntity(
-                      id: e.primaryBorrowerContactNumberId,
-                      type: e.primaryBorrowerContactNumberType,
-                      isInvalidContactNumber: e.invalidContactNumber ?? true,
-                      phoneNumber: e.contactNumber,
-                      isMobileNo: e.isMobileNo),
+                    id: e.primaryBorrowerContactNumberId,
+                    type: e.primaryBorrowerContactNumberType,
+                    isInvalidContactNumber: e.invalidContactNumber ?? true,
+                    phoneNumber: e.contactNumber,
+                    isMobileNo: e.isMobileNo,
+                    isUnverified: e.isUnverified,
+                  ),
                 )
-                .toList()))
+                .toList(),currentAgeing: account.currentAgeing.toString(),openingAgeing:account.openingAgeing.toString() ))
         .toList();
   }
 

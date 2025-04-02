@@ -51,7 +51,14 @@ int kOTPResendMaxLimit = 3;
 int kDataRefreshTimerInterval = 10;
 String kDashCharacter = "-";
 String kWhiteSpaceRegex = r"^\s*$";
+String kFocucCustomerWithSpace = "Focus Customer";
 
+String kViewMap = "View Map";
+String kFILocationHistory = "FI Address";
+String kRemoveCancelledReceipts = "Remove Cancelled Receipts";
+String kCancelReceipt = "Cancel Receipt";
+
+String kFILocationLabelAndCount = "Last location";
 int kMaxAutoFinChequeNumberLength = 10;
 int kMaxFinoneChequeNumberLength = 6;
 
@@ -105,6 +112,7 @@ class ApiPageConstants {
   static const String recordPtpPage = "Record PTP";
   static const String collectPaymentPage = "Collect Payment";
   static const String accountDetailPage = "Account Detail";
+  static const String visitToBase = "Visit To Base";
 }
 
 class FileConstants {
@@ -129,6 +137,7 @@ class DateFormater {
   static const String yyyyMMddHHmmss = "yyyy-MM-dd HH:mm:ss";
   static const String ddMMMyyyyhhmma = "dd MMM yyyy | hh:mm a";
   static const String ddMMyyyyHHmmss = "dd-MM-yyyy HH:mm:ss";
+  static const String ddMMyyyyHHmm = "dd-MM-yyyy HH:mm";
 }
 
 class GoogleMapInfo {
@@ -150,4 +159,9 @@ class ClaimsConstants {
   static const String kCustomer = "Customer";
   static const String kAlphaNumericRegex = "[0-9a-zA-Z ]";
   static const String kAlphaRegex = "[a-zA-Z ]";
+  static const String k7Purpose = "7";
+  static const String k21SubPurpose = "21";
+  static const String k2Wheeler = "2 wheeler";
+  static const String kReturnToOffice = "Return to office";
+  static const String kReturnToBase = "Return to base";
 }

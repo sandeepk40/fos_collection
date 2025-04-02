@@ -328,5 +328,6 @@
   "srpTitle": "Suggested route plan",
   "yourLocation": "Your location",
   "beneficiaryAccountNo": "Beneficiary Account No",
-  "eNachAdditionalText": "Details for e-NACH will be updated in 2-3 days post customer action"
+  "eNachAdditionalText": "Details for e-NACH will be updated in 2-3 days post customer action",
+  "focusCustomer":"Focus Customer"
 }

@@ -14,6 +14,7 @@ import "package:fos_collection/features/deposition/bank_branch_deposition/domain
 import "package:fos_collection/features/deposition/bank_branch_deposition/presentation/bloc/bank_branch_deposition_bloc.dart";
 import "package:fos_collection/features/deposition/bank_branch_deposition/presentation/ui/bank_branch_deposition_screen.dart";
 import "package:fos_collection/features/deposition/bank_branch_deposition/presentation/ui/components/place_of_deposit_widget.dart";
+import "package:fos_collection/features/deposition/unbatched_deposition/domain/entities/unbatched_payment_entity.dart";
 import "package:fos_collection/features/disposition/record_ptp/data/repository_impl/undeposited_payments_repository_impl.dart";
 
 import "package:mocktail/mocktail.dart";
@@ -517,5 +518,69 @@ void main() {
     final okButton = find.text("Ok");
     expect(okButton, findsOneWidget);
     await tester.tap(okButton, warnIfMissed: false);
+  });
+
+  testWidgets(
+      "Bank Branch Deposition Screen - Select Place of Deposit Bank Failure",
+      (WidgetTester tester) async {
+    bankBranchDepositionRepositoryImpl = BankBranchDepositionRepositoryImpl(
+      networkInfo: MockNetworkConnectivityInfo(),
+      bankBranchDepositionApi: mockBankBranchDepositionSuccessApi,
+    );
+    userBankListRepositoryImpl = UserBankListRepositoryImpl(
+      networkInfo: MockNetworkConnectivityInfo(),
+      userBankListApi: mockUserBankListFailureApi,
+    );
+    mmfslBranchListRepositoryImpl = MMFSLBranchListRepositoryImpl(
+      networkInfo: MockNetworkConnectivityInfo(),
+      mffslBranchListApi: mockMmfslBranchListSuccessApi,
+    );
+    BankBranchDepositionBloc bankBranchDepositionBloc =
+        BankBranchDepositionBloc(
+      bankBranchDepositionRepository: bankBranchDepositionRepositoryImpl,
+      userBankListRepository: userBankListRepositoryImpl,
+      mmfslBranchListRepository: mmfslBranchListRepositoryImpl,
+      unDepositedPaymentsRepository: unDepositedPaymentsRepositoryImpl,
+      userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
+    );
+    BankBranchDepositionEntity bankBranchDepositionEntity =
+        BankBranchDepositionEntity(
+      payInSlipNo: "10000560120231221135119",
+      paymentMode: "CASH",
+      totalNoOfReceipts: 4,
+      payInSlipAmount: 50000,
+      latitude: "37.00043",
+      longitude: "-172.4372",
+      receiptDetails: [
+        ReceiptDataEntity(
+          accountType: "FINNONE",
+          branch: "SBI",
+          customerName: "Sanjay",
+          hpaNo: "A1",
+          receiptAmount: 50000,
+          receiptDate: "2020-02-02",
+          receiptNo: "5550000000927",
+        ),
+      ],
+    );
+    final TestableWidgetWrapper widget = TestableWidgetWrapper(
+      childWidget: BlocProvider<BankBranchDepositionBloc>(
+        create: (_) => bankBranchDepositionBloc,
+        child: BankBranchDepositionView(
+            bankBranchDepositionEntity: bankBranchDepositionEntity),
+      ),
+    );
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pump();
+    // Select Bank for Place of Deposit Radio Buttons
+    final placeOfDepositWidget =
+        find.byType(PlaceOfDepositWidget, skipOffstage: false);
+    expect(placeOfDepositWidget, findsOneWidget);
+    final kBankButton = find.byType(Radio<String>).first;
+    await tester.ensureVisible(kBankButton);
+    await tester.tap(kBankButton);
+    await tester.pumpAndSettle();
+    expect(find.byKey(BankBranchDepositionWidgetKeys.snackBar), findsOneWidget);
   });
 }

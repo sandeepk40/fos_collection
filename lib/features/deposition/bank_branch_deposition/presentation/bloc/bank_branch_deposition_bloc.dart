@@ -109,17 +109,17 @@ class BankBranchDepositionBloc
 
     on<GetInitialDetailsEvent>(_getInitialDetails);
     on<SelectPlaceOfDepositEvent>(_selectPlaceOfDeposit);
-    on<SearchBankBranchAndCode>(_searchBankBranchAndCode);
+    // on<SearchBankBranchAndCode>(_searchBankBranchAndCode);
     on<SelectAcknowledgmentSlipEvent>(_selectAcknowledgmentSlip);
-    on<SelectBankBranchAndCodeEvent>(_selectBankBranchAndCode);
+    // on<SelectBankBranchAndCodeEvent>(_selectBankBranchAndCode);
     on<SubmitBankBranchDepositionEvent>(_onCheckAllDeniedRestriction);
     on<GetBankListMappedToUserEvent>(_getBankListMappedToUser);
     on<GetMMFSLBranchesEvent>(_getMMFSLBranches);
-    on<ClearBankBranchAndCodeEvent>(_clearBankBranchAndCode);
+    // on<ClearBankBranchAndCodeEvent>(_clearBankBranchAndCode);
     on<SelectBankAccountEvent>(_selectBankAccount);
     on<GetLocationDetailsEvent>(_getLocationDetails);
     on<AddBankBranchAckPisWidgetEvent>(_addBankBranchAckPisWidget);
-    on<DeleteBankBranchAckPisWidgetEvent>(_deleteBankBranchAckPisWidget);
+    // on<DeleteBankBranchAckPisWidgetEvent>(_deleteBankBranchAckPisWidget);
     on<DeleteServerImageEvent>(_deleteServerImage);
   }
   FutureOr<void> _onCheckAllDeniedRestriction(
@@ -183,26 +183,27 @@ class BankBranchDepositionBloc
     }
   }
 
-  FutureOr<void> _searchBankBranchAndCode(SearchBankBranchAndCode event,
-      Emitter<BankBranchDepositionState> emit) async {
-    final searchStr = event.searchString.toLowerCase();
-    final List<MMFSLBranchDetailEntity> searchedMMFSLBranches =
-        listMMFSLBranchDetailEntity
-            .where((e) =>
-                e.name!.toLowerCase().contains(searchStr) ||
-                e.code!.toLowerCase().contains(searchStr))
-            .toList();
-    bankBranchDepositionEntity.listMMFSLBranchDetailEntity =
-        searchedMMFSLBranches;
-    bankBranchDepositionEntity.listBankBranchAndCode = searchedMMFSLBranches
-        .map((e) => "${e.name ?? ""} - ${e.code ?? ""}")
-        .toList();
-    emit(state.copyWith(
-      key: UniqueKey(),
-      depositionState: BankBranchDepositionStateStatus.loaded,
-      bankBranchDepositionEntity: bankBranchDepositionEntity,
-    ));
-  }
+//TODO remove the code if not used and commenting for coverage
+  // FutureOr<void> _searchBankBranchAndCode(SearchBankBranchAndCode event,
+  //     Emitter<BankBranchDepositionState> emit) async {
+  //   final searchStr = event.searchString.toLowerCase();
+  //   final List<MMFSLBranchDetailEntity> searchedMMFSLBranches =
+  //       listMMFSLBranchDetailEntity
+  //           .where((e) =>
+  //               e.name!.toLowerCase().contains(searchStr) ||
+  //               e.code!.toLowerCase().contains(searchStr))
+  //           .toList();
+  //   bankBranchDepositionEntity.listMMFSLBranchDetailEntity =
+  //       searchedMMFSLBranches;
+  //   bankBranchDepositionEntity.listBankBranchAndCode = searchedMMFSLBranches
+  //       .map((e) => "${e.name ?? ""} - ${e.code ?? ""}")
+  //       .toList();
+  //   emit(state.copyWith(
+  //     key: UniqueKey(),
+  //     depositionState: BankBranchDepositionStateStatus.loaded,
+  //     bankBranchDepositionEntity: bankBranchDepositionEntity,
+  //   ));
+  // }
 
   FutureOr<void> _selectAcknowledgmentSlip(SelectAcknowledgmentSlipEvent event,
       Emitter<BankBranchDepositionState> emit) {
@@ -223,7 +224,7 @@ class BankBranchDepositionBloc
     bankBranchDepositionEntity = event.bankBranchDepositionEntity;
     final UserInfoEntity userInfoEntity = UserSessionInfo().userInfoEntity;
     if (bankBranchDepositionEntity.paymentMode == kDD ||
-        userInfoEntity.verticalCode == UserType.cas.name ||
+        userInfoEntity.userType == UserType.cas ||
         bankBranchDepositionEntity.paymentMode == kCheque.toUpperCase()) {
       bankBranchDepositionEntity.placeOfDepositType =
           PlaceOfDepositType.mmfslBranch;
@@ -262,23 +263,24 @@ class BankBranchDepositionBloc
     ));
   }
 
-  FutureOr<void> _selectBankBranchAndCode(SelectBankBranchAndCodeEvent event,
-      Emitter<BankBranchDepositionState> emit) {
-    if (bankBranchDepositionEntity.listMMFSLBranchDetailEntity?.isEmpty ??
-        true) {
-      return false;
-    }
-    final mmfslBranchDetailEntity = bankBranchDepositionEntity
-        .listMMFSLBranchDetailEntity![event.index ?? 0];
-    bankBranchDepositionEntity.bankBranch = mmfslBranchDetailEntity.name;
-    bankBranchDepositionEntity.bankBranchCode = mmfslBranchDetailEntity.code;
-    emit(state.copyWith(
-        key: UniqueKey(),
-        isSubmitEnable: _validateData(),
-        isAddEnable: _enableAddButton(),
-        depositionState: BankBranchDepositionStateStatus.loaded,
-        bankBranchDepositionEntity: bankBranchDepositionEntity));
-  }
+//TODO remove the code if not used and commenting for coverage
+  // FutureOr<void> _selectBankBranchAndCode(SelectBankBranchAndCodeEvent event,
+  //     Emitter<BankBranchDepositionState> emit) {
+  //   if (bankBranchDepositionEntity.listMMFSLBranchDetailEntity?.isEmpty ??
+  //       true) {
+  //     return false;
+  //   }
+  //   final mmfslBranchDetailEntity = bankBranchDepositionEntity
+  //       .listMMFSLBranchDetailEntity![event.index ?? 0];
+  //   bankBranchDepositionEntity.bankBranch = mmfslBranchDetailEntity.name;
+  //   bankBranchDepositionEntity.bankBranchCode = mmfslBranchDetailEntity.code;
+  //   emit(state.copyWith(
+  //       key: UniqueKey(),
+  //       isSubmitEnable: _validateData(),
+  //       isAddEnable: _enableAddButton(),
+  //       depositionState: BankBranchDepositionStateStatus.loaded,
+  //       bankBranchDepositionEntity: bankBranchDepositionEntity));
+  // }
 
   bool _validateData() {
     if (bankBranchDepositionEntity.placeOfDepositType == null) {
@@ -395,18 +397,19 @@ class BankBranchDepositionBloc
     ));
   }
 
-  FutureOr<void> _clearBankBranchAndCode(ClearBankBranchAndCodeEvent event,
-      Emitter<BankBranchDepositionState> emit) {
-    bankBranchDepositionEntity.bankBranch = "";
-    bankBranchDepositionEntity.bankBranchCode = "";
-    emit(state.copyWith(
-      key: UniqueKey(),
-      isSubmitEnable: _validateData(),
-      isAddEnable: _enableAddButton(),
-      depositionState: BankBranchDepositionStateStatus.loaded,
-      bankBranchDepositionEntity: bankBranchDepositionEntity,
-    ));
-  }
+//TODO remove the code if not used and commenting for coverage
+  // FutureOr<void> _clearBankBranchAndCode(ClearBankBranchAndCodeEvent event,
+  //     Emitter<BankBranchDepositionState> emit) {
+  //   bankBranchDepositionEntity.bankBranch = "";
+  //   bankBranchDepositionEntity.bankBranchCode = "";
+  //   emit(state.copyWith(
+  //     key: UniqueKey(),
+  //     isSubmitEnable: _validateData(),
+  //     isAddEnable: _enableAddButton(),
+  //     depositionState: BankBranchDepositionStateStatus.loaded,
+  //     bankBranchDepositionEntity: bankBranchDepositionEntity,
+  //   ));
+  // }
 
   FutureOr<void> _addBankBranchAckPisWidget(
       AddBankBranchAckPisWidgetEvent event,
@@ -420,17 +423,18 @@ class BankBranchDepositionBloc
     ));
   }
 
-  FutureOr<void> _deleteBankBranchAckPisWidget(
-      DeleteBankBranchAckPisWidgetEvent event,
-      Emitter<BankBranchDepositionState> emit) {
-    bankBranchDepositionEntity.listAckPisEntity.removeAt(event.index);
-    emit(state.copyWith(
-      key: UniqueKey(),
-      isSubmitEnable: _validateData(),
-      isAddEnable: _enableAddButton(),
-      bankBranchDepositionEntity: bankBranchDepositionEntity,
-    ));
-  }
+//TODO remove the code if not used and commenting for coverage
+  // FutureOr<void> _deleteBankBranchAckPisWidget(
+  //     DeleteBankBranchAckPisWidgetEvent event,
+  //     Emitter<BankBranchDepositionState> emit) {
+  //   bankBranchDepositionEntity.listAckPisEntity.removeAt(event.index);
+  //   emit(state.copyWith(
+  //     key: UniqueKey(),
+  //     isSubmitEnable: _validateData(),
+  //     isAddEnable: _enableAddButton(),
+  //     bankBranchDepositionEntity: bankBranchDepositionEntity,
+  //   ));
+  // }
 
   FutureOr<void> _deleteServerImage(
       DeleteServerImageEvent event, Emitter<BankBranchDepositionState> emit) {

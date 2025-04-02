@@ -30,6 +30,7 @@ class AllocatedAccountsConstants {
   static const String kCollectionStatusText = "CollectionStatus";
   static const String kSortByText = "sortBy";
   static const int kSortOptionViewTypeIndex = 2;
+  static const int kFocusCustomerOptionViewTypeIndex = 3;
   static const String kCallStarted = "STARTED";
   static const String kCallCompleted = "COMPLETED";
   static const int kFrequencyForPeriodicCall = 20;
@@ -39,12 +40,14 @@ class AllocatedAccountsConstants {
     "Due date (Ascending)": "Duedate",
     "Due day (Ascending)": "Dueday",
     "Ageing (High to low)": "Ageing",
-    "Total Overdue Amount (High to low)": "TotalOverdueAmt"
+    "Total Overdue Amount (High to low)": "TotalOverdueAmt",
+    "AUM (High to Low)": "AUM",
   };
   static const Map<String, String> sortOrderMap = {
     "Duedate": "asc",
     "Dueday": "asc",
     "Ageing": "desc",
-    "TotalOverdueAmt": "desc"
+    "TotalOverdueAmt": "desc",
+    "AUM": "desc",
   };
 }

@@ -1,6 +1,10 @@
 import "package:dls/colors/app_color.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
+import "../../../../../../core/entity/contact_number_entity.dart";
+import "../../../../../add_contact/verify_number/presentation/ui/screens/otp_screen_add_contact.dart";
+import "../../../../../payment/presentation/ui/collect_payment_screen.dart";
+import "../../../../../payment/presentation/ui/components/type_of_mobile_number_widget.dart";
 import "../../../../../../core/constants/app_constants.dart";
 import "../../../../../../core/utils/common_utils.dart";
 import "../../../../../../core/utils/date_time_helper.dart";
@@ -34,12 +38,13 @@ import "amount_field_widget.dart";
 import "time_dropdown_widget.dart";
 import "visit_proof_widget.dart";
 
-class PTPWidgetList extends StatelessWidget {
-  PTPWidgetList(
-      {required this.listOfControls,
-      required this.state,
-      required this.onAddNewNumber,
-      this.isAllocatedUser = false});
+class PTPWidgetList extends StatefulWidget {
+  PTPWidgetList({
+    required this.listOfControls,
+    required this.state,
+    required this.onAddNewNumber,
+    this.isAllocatedUser = false,
+  });
 
   final List<String> listOfControls;
   final RecordPtpDataState state;
@@ -47,10 +52,24 @@ class PTPWidgetList extends StatelessWidget {
   final bool? isAllocatedUser;
 
   @override
+  State<PTPWidgetList> createState() => _PTPWidgetListState();
+}
+
+class _PTPWidgetListState extends State<PTPWidgetList> {
+  TypeOfMobileNumber _typeOfMobileNumber = TypeOfMobileNumber.verified;
+  @override
   Widget build(BuildContext context) {
     return Column(
-      children: _getListOfWidgets(listOfControls, context, isAllocatedUser),
+      children: _getListOfWidgets(
+          widget.listOfControls, context, widget.isAllocatedUser),
     );
+  }
+
+  bool _hasUnverifiedContact() {
+    return widget
+            .state.recordPtpEntity?.allocatedAccountEntity?.contactNumberList
+            ?.any((element) => element.isUnverified ?? false) ??
+        false;
   }
 
   List<Widget> _getListOfWidgets(List<String> listOfControls,
@@ -62,41 +81,43 @@ class PTPWidgetList extends StatelessWidget {
         case PTPMoMFields.amount:
           widgetList.add(AmountFieldWidget(
             key: RecordPTPWidgetKeys.amountWidgetKey,
-            amount: state.recordPtpEntity?.amount,
-            isError: state.fieldError?.amount == kAmountCanNotEmpty,
+            amount: widget.state.recordPtpEntity?.amount,
+            isError: widget.state.fieldError?.amount == kAmountCanNotEmpty,
           ));
           break;
         case PTPMoMFields.ptpDate:
-          if (state.recordPtpEntity?.allocatedAccountEntity?.lineOfBusiness ==
+          if (widget.state.recordPtpEntity?.allocatedAccountEntity
+                      ?.lineOfBusiness ==
                   kBFE &&
-              state.recordPtpEntity?.selectDispositionEntity?.name ==
+              widget.state.recordPtpEntity?.selectDispositionEntity?.name ==
                   kFollowUp) {
             widgetList.add(FollowUpDateCalenderWidget(
-              calenderDate: state.recordPtpEntity?.calenderDate,
+              calenderDate: widget.state.recordPtpEntity?.calenderDate,
             ));
           } else {
             widgetList.add(PTPDateWidget(
               key: RecordPTPWidgetKeys.ptpDateWidgetKey,
               dispositionName:
-                  state.recordPtpEntity?.selectDispositionEntity?.name,
-              date: state.recordPtpEntity?.date,
-              ptpDateList: state.recordPtpEntity?.ptpDateList,
+                  widget.state.recordPtpEntity?.selectDispositionEntity?.name,
+              date: widget.state.recordPtpEntity?.date,
+              ptpDateList: widget.state.recordPtpEntity?.ptpDateList,
             ));
           }
           break;
         case PTPMoMFields.time:
           widgetList.add(TimeDropdownWidget(
             key: RecordPTPWidgetKeys.timeWidgetKey,
-            selectedDate: state.recordPtpEntity?.date,
-            selectedTime: state.recordPtpEntity?.time,
+            selectedDate: widget.state.recordPtpEntity?.date,
+            selectedTime: widget.state.recordPtpEntity?.time,
           ));
           break;
         case PTPMoMFields.chooseAddress:
           widgetList.add(ContactAddressWidget(
             key: RecordPTPWidgetKeys.addressWidgetKey,
-            addressEntity:
-                state.recordPtpEntity?.allocatedAccountEntity?.addressEntity,
-            contactAddressText: state.recordPtpEntity?.contactAddressText,
+            addressEntity: widget
+                .state.recordPtpEntity?.allocatedAccountEntity?.addressEntity,
+            contactAddressText:
+                widget.state.recordPtpEntity?.contactAddressText,
             onSelectedContactAddress: (selectedIndex) {
               BlocProvider.of<RecordPtpBloc>(context).add(
                 RecordPtpFieldChangeEvent(
@@ -109,23 +130,25 @@ class PTPWidgetList extends StatelessWidget {
               collectionGlobalNavigatorKey.currentState
                   ?.push(MaterialPageRoute(builder: (context) {
                 return AddAddressScreen(
-                  addressType: CommonUtils.getAddressTypeNotAdded(state
+                  addressType: CommonUtils.getAddressTypeNotAdded(widget
+                          .state
                           .recordPtpEntity
                           ?.allocatedAccountEntity
                           ?.addressEntity ??
                       []),
-                  phoneNumber: CommonUtils.getPrimaryContactNumber(state
+                  phoneNumber: CommonUtils.getPrimaryContactNumber(widget
+                          .state
                           .recordPtpEntity
                           ?.allocatedAccountEntity
                           ?.contactNumberList ??
                       []),
-                  hpaNumber: state.recordPtpEntity?.allocatedAccountEntity
-                          ?.loanAccountNumber ??
+                  hpaNumber: widget.state.recordPtpEntity
+                          ?.allocatedAccountEntity?.loanAccountNumber ??
                       "",
-                  clusterId: state
-                          .recordPtpEntity?.allocatedAccountEntity?.clusterId ??
+                  clusterId: widget.state.recordPtpEntity
+                          ?.allocatedAccountEntity?.clusterId ??
                       "",
-                  email: state.recordPtpEntity?.allocatedAccountEntity
+                  email: widget.state.recordPtpEntity?.allocatedAccountEntity
                           ?.customerEmail ??
                       "",
                 );
@@ -142,43 +165,45 @@ class PTPWidgetList extends StatelessWidget {
         case PTPMoMFields.addComment:
           widgetList.add(AddCommentWidget(
               key: RecordPTPWidgetKeys.commentsWidgetKey,
-              comments: state.recordPtpEntity?.comments));
+              comments: widget.state.recordPtpEntity?.comments));
           break;
         case PTPMoMFields.pleaseMention:
           widgetList.add(PleaseMentionWidget(
-              mentionText: state.recordPtpEntity?.mentionText));
+              mentionText: widget.state.recordPtpEntity?.mentionText));
           break;
         case PTPMoMFields.proofOfVisitType:
-          widgetList.add(VisitProofWidget(state: state));
+          widgetList.add(VisitProofWidget(state: widget.state));
           break;
         case PTPMoMFields.imageProof:
           widgetList.add(ImageProofWidget(
               selectedProofOfImages:
-                  state.recordPtpEntity?.selectedProofOfImages ?? []));
+                  widget.state.recordPtpEntity?.selectedProofOfImages ?? []));
           break;
         case PTPMoMFields.haveYouSeenVehicle:
           widgetList.add(
             HaveYouSeenVehicleWidget(
               key: RecordPTPWidgetKeys.haveYouSeenVehicleWidgetKey,
-              state: state,
+              state: widget.state,
             ),
           );
           break;
         case PTPMoMFields.superVisorVisit:
-          if (state.recordPtpEntity?.isOffline ?? false) {
-            if ((state.recordPtpEntity?.allocatedAccountEntity?.srVisitReqStat
+          if (widget.state.recordPtpEntity?.isOffline ?? false) {
+            if ((widget.state.recordPtpEntity?.allocatedAccountEntity
+                        ?.srVisitReqStat
                         ?.toLowerCase() ==
                     kPendingRequest.toLowerCase()) ||
-                (((state.recordPtpEntity?.allocatedAccountEntity?.srVisitReqStat
-                                ?.isNotEmpty ??
+                (((widget.state.recordPtpEntity?.allocatedAccountEntity
+                                ?.srVisitReqStat?.isNotEmpty ??
                             false) &&
-                        state.recordPtpEntity?.allocatedAccountEntity
+                        widget.state.recordPtpEntity?.allocatedAccountEntity
                                 ?.srVisitReqStat
                                 ?.toLowerCase() !=
                             kPendingRequest.toLowerCase()) &&
                     DateTimeHelper.isNotExpired(
                         currentDate: DateTime.now(),
-                        futureDate: state
+                        futureDate: widget
+                                .state
                                 .recordPtpEntity
                                 ?.allocatedAccountEntity
                                 ?.srVisitStatusExpDate ??
@@ -189,29 +214,30 @@ class PTPWidgetList extends StatelessWidget {
                   selectedSupervisorVisitStatus: true));
             }
           } else {
-            if (state.recordPtpEntity?.selectSubDispositionEntity
+            if (widget.state.recordPtpEntity?.selectSubDispositionEntity
                     ?.enableSupervisorFlag ==
                 true) {
-              if (state.recordPtpEntity?.superVisorVisitStatus ==
+              if (widget.state.recordPtpEntity?.superVisorVisitStatus ==
                       SuperVisorVisitStatusTypes.disable ||
-                  state.recordPtpEntity?.superVisorVisitStatus ==
+                  widget.state.recordPtpEntity?.superVisorVisitStatus ==
                       SuperVisorVisitStatusTypes.enable) {
                 widgetList.add(
                   _getSuperVisorVisitTag(
                       ignoringStatus:
-                          state.recordPtpEntity?.superVisorVisitStatus ==
+                          widget.state.recordPtpEntity?.superVisorVisitStatus ==
                                   SuperVisorVisitStatusTypes.disable
                               ? true
                               : false,
-                      appColor: state.recordPtpEntity?.superVisorVisitStatus ==
-                              SuperVisorVisitStatusTypes.disable
-                          ? AppColor.primary_disabled_grey
-                          : AppColor.secondary_blue,
+                      appColor:
+                          widget.state.recordPtpEntity?.superVisorVisitStatus ==
+                                  SuperVisorVisitStatusTypes.disable
+                              ? AppColor.primary_disabled_grey
+                              : AppColor.secondary_blue,
                       selectedSupervisorVisitStatus:
-                          state.recordPtpEntity?.superVisorVisitStatus ==
+                          widget.state.recordPtpEntity?.superVisorVisitStatus ==
                                   SuperVisorVisitStatusTypes.disable
                               ? true
-                              : state.recordPtpEntity
+                              : widget.state.recordPtpEntity
                                       ?.selectedSupervisorVisitStatus ??
                                   false),
                 );
@@ -221,69 +247,148 @@ class PTPWidgetList extends StatelessWidget {
           break;
         case PTPMoMFields.haveYouSeenInsuranceClaimForm:
           widgetList.add(HaveYouSeenInsuranceClaimFormWidget(
-            selectedInsuranceClaimFormImages:
-                state.recordPtpEntity?.selectedInsuranceClaimFormImages ?? [],
+            selectedInsuranceClaimFormImages: widget
+                    .state.recordPtpEntity?.selectedInsuranceClaimFormImages ??
+                [],
             selectedSeenInsuranceClaimOption:
-                state.recordPtpEntity?.selectedInsuranceClaimFormOption,
+                widget.state.recordPtpEntity?.selectedInsuranceClaimFormOption,
           ));
           break;
         case PTPMoMFields.haveYouSeenFIR:
           widgetList.add(HaveYouSeenFIRCopyWidget(
-            selectedFIRImages: state.recordPtpEntity?.selectedFIRImages ?? [],
+            selectedFIRImages:
+                widget.state.recordPtpEntity?.selectedFIRImages ?? [],
             selectedSeenFIROption:
-                state.recordPtpEntity?.selectedHaveSeenFIROption,
+                widget.state.recordPtpEntity?.selectedHaveSeenFIROption,
           ));
           break;
         case PTPMoMFields.deathCertificate:
           widgetList.add(DeathCertificateImageWidget(
             selectedDeathCertificateImages:
-                state.recordPtpEntity?.selectedDeathCertificateImages ?? [],
+                widget.state.recordPtpEntity?.selectedDeathCertificateImages ??
+                    [],
           ));
           break;
         case PTPMoMFields.contactNumber:
-          widgetList.add(ContactNumbersWidget(
-            isContactVisible: state.isAddNumber ?? false,
-            key: RecordPTPWidgetKeys.contactNumberWidgetKey,
-            hintText: context.collectionCommonLocalization.selectAContactText,
-            contactNumberList: state.recordPtpEntity?.allocatedAccountEntity
-                    ?.contactNumberList ??
-                [],
-            contactNumberText:
-                (state.recordPtpEntity?.isUserHasLimitedAccess == true)
-                    ? CommonUtils.getMaskedNumber(
-                        state.recordPtpEntity?.contactNumberText ?? "")
-                    : state.recordPtpEntity?.contactNumberText,
-            onSelectedNewNumber: () {
-              onAddNewNumber?.call();
-            },
-            isContactNumberMasked:
-                state.recordPtpEntity?.isUserHasLimitedAccess,
-            onSelectedContactNumber: (selectedIndex) {
-              BlocProvider.of<RecordPtpBloc>(context).add(
-                RecordPtpFieldChangeEvent(
-                  selectField: RecordPtpFieldSelect.contact,
-                  selectedContactNumberIndex: selectedIndex,
-                ),
-              );
-            },
-          ));
+          widgetList.add(
+            Visibility(
+              visible: _hasUnverifiedContact(),
+              child: SizedBox(
+                height: 8,
+              ),
+            ),
+          );
+          widgetList.add(
+            Visibility(
+              visible: _hasUnverifiedContact(),
+              child: TypeOfMobileNumberWidget(
+                title: "Type of Mobile Number",
+                radioOptions: [
+                  TypeOfMobileNumber.verified.name,
+                  TypeOfMobileNumber.unverified.name
+                ],
+                selectedOption: _typeOfMobileNumber.name,
+                onSelected: (mobileNumber) {
+                  setState(() {
+                    if (mobileNumber == "verified") {
+                      _typeOfMobileNumber = TypeOfMobileNumber.verified;
+                      widget.state.recordPtpEntity?.contactNumberText = null;
+                    } else if (mobileNumber == "unverified") {
+                      _typeOfMobileNumber = TypeOfMobileNumber.unverified;
+                      widget.state.recordPtpEntity?.contactNumberText = null;
+                    } else {
+                      _typeOfMobileNumber = TypeOfMobileNumber.verified;
+                      widget.state.recordPtpEntity?.contactNumberText = null;
+                    }
+                  });
+                },
+              ),
+            ),
+          );
+          widgetList.add(
+            ContactNumbersWidget(
+              isUnverified: _typeOfMobileNumber == TypeOfMobileNumber.unverified
+                  ? true
+                  : false,
+              isContactVisible: widget.state.isAddNumber ?? false,
+              key: RecordPTPWidgetKeys.contactNumberWidgetKey,
+              hintText: context.collectionCommonLocalization.selectAContactText,
+              contactNumberList: widget.state.recordPtpEntity
+                      ?.allocatedAccountEntity?.contactNumberList ??
+                  [],
+              contactNumberText:
+                  (widget.state.recordPtpEntity?.isUserHasLimitedAccess == true)
+                      ? CommonUtils.getMaskedNumber(
+                          widget.state.recordPtpEntity?.contactNumberText ?? "")
+                      : widget.state.recordPtpEntity?.contactNumberText,
+              onSelectedNewNumber: () {
+                widget.onAddNewNumber?.call();
+              },
+              isContactNumberMasked:
+                  widget.state.recordPtpEntity?.isUserHasLimitedAccess,
+              onSelectedContactNumber: (selectedIndex) {
+                widget.state.recordPtpEntity?.isContactUnverified =
+                    _typeOfMobileNumber == TypeOfMobileNumber.unverified
+                        ? true
+                        : false;
+                BlocProvider.of<RecordPtpBloc>(context).add(
+                  RecordPtpFieldChangeEvent(
+                    selectField: RecordPtpFieldSelect.contact,
+                    selectedContactNumberIndex: selectedIndex,
+                  ),
+                );
+              },
+              onVerify: (ContactNumberEntity contactNumberEntity) {
+                collectionGlobalNavigatorKey.currentState?.pop();
+                collectionGlobalNavigatorKey.currentState?.push(
+                  MaterialPageRoute(
+                    builder: (context) {
+                      return OtpForAddContactScreen(
+                        mobileNumber: contactNumberEntity.phoneNumber ?? "",
+                        hpaNumber: widget.state.recordPtpEntity
+                                ?.allocatedAccountEntity?.loanAccountNumber ??
+                            "",
+                        contactNumberEntity: widget.state.recordPtpEntity
+                                ?.allocatedAccountEntity?.contactNumberList ??
+                            [],
+                        primaryAddressEntity: CommonUtils.getPrimaryAddress(
+                            widget.state.recordPtpEntity?.allocatedAccountEntity
+                                    ?.addressEntity ??
+                                []),
+                        primaryMobileNumber:
+                            CommonUtils.getPrimaryContactNumber(
+                          widget.state.recordPtpEntity?.allocatedAccountEntity
+                                  ?.contactNumberList ??
+                              [],
+                        ),
+                        verify: true,
+                        isUnverified: false,
+                      );
+                    },
+                  ),
+                );
+              },
+            ),
+          );
           break;
         case PTPMoMFields.vehicleInsurance:
           widgetList.add(VehicleInsuranceImageWidget(
             selectedVehicleInsuranceImages:
-                state.recordPtpEntity?.selectedVehicleInsuranceImages ?? [],
+                widget.state.recordPtpEntity?.selectedVehicleInsuranceImages ??
+                    [],
           ));
           break;
         case PTPMoMFields.consentLetter:
           widgetList.add(ConsentLetterImageWidget(
             selectedConsentLetterImages:
-                state.recordPtpEntity?.selectedConsentLetterImages ?? [],
+                widget.state.recordPtpEntity?.selectedConsentLetterImages ?? [],
           ));
           break;
         case PTPMoMFields.medicalReport:
           widgetList.add(MedicalReportImageWidget(
             selectedMedicalReportImages:
-                state.recordPtpEntity?.selectedMedicalReportsImages ?? [],
+                widget.state.recordPtpEntity?.selectedMedicalReportsImages ??
+                    [],
           ));
           break;
         case PTPMoMFields.fir:
@@ -291,7 +396,7 @@ class PTPWidgetList extends StatelessWidget {
             children: [
               FIRImageCopyWidget(
                   selectedFIRImages:
-                      state.recordPtpEntity?.selectedFIRImages ?? [],
+                      widget.state.recordPtpEntity?.selectedFIRImages ?? [],
                   showDivider: true),
             ],
           ));
@@ -299,13 +404,14 @@ class PTPWidgetList extends StatelessWidget {
         case PTPMoMFields.notaryAgreement:
           widgetList.add(NotaryAgreementImageWidget(
             selectedNotaryAgreementImages:
-                state.recordPtpEntity?.selectedNotaryAgreementImages ?? [],
+                widget.state.recordPtpEntity?.selectedNotaryAgreementImages ??
+                    [],
           ));
           break;
         case PTPMoMFields.govtLetterForVehicleSeize:
           widgetList.add(GovtLetterImageWidget(
             selectedGovtLetterImages:
-                state.recordPtpEntity?.selectedGovtLetterImages ?? [],
+                widget.state.recordPtpEntity?.selectedGovtLetterImages ?? [],
           ));
           break;
         default:

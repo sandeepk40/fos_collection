@@ -1,4 +1,6 @@
-class AllocatedAccountsReqEntity {
+import "package:equatable/equatable.dart";
+
+class AllocatedAccountsReqEntity extends Equatable {
   int? lastSynchDate;
   int? pageNumber;
   String? calendarDate;
@@ -23,4 +25,19 @@ class AllocatedAccountsReqEntity {
       this.calendarDate,
       this.sapCode,
       this.globalSearch});
+
+  @override
+  List<Object?> get props => [
+        lastSynchDate,
+        pageNumber,
+        pageSize,
+        filterSortAttributes,
+        additionalFilterAttributes,
+        sortOrder,
+        repoStock,
+        searchText,
+        calendarDate,
+        sapCode,
+        globalSearch
+      ];
 }

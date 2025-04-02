@@ -8,7 +8,7 @@ import "../../../../core/utils/file_handler/file_handler.dart";
 import "../../../../core/utils/common_utils.dart";
 import "../../../data_sync/outbound/data/models/record_ptp_request_mapper.dart";
 import "../../domain/entities/collect_payment_entity.dart";
-
+import "../../../../../core/utils/date_time_helper.dart" as date_time_helper;
 class CollectPaymentRequestMapper {
   late FileHandler fileHandler;
 
@@ -26,6 +26,7 @@ class CollectPaymentRequestMapper {
   static String transactionTypeDescKey = "transactionTypeDesc";
   static String insuranceTypeKey = "insuranceType";
   static String amountTobeCollectedKey = "amountTobeCollected";
+  static String dueAmount = "dueAmount";
 
   static String denominationDetailsKey =
       "denominationDetails"; // value, count, Amount
@@ -54,15 +55,24 @@ class CollectPaymentRequestMapper {
   static String depositorNameKey = "depositorName";
   static String depositorMobileNumberKey = "depositorMobileNumber";
   static String customerStateKey = "customerState";
+  static String sourceOfFund = "sourceOfFund";
+  static String sofFinnonecode = "sofFinnoneCode";
+  static String sofDesc = "sofDesc";
+  static String receiptDate = "receiptDate";
 
   // Need to confirm
   static String totalOverdueAmountKey = "totalOverdueAmount";
+
+  static String primaryContactNo = "primaryContactNo";
 
   static Map<String, dynamic> toJson(CollectionPaymentEntity paymentEntity) {
     var collectPaymentMap = paymentEntity.recordPtpEntity.toJson();
     String selectSubDispositionType =
         paymentEntity.recordPtpEntity.selectSubDispositionEntity?.name ?? "";
-
+    collectPaymentMap[primaryContactNo] = CommonUtils.getPrimaryContactNumber(
+      paymentEntity.recordPtpEntity.allocatedAccountEntity?.contactNumberList ??
+          [],
+    );
     if (selectSubDispositionType == kCash) {
       collectPaymentMap[isCashCollectedOfflineKey] = false;
       collectPaymentMap[totalNoOfCoinsAndNotesKey] =
@@ -120,6 +130,7 @@ class CollectPaymentRequestMapper {
               ? element.selectedChildName
               : "",
           amountTobeCollectedKey: element.value,
+          dueAmount: element.dueAmount ?? 0,
         };
         listTransactionDetails.add(transactionDetail);
       },
@@ -149,6 +160,13 @@ class CollectPaymentRequestMapper {
     collectPaymentMap[paymentModeKey] = paymentEntity
         .recordPtpEntity.selectSubDispositionEntity?.name
         .toUpperCase();
+    if (paymentEntity.isSourceOfFundEnable ?? false) {
+      collectPaymentMap[sourceOfFund] = {
+        sofFinnonecode: paymentEntity.sourceOfFundEntity?.code ?? "",
+        sofDesc: paymentEntity.sourceOfFundEntity?.value ?? "",
+      };
+    }
+
     return collectPaymentMap;
   }
 
@@ -163,7 +181,7 @@ class CollectPaymentRequestMapper {
     var collectPaymentMap =
         await RecordPtpRequestMapper(fileHandler: fileHandler)
             .toJson(dbModel: recordPtpDB);
-
+    collectPaymentMap[primaryContactNo] = dbModel.primaryContactNo;
     // This only for offline
     collectPaymentMap[isCashCollectedOfflineKey] = true;
 
@@ -235,6 +253,7 @@ class CollectPaymentRequestMapper {
         transactionTypeDescKey: element.transactionTypeDesc,
         insuranceTypeKey: element.insuranceType,
         amountTobeCollectedKey: element.transactionAmount,
+        dueAmount: element.dueAmount
       };
       listTransactionDetails.add(transactionDetail);
     }
@@ -273,6 +292,7 @@ class CollectPaymentRequestMapper {
       collectPaymentMap[loanAccountBranchCodeKey] =
           dbModel.loanAccountBranchCode;
     }
+    collectPaymentMap[receiptDate] = dbModel.recieptDate;
     return collectPaymentMap;
   }
 
@@ -284,44 +304,47 @@ class CollectPaymentRequestMapper {
     var recordPtpDB = await RecordPtpRequestMapper(fileHandler: fileHandler)
         .createRecordPtp(recordPtpEntity: paymentEntity.recordPtpEntity);
 
-    return CollectPaymentDB(
-      ObjectId().toString(),
-      recordPtpDB: recordPtpDB,
-      totalOverdueAmount: collectPaymentMap[totalOverdueAmountKey] as double?,
-      mobileNumber: collectPaymentMap[mobileNumberKey] as String?,
-      totalNoOfCoinsAndNotes:
-          collectPaymentMap[totalNoOfCoinsAndNotesKey] as int?,
-      totalReceivedAmount: collectPaymentMap[totalReceivedAmountKey] as double?,
-      amountToBeReturned: collectPaymentMap[amountToBeReturnedKey] as double?,
-      accountHolderName: collectPaymentMap[accountHolderNameKey] as String?,
-      accountNumber: collectPaymentMap[accountNumberKey] as String?,
-      chequeNumber: collectPaymentMap[chequeNumberKey] as String?,
-      chequeDate: collectPaymentMap[chequeDateKey] as String?,
-      ifscCode: collectPaymentMap[ifscCodeKey] as String?,
-      bankName: collectPaymentMap[bankNameKey] as String?,
-      branchId: collectPaymentMap[branchIdKey] as String?,
-      branchName: collectPaymentMap[branchNameKey] as String?,
-      ddNumber: collectPaymentMap[ddNumberKey] as String?,
-      ddDate: collectPaymentMap[ddDateKey] as String?,
-      depositorMobileNumber:
-          collectPaymentMap[depositorMobileNumberKey] as String?,
-      depositorName: collectPaymentMap[depositorNameKey] as String?,
-      customerState: collectPaymentMap[customerStateKey] as String?,
-      totalTransactionAmount:
-          collectPaymentMap[totalTransactionAmountKey] as double?,
-      loanAccountType: collectPaymentMap[loanAccountTypeKey] as String?,
-      transactions: createTransactions(collectPaymentMap[transactionDetailsKey]
-              as List<Map<String, dynamic>>? ??
-          []),
-      denominations: createDenominations(
-          collectPaymentMap[denominationDetailsKey]
-                  as List<Map<String, dynamic>>? ??
-              []),
-      paymentMode: collectPaymentMap[paymentModeKey] as String?,
-      receiptNo: (collectPaymentMap[receiptNoKey] as int?)?.toString() ?? null,
-      loanAccountBranchCode:
-          collectPaymentMap[loanAccountBranchCodeKey] as String?,
-    );
+    return CollectPaymentDB(ObjectId().toString(),
+        primaryContactNo: collectPaymentMap[primaryContactNo],
+        recordPtpDB: recordPtpDB,
+        totalOverdueAmount: collectPaymentMap[totalOverdueAmountKey] as double?,
+        mobileNumber: collectPaymentMap[mobileNumberKey] as String?,
+        totalNoOfCoinsAndNotes:
+            collectPaymentMap[totalNoOfCoinsAndNotesKey] as int?,
+        totalReceivedAmount:
+            collectPaymentMap[totalReceivedAmountKey] as double?,
+        amountToBeReturned: collectPaymentMap[amountToBeReturnedKey] as double?,
+        accountHolderName: collectPaymentMap[accountHolderNameKey] as String?,
+        accountNumber: collectPaymentMap[accountNumberKey] as String?,
+        chequeNumber: collectPaymentMap[chequeNumberKey] as String?,
+        chequeDate: collectPaymentMap[chequeDateKey] as String?,
+        ifscCode: collectPaymentMap[ifscCodeKey] as String?,
+        bankName: collectPaymentMap[bankNameKey] as String?,
+        branchId: collectPaymentMap[branchIdKey] as String?,
+        branchName: collectPaymentMap[branchNameKey] as String?,
+        ddNumber: collectPaymentMap[ddNumberKey] as String?,
+        ddDate: collectPaymentMap[ddDateKey] as String?,
+        depositorMobileNumber:
+            collectPaymentMap[depositorMobileNumberKey] as String?,
+        depositorName: collectPaymentMap[depositorNameKey] as String?,
+        customerState: collectPaymentMap[customerStateKey] as String?,
+        totalTransactionAmount:
+            collectPaymentMap[totalTransactionAmountKey] as double?,
+        loanAccountType: collectPaymentMap[loanAccountTypeKey] as String?,
+        transactions: createTransactions(
+            collectPaymentMap[transactionDetailsKey]
+                    as List<Map<String, dynamic>>? ??
+                []),
+        denominations: createDenominations(
+            collectPaymentMap[denominationDetailsKey]
+                    as List<Map<String, dynamic>>? ??
+                []),
+        paymentMode: collectPaymentMap[paymentModeKey] as String?,
+        receiptNo:
+            (collectPaymentMap[receiptNoKey] as int?)?.toString() ?? null,
+        loanAccountBranchCode:
+            collectPaymentMap[loanAccountBranchCodeKey] as String?,
+        recieptDate: date_time_helper.DateTimeHelper.getCurrentCreationDate());
   }
 
   List<CollectPaymentTransactionDB> createTransactions(
@@ -334,6 +357,7 @@ class CollectPaymentRequestMapper {
           (map[transactionTypeDescKey] as String?) ?? "",
           (map[transactionTypeCodeKey] as int?) ?? 0,
           (map[amountTobeCollectedKey] as double?) ?? 0,
+          dueAmount: (map[dueAmount] as double?) ?? 0,
           insuranceType: map[insuranceTypeKey] as String?,
         ),
       );

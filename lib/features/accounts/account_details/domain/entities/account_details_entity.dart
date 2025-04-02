@@ -1,6 +1,7 @@
 import "dart:collection";
 import "dart:core";
 import "package:equatable/equatable.dart";
+import "../../data/model/account_details_response_model.dart";
 import "account_details_alert_entity.dart";
 import "loan_bank_account_entity.dart";
 import "location_history_entity.dart";
@@ -19,6 +20,7 @@ import "legal_history_entity.dart";
 import "linked_loan_entity.dart";
 import "loan_details_entity.dart";
 import "payment_history_entity.dart";
+import "vehicle_location_entity.dart";
 
 class AccountDetailsEntity extends Equatable {
   String? hpaNumber;
@@ -46,6 +48,9 @@ class AccountDetailsEntity extends Equatable {
   DateTime? srVisitStatusDspDate;
   DateTime? srVisitStatusExpDate;
   bool? isUserHasLimitedAccess;
+  bool? isRepaymentAboveTwoLakh;
+  List<FILocationHistory>? fILocationHistory;
+  VehicleLocationEntity? vehicleLocationEntity;
 
   AccountDetailsEntity(
       {this.hpaNumber,
@@ -69,62 +74,73 @@ class AccountDetailsEntity extends Equatable {
       this.alerts,
       this.locationHistoryEntity,
       this.loanBankAccountEntity,
+      this.isRepaymentAboveTwoLakh,
       this.srVisitReqStat,
       this.srVisitStatusDspDate,
       this.isUserHasLimitedAccess,
-      this.srVisitStatusExpDate});
+      this.fILocationHistory,
+      this.srVisitStatusExpDate,
+      this.vehicleLocationEntity});
 
-  AccountDetailsEntity copyWith({
-    CustomerDetailsEntity? customerDetailsEntity,
-    List<AccordionEntity>? accordionsEntity,
-    List<String>? borrowerCoBorrowerTabs,
-    List<CoBorrowerEntity>? coBorrowerEntity,
-    List<GuarantorEntity>? guarantorEntity,
-    PaymentHistoryEntity? paymentHistoryEntity,
-    LocationHistoryEntity? locationHistoryEntity,
-    LegalHistoryEntity? legalHistoryEntity,
-    bool? isOffline,
-    bool? allocatedToCurrentUser,
-    LoanBankAccountEntity? loanBankAccountEntity,
-    String? srVisitReqStat,
-    DateTime? srVisitStatusDspDate,
-    DateTime? srVisitStatusExpDate,
-  }) {
+  AccountDetailsEntity copyWith(
+      {CustomerDetailsEntity? customerDetailsEntity,
+      List<AccordionEntity>? accordionsEntity,
+      List<String>? borrowerCoBorrowerTabs,
+      List<CoBorrowerEntity>? coBorrowerEntity,
+      List<GuarantorEntity>? guarantorEntity,
+      PaymentHistoryEntity? paymentHistoryEntity,
+      List<FILocationHistory>? fILocationHistory,
+      LocationHistoryEntity? locationHistoryEntity,
+      LegalHistoryEntity? legalHistoryEntity,
+      bool? isOffline,
+      bool? allocatedToCurrentUser,
+      LoanBankAccountEntity? loanBankAccountEntity,
+      String? srVisitReqStat,
+      DateTime? srVisitStatusDspDate,
+      DateTime? srVisitStatusExpDate,
+      bool? isRepaymentAboveTwoLakh,
+      VehicleLocationEntity? vehicleLocationEntity}) {
     return AccountDetailsEntity(
-        hpaNumber: hpaNumber ?? "",
-        loanAccountBranchCode: loanAccountBranchCode ?? "",
-        allocatedUser: allocatedUser ?? "",
-        accountType: accountType ?? "",
-        isOffline: isOffline ?? this.isOffline,
-        borrowerDetailsEntity: borrowerDetailsEntity,
-        borrowerCoBorrowerTabs:
-            borrowerCoBorrowerTabs ?? this.borrowerCoBorrowerTabs,
-        bureauHistoryEntity: bureauHistoryEntity,
-        coBorrowerEntity: coBorrowerEntity ?? this.coBorrowerEntity,
-        guarantorEntity: guarantorEntity ?? this.guarantorEntity,
-        collateralDetailsEntity: collateralDetailsEntity,
-        customerDetailsEntity:
-            customerDetailsEntity ?? this.customerDetailsEntity,
-        legalHistoryEntity: legalHistoryEntity ?? this.legalHistoryEntity,
-        linkedLoanEntity: linkedLoanEntity,
-        loanDetailsEntity: loanDetailsEntity,
-        paymentHistoryEntity: paymentHistoryEntity ?? this.paymentHistoryEntity,
-        accordionsEntity: accordionsEntity ?? this.accordionsEntity,
-        allocatedToCurrentUser:
-            allocatedToCurrentUser ?? this.allocatedToCurrentUser,
-        alerts: alerts,
-        locationHistoryEntity:
-            locationHistoryEntity ?? this.locationHistoryEntity,
-        loanBankAccountEntity:
-            loanBankAccountEntity ?? this.loanBankAccountEntity,
-        srVisitReqStat: srVisitReqStat ?? this.srVisitReqStat,
-        srVisitStatusDspDate: srVisitStatusDspDate ?? this.srVisitStatusDspDate,
-        isUserHasLimitedAccess: isUserHasLimitedAccess ?? false,
-        srVisitStatusExpDate:
-            srVisitStatusExpDate ?? this.srVisitStatusExpDate);
+      hpaNumber: hpaNumber ?? "",
+      loanAccountBranchCode: loanAccountBranchCode ?? "",
+      allocatedUser: allocatedUser ?? "",
+      accountType: accountType ?? "",
+      isOffline: isOffline ?? this.isOffline,
+      borrowerDetailsEntity: borrowerDetailsEntity,
+      borrowerCoBorrowerTabs:
+          borrowerCoBorrowerTabs ?? this.borrowerCoBorrowerTabs,
+      bureauHistoryEntity: bureauHistoryEntity,
+      coBorrowerEntity: coBorrowerEntity ?? this.coBorrowerEntity,
+      guarantorEntity: guarantorEntity ?? this.guarantorEntity,
+      collateralDetailsEntity: collateralDetailsEntity,
+      customerDetailsEntity:
+          customerDetailsEntity ?? this.customerDetailsEntity,
+      legalHistoryEntity: legalHistoryEntity ?? this.legalHistoryEntity,
+      linkedLoanEntity: linkedLoanEntity,
+      loanDetailsEntity: loanDetailsEntity,
+      paymentHistoryEntity: paymentHistoryEntity ?? this.paymentHistoryEntity,
+      accordionsEntity: accordionsEntity ?? this.accordionsEntity,
+      allocatedToCurrentUser:
+          allocatedToCurrentUser ?? this.allocatedToCurrentUser,
+      alerts: alerts,
+      locationHistoryEntity:
+          locationHistoryEntity ?? this.locationHistoryEntity,
+      loanBankAccountEntity:
+          loanBankAccountEntity ?? this.loanBankAccountEntity,
+      srVisitReqStat: srVisitReqStat ?? this.srVisitReqStat,
+      srVisitStatusDspDate: srVisitStatusDspDate ?? this.srVisitStatusDspDate,
+      isUserHasLimitedAccess: isUserHasLimitedAccess ?? false,
+      srVisitStatusExpDate: srVisitStatusExpDate ?? this.srVisitStatusExpDate,
+      fILocationHistory: fILocationHistory ?? this.fILocationHistory,
+      isRepaymentAboveTwoLakh:
+          isRepaymentAboveTwoLakh ?? this.isRepaymentAboveTwoLakh,
+      vehicleLocationEntity:
+          vehicleLocationEntity ?? this.vehicleLocationEntity,
+    );
   }
 
-  List<AccordionEntity>? getAccordions({bool? paymentHistoryExpand = false}) {
+  List<AccordionEntity>? getAccordions(
+      {bool? paymentHistoryExpand = false, bool? isOffline = false}) {
     accordionsEntity = [
       AccordionEntity(
           isEnable: true,
@@ -161,6 +177,16 @@ class AccountDetailsEntity extends Equatable {
           isExpanded: false,
           title: kLocationHistoryLabel,
           accordionType: AccAccordionType.locationHistory),
+      AccordionEntity(
+          isEnable: !(isOffline ?? true),
+          isExpanded: false,
+          title: kFILocationHistoryLabel,
+          accordionType: AccAccordionType.fILocationHistory),
+      AccordionEntity(
+          isEnable: true,
+          isExpanded: false,
+          title: kVehicleLocationHistoryLabel,
+          accordionType: AccAccordionType.vehicleLocationHistory),
       AccordionEntity(
           isEnable: true,
           isExpanded: false,
@@ -218,6 +244,10 @@ class AccountDetailsEntity extends Equatable {
   }
 
   @override
-  List<Object?> get props =>
-      [accordionsEntity, paymentHistoryEntity, loanBankAccountEntity];
+  List<Object?> get props => [
+        accordionsEntity,
+        paymentHistoryEntity,
+        loanBankAccountEntity,
+        vehicleLocationEntity
+      ];
 }

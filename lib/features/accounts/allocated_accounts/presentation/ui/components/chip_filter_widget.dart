@@ -13,14 +13,16 @@ import "../../../../account_filter/presentation/ui/filter_screen.dart";
 
 class ChipFilterWidget extends StatelessWidget {
   const ChipFilterWidget(
-      this.filterListWithSelectedItems,
-      this.collectionStatusList,
-      this.selectedFilterCount,
-      this.searchFilterModel,
-      this.selectedFilterClosure,
-      this.updateSelectedFiltersClosure,
-      this.onCloseFilter,
-      {super.key});
+    this.filterListWithSelectedItems,
+    this.collectionStatusList,
+    this.selectedFilterCount,
+    this.searchFilterModel,
+    this.selectedFilterClosure,
+    this.updateSelectedFiltersClosure,
+    this.onCloseFilter, {
+    super.key,
+    this.isSortByRequired,
+  });
 
   final List<CategoryEntity> filterListWithSelectedItems;
   final List<SubCategoryEntity>? collectionStatusList;
@@ -30,6 +32,7 @@ class ChipFilterWidget extends StatelessWidget {
   final Function(List<CategoryEntity> selectedCategory)
       updateSelectedFiltersClosure;
   final Function() onCloseFilter;
+  final bool? isSortByRequired;
 
   final borderWidth = Constants.kSize1_2;
   final spaceBetweenItems = Constants.kSize10;
@@ -54,23 +57,30 @@ class ChipFilterWidget extends StatelessWidget {
                 child: FilterChipWidget(
                     filterCategory: searchFilterModel?.filterItem,
                     selectedFilterCount: selectedFilterCount)),
-            SizedBox(width: spaceBetweenItems),
-            GestureDetector(
-                key: AllocatedAccountsWidgetKeys.sortChipKey,
-                onTap: () {
-                  _tapOnFilterOrSortChip(
-                      1, context, filterListWithSelectedItems);
-                },
-                child: FilterChipWidget(
-                    filterCategory: searchFilterModel?.sortItem)),
-            SizedBox(width: spaceBetweenItems),
+            Visibility(
+                visible: isSortByRequired ?? true,
+                child: Row(
+                  children: [
+                    SizedBox(width: spaceBetweenItems),
+                    GestureDetector(
+                        key: AllocatedAccountsWidgetKeys.sortChipKey,
+                        onTap: () {
+                          _tapOnFilterOrSortChip(
+                              1, context, filterListWithSelectedItems);
+                        },
+                        child: FilterChipWidget(
+                            filterCategory: searchFilterModel?.sortItem)),
+                    SizedBox(width: spaceBetweenItems),
+                  ],
+                )),
             GestureDetector(
                 key: AllocatedAccountsWidgetKeys.sortFilterByFEKey,
                 onTap: () {
                   _tapOnFilterOrSortChip(
                       2, context, filterListWithSelectedItems);
                 },
-                child: searchFilterModel?.filterByFeItem != null
+                child: searchFilterModel?.filterByFeItem != null &&
+                        isSortByRequired == true
                     ? Row(children: [
                         FilterChipWidget(
                           filterCategory: searchFilterModel?.filterByFeItem!,

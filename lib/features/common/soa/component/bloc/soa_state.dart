@@ -2,10 +2,12 @@ import "package:equatable/equatable.dart";
 
 enum SOAStatus {
   initial,
+  autofinInitial,
   success,
   loading,
   failure,
   none,
+  noDataFound
 }
 
 abstract class SOAState extends Equatable {

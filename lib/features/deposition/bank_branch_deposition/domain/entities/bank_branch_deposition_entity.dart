@@ -200,7 +200,7 @@ class BankBranchDepositionEntity with EquatableMixin {
         paymentMode == kDD ||
         userInfoEntity.isUserHasLimitedAccess ||
         (isCashCollectedOffline ?? false) ||
-        (userInfoEntity.verticalCode == UserType.cas.name)) {
+        (userInfoEntity.userType == UserType.cas)) {
       return [kMMFSLBranch];
     } else {
       return [kBank, kMMFSLBranch];
@@ -224,7 +224,7 @@ class BankBranchDepositionEntity with EquatableMixin {
             paymentMode == kDD ||
             userInfoEntity.isUserHasLimitedAccess ||
             (isCashCollectedOffline ?? false) ||
-            (userInfoEntity.verticalCode == UserType.cas.name))
+            (userInfoEntity.userType == UserType.cas))
         ? false
         : true;
   }

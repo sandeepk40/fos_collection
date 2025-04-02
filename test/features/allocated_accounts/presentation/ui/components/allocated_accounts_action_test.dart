@@ -3,6 +3,8 @@ import "dart:ui";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/core/entity/contact_number_entity.dart";
+import "package:fos_collection/features/accounts/account_details/data/repository_imp/account_details_repository_impl.dart";
+import "package:fos_collection/features/accounts/account_details/domain/repositories/account_details_repository.dart";
 import "package:fos_collection/features/accounts/account_details/presentation/ui/accounts_details_screen.dart";
 import "package:fos_collection/features/accounts/account_filter/data/datasource/remote/allocated_accounts_filters_remote_datasource.dart";
 import "package:fos_collection/features/accounts/account_filter/data/repository_imp/allocated_accounts_filters_repository_impl.dart";
@@ -25,6 +27,9 @@ import "../../../../common/account/mock_data/mock_allocated_accounts_remote_data
 
 class MockUserInfoRepository extends Mock implements UserInfoRepository {}
 
+class MockAccountDetailsRepository extends Mock
+    implements AccountDetailsRepository {}
+
 void main() async {
   late AllocatedAccountsActions allocatedAccountsActions;
   late MockOnlineCallApi mockOnlineCallApi;
@@ -39,6 +44,7 @@ void main() async {
   late CallStatusRepositoryImpl callStatusRepositoryImpl;
   late MockAllocatedAccountSyncDBSource mockAllocatedAccountSyncDBSource;
   late MockUserInfoRepository mockUserInfoRepository;
+  late MockAccountDetailsRepository mockAccountDetailsRepository;
   UserInfoEntity userInfoEntity = UserInfoEntity(
       name: "Swapnil",
       branchCode: "HO",
@@ -79,6 +85,7 @@ void main() async {
         allocatedAccountApi: mockAllocatedAccountSuccessApi,
         dbSource: mockAllocatedAccountSyncDBSource,
         accountListingDbDataSource: mockAllocatedAccountsDbSource);
+    mockAccountDetailsRepository = MockAccountDetailsRepository();
     onlineCallRepositoryImpl = OnlineCallRepositoryImpl(
         networkInfo: MockNetworkConnectivityInfo(),
         onlineCallApi: mockOnlineCallApi);
@@ -108,6 +115,7 @@ void main() async {
         accountListingRepo: accountsRepositoryImpl,
         filterRepositoryRepo: filterRepositoryImpl,
         onlineCallRepo: onlineCallRepositoryImpl,
+        accountDetailsRepository: mockAccountDetailsRepository,
         callStatusRepository: callStatusRepositoryImpl);
 
     final widget = TestableWidgetWrapperWithoutNavigator(
@@ -146,6 +154,7 @@ void main() async {
       filterRepositoryRepo: filterRepositoryImpl,
       onlineCallRepo: onlineCallRepositoryImpl,
       callStatusRepository: callStatusRepositoryImpl,
+      accountDetailsRepository: mockAccountDetailsRepository,
     );
 
     final widget = TestableWidgetWrapperWithoutNavigator(
@@ -177,6 +186,7 @@ void main() async {
       filterRepositoryRepo: filterRepositoryImpl,
       onlineCallRepo: onlineCallRepositoryImpl,
       callStatusRepository: callStatusRepositoryImpl,
+      accountDetailsRepository: mockAccountDetailsRepository,
     );
 
     final widget = TestableWidgetWrapperWithoutNavigator(

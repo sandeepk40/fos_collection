@@ -21,6 +21,11 @@ import "../../../../common/account/domain/repositories/call_status_repository.da
 import "../../../../common/account/domain/repositories/online_call_repository.dart";
 import "package:database/collection/data_sync/allocated_accounts_filters_db_datasource.dart";
 import "../../../../common/user/data/models/user_info_response_model.dart";
+import "../../../account_details/data/datasource/remote/account_details_api.dart";
+import "../../../account_details/data/model/account_details_request_model.dart";
+import "../../../account_details/data/repository_imp/account_details_repository_impl.dart";
+import "../../../account_details/domain/entities/account_details_entity.dart";
+import "../../../account_details/domain/repositories/account_details_repository.dart";
 import "../../../account_filter/data/datasource/remote/allocated_accounts_filters_remote_datasource.dart";
 import "../../../account_filter/data/repository_imp/allocated_accounts_filters_repository_impl.dart";
 import "../../../account_filter/domain/repositories/allocated_accounts_filters_repository.dart";
@@ -40,6 +45,7 @@ class AllocatedAccountsBloc
   late AllocatedAccountsRepository accountListingRepository;
   late AllocatedAccountsFiltersRepository filterRepository;
   late NetworkConnectivityInfo connectivityInfo;
+  late AccountDetailsRepository accountDetailsRepository;
 
   int currentPage = 1;
   int counter = 0;
@@ -59,6 +65,7 @@ class AllocatedAccountsBloc
   AllocatedAccountsBloc({
     AllocatedAccountsRepository? accountListingRepo,
     AllocatedAccountsFiltersRepository? filterRepositoryRepo,
+    AccountDetailsRepository? accountDetailsRepository,
     OnlineCallRepository? onlineCallRepo,
     CallStatusRepository? callStatusRepository,
     NetworkConnectivityInfo? connectivityInfo,
@@ -71,6 +78,12 @@ class AllocatedAccountsBloc
             accountListingDbDataSource: AllocatedAccountsDbDataSourceImpl(),
             allocatedAccountApi:
                 AllocatedAccountApi(CollectionNetworkClient().dio));
+    this.accountDetailsRepository = accountDetailsRepository ??
+        AccountDetailsRepositoryImpl(
+            accountListingDbDataSource: AllocatedAccountsDbDataSourceImpl(),
+            networkInfo: NetworkConnectivityInfo(),
+            accountDetailsApi:
+                AccountDetailsApi(CollectionNetworkClient().dio));
     filterRepository = filterRepositoryRepo ??
         AllocatedAccountsFiltersRepositoryImpl(
             AllocatedAccountsFiltersDataSourceImpl(),
@@ -84,6 +97,23 @@ class AllocatedAccountsBloc
     on<UpdateSelectedCollectionChipEvent>(_onCollectionChipTapped);
     on<UpdateDataOnApplyFilterEvent>(_onApplyFilterDataUpdateEvent);
     on<FilterRefreshEvent>(_onFilterRefreshEvent);
+    on<OnLinkedLoanTapEvent>(_onLinkedLoanTapEvent);
+  }
+
+  FutureOr<void> _onLinkedLoanTapEvent(OnLinkedLoanTapEvent event,
+      Emitter<AllocatedAccountsWithFilterDataState> emit) async {
+    emit(state.copyWith(status: AllocatedAccountsStatus.linkedloanLoading));
+    final Result<AccountDetailsEntity> result =
+        await accountDetailsRepository.fetchAccountDetails(
+            accountDetailsRequestModel:
+                AccountDetailsRequestModel(hpaNumber: event.hpa));
+    if (result is Success<AccountDetailsEntity>) {
+      emit(state.copyWith(
+          status: AllocatedAccountsStatus.linkedLoan,
+          accountDetailsEntity: result.data));
+    } else if (result is Fail) {
+      emit(state.copyWith(status: AllocatedAccountsStatus.linkedloanCloseLoading));
+    }
   }
 
   //Page Load first event

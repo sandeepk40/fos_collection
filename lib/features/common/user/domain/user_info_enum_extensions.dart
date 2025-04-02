@@ -16,11 +16,13 @@ extension UserTypeExtension on UserType {
       case UserType.cas:
       case UserType.cnp:
       case UserType.cbd:
+      case UserType.cam:
       case UserType.rpv:
-      case UserType.rcv3:
+      case UserType.rcv:
       case UserType.rtl:
       case UserType.ccc:
-      case UserType.lrm:
+      case UserType.ldl:
+      case UserType.lgl:
         return UserRole.collections;
       case UserType.bpl:
       case UserType.b2w:

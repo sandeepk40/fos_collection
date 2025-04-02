@@ -38,11 +38,14 @@ class QuickUtilitiesDetails extends StatelessWidget {
       menu: QuickUtilMenu.account,
     ),
     QuickUtilitiesModel(
+      menu: QuickUtilMenu.focusCustomer,
+    ),
+    QuickUtilitiesModel(
       menu: QuickUtilMenu.rollRate,
     ),
     QuickUtilitiesModel(
       menu: QuickUtilMenu.calendar,
-    ),
+    )
   ];
 
   QuickUtilitiesDetails(
@@ -78,6 +81,11 @@ class QuickUtilitiesDetails extends StatelessWidget {
               onTap: () {
                 if (!(menuList[index].menu == QuickUtilMenu.rollRate &&
                     !isOnline)) {
+                  if (menuList[index].menu == QuickUtilMenu.focusCustomer &&
+                      isOnline == false) {
+                    return;
+                  }
+
                   onPressedTile(menuList[index].menu);
                 }
               },
@@ -165,6 +173,8 @@ class ImageTextWithColumnWidget extends StatelessWidget {
         return context.collectionCommonLocalization.rollRate;
       case QuickUtilMenu.calendar:
         return context.collectionCommonLocalization.myCalender;
+      case QuickUtilMenu.focusCustomer:
+        return context.allocatedAccountLocalization.focusCustomer;
     }
   }
 
@@ -187,6 +197,12 @@ class ImageTextWithColumnWidget extends StatelessWidget {
             FOSIcons.roll_rate);
       case QuickUtilMenu.calendar:
         return Icon(color: AppColors.primaryDarkBlack, FOSIcons.calendar);
+      case QuickUtilMenu.focusCustomer:
+        return Icon(
+            color: isOnline
+                ? AppColors.primaryDarkBlack
+                : AppColors.primaryDisabledGrey,
+            FOSIcons.assignment);
     }
   }
 }

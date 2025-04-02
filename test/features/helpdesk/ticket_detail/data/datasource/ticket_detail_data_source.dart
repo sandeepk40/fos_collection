@@ -15,8 +15,15 @@ final ticketDetailSucsessResponse = json.decode('''{
         "issueSubType": "Technical error",
         "issueType": "Deep technical error",
         "createdOn": "23 May 2023",
+        "initialComment":"initial comments",
+        "finalComment":"final comment",
         "attachments": [
-          
+          {
+            "attachmentURL":"",
+            "contentType":"image",
+            "createdAt":"23 May 2023",
+            "name":"attachment.img"
+          }
         ],
         "status": "OPEN"}
   },

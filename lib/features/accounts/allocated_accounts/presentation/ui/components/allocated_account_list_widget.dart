@@ -9,12 +9,16 @@ class AllocatedAccountsListWidget extends StatelessWidget {
   final ScrollController scrollController;
   final bool loadMore;
   final AllocatedAccountsActions? allocatedAccountsActions;
+  final bool? acceptanceAllocation;
+  final bool? isFocusCustomer;
 
   const AllocatedAccountsListWidget(
       {super.key,
       required this.listAccounts,
       required this.scrollController,
       required this.loadMore,
+      this.isFocusCustomer,
+      this.acceptanceAllocation = false,
       this.allocatedAccountsActions});
 
   @override
@@ -29,6 +33,8 @@ class AllocatedAccountsListWidget extends StatelessWidget {
           accountName: listAccounts[index].accountName,
           loanAccountNumber: listAccounts[index].loanAccountNumber,
           amount: listAccounts[index].amount,
+          isFocusCustomer: isFocusCustomer,
+          focusCustomerTag: listAccounts[index].focusCustomerTag,
           currentDemand: CommonUtils.formatAmountWithCommas(
               listAccounts[index].currentDemand ?? 0),
           riskType: listAccounts[index].riskType,
@@ -42,6 +48,10 @@ class AllocatedAccountsListWidget extends StatelessWidget {
           riskRatingColor: listAccounts[index].riskRatingColor!,
           contactNumberEntity: listAccounts[index].contactNumberList ?? [],
           is3BrokenPTP: listAccounts[index].is3BrokenPTP ?? false,
+          hasLinkedLoan: listAccounts[index].hasLinkedLoan ?? false,
+          acceptanceAllocation: acceptanceAllocation,
+          openAgeing: listAccounts[index].openingAgeing,
+          currentAgeing: listAccounts[index].currentAgeing,
           onTapCard: () {
             allocatedAccountsActions?.onCardTap(
                 loanAccountNumber: listAccounts[index].loanAccountNumber,

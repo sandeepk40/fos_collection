@@ -1,8 +1,14 @@
 import "package:clock/clock.dart";
 import "package:database/collection/remote_config/remote_config_db_source_impl.dart";
+import "package:flutter/services.dart";
 import "package:flutter_test/flutter_test.dart";
+import "package:fos_collection/features/claims/add_claims/data/model/submit_claims_request_model.dart";
+import "package:fos_collection/features/claims/add_claims/data/model/submit_claims_response_model.dart";
+import "package:fos_collection/features/claims/add_claims/domain/repositories/add_claims_repository.dart";
 import "package:fos_collection/features/collection_dashboard/presentation/bloc/collection_dashboard_bloc.dart";
 import "package:fos_collection/features/common/services/data/respository_impl/common_service_repository_impl.dart";
+import "package:fos_collection/features/common/services/domain/entity/remote_config_entity.dart";
+import "package:fos_collection/features/common/services/domain/repository/remote_config_repository.dart";
 import "package:fos_collection/features/common/services/remote_config/remote_config_manager_impl.dart";
 import "package:fos_collection/features/common/user/user_info_imports.dart";
 import "package:fos_collection/features/data_sync/inbound/data/repository_impl/config_master_data_repository_impl.dart";
@@ -10,13 +16,12 @@ import "package:fos_collection/features/data_sync/inbound/domain/entities/ptp_mo
 import "package:fos_collection/features/data_sync/inbound/domain/repository/ptp_mom_master_data_repository.dart";
 import "package:fos_collection/features/data_sync/outbound/domain/repository/isolate_outbound_sync_manager.dart";
 import "package:fos_collection/features/notifications/domain/repositories/notifications_repository.dart";
+import "package:fos_mobile_common/fos_mobile_common.dart";
 import "package:mocktail/mocktail.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
 import "package:fos_collection/features/data_sync/inbound/domain/repository/allocated_accountsync_manager.dart";
 import "package:storage/storage.dart";
-
-import "home_screen_bloc_test.dart";
 
 class MockNetworkConnectivityInfo extends Mock
     implements NetworkConnectivityInfo {}
@@ -43,10 +48,50 @@ class MockStorage extends Mock implements Storage {}
 
 class MockRemoteConfigService extends Mock implements RemoteConfigManagerImpl {}
 
+class MockUrlLanucher extends Mock implements URLLauncherHelper {}
+
 class MockRemoteConfigDataDBSource extends Mock
     implements RemoteConfigDataDBSource {}
 
 class MockUserInfoRepository extends Mock implements UserInfoRepository {}
+
+class MockAddClaimsRepository extends Mock implements AddClaimsRepository {
+  @override
+  Future<Result<SubmitClaimsResponseModel>> addUserClaimsData(
+      {required SubmitClaimsRequest submitClaimsRequestModel}) {
+    return Future.value(
+        Success(SubmitClaimsResponseModel(data: "success", status: "success")));
+  }
+}
+
+class MockRemoteConfigRepository extends Mock
+    implements RemoteConfigRepository {
+  @override
+  Future<Result<bool>> storeRemoteConfigData() {
+    return Future.value(Success(true));
+  }
+
+  @override
+  Future<RemoteConfigEntity> getRemoteConfigData() {
+    // TODO: implement getRemoteConfigData
+    return Future.value(RemoteConfigEntity(
+        forceUpdate: true,
+        forceUpdateTitle: "",
+        maintanceTitle: "",
+        refreshCollectionData: false,
+        offlineMode: true,
+        fosAppMaintanceMode: false,
+        enableRootDetection: false,
+        enableDaemonApp: false,
+        clientId: "",
+        clientSecret: "",
+        smsNumber: "",
+        demonAppVersion: 1,
+        cashDueDayMaxLimit: 2,
+        chequeDdDueDayMaxLimit: 4,
+        isAppInaccessible: false));
+  }
+}
 
 void main() {
   late MockNetworkConnectivityInfo mockNetworkConnectivityInfo;
@@ -57,8 +102,21 @@ void main() {
   late MockCommonServiceRepository mockCommonServiceRepository;
   late MockIsolateOutboundSyncManager mockIsolateOutboundSyncManager;
   late MockConfigMasterDataRepository mockConfigMasterDataRepository;
+  late MockAddClaimsRepository mockAddClaimsRepository;
   late MockStorage mockStorage;
   late MockUserInfoRepository mockUserInfoRepository;
+  late MockUrlLanucher mockUrlLanucher;
+
+  void locationPluginMethod() {
+    final gelocatorChannel = MethodChannel("flutter.baseflow.com/geolocator");
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(gelocatorChannel, (methodCall) async {
+      if (methodCall.method == "getCurrentPosition") {
+        return true; // set initial values here if desired
+      }
+      return null;
+    });
+  }
 
   setUp(() {
     mockNetworkConnectivityInfo = MockNetworkConnectivityInfo();
@@ -69,7 +127,10 @@ void main() {
     mockIsolateOutboundSyncManager = MockIsolateOutboundSyncManager();
     mockConfigMasterDataRepository = MockConfigMasterDataRepository();
     mockUserInfoRepository = MockUserInfoRepository();
+    mockAddClaimsRepository = MockAddClaimsRepository();
     mockStorage = MockStorage();
+    mockUrlLanucher = MockUrlLanucher();
+    locationPluginMethod();
     bloc = CollectionDashboardBloc(
         connectivityInfo: mockNetworkConnectivityInfo,
         accountSyncManager: mockAllocatedAccountSyncManager,
@@ -79,12 +140,11 @@ void main() {
         isolateOutboundSyncManager: mockIsolateOutboundSyncManager,
         configMasterDataRepository: mockConfigMasterDataRepository,
         localStorage: mockStorage,
-        userInfoRepository: mockUserInfoRepository);
+        addClaimsRepository: mockAddClaimsRepository,
+        remoteConfigRepository: MockRemoteConfigRepository(),
+        userInfoRepository: mockUserInfoRepository, urlLauncherHelper: mockUrlLanucher);
   });
 
-  tearDown(() {
-    bloc.close();
-  });
   UserInfoEntity userInfoEntity = UserInfoEntity(
       name: "Swapnil",
       branchCode: "HO",
@@ -93,7 +153,7 @@ void main() {
       emailId: "AGARWALLA.ROHIT@MAHINDRA.COM",
       mobileNo: "9678006780");
 
-  /* test("initial state is correct", () {
+  test("initial state is correct", () {
     expect(
         bloc.state,
         equals(CollectionDashboardDataState(
@@ -318,5 +378,25 @@ void main() {
 
     //action
     bloc.add(StartAccountSyncEvent());
-  });*/
+  });
+
+  test("bloc should emit visit to branch success on api success", () async {
+    // Arrange: Stubbing
+
+    when(() => mockNetworkConnectivityInfo.isInternetAvailable())
+        .thenAnswer((_) => Future.value(true));
+
+    //assert Later
+    final expectedStates = [
+      CollectionDashboardDataState(
+          status: CollectionDashboardStatus.initial,
+          isShowLoader: true,
+          tabIndex: 0),
+    ];
+    bloc.add(VisitToBaseUploadEvent(callbackFunction: () {}));
+
+    expectLater(bloc.stream, emitsInOrder(expectedStates));
+
+    //action
+  });
 }

@@ -33,7 +33,9 @@ import "../../../../common/latlong/data/model/lat_long_response_model.dart";
 import "../../../../common/latlong/data/repository_imp/lat_long_repository_impl.dart";
 import "../../../../common/latlong/domain/repositories/lat_long_repository.dart";
 import "../../../../common/services/data/respository_impl/battery_manager_impl.dart";
+import "../../../../common/services/data/respository_impl/remote_config_repository_impl.dart";
 import "../../../../common/services/domain/repository/battery_manager.dart";
+import "../../../../common/services/domain/repository/remote_config_repository.dart";
 import "../../../../common/user/domain/entities/user_info_entity.dart";
 import "../../../../common/user_location/data/local/user_location_db_data_source.dart";
 import "../../data/datasource/remote/get_qr_data_api.dart";
@@ -72,6 +74,7 @@ import "../../domain/entities/customer_details_entity.dart";
 import "../../domain/entities/get_statcard_entity.dart";
 import "../../domain/entities/legal_history_entity.dart";
 import "../../domain/entities/payment_history_entity.dart";
+import "../../domain/entities/vehicle_location_entity.dart";
 import "../../domain/repositories/account_details_repository.dart";
 import "../../domain/repositories/get_statcard_repository.dart";
 import "../../domain/repositories/legal_history_repository.dart";
@@ -112,6 +115,7 @@ class AccountDetailsBloc
   late RecordPaymentPrintRepository? recordPaymentPrintRepository;
   late UserLocationDbDataSourceImpl userLocationDbDataSourceImpl;
   late PennyDropRepository pennyDropRepository;
+  late RemoteConfigRepository? remoteConfigRepository;
   final BatteryManager _batteryManager;
 
   AccountDetailsBloc({
@@ -127,6 +131,7 @@ class AccountDetailsBloc
     GetStatCardRepository? getStatCardRepository,
     PennyDropRepository? pennyDropRepository,
     BatteryManager? batteryManager,
+    RemoteConfigRepository? remoteConfigRepo,
   })  : _batteryManager = batteryManager ?? BatteryManagerImpl(),
         super(AccountDetailsDataState(
             status: AccountDetailStatus.initial,
@@ -165,6 +170,7 @@ class AccountDetailsBloc
             accountListingDbDataSource: AllocatedAccountsDbDataSourceImpl(),
             paymentHistoryApi:
                 PaymentHistoryApi(CollectionNetworkClient().dio));
+    remoteConfigRepository = remoteConfigRepo ?? RemoteConfigRepositoryImpl(); // RemoteConfigRepositoryImpl
     resendReceiptRepository = resendReceiptRepo ??
         ResendReceiptRepositoryImpl(
             networkInfo: NetworkConnectivityInfo(),
@@ -284,6 +290,11 @@ class AccountDetailsBloc
     var accountDetailsEntity =
         state.accountDetailsEntity?.copyWith(accordionsEntity: accordions);
 
+    if (event.accordionType == AccAccordionType.vehicleLocationHistory) {
+      await _getVehicleLocationHistory(emit, accountDetailsEntity!);
+      return;
+    }
+
     if (event.accordionType == AccAccordionType.paymentHistory &&
         event.isExpanded &&
         (accountDetailsEntity?.paymentHistoryEntity == null ||
@@ -359,6 +370,7 @@ class AccountDetailsBloc
         checkLimitedAccess(entity: accountDetailsEntity.guarantorEntity ?? []);
     contactNumberListEntity =
         accEntity.borrowerDetailsEntity?.contactNumbers ?? [];
+    accountDetailsEntity.fILocationHistory = accEntity.fILocationHistory ?? [];
     CustomerDetailsEntity? customerDetailsEntity =
         accountDetailsEntity.customerDetailsEntity;
     customerDetailsEntity = customerDetailsEntity?.copyWith(
@@ -375,7 +387,7 @@ class AccountDetailsBloc
         legalHistoryEntity: legalHistoryEntity,
         customerDetailsEntity: customerDetailsEntity,
         accordionsEntity: accountDetailsEntity.getAccordions(
-            paymentHistoryExpand: paymentHistoryExpand),
+            paymentHistoryExpand: paymentHistoryExpand,isOffline: accountDetailsEntity.isOffline),
         borrowerCoBorrowerTabs:
             accountDetailsEntity.getBorrowerCoBorrowerTabs());
     emit(state.copyWith(
@@ -691,6 +703,10 @@ class AccountDetailsBloc
     }
   }
 
+  Future<String?>getPDDUrl() async{
+    final pddUrl = (await remoteConfigRepository?.getRemoteConfigData())?.pddUrl;
+    return pddUrl;
+  }
   FutureOr<void> _getLatLong(
       GetLatLongEvent event, Emitter<AccountDetailsDataState> emit) async {
     emit(state.copyWith(status: AccountDetailStatus.latLongLoading));
@@ -988,5 +1004,37 @@ class AccountDetailsBloc
     emit(state.copyWith(
         status: AccountDetailStatus.alertExpansionCollapse,
         isAlertListExpanded: !(event.isAlertListExpanded ?? false)));
+  }
+
+  Future<void> _getVehicleLocationHistory(Emitter<AccountDetailsDataState> emit,
+      AccountDetailsEntity accountDetailsEntity) async {
+    var vehicleHistoryEntity =
+        accountDetailsEntity.vehicleLocationEntity ?? VehicleLocationEntity();
+    emit(state.copyWith(
+      accountDetailsEntity: accountDetailsEntity.copyWith(
+        vehicleLocationEntity: vehicleHistoryEntity.copyWith(isLoading: true),
+      ),
+    ));
+
+    final Result<VehicleLocationEntity> result = await accountDetailsRepository
+        .fetchVehicleLocationHistory(hpaNumber: accountDetailsEntity.hpaNumber);
+
+    if (result is Success<VehicleLocationEntity>) {
+      emit(state.copyWith(
+          status: AccountDetailStatus.accountDetailsSuccess,
+          accountDetailsEntity: accountDetailsEntity.copyWith(
+              vehicleLocationEntity: result.data.copyWith(
+                  isLoading: false,
+                  vehicleLocationDetails:
+                      result.data.vehicleLocationDetails))));
+    } else if (result is Fail) {
+      emit(state.copyWith(
+        status: AccountDetailStatus.accountDetailsSuccess,
+        accountDetailsEntity: accountDetailsEntity.copyWith(
+          vehicleLocationEntity: VehicleLocationEntity(
+              vehicleLocationDetails: [], isLoading: false),
+        ),
+      ));
+    }
   }
 }

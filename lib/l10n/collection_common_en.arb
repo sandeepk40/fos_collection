@@ -332,7 +332,7 @@
   "supervisorReviewCompletedBodySuffix": ". Please review the disposition posted by Supervisor.",
   "timeoutErrorSRP": "SRP generation in progress. Please try after sometime. In case issue persists, please contact helpdesk.",
   "deamonAppErrorTitle": "Access Denied",
-  "deamonAppErrorDescription": "Please contact helpdesk for resolution."
+  "deamonAppErrorDescription": "Please contact helpdesk for resolution.",
  "uploading" : "Uploading...",
  "modeOfTravel":"Mode of Travel",
  "visitPurpose":"Visit Purpose",
@@ -349,7 +349,15 @@
  "close":"Close",
  "claims":"Claims",
  "ok":"OK",
- "facingSomeTechnicalIssue":"Facing Some Technical Issue"
+ "facingSomeTechnicalIssue":"Facing Some Technical Issue",
+  "proceed": "Proceed",
+  "saveWithoutOTPVerification": "Save without OTP verification",
+  "noCommunication": "No communications will be triggered without verification",
+  "visitToBase": "Visit to base",
+  "visitToBaseTitle":"Additional information required",
+  "visitToBaseSubtitle":"Your location will be captured for conveyance purpose, Are you sure?",
+  "visitToBaseSuccess":"Geo-coordinates captured successfully!",
+  "visitToBaseFailure":"Geo-coordinated capture failed"
 }
 
 

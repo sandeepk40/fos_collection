@@ -1,5 +1,6 @@
 import "package:dls/assets/constants.dart";
 import "package:dls/assets/f_o_s_icons_icons.dart";
+import "package:dls/colors/app_colors.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
 import "package:dls/widgets/buttons/filled_buttons/filled_button_widget.dart";
@@ -22,12 +23,14 @@ import "../ui/component/media_widget.dart";
 import "../bloc/helpdesk_create_ticket_bloc.dart";
 
 class RaiseATicketScreen extends StatelessWidget {
-  const RaiseATicketScreen({super.key});
+  const RaiseATicketScreen({super.key, this.isBusiness});
+  final bool? isBusiness;
 
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (context) => RaiseTicketHelpDeskBloc()..add(GetInitialValues()),
+      create: (context) => RaiseTicketHelpDeskBloc()
+        ..add(GetInitialValues(isBusiness: isBusiness)),
       child: RaiseATicketScreenView(),
     );
   }
@@ -97,7 +100,7 @@ class RaiseATicketScreenViewState extends State<RaiseATicketScreenView> {
                     mainAxisAlignment: MainAxisAlignment.spaceAround,
                     children: [
                       Card(
-                        color: Colors.white,
+                        color: AppColors.primaryWhite,
                         shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(10)),
                         child: Container(

@@ -31,6 +31,7 @@ class PaymentHistoryWidget extends StatelessWidget {
       required this.listContactAddresses,
       required this.isOffline,
       required this.printData,
+      required this.contractType,
       this.installmentAmount,
       this.borrowerDetailsEntity,
       this.coBorrowerEntity,
@@ -46,6 +47,7 @@ class PaymentHistoryWidget extends StatelessWidget {
   final List<ContactAddressEntity>? listContactAddresses;
   final double? installmentAmount;
   final Function? onPennyDropYesButtonTapped;
+  final String contractType;
 
   @override
   Widget build(BuildContext context) {
@@ -111,6 +113,7 @@ class PaymentHistoryWidget extends StatelessWidget {
         child: ViewSOAScreen(
           contractNo: paymentHistoryEntity?.hpaNo,
           empCode: paymentHistoryEntity?.userId,
+          contractType: contractType,
         ),
       );
     }));

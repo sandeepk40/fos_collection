@@ -40,7 +40,7 @@ AllocatedAccountOfflineData _$AllocatedAccountOfflineDataFromJson(
                       e as Map<String, dynamic>))
               .toList() ??
           [],
-      totalCount: json['totalCount'] as int? ?? 0,
+      totalCount: (json['totalCount'] as num?)?.toInt() ?? 0,
     );
 
 Map<String, dynamic> _$AllocatedAccountOfflineDataToJson(
@@ -76,7 +76,7 @@ AllocatedAccountOfflineModel _$AllocatedAccountOfflineModelFromJson(
       unpaidForThisMonth: json['unpaidForThisMonth'] as bool? ?? false,
       lastRecieptDate: json['lastRecieptDate'] as String? ?? '',
       nextDueDay: json['nextDueDay'] as String? ?? '0',
-      ageing: json['ageing'] as int? ?? 0,
+      ageing: (json['ageing'] as num?)?.toInt() ?? 0,
       paymentFrequency: json['paymentFrequency'] as String? ?? '',
       disposalLossDate: json['disposalLossDate'] as String? ?? '',
       totalOutstanding: (json['TotalOutstanding'] as num?)?.toDouble() ?? 0.0,
@@ -143,11 +143,16 @@ AllocatedAccountOfflineModel _$AllocatedAccountOfflineModelFromJson(
       loanDetails: json['loanDetails'] == null
           ? null
           : LoanDetails.fromJson(json['loanDetails'] as Map<String, dynamic>),
-      linkedLoanCount: json['linkedLoanCount'] as int? ?? 0,
+      linkedLoanCount: (json['linkedLoanCount'] as num?)?.toInt() ?? 0,
       srVisitReqStat: json['srVisitReqStat'] as String? ?? '',
       srVisitStatusDspDate: json['srVisitStatusDspDate'] as String? ?? '',
       srVisitStatusExpDate: json['srVisitStatusExpDate'] as String? ?? '',
       nachOfflineStatus: json['nachOfflineStatus'] as String? ?? '',
+      isRepaymentAboveTwoLakh:
+          json['isRepaymentAboveTwoLakh'] as bool? ?? false,
+      aum: (json['aum'] as num?)?.toDouble() ?? 0.0,
+      currentAgeing: (json['currentAgeing'] as num?)?.toInt() ?? 0,
+      openingAgeing: (json['openingAgeing'] as num?)?.toInt() ?? 0,
     );
 
 Map<String, dynamic> _$AllocatedAccountOfflineModelToJson(
@@ -229,18 +234,23 @@ Map<String, dynamic> _$AllocatedAccountOfflineModelToJson(
       'srVisitStatusDspDate': instance.srVisitStatusDspDate,
       'srVisitStatusExpDate': instance.srVisitStatusExpDate,
       'nachOfflineStatus': instance.nachOfflineStatus,
+      'isRepaymentAboveTwoLakh': instance.isRepaymentAboveTwoLakh,
+      'aum': instance.aum,
+      'openingAgeing': instance.openingAgeing,
+      'currentAgeing': instance.currentAgeing,
     };
 
 ContactNumberListModel _$ContactNumberListModelFromJson(
         Map<String, dynamic> json) =>
     ContactNumberListModel(
       primaryBorrowerContactNumberId:
-          json['primaryBorrowerContactNumberId'] as int? ?? 0,
+          (json['primaryBorrowerContactNumberId'] as num?)?.toInt() ?? 0,
       primaryBorrowerContactNumberType:
           json['primaryBorrowerContactNumberType'] as String? ?? '',
       contactNumber: json['contactNumber'] as String? ?? '',
       invalidContactNumber: json['invalidContactNumber'] as bool? ?? false,
       isMobileNo: json['isMobileNo'] as bool? ?? false,
+      isUnverified: json['isUnverified'] as bool? ?? false,
     );
 
 Map<String, dynamic> _$ContactNumberListModelToJson(
@@ -252,12 +262,14 @@ Map<String, dynamic> _$ContactNumberListModelToJson(
       'contactNumber': instance.contactNumber,
       'invalidContactNumber': instance.invalidContactNumber,
       'isMobileNo': instance.isMobileNo,
+      'isUnverified': instance.isUnverified,
     };
 
 ContactAddressListModel _$ContactAddressListModelFromJson(
         Map<String, dynamic> json) =>
     ContactAddressListModel(
-      primaryBorrowerAddressId: json['primaryBorrowerAddressId'] as int? ?? 0,
+      primaryBorrowerAddressId:
+          (json['primaryBorrowerAddressId'] as num?)?.toInt() ?? 0,
       primaryBorrowerAddressType:
           json['primaryBorrowerAddressType'] as String? ?? '',
       addressLine1: json['addressLine1'] as String? ?? '',
@@ -298,7 +310,8 @@ Map<String, dynamic> _$VehicleDetailsToJson(VehicleDetails instance) =>
 
 LoanDetails _$LoanDetailsFromJson(Map<String, dynamic> json) => LoanDetails(
       loanAccountNumber: json['loanAccountNumber'] as String? ?? '',
-      nextInstallmentAmout: json['nextInstallmentAmout'] as int? ?? 0,
+      nextInstallmentAmout:
+          (json['nextInstallmentAmout'] as num?)?.toInt() ?? 0,
     );
 
 Map<String, dynamic> _$LoanDetailsToJson(LoanDetails instance) =>

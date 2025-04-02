@@ -68,6 +68,17 @@ class RemoteConfigRepositoryImpl extends RemoteConfigRepository {
             remoteConfigValues[RemoteConfigConstants.kChequeDdDueDayMaxLimit],
         isAppInaccessible:
             remoteConfigValues[RemoteConfigConstants.kIsAppInaccessible],
+        sourceOfFundAmountCash:
+            remoteConfigValues[RemoteConfigConstants.ksourceOfFundAmountCash],
+        sourceOfFundAmountCheque:
+            remoteConfigValues[RemoteConfigConstants.ksourceOfFundAmountcheque],
+        sourceOfFundAmountDD:
+            remoteConfigValues[RemoteConfigConstants.ksourceOfFundAmountDD],
+        sourceOfFundAmountDynamicQR: remoteConfigValues[
+            RemoteConfigConstants.ksourceOfFundAmountDynamicQR],
+        pddUrl: remoteConfigValues[RemoteConfigConstants.kpddUrl],
+        shouldEnableLockUser:
+            remoteConfigValues[RemoteConfigConstants.kEnableLockUser],
       ));
       kOTPExpiryDuration =
           remoteConfigValues[RemoteConfigConstants.kOtpTimeOut];
@@ -96,19 +107,28 @@ class RemoteConfigRepositoryImpl extends RemoteConfigRepository {
   RemoteConfigEntity _fetchRemoteConfigData(
       RemoteConfigData? remoteConfigData) {
     return RemoteConfigEntity(
-      refreshCollectionData: remoteConfigData?.refreshCollectionData,
-      fosAppVersion: remoteConfigData?.fosAppVersion,
-      fosAppMaintanceMode: remoteConfigData?.fosAppMaintanceMode,
-      forceUpdateTitle: remoteConfigData?.forceUpdateTitle,
-      enableRootDetection: remoteConfigData?.enableRootDetection,
-      forceUpdate: remoteConfigData?.forceUpdate,
-      maintanceTitle: remoteConfigData?.maintanceTitle,
-      offlineMode: remoteConfigData?.offlineMode,
-      enableDaemonApp: remoteConfigData?.enableDaemonApp,
-      demonAppVersion: remoteConfigData?.demonAppVersion?.toInt(),
-      cashDueDayMaxLimit: remoteConfigData?.cashDueDayMaxLimit?.toInt(),
-      chequeDdDueDayMaxLimit: remoteConfigData?.chequeDdDueDayMaxLimit?.toInt(),
-      isAppInaccessible: remoteConfigData?.isAppInaccessible,
-    );
+        refreshCollectionData: remoteConfigData?.refreshCollectionData,
+        fosAppVersion: remoteConfigData?.fosAppVersion,
+        fosAppMaintanceMode: remoteConfigData?.fosAppMaintanceMode,
+        forceUpdateTitle: remoteConfigData?.forceUpdateTitle,
+        enableRootDetection: remoteConfigData?.enableRootDetection,
+        forceUpdate: remoteConfigData?.forceUpdate,
+        maintanceTitle: remoteConfigData?.maintanceTitle,
+        offlineMode: remoteConfigData?.offlineMode,
+        enableDaemonApp: remoteConfigData?.enableDaemonApp,
+        demonAppVersion: remoteConfigData?.demonAppVersion?.toInt(),
+        cashDueDayMaxLimit: remoteConfigData?.cashDueDayMaxLimit?.toInt(),
+        chequeDdDueDayMaxLimit:
+            remoteConfigData?.chequeDdDueDayMaxLimit?.toInt(),
+        isAppInaccessible: remoteConfigData?.isAppInaccessible,
+        sourceOfFundAmountCash:
+            remoteConfigData?.sourceOfFundAmountCash?.toInt(),
+        sourceOfFundAmountCheque:
+            remoteConfigData?.sourceOfFundAmountCheque?.toInt(),
+        sourceOfFundAmountDD: remoteConfigData?.sourceOfFundAmountDD?.toInt(),
+        sourceOfFundAmountDynamicQR:
+            remoteConfigData?.sourceOfFundAmountDynamicQR?.toInt(),
+        pddUrl: remoteConfigData?.pddUrl,
+        shouldEnableLockUser: remoteConfigData?.shouldEnableLockUser);
   }
 }

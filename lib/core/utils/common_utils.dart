@@ -2,8 +2,16 @@ import "dart:async";
 import "dart:convert";
 import "dart:io";
 import "dart:typed_data";
+import "package:dls/assets/app_asset.dart";
+import "package:dls/assets/constants.dart";
+import "package:dls/colors/app_color.dart";
+import "package:dls/colors/app_theme_context_extension.dart";
 import "package:flutter/material.dart";
+import "package:localization/localization.dart";
+import "package:url_launcher/url_launcher.dart";
 import "../../features/accounts/allocated_accounts/allocated_accounts_constants.dart";
+import "../../features/widgets/custom_dialog_box_widget.dart";
+import "../extensions/collection_localization_extension.dart";
 import "user_session_info.dart";
 import "package:geolocator/geolocator.dart";
 import "package:network/utils/connectivity_info.dart";
@@ -290,6 +298,285 @@ class CommonUtils {
         .toList();
   }
 
+  static List<TransactionTypeData> getAutoFinTransactionModeDropDownValue(
+      {required String subDisposition}) {
+    switch (subDisposition) {
+      case kCash:
+        return MasterConfig.paymentDropdown.autoFinCashTransactionList
+            .map((e) => TransactionTypeData(
+                name: e.value.trim(),
+                code: 0,
+                children: e.children
+                    ?.map((e) => TransactionTypeData(
+                        name: e.value.trim(), code: 0, children: [], value: 0))
+                    .toList(),
+                value: 0))
+            .toList();
+      case kCheque:
+        return MasterConfig.paymentDropdown.autoFinChequeTransactionList
+            .map((e) => TransactionTypeData(
+                name: e.value.trim(),
+                code: 0,
+                children: e.children
+                    ?.map((e) => TransactionTypeData(
+                        name: e.value.trim(), code: 0, children: [], value: 0))
+                    .toList(),
+                value: 0))
+            .toList();
+      case kDD:
+        return MasterConfig.paymentDropdown.autoFinDDTransactionList
+            .map((e) => TransactionTypeData(
+                name: e.value.trim(),
+                code: 0,
+                children: e.children
+                    ?.map((e) => TransactionTypeData(
+                        name: e.value.trim(), code: 0, children: [], value: 0))
+                    .toList(),
+                value: 0))
+            .toList();
+      case kDynamicQR:
+        return MasterConfig.paymentDropdown.autoFinDynamicQRTransactionList
+            .map((e) => TransactionTypeData(
+                name: e.value.trim(),
+                code: 0,
+                children: e.children
+                    ?.map((e) => TransactionTypeData(
+                        name: e.value.trim(), code: 0, children: [], value: 0))
+                    .toList(),
+                value: 0))
+            .toList();
+      default:
+        return [];
+    }
+  }
+
+  static List<TransactionTypeData> getFinoneDueTransactionModeDropDownValue(
+      {required String subDisposition}) {
+    switch (subDisposition) {
+      case kCash:
+        return MasterConfig.paymentDropdown.finOneCashTransactionList
+            .map((e) => TransactionTypeData(
+                name: e.value.trim(),
+                code: 0,
+                children: e.children
+                    ?.map((e) => TransactionTypeData(
+                        name: e.value.trim(), code: 0, children: [], value: 0))
+                    .toList(),
+                value: 0))
+            .toList();
+      case kCheque:
+        return MasterConfig.paymentDropdown.finOneChequeTransactionList
+            .map((e) => TransactionTypeData(
+                name: e.value.trim(),
+                code: 0,
+                children: e.children
+                    ?.map((e) => TransactionTypeData(
+                        name: e.value.trim(), code: 0, children: [], value: 0))
+                    .toList(),
+                value: 0))
+            .toList();
+      case kDD:
+        return MasterConfig.paymentDropdown.finOneDDTransactionList
+            .map((e) => TransactionTypeData(
+                name: e.value.trim(),
+                code: 0,
+                children: e.children
+                    ?.map((e) => TransactionTypeData(
+                        name: e.value.trim(), code: 0, children: [], value: 0))
+                    .toList(),
+                value: 0))
+            .toList();
+      case kDynamicQR:
+        return MasterConfig.paymentDropdown.finOneDynamicQRTransactionList
+            .map((e) => TransactionTypeData(
+                name: e.value.trim(),
+                code: 0,
+                children: e.children
+                    ?.map((e) => TransactionTypeData(
+                        name: e.value.trim(), code: 0, children: [], value: 0))
+                    .toList(),
+                value: 0))
+            .toList();
+      default:
+        return [];
+    }
+  }
+
+  static List<TransactionTypeData> getFinoneTransactionModeDropDownValue(
+      {required String subDisposition}) {
+    switch (subDisposition) {
+      case kCash:
+        return []
+          ..addAll(MasterConfig.paymentDropdown.finOneCashTransactionList
+              .map((e) => TransactionTypeData(
+                  name: e.value.trim(),
+                  code: 0,
+                  children: e.children
+                      ?.map((e) => TransactionTypeData(
+                          name: e.value.trim(),
+                          code: 0,
+                          children: [],
+                          value: 0))
+                      .toList(),
+                  value: 0))
+              .toList())
+          ..addAll(MasterConfig.paymentDropdown.finOneNonDueCashTransactionList
+              .map((e) => TransactionTypeData(
+                  name: e.value.trim(),
+                  code: 0,
+                  children: e.children
+                      ?.map((e) => TransactionTypeData(
+                          name: e.value.trim(),
+                          code: 0,
+                          children: [],
+                          value: 0))
+                      .toList(),
+                  value: 0))
+              .toList());
+
+      case kCheque:
+        return []
+          ..addAll(MasterConfig.paymentDropdown.finOneChequeTransactionList
+              .map((e) => TransactionTypeData(
+                  name: e.value.trim(),
+                  code: 0,
+                  children: e.children
+                      ?.map((e) => TransactionTypeData(
+                          name: e.value.trim(),
+                          code: 0,
+                          children: [],
+                          value: 0))
+                      .toList(),
+                  value: 0))
+              .toList())
+          ..addAll(MasterConfig
+              .paymentDropdown.finOneNonDueChequeTransactionList
+              .map((e) => TransactionTypeData(
+                  name: e.value.trim(),
+                  code: 0,
+                  children: e.children
+                      ?.map((e) => TransactionTypeData(
+                          name: e.value.trim(),
+                          code: 0,
+                          children: [],
+                          value: 0))
+                      .toList(),
+                  value: 0))
+              .toList());
+      case kDD:
+        return []
+          ..addAll(MasterConfig.paymentDropdown.finOneDDTransactionList
+              .map((e) => TransactionTypeData(
+                  name: e.value.trim(),
+                  code: 0,
+                  children: e.children
+                      ?.map((e) => TransactionTypeData(
+                          name: e.value.trim(),
+                          code: 0,
+                          children: [],
+                          value: 0))
+                      .toList(),
+                  value: 0))
+              .toList())
+          ..addAll(MasterConfig.paymentDropdown.finOneNonDueDDTransactionList
+              .map((e) => TransactionTypeData(
+                  name: e.value.trim(),
+                  code: 0,
+                  children: e.children
+                      ?.map((e) => TransactionTypeData(
+                          name: e.value.trim(),
+                          code: 0,
+                          children: [],
+                          value: 0))
+                      .toList(),
+                  value: 0))
+              .toList());
+      case kDynamicQR:
+        return []
+          ..addAll(MasterConfig.paymentDropdown.finOneDynamicQRTransactionList
+              .map((e) => TransactionTypeData(
+                  name: e.value.trim(),
+                  code: 0,
+                  children: e.children
+                      ?.map((e) => TransactionTypeData(
+                          name: e.value.trim(),
+                          code: 0,
+                          children: [],
+                          value: 0))
+                      .toList(),
+                  value: 0))
+              .toList())
+          ..addAll(MasterConfig
+              .paymentDropdown.finOneNonDueDynamicQRTransactionList
+              .map((e) => TransactionTypeData(
+                  name: e.value.trim(),
+                  code: 0,
+                  children: e.children
+                      ?.map((e) => TransactionTypeData(
+                          name: e.value.trim(),
+                          code: 0,
+                          children: [],
+                          value: 0))
+                      .toList(),
+                  value: 0))
+              .toList());
+      default:
+        return [];
+    }
+  }
+
+  static List<TransactionTypeData> getFinoneNonDueTransactionModeDropDownValue(
+      {required String subDisposition}) {
+    switch (subDisposition) {
+      case kCash:
+        return MasterConfig.paymentDropdown.finOneNonDueCashTransactionList
+            .map((e) => TransactionTypeData(
+                name: e.value.trim(),
+                code: 0,
+                children: e.children
+                    ?.map((e) => TransactionTypeData(
+                        name: e.value.trim(), code: 0, children: [], value: 0))
+                    .toList(),
+                value: 0))
+            .toList();
+      case kCheque:
+        return MasterConfig.paymentDropdown.finOneNonDueChequeTransactionList
+            .map((e) => TransactionTypeData(
+                name: e.value.trim(),
+                code: 0,
+                children: e.children
+                    ?.map((e) => TransactionTypeData(
+                        name: e.value.trim(), code: 0, children: [], value: 0))
+                    .toList(),
+                value: 0))
+            .toList();
+      case kDD:
+        return MasterConfig.paymentDropdown.finOneNonDueDDTransactionList
+            .map((e) => TransactionTypeData(
+                name: e.value.trim(),
+                code: 0,
+                children: e.children
+                    ?.map((e) => TransactionTypeData(
+                        name: e.value.trim(), code: 0, children: [], value: 0))
+                    .toList(),
+                value: 0))
+            .toList();
+      case kDynamicQR:
+        return MasterConfig.paymentDropdown.finOneNonDueDynamicQRTransactionList
+            .map((e) => TransactionTypeData(
+                name: e.value.trim(),
+                code: 0,
+                children: e.children
+                    ?.map((e) => TransactionTypeData(
+                        name: e.value.trim(), code: 0, children: [], value: 0))
+                    .toList(),
+                value: 0))
+            .toList();
+      default:
+        return [];
+    }
+  }
+
   static List<TransactionTypeData> getFinOneTransactionList() {
     return MasterConfig.paymentDropdown.finOneTransactionList
         .map((e) => TransactionTypeData(
@@ -481,6 +768,9 @@ class CommonUtils {
     final hasPermission = await handleLocationPermission();
     if (!hasPermission) return null;
     Position position = await Geolocator.getCurrentPosition(
+      ///not working in lower android versions ie. 11, 12.
+      // forceAndroidLocationManager: true,
+      // timeLimit: Duration(seconds: 10),
         desiredAccuracy: LocationAccuracy.high);
     return position;
   }
@@ -621,6 +911,10 @@ class CommonUtils {
       default:
         return 0;
     }
+  }
+
+  static List<String> getNonDueTransactionType() {
+    return [kAIC, kLegalCharges, kChequeReturnCharges, kVehicleReleaseCharges];
   }
 
   static double getAbsoluteAmount(double amount) {
@@ -821,5 +1115,71 @@ class CommonUtils {
           empCode.length >= 4 ? empCode.substring(empCode.length - 4) : "";
     }
     return lastFourCharacterEmpCode;
+  }
+
+  static bool isUserHaveLimitedAccess() {
+    return UserSessionInfo().userInfoEntity.isUserHasLimitedAccess;
+  }
+
+  static void _noNavigationAppDialogPopup(BuildContext context) {
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return CustomDialogBoxWidget(
+          key: ValueKey("k_DialogBoxWidget_noNavigationApp"),
+          image: AppAsset.technical_error,
+          title: context.allocatedAccountLocalization.noNavigationAppTitle,
+          subTitle: RichText(
+            textAlign: TextAlign.center,
+            text: TextSpan(
+                text:
+                    context.allocatedAccountLocalization.noNavigationAppMessage,
+                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    fontSize: Constants.kSize14,
+                    color: context.getColor(AppColor.primary_black))),
+          ),
+          primaryButtonTitle: getTranslated(context, "ok_text"),
+          onPrimaryButtonClick: () {
+            Navigator.of(context).pop();
+          },
+          isCloseButtonVisible: true,
+          onCloseButtonClick: () {
+            Navigator.of(context).pop();
+          },
+        );
+      },
+      barrierDismissible: false,
+    );
+  }
+
+  static Future<void> openMap(
+      BuildContext context, double lat, double lng) async {
+    if (lat == 0.0 && lng == 0.0) {
+      return;
+    }
+    String url = "";
+    String urlAppleMaps = "";
+    if (Platform.isAndroid) {
+      url = "$kAndroidGoogleMapsUrl$lat,$lng";
+      if (await canLaunchUrl(Uri.parse(url))) {
+        await launchUrl(Uri.parse(url));
+      } else {
+        if (context.mounted) {
+          _noNavigationAppDialogPopup(context);
+        }
+      }
+    } else {
+      urlAppleMaps = "$kAppleMapsUrl$lat,$lng";
+      url = "$kAppleGooleMapsUrl$lat,$lng";
+      if (await canLaunchUrl(Uri.parse(url))) {
+        await launchUrl(Uri.parse(url));
+      } else if (await canLaunchUrl(Uri.parse(urlAppleMaps))) {
+        await launchUrl(Uri.parse(urlAppleMaps));
+      } else {
+        if (context.mounted) {
+          _noNavigationAppDialogPopup(context);
+        }
+      }
+    }
   }
 }

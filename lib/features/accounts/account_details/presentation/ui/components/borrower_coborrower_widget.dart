@@ -26,10 +26,12 @@ class _BorrowerCoBorrowerWidgetState extends State<BorrowerCoBorrowerWidget>
         tabTitles: widget.entity.borrowerCoBorrowerTabs ?? [],
         tabContent: [
           BorrowerWidget(
-              borrowerTableData:
-                  widget.entity.borrowerDetailsEntity?.borrowerDetails(),
-              tableHeading:
-                  widget.entity.borrowerDetailsEntity?.borrowerTitle ?? ""),
+            borrowerTableData:
+                widget.entity.borrowerDetailsEntity?.borrowerDetails(),
+            tableHeading:
+                widget.entity.borrowerDetailsEntity?.borrowerTitle ?? "",
+            accountDetailsEntity: widget.entity,
+          ),
           CoBorrowerGuarantorWidget(
             type: kCoBorrowerTitle,
             coBorrowers: widget.entity.coBorrowerEntity,

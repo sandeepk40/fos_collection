@@ -5,12 +5,25 @@ sealed class AddContactEvent extends Equatable {
 }
 
 final class OnVerifyEvent extends AddContactEvent {
+  final String? mobileNumber;
+  final String? hpaNumber;
+  final AddressEntity? primaryAddressEntity;
   final List<ContactNumberEntity>? contactNumberList;
 
-  OnVerifyEvent({this.contactNumberList});
+  OnVerifyEvent({
+    this.contactNumberList,
+    required this.mobileNumber,
+    required this.hpaNumber,
+    this.primaryAddressEntity,
+  });
 
   @override
-  List<Object?> get props => [contactNumberList];
+  List<Object?> get props => [
+        contactNumberList,
+        mobileNumber,
+        hpaNumber,
+        primaryAddressEntity,
+      ];
 }
 
 final class OnNumberUpdated extends AddContactEvent {
@@ -20,4 +33,9 @@ final class OnNumberUpdated extends AddContactEvent {
 
   @override
   List<Object?> get props => [number];
+}
+
+final class ToggleSaveWithouOtpEvent extends AddContactEvent {
+  @override
+  List<Object?> get props => [];
 }

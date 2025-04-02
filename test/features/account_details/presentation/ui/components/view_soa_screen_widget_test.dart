@@ -1,6 +1,7 @@
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:flutter_test/flutter_test.dart";
+import "package:fos_collection/core/constants/app_strings.dart";
 import "package:fos_collection/core/utils/file_handler/file_handler.dart";
 import "package:fos_collection/core/utils/file_handler/file_system.dart";
 import "package:fos_collection/features/accounts/account_details/presentation/ui/view_soa_screen.dart";
@@ -38,7 +39,7 @@ void main() {
     mockIsolateOutboundSyncManager = MockIsolateOutboundSyncManager();
   });
 
-  testWidgets("View Soa Screen Intial State", (WidgetTester tester) async {
+  testWidgets("View Soa Screen Initial State", (WidgetTester tester) async {
     final RecordPtpRepositoryManagerImpl recordPtpMomRepositoryImpl =
         RecordPtpRepositoryManagerImpl(
       allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSourceViewSoa(),
@@ -49,6 +50,7 @@ void main() {
       uploadRepository: mockCloudUploadRepository,
       isolateOutboundSyncManager: mockIsolateOutboundSyncManager,
     );
+    final mockRemoteConfigRepository = MockRemoteConfigRepository();
 
     RecordPtpBloc recordPtpBloc = RecordPtpBloc(
         recordPtpMomRepository: recordPtpMomRepositoryImpl,
@@ -57,6 +59,7 @@ void main() {
         unDepositedPaymentsRepository: MockUnDepositedPaymentsRepository(),
         accountDetailsRepository: MockAccountDetailsRepository(),
         storage: MockStorage(),
+        remoteConfigRepository: mockRemoteConfigRepository,
         systemStatusManager: MockSystemStatusManager(),
         configMasterDataRepository: MockConfigMasterDataRepository(),
         userLocationDbDataSourceImpl: MockUserLocationDbDataSourceImpl(),
@@ -75,6 +78,7 @@ void main() {
         ],
         child: ViewSOAScreen(
           contractNo: "1005738",
+          contractType: kAutofin,
           empCode: "8619693261",
           webViewUrl: "https://www.google.com",
         ),

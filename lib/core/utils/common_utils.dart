@@ -1117,6 +1117,10 @@ class CommonUtils {
     return lastFourCharacterEmpCode;
   }
 
+  static bool isUserHaveLimitedAccess() {
+    return UserSessionInfo().userInfoEntity.isUserHasLimitedAccess;
+  }
+
   static void _noNavigationAppDialogPopup(BuildContext context) {
     showDialog(
       context: context,

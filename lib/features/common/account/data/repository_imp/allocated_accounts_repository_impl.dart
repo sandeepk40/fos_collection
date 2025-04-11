@@ -172,7 +172,7 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
         sortBy: valueSortBy,
         searchText: accountListingReqModel?.searchText,
         globalSearch: verifyVerticalGlobalSearch(
-            isGlobalSearch: accountListingReqModel?.globalSearch ?? true),
+            isGlobalSearch: accountListingReqModel?.globalSearch ?? false),
         isStage3contract: isStage3contractValue,
         isAgeing1FF: isAgeing1FFValue,
         isAgeing2FF: isAgeing2FFValue,

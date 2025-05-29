@@ -40,6 +40,7 @@ void main() {
           PaymentHistoryListWidget(
             paymentHistoryEntity: entity.paymentHistoryEntity,
             printData: (paymentHistoryItemEntity, paymentHistoryEntity) {},
+            viewReceiptCallback: (paymentHistoryItemEntity) {},
           ));
       await tester.pumpWidgetBuilder(builder.build(),
           wrapper: collectionMaterialWidgetWrapper());

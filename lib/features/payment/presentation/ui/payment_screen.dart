@@ -15,6 +15,7 @@ import "package:network/utils/connectivity_info.dart";
 import "package:storage/storage_manager.dart";
 import "../../../../core/components/contact_list_bottom_sheet.dart";
 import "../../../../core/constants/app_constants.dart";
+import "../../../../core/constants/app_route.dart";
 import "../../../../core/entity/contact_number_entity.dart";
 import "../../../../core/extensions/context_extensions.dart";
 import "../../../../core/utils/timer_service.dart";
@@ -114,10 +115,11 @@ class PaymentScreenView extends StatelessWidget {
   }
 
   void _navigateToRecordPTP(String hpaNumber) {
-    collectionGlobalNavigatorKey.currentState
-        ?.push(MaterialPageRoute(builder: (context) {
-      return RecordPtpPage(hpaNumber: hpaNumber);
-    }));
+    collectionGlobalNavigatorKey.currentState?.push(MaterialPageRoute(
+        settings: RouteSettings(name: AppRouteNames.recordPtpScreen),
+        builder: (context) {
+          return RecordPtpPage(hpaNumber: hpaNumber);
+        }));
   }
 
   void _stopTimer() {
@@ -257,6 +259,7 @@ class PaymentScreenView extends StatelessWidget {
                             riskRatingColor:
                                 allocatedAccountEntity.riskRatingColor ??
                                     context.getColor(AppColor.primary_red),
+                            penalCharges: allocatedAccountEntity.penalCharges,
                             contactNumberEntity:
                                 allocatedAccountEntity.contactNumberList ?? [],
                             onTapCard: () {

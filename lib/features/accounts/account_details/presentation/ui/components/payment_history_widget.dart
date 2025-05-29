@@ -6,6 +6,7 @@ import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "../../../../../../core/collection_enums.dart";
 import "../../../../../../core/constants/app_constants.dart";
+import "../../../../../../core/constants/app_route.dart";
 import "../../../../../../core/constants/app_strings.dart";
 import "../../../../../../core/entity/contact_number_entity.dart";
 import "../../../../../../core/extensions/collection_localization_extension.dart";
@@ -32,6 +33,7 @@ class PaymentHistoryWidget extends StatelessWidget {
       required this.isOffline,
       required this.printData,
       required this.contractType,
+      required this.viewReceiptCallback,
       this.installmentAmount,
       this.borrowerDetailsEntity,
       this.coBorrowerEntity,
@@ -48,6 +50,7 @@ class PaymentHistoryWidget extends StatelessWidget {
   final double? installmentAmount;
   final Function? onPennyDropYesButtonTapped;
   final String contractType;
+  final Function(PaymentHistoryItemEntity) viewReceiptCallback;
 
   @override
   Widget build(BuildContext context) {
@@ -73,6 +76,7 @@ class PaymentHistoryWidget extends StatelessWidget {
                             PaymentHistoryListWidget(
                               paymentHistoryEntity: paymentHistoryEntity,
                               printData: printData,
+                              viewReceiptCallback: viewReceiptCallback,
                             ),
                             //SizedBox(height: Constants.kPadding4),
                             TableWidget(
@@ -107,7 +111,9 @@ class PaymentHistoryWidget extends StatelessWidget {
     if (isOffline) {
       return;
     }
-    Navigator.push(context, MaterialPageRoute(builder: (context) {
+    Navigator.push(context, MaterialPageRoute(
+      settings: RouteSettings(name: AppRouteNames.viewSOAScreen),
+      builder: (context) {
       return BlocProvider<SOABloc>(
         create: (BuildContext context) => SOABloc(),
         child: ViewSOAScreen(
@@ -168,7 +174,9 @@ class PaymentHistoryWidget extends StatelessWidget {
         break;
       case NachCurrentStatusTypes.rejected:
         collectionGlobalNavigatorKey.currentState
-            ?.push(MaterialPageRoute(builder: (context) {
+            ?.push(MaterialPageRoute(
+              settings: RouteSettings(name: AppRouteNames.mandateRectificationScreen),
+              builder: (context) {
           return MandateRectificationScreen(
             listContactAddresses: listContactAddresses ?? [],
             installmentAmount: installmentAmount ?? 0.0,
@@ -191,7 +199,9 @@ class PaymentHistoryWidget extends StatelessWidget {
       {required Map<String, String> borrowerCoBorrowersMap,
       required bool isIndividual}) {
     collectionGlobalNavigatorKey.currentState
-        ?.push(MaterialPageRoute(builder: (context) {
+        ?.push(MaterialPageRoute(
+          settings: RouteSettings(name: AppRouteNames.selectBankAccountScreen),
+          builder: (context) {
       return SelectBankAccountScreen(
         installmentAmount: installmentAmount ?? 0.0,
         listContactNumber: listContactNumber ?? [],

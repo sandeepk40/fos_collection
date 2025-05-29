@@ -19,6 +19,7 @@ int kPincodeLength = 6;
 int kAddressCount = 6;
 int kContactsCount = 6;
 int kMaxLength16 = 16;
+int kMaxLength25 = 25;
 int kMaxLength255 = 255;
 int kIfscCodeLength11 = 11;
 String kSearchRegXText = "[0-9a-zA-Z]";
@@ -36,6 +37,7 @@ int kFontSize5 = 5;
 int kFontAlignLeft = 0;
 int kFontAlignCenter = 1;
 int kMaxTransactionsToShowPrintReceipt = 3;
+int kMaxTransactionsToShowViewReceipt = 2;
 int kPeriod = 20;
 int kMaximumThresHold = 10;
 int kMinimumThresHold = 3;
@@ -148,6 +150,12 @@ enum DepositionNavigatePage {
   rejectedPisPage,
   unBatchedDepositionScreen,
   rectifiedDepositionScreen
+}
+
+class ActivityList {
+  static const String kActivity = "activity";
+  static const String kTimestamp = "timestamp";
+  static const String kNextActionDate = "nextActionDate";
 }
 
 class ClaimsConstants {

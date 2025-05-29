@@ -330,14 +330,14 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
   }
 
   Future<void> _getLocationDetails(Emitter<RecordPtpDataState> emit) async {
-   final position = await CommonUtils.getCurrentPosition();
-   if (position != null) {
-        recordPtpMomEntity.latitude = position.latitude;
-        recordPtpMomEntity.longitude = position.longitude;
-      } else {
-        handleLocationPermissionFailure(
-            kLocationPermissionPermanentlyDenied, emit);
-      }
+    final position = await CommonUtils.getCurrentPosition();
+    if (position != null) {
+      recordPtpMomEntity.latitude = position.latitude;
+      recordPtpMomEntity.longitude = position.longitude;
+    } else {
+      handleLocationPermissionFailure(
+          kLocationPermissionPermanentlyDenied, emit);
+    }
   }
 
   void handleLocationPermissionFailure(
@@ -367,6 +367,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     recordPtpMomEntity.isAllocatedUser = event.isAllocatedUser;
     recordPtpMomEntity.isUserHasLimitedAccess =
         UserSessionInfo().userInfoEntity.isUserHasLimitedAccess;
+    hasEmployeeResigned();
     if (event.isAllocatedUser) {
       AllocatedAccountEntity? allocatedAccountEntity =
           allocatedAccountsRepository
@@ -401,6 +402,14 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     ]).then((value) {
       _updateUIBasedOnFields(emit);
     });
+  }
+
+  Future<void> hasEmployeeResigned() async {
+    final days =
+        (await (remoteConfigRepository.getRemoteConfigData())).resignedDays ??
+            3;
+    recordPtpMomEntity.isUserResigned =
+        CommonUtils.checkIfEmployeeHasResigned(days: days);
   }
 
   Future<void> _checkLinkedLoan(

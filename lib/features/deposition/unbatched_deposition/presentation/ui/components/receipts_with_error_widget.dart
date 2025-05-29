@@ -8,9 +8,11 @@ class ReceiptsWithErrorWidget extends StatelessWidget {
   const ReceiptsWithErrorWidget({
     super.key,
     required this.unBatchedPaymentListEntity,
+    required this.onViewReceiptClick,
   });
 
   final UnBatchedPaymentTypeEntity? unBatchedPaymentListEntity;
+  final Function onViewReceiptClick;
 
   @override
   Widget build(BuildContext context) {
@@ -28,7 +30,8 @@ class ReceiptsWithErrorWidget extends StatelessWidget {
                   "",
               receiptDataEntityList: unBatchedPaymentListEntity
                   ?.receiptsWithError?.values
-                  .toList()[index]);
+                  .toList()[index],
+              onViewReceiptClick: onViewReceiptClick);
         });
   }
 }

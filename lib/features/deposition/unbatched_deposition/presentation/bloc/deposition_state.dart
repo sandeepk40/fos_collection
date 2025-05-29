@@ -9,6 +9,7 @@ enum DepositionStatus {
   rectifyPisSuccess,
   failure,
   none,
+  viewReceiptPDFSuccess
 }
 
 enum DepositionListener {
@@ -33,6 +34,9 @@ final class DepositionDataState extends Equatable {
     final DepositionNavigatePage? navigateTo,
     final List<ReceiptDataEntity>? selectedReceiptsToRectify,
     final List<ReceiptDataEntity>? toBeAdjustedReceipts,
+    final FileType? docType,
+    final String? receiptPDFData,
+    final String? fileName,
   }) {
     return DepositionDataState(
       key: key ?? this.key,
@@ -54,6 +58,9 @@ final class DepositionDataState extends Equatable {
       selectedReceiptsToRectify:
           selectedReceiptsToRectify ?? this.selectedReceiptsToRectify,
       toBeAdjustedReceipts: toBeAdjustedReceipts ?? this.toBeAdjustedReceipts,
+      docType: docType ?? this.docType,
+      receiptPDFData: receiptPDFData ?? this.receiptPDFData,
+      fileName: fileName ?? this.fileName,
     );
   }
 
@@ -72,6 +79,9 @@ final class DepositionDataState extends Equatable {
   final DepositionNavigatePage? navigateTo;
   final List<ReceiptDataEntity>? selectedReceiptsToRectify;
   final List<ReceiptDataEntity>? toBeAdjustedReceipts;
+  final FileType? docType;
+  final String? receiptPDFData;
+  final String? fileName;
 
   const DepositionDataState({
     this.depositionState = DepositionStatus.initial,
@@ -89,6 +99,9 @@ final class DepositionDataState extends Equatable {
     this.navigateTo,
     this.selectedReceiptsToRectify = const [],
     this.toBeAdjustedReceipts = const [],
+    this.docType,
+    this.receiptPDFData,
+    this.fileName,
   });
 
   @override
@@ -105,6 +118,9 @@ final class DepositionDataState extends Equatable {
         bankBranchDepositionEntity,
         navigateTo,
         selectedReceiptsToRectify,
-        toBeAdjustedReceipts
+        toBeAdjustedReceipts,
+        docType,
+        fileName,
+        receiptPDFData
       ];
 }

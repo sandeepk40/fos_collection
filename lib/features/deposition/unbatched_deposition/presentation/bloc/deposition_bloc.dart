@@ -11,6 +11,9 @@ import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/utils/common_utils.dart";
 import "../../../../../core/utils/functions_utils.dart";
 import "../../../../../network/network_service.dart";
+import "../../../../accounts/account_details/data/repository_imp/receipt_pdf_repository_impl.dart";
+import "../../../../accounts/account_details/domain/entities/receipt_pdf_entity.dart";
+import "../../../../accounts/account_details/domain/repositories/receipt_pdf_repository.dart";
 import "../../../../common/services/data/respository_impl/battery_manager_impl.dart";
 import "../../../../common/services/domain/repository/battery_manager.dart";
 import "../../../../common/user_location/data/local/user_location_db_data_source.dart";
@@ -43,6 +46,7 @@ class DepositionBloc extends Bloc<DepositionEvent, DepositionDataState> {
   late SystemStatusManager systemStatusManager;
   late UserLocationDbDataSourceImpl userLocationDbDataSourceImpl;
   final BatteryManager _batteryManager;
+  late ReceiptPDFRepository receiptPDFRepository;
 
   DepositionBloc({
     DepositionPaymentRepository? depositionUnBatchedPaymentRepo,
@@ -50,6 +54,7 @@ class DepositionBloc extends Bloc<DepositionEvent, DepositionDataState> {
     UserLocationDbDataSourceImpl? userLocationDbDataSourceImpl,
     SystemStatusManager? systemStatusManagerImp,
     BatteryManager? batteryManager,
+    ReceiptPDFRepository? receiptPDFRepo,
   })  : _batteryManager = batteryManager ?? BatteryManagerImpl(),
         super(DepositionDataState(key: UniqueKey())) {
     depositionUnBatchedPaymentRepository = depositionUnBatchedPaymentRepo ??
@@ -87,6 +92,8 @@ class DepositionBloc extends Bloc<DepositionEvent, DepositionDataState> {
                     datetimeSettingWrapper: DatetimeSettingWrapper())));
     this.userLocationDbDataSourceImpl =
         userLocationDbDataSourceImpl ?? UserLocationDbDataSourceImpl();
+    receiptPDFRepository = receiptPDFRepo ??
+        ReceiptPDFRepositoryImpl(networkInfo: NetworkConnectivityInfo());
 
     on<GetDepositionUnBatchedPaymentsEvent>(
         _getDepositionUnBatchedPaymentsEvent);
@@ -96,6 +103,15 @@ class DepositionBloc extends Bloc<DepositionEvent, DepositionDataState> {
     on<ConfirmDepositionUnBatchedPaymentsEvent>(_onCheckAllDeniedRestriction);
     on<FromRectifyClickEvent>(_fromRectifyClickEvent);
     on<SelectManuallyReceiptsEvent>(_selectManuallyReceiptsEvent);
+    on<OnViewDepositionReceiptPDFClickEvent>(_onViewReceiptPDFClick);
+    on<DepositionResetStateEvent>(_resetStateStatusEvent);
+  }
+
+  FutureOr<void> _resetStateStatusEvent(DepositionResetStateEvent event,
+      Emitter<DepositionDataState> emit) async {
+    emit(state.copyWith(
+      depositionState: DepositionStatus.unBatchedSuccess,
+    ));
   }
 
   FutureOr<void> _onCheckAllDeniedRestriction(
@@ -382,5 +398,27 @@ class DepositionBloc extends Bloc<DepositionEvent, DepositionDataState> {
     emit(state.copyWith(
         key: ValueKey(_uniqueStateCounter()),
         rejectedPisDetailsEntity: PISDetailsEntity()));
+  }
+
+  FutureOr<void> _onViewReceiptPDFClick(
+      OnViewDepositionReceiptPDFClickEvent event,
+      Emitter<DepositionDataState> emit) async {
+    emit(state.copyWith(depositionState: DepositionStatus.initial));
+    final Result<ReceiptPDFEntity> result = await receiptPDFRepository
+        .getReceiptPDF(receiptNo: event.receiptDataEntity?.receiptNo ?? "");
+
+    if (result is Success<ReceiptPDFEntity>) {
+      emit(state.copyWith(
+        depositionState: DepositionStatus.viewReceiptPDFSuccess,
+        docType: FileType.pdf,
+        receiptPDFData: result.data.convertStatCardToBase64(),
+        fileName: "Receipt - ${event.receiptDataEntity?.receiptNo}",
+      ));
+    } else if (result is Fail) {
+      emit(state.copyWith(
+          key: ValueKey(_uniqueStateCounter()),
+          depositionState: DepositionStatus.failure,
+          errorMessage: (result as Fail).errorMessage ?? ""));
+    }
   }
 }

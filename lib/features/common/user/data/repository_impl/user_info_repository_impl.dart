@@ -177,6 +177,10 @@ class UserInfoRepositoryImpl extends UserInfoRepository {
         return UserType.bre;
       case "bso":
         return UserType.bso;
+      case "csb":
+        return UserType.csb;
+      case "bpl":
+        return UserType.bpl;
       case "cnp":
         return UserType.cnp;
       case "chb":

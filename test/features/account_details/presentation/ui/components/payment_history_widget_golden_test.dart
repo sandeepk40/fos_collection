@@ -51,6 +51,7 @@ void main() {
                   printData:
                       (paymentHistoryItemEntity, paymentHistoryEntity) {},
                   listContactAddresses: [],
+                  viewReceiptCallback: (paymentHistoryItemEntity) {},
                   contractType: kAutofin),
             ))
         ..addScenario(
@@ -63,6 +64,7 @@ void main() {
                 contractType: kAutofin,
                 printData: (paymentHistoryItemEntity, paymentHistoryEntity) {},
                 listContactAddresses: [],
+                viewReceiptCallback: (paymentHistoryItemEntity) {},
               ),
             ));
       await tester.pumpWidgetBuilder(builder.build(),

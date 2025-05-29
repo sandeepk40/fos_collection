@@ -2,6 +2,7 @@ import "package:dls/assets/constants.dart";
 import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
+import "package:dls/fonts/app_fonts.dart";
 import "package:dls/widgets/tags/offer_tag_widget.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
@@ -75,6 +76,15 @@ class LinkedLoanCardWidget extends StatelessWidget {
                     ],
                   ),
                   const SizedBox(height: Constants.kPadding10),
+                  Padding(
+                    padding: const EdgeInsets.only(right: Constants.kPadding48),
+                    child: Text(
+                      linkedLoanItem.accountName ?? "",
+                      style: AppFonts.georamaSemiBold14.copyWith(
+                          color: context.getColor(AppColor.primary_dark_grey)),
+                    ),
+                  ),
+                  const SizedBox(height: Constants.kPadding4),
                   KeyValueWidget(
                       "${context.allocatedAccountLocalization.businessLine}: ",
                       linkedLoanItem.lineOfBusiness ?? ""),
@@ -82,98 +92,119 @@ class LinkedLoanCardWidget extends StatelessWidget {
                   KeyValueWidget(
                       "${context.collectionCommonLocalization.hpaText}: ",
                       linkedLoanItem.hpaNo ?? ""),
-                  Column(
-                      children: [
-                        const SizedBox(height: Constants.kPadding20),
-                        Padding(
-                          padding: EdgeInsets.only(right: 20),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    "${context.allocatedAccountLocalization.executive}",
-                                    style:
-                                        Theme.of(context).textTheme.bodySmall,
-                                  ),
-                                  Text(
-                                    linkedLoanItem.executiveName ?? "",
-                                    style:
-                                        Theme.of(context).textTheme.titleMedium,
-                                  ),
-                                ],
-                              ),
-                              Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    "${context.allocatedAccountLocalization.contactNumber}",
-                                    style:
-                                        Theme.of(context).textTheme.bodySmall,
-                                  ),
-                                  Text(
-                                    linkedLoanItem.executiveContactNumber ?? "",
-                                    style:
-                                        Theme.of(context).textTheme.titleMedium,
-                                  ),
-                                ],
-                              ),
-                              RawMaterialButton(
-                                shape: const CircleBorder(),
-                                fillColor:
-                                    context.getColor(AppColor.primary_white),
-                                constraints: const BoxConstraints.tightFor(
-                                  width: Constants.kSize36,
-                                  height: Constants.kSize36,
-                                ),
-                                child: Icon(
-                                  FOSIcons.phone_icon,
-                                  color:
-                                      context.getColor(AppColor.secondary_blue),
-                                  size: Constants.kSize18,
-                                ),
-                                onPressed: () {
-                                  if (linkedLoanItem
-                                          .executiveContactNumber?.isNotEmpty ??
-                                      false) {
-                                    context.read<LinkedLoanBloc>().add(
-                                          OnExecutiveCallTapEvent(linkedLoanItem
-                                                  .executiveContactNumber ??
-                                              ""),
-                                        );
-                                  }
-                                },
-                              ),
-                            ],
-                          ),
-                        ),
-                      ],
-                    ),
-                  const SizedBox(height: Constants.kPadding8),
-                  Visibility(
-                    visible:
-                        ((linkedLoanItem.dispositionAlert?.disposition
-                                    ?.isNotEmpty ??
-                                false) ||
-                            (linkedLoanItem.nonDispositionAlert?.paymentDate
-                                    ?.isNotEmpty ??
-                                false) ||
-                            (linkedLoanItem.nonDispositionAlert
-                                    ?.repossessionDate?.isNotEmpty ??
-                                false) ||
-                            (linkedLoanItem
-                                    .nonDispositionAlert?.legalInitiated ??
-                                false)),
-                    child: Padding(
-                      padding: EdgeInsets.only(right: 20),
-                      child: Divider(
-                          thickness: Constants.kSize1,
-                          color:
-                              context.getColor(AppColor.primary_light_grey1)),
-                    ),
+                  const SizedBox(height: Constants.kPadding16),
+                  Row(
+                    children: [
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          KeyValueWidget(
+                              "${context.allocatedAccountLocalization.overdueDemandText} ",
+                              linkedLoanItem.amount.toString(),
+                              isBold: true),
+                          const SizedBox(height: Constants.kPadding4),
+                          KeyValueWidget(
+                              "${context.allocatedAccountLocalization.currentDemandText} ",
+                              linkedLoanItem.currentDemand.toString(),
+                              isBold: true),
+                          const SizedBox(height: Constants.kPadding4),
+                          KeyValueWidget(
+                              "${context.allocatedAccountLocalization.penalChargesText} ",
+                              linkedLoanItem.aic.toString(),
+                              isBold: true),
+                        ],
+                      ),
+                    ],
                   ),
+                  Column(
+                    children: [
+                      const SizedBox(height: Constants.kPadding16),
+                      Padding(
+                        padding: EdgeInsets.only(right: 20),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  "${context.allocatedAccountLocalization.executive}",
+                                  style: Theme.of(context).textTheme.bodySmall,
+                                ),
+                                Text(
+                                  linkedLoanItem.executiveName ?? "",
+                                  style:
+                                      Theme.of(context).textTheme.titleMedium,
+                                ),
+                              ],
+                            ),
+                            Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  "${context.allocatedAccountLocalization.contactNumber}",
+                                  style: Theme.of(context).textTheme.bodySmall,
+                                ),
+                                Text(
+                                  linkedLoanItem.executiveContactNumber ?? "",
+                                  style:
+                                      Theme.of(context).textTheme.titleMedium,
+                                ),
+                              ],
+                            ),
+                            RawMaterialButton(
+                              shape: const CircleBorder(),
+                              fillColor:
+                                  context.getColor(AppColor.primary_white),
+                              constraints: const BoxConstraints.tightFor(
+                                width: Constants.kSize36,
+                                height: Constants.kSize36,
+                              ),
+                              child: Icon(
+                                FOSIcons.phone_icon,
+                                color: context.getColor((linkedLoanItem
+                                            .executiveContactNumber
+                                            ?.isNotEmpty ??
+                                        false)
+                                    ? AppColor.secondary_blue
+                                    : AppColor.primary_disabled_grey),
+                                size: Constants.kSize18,
+                              ),
+                              onPressed: () {
+                                if (linkedLoanItem
+                                        .executiveContactNumber?.isNotEmpty ??
+                                    false) {
+                                  context.read<LinkedLoanBloc>().add(
+                                        OnExecutiveCallTapEvent(linkedLoanItem
+                                                .executiveContactNumber ??
+                                            ""),
+                                      );
+                                }
+                              },
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: Constants.kPadding8),
+                  Padding(
+                    padding: EdgeInsets.only(right: 20),
+                    child: Divider(
+                        thickness: Constants.kSize1,
+                        color: context.getColor(AppColor.primary_light_grey1)),
+                  ),
+                  const SizedBox(height: Constants.kPadding4),
+                  Container(
+                    padding: const EdgeInsets.only(right: Constants.kPadding20),
+                    child: _BottomDueDateSection(
+                        dDate: linkedLoanItem.dDate ?? "",
+                        currentAgeing: linkedLoanItem.currentAgeing,
+                        openAgeing: linkedLoanItem.openingAgeing,
+                        openingDPD: linkedLoanItem.openingDPD,
+                        currentDPD: linkedLoanItem.currentDPD),
+                  ),
+                  const SizedBox(height: Constants.kPadding4),
                   Visibility(
                     visible: linkedLoanItem
                             .dispositionAlert?.disposition?.isNotEmpty ??
@@ -293,6 +324,116 @@ class LinkedLoanCardWidget extends StatelessWidget {
           color: kShadowColor,
           blurRadius: Constants.kBorderRadius10,
         )
+      ],
+    );
+  }
+}
+
+class _KeyValueColumn extends StatelessWidget {
+  const _KeyValueColumn(
+      {required this.fieldKey, required this.fieldValue, this.fieldValue2});
+
+  final String fieldValue;
+  final String? fieldValue2;
+  final String fieldKey;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          fieldKey,
+          style: AppFonts.georamaRegular12,
+        ),
+        const SizedBox(height: Constants.kSize5),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Text(
+              fieldValue,
+              style: AppFonts.georamaSemiBold12,
+            ),
+            (fieldValue2?.isNotEmpty ?? false)
+                ? Text(
+                    "(${fieldValue2 ?? ""})",
+                    style: AppFonts.georamaSemiBold12,
+                  )
+                : SizedBox(),
+          ],
+        )
+      ],
+    );
+  }
+}
+
+class _BottomDueDateSection extends StatelessWidget {
+  final String dDate;
+  final String? openingDPD;
+  final String? currentDPD;
+  final String? openAgeing;
+  final String? currentAgeing;
+
+  const _BottomDueDateSection(
+      {required this.dDate,
+      this.openingDPD,
+      this.currentDPD,
+      this.openAgeing,
+      this.currentAgeing});
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        _KeyValueColumn(
+            fieldKey: context.allocatedAccountLocalization.dueDateText,
+            fieldValue: dDate),
+        _KeyValueColumn(
+          fieldKey: context.allocatedAccountLocalization.openingDPDText,
+          fieldValue: openingDPD.toString(),
+          fieldValue2: openAgeing,
+        ),
+        _KeyValueColumn(
+          fieldKey: context.allocatedAccountLocalization.currentDPDText,
+          fieldValue: currentDPD.toString(),
+          fieldValue2: currentAgeing,
+        ),
+      ],
+    );
+  }
+}
+
+class _BottomBadDebtSection extends StatelessWidget {
+  final LinkedLoanContractStatus? caseType;
+  final String dDate;
+  final String? lastEmiDate;
+
+  const _BottomBadDebtSection(
+      {required this.caseType, required this.dDate, required this.lastEmiDate});
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Expanded(
+          child: _KeyValueColumn(
+            fieldKey: caseType == LinkedLoanContractStatus.badDebt
+                ? context.allocatedAccountLocalization.bdDateText
+                : context.allocatedAccountLocalization.dlDateText,
+            fieldValue: dDate,
+          ),
+        ),
+        Expanded(
+          child: _KeyValueColumn(
+            fieldKey: context.allocatedAccountLocalization.lastEmiDateText,
+            fieldValue: lastEmiDate.toString(),
+          ),
+        ),
       ],
     );
   }

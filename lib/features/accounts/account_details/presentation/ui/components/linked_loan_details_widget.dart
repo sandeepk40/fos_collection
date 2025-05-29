@@ -4,6 +4,7 @@ import "package:dls/colors/app_theme_context_extension.dart";
 import "package:flutter/gestures.dart";
 import "package:flutter/material.dart";
 import "../../../../../../core/constants/app_constants.dart";
+import "../../../../../../core/constants/app_route.dart";
 import "../../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../linked_loan/presentation/ui/linked_loan_screen.dart";
 import "no_data_found_widget.dart";
@@ -86,7 +87,9 @@ class LinkedLoanDetailsWidget extends StatelessWidget {
   Future<void> _openOtherLoanDetails(
       AccountDetailsEntity accountDetailsEntity) async {
     collectionGlobalNavigatorKey.currentState
-        ?.push(MaterialPageRoute(builder: (context) {
+        ?.push(MaterialPageRoute(
+          settings: RouteSettings(name: AppRouteNames.linkedLoanScreen),
+          builder: (context) {
       return LinkedLoanScreen(
         accountDetailsEntity: accountDetailsEntity,
       );

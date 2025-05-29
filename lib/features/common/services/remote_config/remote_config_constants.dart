@@ -25,4 +25,8 @@ class RemoteConfigConstants {
       "source_of_fund_amount_DynamicQR";
   static const String kpddUrl = "pdd_url";
   static const String kEnableLockUser = "enable_lock_user";
+  static const String kBroadCastMessage = "BroadCastMessage";
+  static const String kisBroadCastEnable = "isBroadCastEnable";
+  static const String kBroadCastVersion = "broadCastVersion";
+  static const String resignedDays = "employee_resign_days";
 }

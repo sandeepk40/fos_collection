@@ -14,6 +14,7 @@ import "../../../../../core/components/contact_list_bottom_sheet.dart";
 import "../../../../../core/components/custom_loading_indicator.dart";
 import "../../../../../core/components/no_data_found_widget.dart";
 import "../../../../../core/constants/app_constants.dart";
+import "../../../../../core/constants/app_route.dart";
 import "../../../../../core/entity/contact_number_entity.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../core/extensions/context_extensions.dart";
@@ -86,10 +87,11 @@ class HomeScreenSearch extends StatelessWidget {
   }
 
   void _navigateToRecordPTP(String hpaNumber) {
-    collectionGlobalNavigatorKey.currentState
-        ?.push(MaterialPageRoute(builder: (context) {
-      return RecordPtpPage(hpaNumber: hpaNumber);
-    }));
+    collectionGlobalNavigatorKey.currentState?.push(MaterialPageRoute(
+        settings: RouteSettings(name: AppRouteNames.raiseATicketScreen),
+        builder: (context) {
+          return RecordPtpPage(hpaNumber: hpaNumber);
+        }));
   }
 
   void _stopTimer() {
@@ -324,6 +326,7 @@ class AccountsListSearchWidget extends StatelessWidget {
             riskRatingColor: listAccounts[index].riskRatingColor!,
             contactNumberEntity: listAccounts[index].contactNumberList ?? [],
             is3BrokenPTP: listAccounts[index].is3BrokenPTP ?? false,
+            penalCharges: listAccounts[index].penalCharges,
             key: const ValueKey("k_home_screen_search_account_card"),
             onTapCard: () {
               final listAccount = listAccounts[index];
@@ -356,15 +359,19 @@ class AccountsListSearchWidget extends StatelessWidget {
 
   void _navigateToAccountDetailScreen(
       BuildContext context, AllocatedAccountEntity listAccount) {
-    Navigator.push(context, MaterialPageRoute(builder: (context) {
-      return AccountDetailsScreen(
-        hpaNumber: listAccount.loanAccountNumber,
-        contactNumbers: listAccount.contactNumberList ?? [],
-        userName: listAccount.accountName,
-        customerEmail: listAccount.customerEmail ?? "",
-        contactAddresses: listAccount.addressEntity ?? [],
-      );
-    }));
+    Navigator.push(
+        context,
+        MaterialPageRoute(
+            settings: RouteSettings(name: AppRouteNames.accountDetails),
+            builder: (context) {
+              return AccountDetailsScreen(
+                hpaNumber: listAccount.loanAccountNumber,
+                contactNumbers: listAccount.contactNumberList ?? [],
+                userName: listAccount.accountName,
+                customerEmail: listAccount.customerEmail ?? "",
+                contactAddresses: listAccount.addressEntity ?? [],
+              );
+            }));
   }
 
   void _nonAllocatedUserPopup(BuildContext context, String hpaNumber) {

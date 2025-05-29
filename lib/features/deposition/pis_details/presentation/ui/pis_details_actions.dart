@@ -4,6 +4,7 @@ import "package:flutter_bloc/flutter_bloc.dart";
 import "../../../../../core/collection_enums.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_route.dart";
+import "../../../../common/attachments_viewer/attachment_view_screen.dart";
 import "../../../../helpdesk/raise_ticket/presentation/ui/raise_a_ticket_screen.dart";
 import "../../../bank_branch_deposition/domain/entities/bank_branch_deposition_entity.dart";
 import "../../../bank_branch_deposition/presentation/ui/bank_branch_deposition_screen.dart";
@@ -17,6 +18,7 @@ import "../../../unbatched_deposition/presentation/bloc/deposition_bloc.dart";
 import "../../../unbatched_deposition/presentation/ui/unbatched_deposition_screen.dart";
 import "../../../view_pay_in_slip/presentation/bloc/view_pay_in_slip_bloc.dart";
 import "../../../view_pay_in_slip/presentation/ui/view_pay_in_slip_screen.dart";
+import "../bloc/pis_details_bloc.dart";
 import "../bloc/pis_details_state.dart";
 
 class PISDetailsActions {
@@ -24,7 +26,9 @@ class PISDetailsActions {
 
   Future<void> onHelpDeskKebabMenuTap() async {
     collectionGlobalNavigatorKey.currentState
-        ?.push(MaterialPageRoute(builder: (context) {
+        ?.push(MaterialPageRoute(
+          settings: RouteSettings(name: AppRouteNames.raiseATicketScreen),
+          builder: (context) {
       return RaiseATicketScreen();
     }));
   }
@@ -38,6 +42,7 @@ class PISDetailsActions {
     if (state.pisDetailsEntity != null) {
       collectionGlobalNavigatorKey.currentState?.push(
         MaterialPageRoute(
+          settings: RouteSettings(name: AppRouteNames.bankBranchDepositionScreen),
           builder: (context) {
             final bankBranchDepositionEntity = BankBranchDepositionEntity(
               payInSlipNo: state.pisDetailsEntity?.payInSlipNo ?? "",
@@ -68,7 +73,7 @@ class PISDetailsActions {
       if (isFromNotification) {
         collectionGlobalNavigatorKey.currentState?.push(
           MaterialPageRoute(
-            settings: RouteSettings(name: AppRouteNames.viewPayInSlip),
+            settings: RouteSettings(name: AppRouteNames.depositionScreen),
             builder: (context) {
               return BlocProvider(
                 create: (context) => DepositionBloc()
@@ -89,7 +94,9 @@ class PISDetailsActions {
 
   Future<void> onReportErrorKebabMenuTap(BuildContext context) async {
     collectionGlobalNavigatorKey.currentState
-        ?.push(MaterialPageRoute(builder: (context) {
+        ?.push(MaterialPageRoute(
+          settings: RouteSettings(name: AppRouteNames.reportErrorOnReceiptScreen),
+          builder: (context) {
       return BlocProvider(
         create: (context) =>
             ReportErrorOnReceiptBloc()..add(GetReportErrorOnReceiptsEvent()),
@@ -124,6 +131,7 @@ class PISDetailsActions {
   Future<void> onCancelPISKebabMenuTap(BuildContext context) async {
     collectionGlobalNavigatorKey.currentState?.push(
       MaterialPageRoute(
+        settings: RouteSettings(name: AppRouteNames.cancelPayInSlipScreen),
         builder: (context) {
           return BlocProvider(
             create: (context) => CancelPISBloc()..add(GetPISListEvent()),
@@ -143,6 +151,7 @@ class PISDetailsActions {
   Future<void> onRemoveErrReceiptsKebabMenuTap(context) async {
     collectionGlobalNavigatorKey.currentState?.push(
       MaterialPageRoute(
+        settings: RouteSettings(name: AppRouteNames.removeErrorReceiptsScreen),
         builder: (context) {
           return BlocProvider(
             create: (context) =>
@@ -169,5 +178,24 @@ class PISDetailsActions {
     pisDetailScreenContext
         .read<DepositionBloc>()
         .add(GetDepositionUnBatchedPaymentsEvent());
+  }
+
+  Future<void> navigateToAttachmentViewerScreen({
+    required BuildContext context,
+    required PISDetailsState state,
+  }) async {
+    collectionGlobalNavigatorKey.currentState?.push(
+      MaterialPageRoute(
+        builder: (context) {
+          return AttachmentViewerScreen(
+              fileType: state.docType ?? FileType.pdf,
+              base64Data: state.receiptPDFData ?? "",
+              fileName: state.fileName ?? "");
+        },
+      ),
+    ).then((value) {
+      context.read<PISDetailsBloc>().add(PISResetStateEvent());
+    });
+    ;
   }
 }

@@ -74,6 +74,10 @@ class RemoveErrorReceiptsScreen extends StatelessWidget {
           } else if (state.removeErrorReceiptsStatus ==
               RemoveErrorReceiptsStatus.updateReceiptStatusSuccess) {
             removeErrorReceiptsActions?.onBackButtonTap(reloadPage: true);
+          } else if (state.removeErrorReceiptsStatus ==
+              RemoveErrorReceiptsStatus.viewReceiptPDFSuccess) {
+            removeErrorReceiptsActions?.navigateToAttachmentViewerScreen(
+                context: context, state: state);
           }
         },
         builder: (context, state) {
@@ -132,6 +136,13 @@ class RemoveErrorReceiptsScreen extends StatelessWidget {
                                     receiptsData: state.errorReceiptsEntity
                                             ?.cashErrReceipts ??
                                         [],
+                                    onViewReceiptClick: (itemEntity) async {
+                                      BlocProvider.of<RemoveErrorReceiptsBloc>(
+                                              context)
+                                          .add(OnViewReceiptPDFClickEvent(
+                                        receiptDataEntity: itemEntity,
+                                      ));
+                                    },
                                   ),
                                   SelectReceiptsWithCheckBoxWidget(
                                     key: RemoveErrReceiptsWidgetKeys
@@ -149,6 +160,13 @@ class RemoveErrorReceiptsScreen extends StatelessWidget {
                                     receiptsData: state.errorReceiptsEntity
                                             ?.chequeErrReceipts ??
                                         [],
+                                    onViewReceiptClick: (itemEntity) async {
+                                      BlocProvider.of<RemoveErrorReceiptsBloc>(
+                                              context)
+                                          .add(OnViewReceiptPDFClickEvent(
+                                        receiptDataEntity: itemEntity,
+                                      ));
+                                    },
                                   ),
                                   SelectReceiptsWithCheckBoxWidget(
                                     key: RemoveErrReceiptsWidgetKeys.ddListview,
@@ -167,6 +185,13 @@ class RemoveErrorReceiptsScreen extends StatelessWidget {
                                     receiptsData: state.errorReceiptsEntity
                                             ?.ddErrReceipts ??
                                         [],
+                                    onViewReceiptClick: (itemEntity) async {
+                                      BlocProvider.of<RemoveErrorReceiptsBloc>(
+                                              context)
+                                          .add(OnViewReceiptPDFClickEvent(
+                                        receiptDataEntity: itemEntity,
+                                      ));
+                                    },
                                   ),
                                 ],
                               ),
@@ -230,7 +255,10 @@ class RemoveErrorReceiptsScreen extends StatelessWidget {
                     child: CustomLoadingIndicator(
                       key: CancelPayInSlipWidgetKeys.loadingIndicator,
                     ),
-                  )
+                  ),
+                showLoaderWidget(
+                    showLoader: state.removeErrorReceiptsStatus ==
+                        RemoveErrorReceiptsStatus.viewReceiptPDFLoading)
               ],
             );
           } else {
@@ -251,12 +279,30 @@ class RemoveErrorReceiptsScreen extends StatelessWidget {
             RemoveErrorReceiptsStatus.updateReceiptStatusFailure ||
         state.removeErrorReceiptsStatus ==
             RemoveErrorReceiptsStatus.updateReceiptStatusSuccess ||
-        state.removeErrorReceiptsStatus == RemoveErrorReceiptsStatus.initial;
+        state.removeErrorReceiptsStatus == RemoveErrorReceiptsStatus.initial ||
+        state.removeErrorReceiptsStatus ==
+            RemoveErrorReceiptsStatus.viewReceiptPDFSuccess ||
+        state.removeErrorReceiptsStatus ==
+            RemoveErrorReceiptsStatus.viewReceiptPDFLoading;
   }
 
   bool _isErrorReceiptsNotEmpty(RemoveErrorReceiptsState state) {
     return (state.errorReceiptsEntity?.cashErrReceipts?.isNotEmpty ?? false) ||
         (state.errorReceiptsEntity?.ddErrReceipts?.isNotEmpty ?? false) ||
         (state.errorReceiptsEntity?.chequeErrReceipts?.isNotEmpty ?? false);
+  }
+
+  Widget showLoaderWidget({required bool showLoader}) {
+    if (showLoader) {
+      return Container(
+        padding: const EdgeInsets.only(bottom: kToolbarHeight),
+        key: ValueKey("k_showLoader_ImageViewWidget"),
+        color: Colors.transparent,
+        child: Center(
+          child: CustomLoadingIndicator(),
+        ),
+      );
+    }
+    return IgnorePointer();
   }
 }

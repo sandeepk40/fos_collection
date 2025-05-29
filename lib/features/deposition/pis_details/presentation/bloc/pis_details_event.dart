@@ -21,3 +21,10 @@ final class OnRectifyClickEvent extends PISDetailsEvent {
   final PISDetailsEntity? pisDetailsEntity;
   OnRectifyClickEvent(this.pisDetailsEntity);
 }
+
+final class OnViewReceiptPDFClickEvent extends PISDetailsEvent {
+  final ReceiptDataEntity? receiptDataEntity;
+  OnViewReceiptPDFClickEvent(this.receiptDataEntity);
+}
+
+final class PISResetStateEvent extends PISDetailsEvent {}

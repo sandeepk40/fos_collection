@@ -3,10 +3,13 @@ import "dart:io";
 import "package:appcheck/appcheck.dart";
 import "package:dls/assets/app_asset.dart";
 import "package:dls/assets/constants.dart";
+import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_colors.dart";
+import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/fonts/app_fonts.dart";
 import "package:dls/widgets/appbar/new_dashboard_appbar_widget.dart";
 import "package:dls/widgets/dialog_box/custom_dialog_box_widget.dart";
+import "package:dynatrace_flutter_plugin/dynatrace_flutter_plugin.dart" as dt;
 import "package:firebase_crashlytics/firebase_crashlytics.dart";
 import "package:flutter/material.dart";
 import "package:flutter/services.dart";
@@ -16,7 +19,9 @@ import "package:network/utils/connectivity_info.dart";
 import "package:storage/storage_manager.dart";
 
 import "../../../../../core/components/custom_loading_indicator.dart";
+import "../../../../../core/components/marque_text.dart";
 import "../../../../../core/constants/app_constants.dart";
+import "../../../../../core/constants/app_route.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../core/utils/collection_dashboard_data_sync_info.dart";
 import "../../../../../core/utils/common_utils.dart";
@@ -65,7 +70,7 @@ class HomeScreen extends StatelessWidget {
       body: MultiBlocProvider(
         providers: [
           BlocProvider(
-            create: (context) => HomeScreenBloc(),
+            create: (context) => HomeScreenBloc()..add(CheckForBroadCast()),
           ),
           BlocProvider(
             create: (context) => CloudTelephonyBloc(),
@@ -107,6 +112,8 @@ class _HomeScreenViewState extends State<HomeScreenView> {
   @override
   void initState() {
     super.initState();
+    dt.DynatraceRootAction myAction = dt.Dynatrace().enterAction("Entered Home Screen");
+    myAction.leaveAction();
     context.read<HomeScreenBloc>().add(GetLandingCollectionsEvent());
     context.read<HomeScreenBloc>().add(UpdateNotificationCountEvent());
   }
@@ -121,6 +128,41 @@ class _HomeScreenViewState extends State<HomeScreenView> {
     }, builder: (dashboardContext, dashboardState) {
       return BlocConsumer<HomeScreenBloc, HomeScreenCompletedState>(
           listener: (context, state) async {
+            if (state.isBroadCastHasSeen == false && state.isBroadCastEnabled != false) {
+              final blocContext = dashboardContext;
+              showDialog(
+                  barrierDismissible: false,
+                  context: blocContext,
+                  builder: (BuildContext context) {
+                    return CustomDialogBoxWidget(
+                      title: "System Alert",
+                      primaryButtonTitle:
+                      context.dispositionAndDepositionLocalization.okText,
+                      image: AppAsset.document_warning,
+                      isCloseButtonVisible: true,
+                      onCloseButtonClick: () {
+                        blocContext.read<HomeScreenBloc>().add(SetBroadCastSeenEvent());
+                        Navigator.of(context).pop();
+                      },
+                      onPrimaryButtonClick: () {
+                        blocContext.read<HomeScreenBloc>().add(SetBroadCastSeenEvent());
+                        Navigator.of(context).pop();
+                      },
+                      subTitle: RichText(
+                        textAlign: TextAlign.center,
+                        text: TextSpan(
+                            text: state.broadCastMessage,
+                            style: Theme
+                                .of(context)
+                                .textTheme
+                                .bodyMedium
+                                ?.copyWith(
+                                fontSize: Constants.kSize14,
+                                color: context.getColor(AppColor.primary_black))),
+                      ),
+                    );
+                  });
+            }
         switch (state.status) {
           case HomeScreenStatus.failure:
             if (state.errorMessage.isNotEmpty) {
@@ -164,7 +206,9 @@ class _HomeScreenViewState extends State<HomeScreenView> {
             onSearchIconClick: () {
               context.read<HomeScreenBloc>().add(HomeSearchIconTapEvent());
               collectionGlobalNavigatorKey.currentState
-                  ?.push(MaterialPageRoute(builder: (bContext) {
+                  ?.push(MaterialPageRoute(
+                    settings: RouteSettings(name: AppRouteNames.homeScreenSearch),
+                    builder: (bContext) {
                 return MultiBlocProvider(providers: [
                   BlocProvider.value(
                       value: BlocProvider.of<CollectionDashboardBloc>(context)),
@@ -194,7 +238,9 @@ class _HomeScreenViewState extends State<HomeScreenView> {
             onPressed: widget.onToggleButtonTapped,
             onBellIconClick: () {
               collectionGlobalNavigatorKey.currentState
-                  ?.push(MaterialPageRoute(builder: (context) {
+                  ?.push(MaterialPageRoute(
+                    settings: RouteSettings(name: AppRouteNames.notificationListingScreen),
+                    builder: (context) {
                 return NotificationListingScreen();
               }));
             },
@@ -228,7 +274,10 @@ class _HomeScreenViewState extends State<HomeScreenView> {
     return CustomScrollView(
       physics: NeverScrollableScrollPhysics(),
       slivers: <Widget>[
-        SliverAppBar(
+        if(state.isBroadCastEnabled??false)...{
+         SliverToBoxAdapter(child: MarqueeTextWidget(text: state.broadCastMessage,)),
+        },
+    SliverAppBar(
           expandedHeight: homeScreenEntity == null
               ? Constants.kSize50
               : (homeScreenEntity.isSuperVisor
@@ -350,6 +399,7 @@ class _HomeScreenViewState extends State<HomeScreenView> {
                                                 collectionGlobalNavigatorKey
                                                     .currentState
                                                     ?.push(MaterialPageRoute(
+                                                        settings: RouteSettings(name: AppRouteNames.myCalendarScreen),
                                                         builder: (context) {
                                                   return MyCalendarScreen();
                                                 }));
@@ -450,6 +500,7 @@ class _HomeScreenViewState extends State<HomeScreenView> {
                                   case QuickUtilMenu.account:
                                     collectionGlobalNavigatorKey.currentState
                                         ?.push(MaterialPageRoute(
+                                            settings: RouteSettings(name: AppRouteNames.allocatedAccountsScreen),
                                             builder: (context) {
                                       return AllocatedAccountsPage(
                                           allocatedAccountsActions:
@@ -461,6 +512,7 @@ class _HomeScreenViewState extends State<HomeScreenView> {
                                   case QuickUtilMenu.rollRate:
                                     collectionGlobalNavigatorKey.currentState
                                         ?.push(MaterialPageRoute(
+                                            settings: RouteSettings(name: AppRouteNames.rollRateScreen),
                                             builder: (context) {
                                       return RollRateScreen();
                                     })).then((value) => context
@@ -470,6 +522,7 @@ class _HomeScreenViewState extends State<HomeScreenView> {
                                   case QuickUtilMenu.calendar:
                                     collectionGlobalNavigatorKey.currentState
                                         ?.push(MaterialPageRoute(
+                                            settings: RouteSettings(name: AppRouteNames.myCalendarScreen),
                                             builder: (context) {
                                       return MyCalendarScreen();
                                     }));
@@ -477,6 +530,7 @@ class _HomeScreenViewState extends State<HomeScreenView> {
                                   case QuickUtilMenu.focusCustomer:
                                     collectionGlobalNavigatorKey.currentState
                                         ?.push(MaterialPageRoute(
+                                            settings: RouteSettings(name: AppRouteNames.focusAllocatedAccountsScreen),
                                             builder: (context) {
                                       return FocusAllocatedAccountsPage(
                                         allocatedAccountsActions:
@@ -490,6 +544,7 @@ class _HomeScreenViewState extends State<HomeScreenView> {
                                   case QuickUtilMenu.feTracking:
                                     collectionGlobalNavigatorKey.currentState
                                         ?.push(MaterialPageRoute(
+                                            settings: RouteSettings(name: AppRouteNames.fETrackingScreen),
                                             builder: (context) {
                                       return FETrackingScreen();
                                     }));
@@ -611,7 +666,9 @@ class _HomeScreenViewState extends State<HomeScreenView> {
         break;
     }
     collectionGlobalNavigatorKey.currentState
-        ?.push(MaterialPageRoute(builder: (context) {
+        ?.push(MaterialPageRoute(
+          settings: RouteSettings(name: AppRouteNames.allocatedAccountsScreen),
+          builder: (context) {
       return AllocatedAccountsPage(
         allocatedAccountsActions: AllocatedAccountsActions(),
         selectedFilter: filterType,
@@ -628,7 +685,9 @@ class _HomeScreenViewState extends State<HomeScreenView> {
   Future<void> _openPerformanceDetailScreen(
       List<PerformanceMetricEntity> performanceMetricList) async {
     collectionGlobalNavigatorKey.currentState
-        ?.push(MaterialPageRoute(builder: (context) {
+        ?.push(MaterialPageRoute(
+          settings: RouteSettings(name: AppRouteNames.performanceDetailsScreen),
+          builder: (context) {
       return PerformanceDetailsScreen(
         performanceMetricList: performanceMetricList,
       );
@@ -637,7 +696,9 @@ class _HomeScreenViewState extends State<HomeScreenView> {
 
   Future _openMyTeamsDetailScreen() async {
     return collectionGlobalNavigatorKey.currentState
-        ?.push(MaterialPageRoute(builder: (context) {
+        ?.push(MaterialPageRoute(
+          settings: RouteSettings(name: AppRouteNames.myTeamsDetailsScreen),
+          builder: (context) {
       return MyTeamsDetailsScreen();
     }));
   }

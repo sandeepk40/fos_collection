@@ -51,3 +51,10 @@ final class SelectManuallyReceiptsEvent extends DepositionEvent {
       required this.rectifyReceiptType,
       this.rejectedReceiptIndex});
 }
+
+final class OnViewDepositionReceiptPDFClickEvent extends DepositionEvent {
+  final ReceiptDataEntity? receiptDataEntity;
+  OnViewDepositionReceiptPDFClickEvent({this.receiptDataEntity});
+}
+
+final class DepositionResetStateEvent extends DepositionEvent {}

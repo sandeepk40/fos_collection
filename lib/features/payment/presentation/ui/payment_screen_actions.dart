@@ -16,7 +16,9 @@ class PaymentScreenActions {
 
   Future<void> openRaiseTicketScreen(BuildContext context) async {
     collectionGlobalNavigatorKey.currentState
-        ?.push(MaterialPageRoute(builder: (context) {
+        ?.push(MaterialPageRoute(
+          settings: RouteSettings(name: AppRouteNames.raiseATicketScreen),
+          builder: (context) {
       return RaiseATicketScreen();
     }));
   }
@@ -41,7 +43,9 @@ class PaymentScreenActions {
       bool? isCollectPayment,
       required AllocatedAccountEntity allocatedAccountEntity}) async {
     collectionGlobalNavigatorKey.currentState
-        ?.push(MaterialPageRoute(builder: (context) {
+        ?.push(MaterialPageRoute(
+          settings: RouteSettings(name: AppRouteNames.recordPtpScreen),
+          builder: (context) {
       return RecordPtpPage(
         hpaNumber: allocatedAccountEntity.loanAccountNumber,
         isAllocatedUser: allocatedAccountEntity.allocatedUser ?? true,

@@ -528,34 +528,38 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                                         collectionGlobalNavigatorKey
                                             .currentState
                                             ?.push(
-                                          MaterialPageRoute(
-                                            builder: (context) {
-                                              return AddContactScreen(
-                                                primaryAddressEntity: CommonUtils
-                                                    .getPrimaryAddress(state
+                                              MaterialPageRoute(
+                                                settings: RouteSettings(
+                                                    name: AppRouteNames
+                                                        .addContactScreen),
+                                                builder: (context) {
+                                                  return AddContactScreen(
+                                                    primaryAddressEntity: CommonUtils
+                                                        .getPrimaryAddress(state
+                                                                .paymentEntity
+                                                                ?.recordPtpEntity
+                                                                .allocatedAccountEntity
+                                                                ?.addressEntity ??
+                                                            []),
+                                                    hpaNumber: state
                                                             .paymentEntity
                                                             ?.recordPtpEntity
                                                             .allocatedAccountEntity
-                                                            ?.addressEntity ??
-                                                        []),
-                                                hpaNumber: state
-                                                        .paymentEntity
-                                                        ?.recordPtpEntity
-                                                        .allocatedAccountEntity
-                                                        ?.loanAccountNumber ??
-                                                    "",
-                                                contactNumberList: state
-                                                        .paymentEntity
-                                                        ?.recordPtpEntity
-                                                        .allocatedAccountEntity
-                                                        ?.contactNumberList ??
-                                                    [],
-                                              );
-                                            },
-                                          ),
-                                        ).then(
-                                          (value) => setState(() {}),
-                                        );
+                                                            ?.loanAccountNumber ??
+                                                        "",
+                                                    contactNumberList: state
+                                                            .paymentEntity
+                                                            ?.recordPtpEntity
+                                                            .allocatedAccountEntity
+                                                            ?.contactNumberList ??
+                                                        [],
+                                                  );
+                                                },
+                                              ),
+                                            )
+                                            .then(
+                                              (value) => setState(() {}),
+                                            );
                                       },
                                       onVerify: (ContactNumberEntity
                                           contactNumberEntity) {
@@ -566,6 +570,9 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                                             .currentState
                                             ?.push(
                                           MaterialPageRoute(
+                                            settings: RouteSettings(
+                                                name: AppRouteNames
+                                                    .otpForAddContactScreen),
                                             builder: (context) {
                                               return OtpForAddContactScreen(
                                                 mobileNumber:

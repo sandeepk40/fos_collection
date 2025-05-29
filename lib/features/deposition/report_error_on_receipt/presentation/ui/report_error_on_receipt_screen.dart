@@ -75,6 +75,12 @@ class ReportErrorOnReceiptScreen extends StatelessWidget {
               ReportErrorOnReceiptStatus.reportErrSuccess) {
             collectionGlobalNavigatorKey.currentState?.pop(true);
           }
+
+          if (state.reportErrorOnReceiptState ==
+              ReportErrorOnReceiptStatus.viewReceiptPDFSuccess) {
+            reportErrOnReceiptActions?.navigateToAttachmentViewerScreen(
+                context: context, state: state);
+          }
         },
         builder: (context, state) {
           return Stack(
@@ -89,143 +95,181 @@ class ReportErrorOnReceiptScreen extends StatelessWidget {
                         child: CustomLoadingIndicator(),
                       ),
                     )
-                  : Column(
-                      mainAxisAlignment: MainAxisAlignment.end,
+                  : Stack(
                       children: [
-                        _showView(state) && _isReceiptsNotEmpty(state)
-                            ? Expanded(
-                                child: Padding(
-                                  padding: const EdgeInsets.only(
-                                      left: Constants.kPadding8,
-                                      top: Constants.kPadding8,
-                                      right: Constants.kPadding20),
-                                  child: ListView(
-                                    children: [
-                                      if (state.receiptDataEntity?.receiptNo
-                                              ?.isNotEmpty ??
-                                          false)
-                                        SelectReceiptsWithCheckBoxWidget(
-                                          key: ReportErrOnReceiptWidgetKeys
-                                              .recentReceiptView,
-                                          onTapSelected:
-                                              (selectedValue, index) {
-                                            context
-                                                .read<
-                                                    ReportErrorOnReceiptBloc>()
-                                                .add(
-                                                  SelectManuallyReceiptsEvent(
+                        Column(
+                          mainAxisAlignment: MainAxisAlignment.end,
+                          children: [
+                            _showView(state) && _isReceiptsNotEmpty(state)
+                                ? Expanded(
+                                    child: Padding(
+                                      padding: const EdgeInsets.only(
+                                          left: Constants.kPadding8,
+                                          top: Constants.kPadding8,
+                                          right: Constants.kPadding20),
+                                      child: ListView(
+                                        children: [
+                                          if (state.receiptDataEntity?.receiptNo
+                                                  ?.isNotEmpty ??
+                                              false)
+                                            SelectReceiptsWithCheckBoxWidget(
+                                              key: ReportErrOnReceiptWidgetKeys
+                                                  .recentReceiptView,
+                                              onTapSelected:
+                                                  (selectedValue, index) {
+                                                context
+                                                    .read<
+                                                        ReportErrorOnReceiptBloc>()
+                                                    .add(
+                                                      SelectManuallyReceiptsEvent(
+                                                          selectedValue:
+                                                              selectedValue,
+                                                          index: index,
+                                                          isRecentReceipt:
+                                                              true),
+                                                    );
+                                              },
+                                              label:
+                                                  "${context.dispositionAndDepositionLocalization.mostRecentReceipt}",
+                                              receiptsData: [
+                                                state.receiptDataEntity!
+                                              ],
+                                              isTag: true,
+                                              tagType: TagType.paymentMode,
+                                              onViewReceiptClick:
+                                                  (itemEntity) async {
+                                                BlocProvider.of<
+                                                            ReportErrorOnReceiptBloc>(
+                                                        context)
+                                                    .add(
+                                                        OnViewReceiptPDFClickEvent(
+                                                  receiptDataEntity: itemEntity,
+                                                ));
+                                              },
+                                            ),
+                                          SelectReceiptsWithCheckBoxWidget(
+                                            key: ReportErrOnReceiptWidgetKeys
+                                                .rejectedReceiptsView,
+                                            onTapSelected:
+                                                (selectedValue, index) {
+                                              context
+                                                  .read<
+                                                      ReportErrorOnReceiptBloc>()
+                                                  .add(
+                                                    SelectManuallyReceiptsEvent(
                                                       selectedValue:
                                                           selectedValue,
                                                       index: index,
-                                                      isRecentReceipt: true),
-                                                );
-                                          },
-                                          label:
-                                              "${context.dispositionAndDepositionLocalization.mostRecentReceipt}",
-                                          receiptsData: [
-                                            state.receiptDataEntity!
-                                          ],
-                                          isTag: true,
-                                          tagType: TagType.paymentMode,
-                                        ),
-                                      SelectReceiptsWithCheckBoxWidget(
-                                        key: ReportErrOnReceiptWidgetKeys
-                                            .rejectedReceiptsView,
-                                        onTapSelected: (selectedValue, index) {
-                                          context
-                                              .read<ReportErrorOnReceiptBloc>()
-                                              .add(
-                                                SelectManuallyReceiptsEvent(
-                                                  selectedValue: selectedValue,
-                                                  index: index,
-                                                ),
-                                              );
-                                        },
-                                        label:
-                                            "${context.dispositionAndDepositionLocalization.rejectedCashReceipts}(${state.rejectedReceipts?.length})",
-                                        receiptsData:
-                                            state.rejectedReceipts ?? [],
+                                                    ),
+                                                  );
+                                            },
+                                            label:
+                                                "${context.dispositionAndDepositionLocalization.rejectedCashReceipts}(${state.rejectedReceipts?.length})",
+                                            receiptsData:
+                                                state.rejectedReceipts ?? [],
+                                            onViewReceiptClick:
+                                                (itemEntity) async {
+                                              BlocProvider.of<
+                                                          ReportErrorOnReceiptBloc>(
+                                                      context)
+                                                  .add(
+                                                      OnViewReceiptPDFClickEvent(
+                                                receiptDataEntity: itemEntity,
+                                              ));
+                                            },
+                                          ),
+                                        ],
                                       ),
-                                    ],
+                                    ),
+                                  )
+                                : Expanded(
+                                    child: NoDataFoundWidget(),
                                   ),
-                                ),
-                              )
-                            : Expanded(
-                                child: NoDataFoundWidget(),
+                            Padding(
+                              padding: const EdgeInsets.all(Constants.kSize16),
+                              child: Row(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Icon(
+                                    FOSIcons.info_blue,
+                                    color: context
+                                        .getColor(AppColor.secondary_blue),
+                                  ),
+                                  SizedBox(
+                                    width: Constants.kSize8,
+                                  ),
+                                  Expanded(
+                                    child: Text(
+                                      context
+                                          .dispositionAndDepositionLocalization
+                                          .infoMsgForErrorOnReceipt,
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .bodySmall
+                                          ?.copyWith(
+                                            color: context.getColor(AppColor
+                                                .primary_prefilled_grey),
+                                          ),
+                                    ),
+                                  ),
+                                ],
                               ),
-                        Padding(
-                          padding: const EdgeInsets.all(Constants.kSize16),
-                          child: Row(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Icon(
-                                FOSIcons.info_blue,
-                                color:
-                                    context.getColor(AppColor.secondary_blue),
-                              ),
-                              SizedBox(
-                                width: Constants.kSize8,
-                              ),
-                              Expanded(
-                                child: Text(
-                                  context.dispositionAndDepositionLocalization
-                                      .infoMsgForErrorOnReceipt,
-                                  style: Theme.of(context)
-                                      .textTheme
-                                      .bodySmall
-                                      ?.copyWith(
-                                        color: context.getColor(
-                                            AppColor.primary_prefilled_grey),
-                                      ),
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                        Container(
-                          decoration: BoxDecoration(
-                            color: context.getColor(AppColor.primary_white),
-                            borderRadius:
-                                BorderRadius.circular(Constants.kSize10),
-                            boxShadow: [
-                              BoxShadow(
-                                color: context
-                                    .getColor(AppColor.primary_background_grey)
-                                    .withOpacity(0.13),
-                                spreadRadius: 2,
-                                blurRadius: 5,
-                                offset: Offset(0, 0),
-                              ),
-                            ],
-                          ),
-                          child: Padding(
-                            padding: const EdgeInsets.all(Constants.kSize16),
-                            child: FilledButtonWidget(
-                              onButtonPress: (state.reportErrorOnReceiptState ==
-                                          ReportErrorOnReceiptStatus.success &&
-                                      (state.enableReportErrReceiptButton ??
-                                          false))
-                                  ? () {
-                                      List<String> receiptsIds = [];
-                                      for (var element
-                                          in state.selectedReceipts) {
-                                        receiptsIds
-                                            .add(element.receiptNo ?? "");
-                                      }
-                                      BlocProvider.of<ReportErrorOnReceiptBloc>(
-                                              context)
-                                          .add(
-                                        ReportErrorReceiptEvent(
-                                            receiptNos: receiptsIds),
-                                      );
-                                    }
-                                  : null,
-                              title: context
-                                  .dispositionAndDepositionLocalization
-                                  .reportErrorOnReceipt,
                             ),
-                          ),
-                        )
+                            Container(
+                              decoration: BoxDecoration(
+                                color: context.getColor(AppColor.primary_white),
+                                borderRadius:
+                                    BorderRadius.circular(Constants.kSize10),
+                                boxShadow: [
+                                  BoxShadow(
+                                    color: context
+                                        .getColor(
+                                            AppColor.primary_background_grey)
+                                        .withOpacity(0.13),
+                                    spreadRadius: 2,
+                                    blurRadius: 5,
+                                    offset: Offset(0, 0),
+                                  ),
+                                ],
+                              ),
+                              child: Padding(
+                                padding:
+                                    const EdgeInsets.all(Constants.kSize16),
+                                child: FilledButtonWidget(
+                                  onButtonPress: (state
+                                                  .reportErrorOnReceiptState ==
+                                              ReportErrorOnReceiptStatus
+                                                  .success &&
+                                          (state.enableReportErrReceiptButton ??
+                                              false))
+                                      ? () {
+                                          List<String> receiptsIds = [];
+                                          for (var element
+                                              in state.selectedReceipts) {
+                                            receiptsIds
+                                                .add(element.receiptNo ?? "");
+                                          }
+                                          BlocProvider.of<
+                                                      ReportErrorOnReceiptBloc>(
+                                                  context)
+                                              .add(
+                                            ReportErrorReceiptEvent(
+                                                receiptNos: receiptsIds),
+                                          );
+                                        }
+                                      : null,
+                                  title: context
+                                      .dispositionAndDepositionLocalization
+                                      .reportErrorOnReceipt,
+                                ),
+                              ),
+                            )
+                          ],
+                        ),
+                        showLoaderWidget(
+                            showLoader: state.reportErrorOnReceiptState ==
+                                ReportErrorOnReceiptStatus
+                                    .viewReceiptPDFLoading)
                       ],
                     ),
             ],
@@ -245,6 +289,24 @@ class ReportErrorOnReceiptScreen extends StatelessWidget {
             ReportErrorOnReceiptStatus.success ||
         state.reportErrorOnReceiptState == ReportErrorOnReceiptStatus.failure ||
         state.reportErrorOnReceiptState ==
-            ReportErrorOnReceiptStatus.reportErrSuccess;
+            ReportErrorOnReceiptStatus.reportErrSuccess ||
+        state.reportErrorOnReceiptState ==
+            ReportErrorOnReceiptStatus.viewReceiptPDFSuccess ||
+        state.reportErrorOnReceiptState ==
+            ReportErrorOnReceiptStatus.viewReceiptPDFLoading;
+  }
+
+  Widget showLoaderWidget({required bool showLoader}) {
+    if (showLoader) {
+      return Container(
+        padding: const EdgeInsets.only(bottom: kToolbarHeight),
+        key: ValueKey("k_showLoader_ImageViewWidget"),
+        color: Colors.transparent,
+        child: Center(
+          child: CustomLoadingIndicator(),
+        ),
+      );
+    }
+    return IgnorePointer();
   }
 }

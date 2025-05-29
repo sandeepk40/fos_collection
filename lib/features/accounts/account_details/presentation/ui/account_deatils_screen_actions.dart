@@ -1,6 +1,7 @@
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "../../../../../core/constants/app_constants.dart";
+import "../../../../../core/constants/app_route.dart";
 import "../../../../../core/entity/contact_number_entity.dart";
 import "../../../../disposition/record_ptp/presentation/ui/record_ptp_screen.dart";
 import "../../../../nach/presentation/ui/select_bank_account_screen.dart";
@@ -18,7 +19,9 @@ class AccountDetailsScreenActions {
       required List<ContactNumberEntity> listContactNumber,
       required String customerEmail}) {
     return collectionGlobalNavigatorKey.currentState
-        ?.push(MaterialPageRoute(builder: (context) {
+        ?.push(MaterialPageRoute(
+          settings: RouteSettings(name: AppRouteNames.recordPtpScreen),
+          builder: (context) {
       return RecordPtpPage(
         hpaNumber: hpaNumber,
         isAllocatedUser: allocatedToCurrentUser,
@@ -38,7 +41,9 @@ class AccountDetailsScreenActions {
       required bool allocatedToCurrentUser,
       required bool isCollectPaymentStatus}) {
     return collectionGlobalNavigatorKey.currentState
-        ?.push(MaterialPageRoute(builder: (context) {
+        ?.push(MaterialPageRoute(
+          settings: RouteSettings(name: AppRouteNames.recordPtpScreen),
+          builder: (context) {
       return RecordPtpPage(
         hpaNumber: hpaNumber,
         isAllocatedUser: allocatedToCurrentUser,
@@ -53,7 +58,9 @@ class AccountDetailsScreenActions {
       required bool allocatedToCurrentUser,
       required bool isSendPaymentLinkStatus}) {
     return collectionGlobalNavigatorKey.currentState
-        ?.push(MaterialPageRoute(builder: (context) {
+        ?.push(MaterialPageRoute(
+          settings: RouteSettings(name: AppRouteNames.recordPtpScreen),
+          builder: (context) {
       return RecordPtpPage(
         hpaNumber: hpaNumber,
         isAllocatedUser: allocatedToCurrentUser,
@@ -64,7 +71,9 @@ class AccountDetailsScreenActions {
 
   Future<void> navigateToRecordPTP(String hpaNumber) async {
     collectionGlobalNavigatorKey.currentState
-        ?.push(MaterialPageRoute(builder: (context) {
+        ?.push(MaterialPageRoute(
+          settings: RouteSettings(name: AppRouteNames.recordPtpScreen),
+          builder: (context) {
       return RecordPtpPage(hpaNumber: hpaNumber);
     }));
   }
@@ -77,7 +86,9 @@ class AccountDetailsScreenActions {
       required String hpaNumber,
       required bool isIndividual}) async {
     collectionGlobalNavigatorKey.currentState
-        ?.push(MaterialPageRoute(builder: (context) {
+        ?.push(MaterialPageRoute(
+          settings: RouteSettings(name: AppRouteNames.selectBankAccountScreen),
+          builder: (context) {
       return SelectBankAccountScreen(
         installmentAmount: installmentAmount,
         listContactNumber: listContactNumber,

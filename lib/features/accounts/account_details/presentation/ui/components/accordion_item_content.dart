@@ -22,6 +22,7 @@ class AccordionItemContent extends StatelessWidget {
   final Function(PaymentHistoryItemEntity, PaymentHistoryEntity) printData;
   final Function(PaymentHistoryEntity? paymentHistoryEntity)
       onPennyDropYesButtonTapped;
+  final Function(PaymentHistoryItemEntity) viewReceiptCallback;
 
   const AccordionItemContent({
     super.key,
@@ -30,6 +31,7 @@ class AccordionItemContent extends StatelessWidget {
     required this.listContactNumber,
     required this.printData,
     required this.onPennyDropYesButtonTapped,
+    required this.viewReceiptCallback,
   });
 
   @override
@@ -67,6 +69,7 @@ class AccordionItemContent extends StatelessWidget {
           },
           listContactAddresses:
               entity.borrowerDetailsEntity?.contactAddress ?? [],
+          viewReceiptCallback: viewReceiptCallback,
         );
       case AccAccordionType.locationHistory:
         return LocationHistoryWidget(

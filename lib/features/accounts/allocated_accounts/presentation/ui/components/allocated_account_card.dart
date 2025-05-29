@@ -23,6 +23,7 @@ class AllocatedAccountCard extends StatelessWidget {
       required this.accountName,
       required this.loanAccountNumber,
       required this.amount,
+      this.penalCharges,
       this.currentDemand,
       this.riskType,
       required this.dDate,
@@ -69,6 +70,7 @@ class AllocatedAccountCard extends StatelessWidget {
   final String? openAgeing;
   final String? currentAgeing;
   final bool? isFocusCustomer;
+  final String? penalCharges;
 
   @override
   Widget build(BuildContext context) {
@@ -125,6 +127,13 @@ class AllocatedAccountCard extends StatelessWidget {
                               : KeyValueWidget(
                                   "${context.allocatedAccountLocalization.currentDemandText} ",
                                   currentDemand.toString(),
+                                  isBold: true),
+                          const SizedBox(height: Constants.kPadding4),
+                          penalCharges == null
+                              ? IgnorePointer()
+                              : KeyValueWidget(
+                                  "${context.allocatedAccountLocalization.penalChargesText} ",
+                                  penalCharges.toString(),
                                   isBold: true),
                         ],
                       ),

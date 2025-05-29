@@ -28,6 +28,8 @@ void main() {
               showPrintReceipt: true,
               paymentHistoryEntity: paymentHistoryEntity,
               printData: (paymentHistoryItemEntity, paymentHistoryEntity) {},
+              showViewReceipt: false,
+              viewReceiptCallback: (paymentHistoryItemEntity) {},
             ))
         ..addScenario(
             "Payment History List Item with showPrintReceipt false",
@@ -41,6 +43,8 @@ void main() {
               showPrintReceipt: false,
               paymentHistoryEntity: paymentHistoryEntity,
               printData: (paymentHistoryItemEntity, paymentHistoryEntity) {},
+              showViewReceipt: false,
+              viewReceiptCallback: (paymentHistoryItemEntity) {},
             ))
         ..addScenario(
             "Payment History List Item with showPrintReceipt true and Resend Receipt true",
@@ -54,6 +58,8 @@ void main() {
               showPrintReceipt: true,
               paymentHistoryEntity: paymentHistoryEntity,
               printData: (paymentHistoryItemEntity, paymentHistoryEntity) {},
+              showViewReceipt: false,
+              viewReceiptCallback: (paymentHistoryItemEntity) {},
             ));
       await tester.pumpWidgetBuilder(builder.build(),
           wrapper: collectionMaterialWidgetWrapper());

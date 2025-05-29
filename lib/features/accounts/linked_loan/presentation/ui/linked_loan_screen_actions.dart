@@ -2,6 +2,7 @@ import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 
 import "../../../../../core/constants/app_constants.dart";
+import "../../../../../core/constants/app_route.dart";
 import "../../../../../core/entity/contact_number_entity.dart";
 import "../../../../disposition/record_ptp/presentation/ui/record_ptp_screen.dart";
 import "../../../account_details/domain/entities/account_details_entity.dart";
@@ -15,6 +16,7 @@ class LinkedLoanScreenActions {
       String? userName}) async {
     collectionGlobalNavigatorKey.currentState?.push(
       MaterialPageRoute(
+        settings: RouteSettings(name: AppRouteNames.accountDetails),
         builder: (context) {
           return AccountDetailsScreen(
             hpaNumber: hpaNumber ?? "",
@@ -33,6 +35,7 @@ class LinkedLoanScreenActions {
       {AccountDetailsEntity? accountDetailsEntity}) async {
     collectionGlobalNavigatorKey.currentState?.push(
       MaterialPageRoute(
+        settings: RouteSettings(name: AppRouteNames.recordPtpScreen),
         builder: (context) {
           return RecordPtpPage(
             hpaNumber: hpaNumber ?? "",
@@ -48,6 +51,7 @@ class LinkedLoanScreenActions {
       {AccountDetailsEntity? accountDetailsEntity}) async {
     collectionGlobalNavigatorKey.currentState?.push(
       MaterialPageRoute(
+        settings: RouteSettings(name: AppRouteNames.recordPtpScreen),
         builder: (context) {
           return RecordPtpPage(
               hpaNumber: hpaNumber ?? "",

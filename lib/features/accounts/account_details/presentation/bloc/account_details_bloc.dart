@@ -63,6 +63,7 @@ import "../../data/repository_imp/get_statcard_repository_impl.dart";
 import "../../data/repository_imp/legal_history_repository_impl.dart";
 import "../../data/repository_imp/payment_history_repository_impl.dart";
 import "../../data/repository_imp/qr_data_repository_impl.dart";
+import "../../data/repository_imp/receipt_pdf_repository_impl.dart";
 import "../../data/repository_imp/record_payment_print_repository_impl.dart";
 import "../../data/repository_imp/resend_receipt_repository_impl.dart";
 import "../../domain/abstract_entities/borrower_information_abstract_entity.dart";
@@ -74,8 +75,10 @@ import "../../domain/entities/customer_details_entity.dart";
 import "../../domain/entities/get_statcard_entity.dart";
 import "../../domain/entities/legal_history_entity.dart";
 import "../../domain/entities/payment_history_entity.dart";
+import "../../domain/entities/receipt_pdf_entity.dart";
 import "../../domain/entities/vehicle_location_entity.dart";
 import "../../domain/repositories/account_details_repository.dart";
+import "../../domain/repositories/receipt_pdf_repository.dart";
 import "../../domain/repositories/get_statcard_repository.dart";
 import "../../domain/repositories/legal_history_repository.dart";
 import "../../domain/repositories/payment_history_repository.dart";
@@ -117,6 +120,7 @@ class AccountDetailsBloc
   late PennyDropRepository pennyDropRepository;
   late RemoteConfigRepository? remoteConfigRepository;
   final BatteryManager _batteryManager;
+  late ReceiptPDFRepository receiptPDFRepository;
 
   AccountDetailsBloc({
     AccountDetailsRepository? accountDetailsRepo,
@@ -132,6 +136,7 @@ class AccountDetailsBloc
     PennyDropRepository? pennyDropRepository,
     BatteryManager? batteryManager,
     RemoteConfigRepository? remoteConfigRepo,
+    ReceiptPDFRepository? receiptPDFRepo,
   })  : _batteryManager = batteryManager ?? BatteryManagerImpl(),
         super(AccountDetailsDataState(
             status: AccountDetailStatus.initial,
@@ -170,7 +175,8 @@ class AccountDetailsBloc
             accountListingDbDataSource: AllocatedAccountsDbDataSourceImpl(),
             paymentHistoryApi:
                 PaymentHistoryApi(CollectionNetworkClient().dio));
-    remoteConfigRepository = remoteConfigRepo ?? RemoteConfigRepositoryImpl(); // RemoteConfigRepositoryImpl
+    remoteConfigRepository = remoteConfigRepo ??
+        RemoteConfigRepositoryImpl(); // RemoteConfigRepositoryImpl
     resendReceiptRepository = resendReceiptRepo ??
         ResendReceiptRepositoryImpl(
             networkInfo: NetworkConnectivityInfo(),
@@ -193,6 +199,9 @@ class AccountDetailsBloc
             networkInfo: NetworkConnectivityInfo(),
             pennyDropApi: PennyDropApi(CollectionNetworkClient().dio));
 
+    receiptPDFRepository = receiptPDFRepo ??
+        ReceiptPDFRepositoryImpl(networkInfo: NetworkConnectivityInfo());
+
     on<GetAccountDetailsEvent>(_getAccountDetails);
     on<GetBatteryLevelAccDetailsEvent>(_getGetBatteryLevel);
     on<AccountAccordionExpandEvent>(_onExpansionChanged);
@@ -206,6 +215,7 @@ class AccountDetailsBloc
     on<ViewMoreOrLessEvent>(_toggleViewMoreLessAlerts);
     on<PennyDropEvent>(_pennyDrop);
     on<ResetStateEvent>(_resetStateStatusEvent);
+    on<ViewReceiptEvent>(_viewReceipt);
   }
 
   int uniqueStateCounter() {
@@ -387,7 +397,8 @@ class AccountDetailsBloc
         legalHistoryEntity: legalHistoryEntity,
         customerDetailsEntity: customerDetailsEntity,
         accordionsEntity: accountDetailsEntity.getAccordions(
-            paymentHistoryExpand: paymentHistoryExpand,isOffline: accountDetailsEntity.isOffline),
+            paymentHistoryExpand: paymentHistoryExpand,
+            isOffline: accountDetailsEntity.isOffline),
         borrowerCoBorrowerTabs:
             accountDetailsEntity.getBorrowerCoBorrowerTabs());
     emit(state.copyWith(
@@ -703,10 +714,12 @@ class AccountDetailsBloc
     }
   }
 
-  Future<String?>getPDDUrl() async{
-    final pddUrl = (await remoteConfigRepository?.getRemoteConfigData())?.pddUrl;
+  Future<String?> getPDDUrl() async {
+    final pddUrl =
+        (await remoteConfigRepository?.getRemoteConfigData())?.pddUrl;
     return pddUrl;
   }
+
   FutureOr<void> _getLatLong(
       GetLatLongEvent event, Emitter<AccountDetailsDataState> emit) async {
     emit(state.copyWith(status: AccountDetailStatus.latLongLoading));
@@ -736,6 +749,25 @@ class AccountDetailsBloc
         docType: FileType.pdf,
         statCardData: result.data.convertStatCardToBase64(),
         fileName: "Stat Card - ${event.hpaNumber}",
+      ));
+    } else if (result is Fail) {
+      emit(state.copyWith(
+          status: AccountDetailStatus.getStatCardFailure,
+          errorMessage: result.errorMessage));
+    }
+  }
+
+  FutureOr<void> _viewReceipt(
+      ViewReceiptEvent event, Emitter<AccountDetailsDataState> emit) async {
+    emit(state.copyWith(status: AccountDetailStatus.getStatCardLoading));
+    final Result<dynamic> result = await receiptPDFRepository.getReceiptPDF(
+        receiptNo: event.itemEntity.receiptNo ?? "");
+    if (result is Success<ReceiptPDFEntity>) {
+      emit(state.copyWith(
+        status: AccountDetailStatus.getStatCardSuccess,
+        docType: FileType.pdf,
+        statCardData: result.data.convertStatCardToBase64(),
+        fileName: "Receipt - ${event.itemEntity.receiptNo}",
       ));
     } else if (result is Fail) {
       emit(state.copyWith(

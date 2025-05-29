@@ -61,6 +61,7 @@ class AllocatedAccountsListWidget extends StatelessWidget {
                 customerEmail: listAccounts[index].customerEmail,
                 legalInitiated: listAccounts[index].legalInitiated);
           },
+          penalCharges: listAccounts[index].penalCharges,
         );
       },
     );

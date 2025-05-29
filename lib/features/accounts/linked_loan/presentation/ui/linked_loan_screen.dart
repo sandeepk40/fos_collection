@@ -18,6 +18,7 @@ import "package:url_launcher/url_launcher.dart";
 import "../../../../../core/components/custom_loading_indicator.dart";
 import "../../../../../core/components/no_data_found_widget.dart";
 import "../../../../../core/constants/app_constants.dart";
+import "../../../../../core/constants/app_route.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/entity/contact_number_entity.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
@@ -222,7 +223,9 @@ class _LinkedLoanViewState extends State<LinkedLoanView> {
                           switch (onItemSelected) {
                             case 0:
                               collectionGlobalNavigatorKey.currentState
-                                  ?.push(MaterialPageRoute(builder: (context) {
+                                  ?.push(MaterialPageRoute(
+                                    settings: RouteSettings(name: AppRouteNames.raiseATicketScreen),
+                                    builder: (context) {
                                 return RaiseATicketScreen();
                               }));
                           }
@@ -674,7 +677,9 @@ class _LinkedLoanViewState extends State<LinkedLoanView> {
 
   void _navigateToRecordPTP(String hpaNumber) {
     collectionGlobalNavigatorKey.currentState
-        ?.push(MaterialPageRoute(builder: (context) {
+        ?.push(MaterialPageRoute(
+          settings: RouteSettings(name: AppRouteNames.recordPtpScreen),
+          builder: (context) {
       return RecordPtpPage(hpaNumber: hpaNumber);
     }));
   }

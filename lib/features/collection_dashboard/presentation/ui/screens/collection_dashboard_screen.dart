@@ -9,8 +9,8 @@ import "../../../../../core/utils/user_session_info.dart";
 import "../../../../common/user/user_info_imports.dart";
 import "../../bloc/collection_dashboard_bloc.dart";
 import "collection_bottom_navigation.dart";
-
-class CollectionDashboard extends StatelessWidget {
+import "package:dynatrace_flutter_plugin/dynatrace_flutter_plugin.dart" as dt;
+class CollectionDashboard extends StatefulWidget {
   final int? appBuildNumber;
   final String userName;
   final Function(int)? onCollectionToggleCallback;
@@ -26,10 +26,26 @@ class CollectionDashboard extends StatelessWidget {
       required this.onLogout})
       : super(key: key);
 
+  @override
+  State<CollectionDashboard> createState() => _CollectionDashboardState();
+}
+
+class _CollectionDashboardState extends State<CollectionDashboard> {
+
+  @override
+  void initState() {
+   startDynatrace();
+   super.initState();
+  }
+
+  Future<void> startDynatrace() async{
+  await dt.Dynatrace().startWithoutWidget();
+  }
+
   void updateAppInfo() {
-    databaseSchemaVersion = appBuildNumber!;
-    UserSessionInfo().loggedInUserName = userName;
-    UserSessionInfo().loggedInUserRole = userRole;
+    databaseSchemaVersion = widget.appBuildNumber!;
+    UserSessionInfo().loggedInUserName = widget.userName;
+    UserSessionInfo().loggedInUserRole = widget.userRole;
   }
 
   @override
@@ -41,10 +57,10 @@ class CollectionDashboard extends StatelessWidget {
           urlLauncherHelper: URLLauncherHelper()
       ),
       child: CollectionBottomNavigationView(onLogout: () {
-        onLogout();
+        widget.onLogout();
       }, onCollectionToggleCallback: (val) {
-        if (onCollectionToggleCallback != null) {
-          onCollectionToggleCallback!(val);
+        if (widget.onCollectionToggleCallback != null) {
+          widget.onCollectionToggleCallback!(val);
         }
       }),
     ));

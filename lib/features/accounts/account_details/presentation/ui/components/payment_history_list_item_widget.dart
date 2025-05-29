@@ -16,16 +16,21 @@ import "../../bloc/account_details_bloc.dart";
 import "column_data_widget.dart";
 
 class PaymentHistoryListItemWidget extends StatefulWidget {
-  PaymentHistoryListItemWidget(
-      {super.key,
-      required this.paymentHistoryEntity,
-      required this.itemEntity,
-      required this.showPrintReceipt,
-      required this.printData});
+  PaymentHistoryListItemWidget({
+    super.key,
+    required this.showViewReceipt,
+    required this.paymentHistoryEntity,
+    required this.itemEntity,
+    required this.showPrintReceipt,
+    required this.printData,
+    required this.viewReceiptCallback,
+  });
   final PaymentHistoryItemEntity itemEntity;
   final bool showPrintReceipt;
   final Function(PaymentHistoryItemEntity, PaymentHistoryEntity) printData;
   final PaymentHistoryEntity paymentHistoryEntity;
+  final bool showViewReceipt;
+  final Function(PaymentHistoryItemEntity) viewReceiptCallback;
 
   @override
   State<PaymentHistoryListItemWidget> createState() =>
@@ -173,6 +178,33 @@ class _PaymentHistoryListItemWidgetState
                 ),
                 Visibility(
                   visible: widget.showPrintReceipt,
+                  child: SizedBox(
+                    height: Constants.kPadding10,
+                  ),
+                ),
+                Visibility(
+                  visible: (widget.showViewReceipt &&
+                      (widget.itemEntity.receiptNo?.length == 12 ||
+                          widget.itemEntity.receiptNo?.length == 13)),
+                  child: Expanded(
+                    child: InkWell(
+                      onTap: () {
+                        widget.viewReceiptCallback(widget.itemEntity);
+                      },
+                      child: Text(
+                        context.allocatedAccountLocalization.viewReceiptText,
+                        style: Theme.of(context)
+                            .textTheme
+                            .labelMedium
+                            ?.copyWith(
+                              color: context.getColor(AppColor.secondary_blue),
+                            ),
+                      ),
+                    ),
+                  ),
+                ),
+                Visibility(
+                  visible: (widget.showViewReceipt),
                   child: SizedBox(
                     height: Constants.kPadding10,
                   ),

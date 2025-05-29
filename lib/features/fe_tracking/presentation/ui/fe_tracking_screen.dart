@@ -11,6 +11,7 @@ import "package:google_maps_flutter/google_maps_flutter.dart";
 import "package:url_launcher/url_launcher.dart";
 
 import "../../../../core/constants/app_constants.dart";
+import "../../../../core/constants/app_route.dart";
 import "../../../../core/constants/app_strings.dart";
 import "../../../../core/extensions/collection_localization_extension.dart";
 import "package:dls/widgets/image_view/image_view_widget.dart";
@@ -88,7 +89,9 @@ class _FETrackingViewState extends State<FETrackingView> {
                       case 0:
                         {
                           collectionGlobalNavigatorKey.currentState
-                              ?.push(MaterialPageRoute(builder: (context) {
+                              ?.push(MaterialPageRoute(
+                                 settings: RouteSettings(name: AppRouteNames.raiseATicketScreen),
+                                builder: (context) {
                             return RaiseATicketScreen();
                           }));
                         }

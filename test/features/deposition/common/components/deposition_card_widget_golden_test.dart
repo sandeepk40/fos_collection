@@ -19,6 +19,7 @@ void main() {
         ..addScenario(
             "Deposition Card",
             DepositionCardWidget(
+              onViewReceiptClick: () {},
               receiptDataEntity: ReceiptDataEntity(
                   receiptDate: "2024-02-19T09:41:58.468",
                   receiptAmount: 10000,
@@ -30,6 +31,7 @@ void main() {
         ..addScenario(
             "Deposition Card with payment mode tag",
             DepositionCardWidget(
+              onViewReceiptClick: () {},
               isTag: true,
               tagType: TagType.paymentMode,
               receiptDataEntity: ReceiptDataEntity(
@@ -44,6 +46,7 @@ void main() {
         ..addScenario(
             "Deposition Card with PENDING status tag",
             DepositionCardWidget(
+              onViewReceiptClick: () {},
               isTag: true,
               tagType: TagType.status,
               tagColor: Color(0xffFFD6DE),
@@ -60,6 +63,7 @@ void main() {
         ..addScenario(
             "Deposition Card with COMPLETED status tag",
             DepositionCardWidget(
+              onViewReceiptClick: () {},
               isTag: true,
               tagType: TagType.status,
               tagColor: Color(0xffBFF8D6),

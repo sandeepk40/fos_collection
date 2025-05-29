@@ -31,6 +31,7 @@ void main() {
                   accountType: "FINNONE"),
             ],
             onTapSelected: (selectedValue, index) {},
+            onViewReceiptClick: () {},
           ),
         );
 

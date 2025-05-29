@@ -9,6 +9,7 @@ import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "../../../../core/components/custom_loading_indicator.dart";
 import "../../../../core/constants/app_constants.dart";
+import "../../../../core/constants/app_route.dart";
 import "../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../core/extensions/enum_extensions.dart";
 import "../../../../core/utils/common_utils.dart";
@@ -63,7 +64,9 @@ class RollRateScreenView extends StatelessWidget {
                       case 0:
                         {
                           collectionGlobalNavigatorKey.currentState
-                              ?.push(MaterialPageRoute(builder: (context) {
+                              ?.push(MaterialPageRoute(
+                                settings: RouteSettings(name: AppRouteNames.raiseATicketScreen),
+                                builder: (context) {
                             return RaiseATicketScreen();
                           }));
                         }

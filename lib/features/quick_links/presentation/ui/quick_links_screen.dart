@@ -9,6 +9,7 @@ import "package:flutter_bloc/flutter_bloc.dart";
 import "package:fos_mobile_common/fos_mobile_common.dart";
 
 import "../../../../core/constants/app_constants.dart";
+import "../../../../core/constants/app_route.dart";
 import "../../../../core/extensions/collection_localization_extension.dart";
 import "../../../helpdesk/raise_ticket/presentation/ui/raise_a_ticket_screen.dart";
 import "../../data/repository_impl/sso_repository_manager_impl.dart";
@@ -59,7 +60,9 @@ class _QuickLinksScreenViewState extends State<QuickLinksScreenView> {
                   case 0:
                     {
                       collectionGlobalNavigatorKey.currentState
-                          ?.push(MaterialPageRoute(builder: (context) {
+                          ?.push(MaterialPageRoute(
+                            settings: RouteSettings(name: AppRouteNames.raiseATicketScreen),
+                            builder: (context) {
                         return RaiseATicketScreen();
                       }));
                     }

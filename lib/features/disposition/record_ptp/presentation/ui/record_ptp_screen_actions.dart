@@ -1,5 +1,6 @@
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
+import "../../../../../core/constants/app_route.dart";
 import "view_soa_screen.dart";
 import "payment_link_screen.dart";
 import "../../../../../core/constants/app_constants.dart";
@@ -21,6 +22,7 @@ class RecordPtpScreenActions {
       required String contractType}) async {
     collectionGlobalNavigatorKey.currentState?.push(
       MaterialPageRoute(
+        settings: RouteSettings(name: AppRouteNames.viewSOAScreen),
         builder: (buildContext) {
           return MultiBlocProvider(
             providers: [
@@ -40,6 +42,7 @@ class RecordPtpScreenActions {
   Future<void> paymentLinkANavigation(RecordPtpEntity recordPtpEntity) async {
     collectionGlobalNavigatorKey.currentState?.push(
       MaterialPageRoute(
+        settings: RouteSettings(name: AppRouteNames.paymentLinkScreen),
         builder: (context) => BlocProvider(
           create: (context) => PaymentLinkBloc()
             ..add(InitialPaymentLinkEvent(recordPtpEntity: recordPtpEntity)),
@@ -54,6 +57,7 @@ class RecordPtpScreenActions {
         context.read<RecordPtpBloc>().recordPtpMomEntity;
     collectionGlobalNavigatorKey.currentState?.push(
       MaterialPageRoute(
+        settings: RouteSettings(name: AppRouteNames.collectPaymentScreen),
         builder: (context) => BlocProvider(
           create: (context) => CollectPaymentBloc()
             ..add(InitialCollectPaymentEvent(recordPtpEntity: recordPtpEntity)),

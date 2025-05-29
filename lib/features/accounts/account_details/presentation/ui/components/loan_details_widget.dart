@@ -1,5 +1,6 @@
 import "package:dls/assets/constants.dart";
 import "package:flutter/material.dart";
+import "../../../../../../core/constants/app_route.dart";
 import "../../../../../../core/constants/app_strings.dart";
 import "../../../../repayment_schedule/presentation/ui/repayment_schedule_view.dart";
 import "../../../domain/entities/loan_details_entity.dart";
@@ -40,7 +41,9 @@ class LoanDetailsWidget extends StatelessWidget {
   }
 
   void onViewTap(BuildContext context) {
-    Navigator.push(context, MaterialPageRoute(builder: (context) {
+    Navigator.push(context, MaterialPageRoute(
+      settings: RouteSettings(name: AppRouteNames.repaymentScheduleScreen),
+      builder: (context) {
       return RepaymentScheduleScreen(
         hpaNumber: loanDetailsEntity?.hpa ?? "",
         amountFinanced: loanDetailsEntity?.amountFinanced,

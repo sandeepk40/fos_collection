@@ -37,7 +37,9 @@ class NotificationListingScreenActions {
   Future<void> navigateToDispositionHistoryScreen(
       {required String loanAccountNumber}) async {
     collectionGlobalNavigatorKey.currentState
-        ?.push(MaterialPageRoute(builder: (buildContext) {
+        ?.push(MaterialPageRoute(
+          settings: RouteSettings(name: AppRouteNames.dispositionHistoryScreen),
+          builder: (buildContext) {
       return BlocProvider(
         create: (buildContext) => DispositionHistoryBloc()
           ..add(IntialDataEvent(hpaNumber: loanAccountNumber)),
@@ -49,7 +51,9 @@ class NotificationListingScreenActions {
   Future<void> navigateToAllocatedAccountsScreen(
       {required String loanAccountNumber}) async {
     collectionGlobalNavigatorKey.currentState
-        ?.push(MaterialPageRoute(builder: (context) {
+        ?.push(MaterialPageRoute(
+          settings: RouteSettings(name: AppRouteNames.allocatedAccountsScreen),
+          builder: (context) {
       return AllocatedAccountsPage(
           allocatedAccountsActions: AllocatedAccountsActions(),
           hpaNumbers: loanAccountNumber);
@@ -58,7 +62,9 @@ class NotificationListingScreenActions {
 
   Future<void> navigateToHelpDeskScreen({required String ticketId}) async {
     collectionGlobalNavigatorKey.currentState
-        ?.push(MaterialPageRoute(builder: (context) {
+        ?.push(MaterialPageRoute(
+          settings: RouteSettings(name: AppRouteNames.ticketDetailScreen),
+          builder: (context) {
       return TicketDetailScreen(ticketId: ticketId);
     }));
   }
@@ -67,6 +73,7 @@ class NotificationListingScreenActions {
       {required AccountDetailsEntity accountDetailsEntity}) async {
     collectionGlobalNavigatorKey.currentState?.push(
       MaterialPageRoute(
+        settings: RouteSettings(name: AppRouteNames.linkedLoanScreen),
         builder: (context) =>
             LinkedLoanScreen(accountDetailsEntity: accountDetailsEntity),
       ),
@@ -78,6 +85,7 @@ class NotificationListingScreenActions {
       required String preSelectedSearch}) async {
     collectionGlobalNavigatorKey.currentState?.push(
       MaterialPageRoute(
+        settings: RouteSettings(name: AppRouteNames.linkedLoanScreen),
         builder: (context) => LinkedLoanScreen(
           accountDetailsEntity: accountDetailsEntity,
           preSelectedSearch: preSelectedSearch,
@@ -91,6 +99,7 @@ class NotificationListingScreenActions {
       required List<String> preSelectedCategories}) async {
     collectionGlobalNavigatorKey.currentState?.push(
       MaterialPageRoute(
+        settings: RouteSettings(name: AppRouteNames.linkedLoanScreen),
         builder: (context) => LinkedLoanScreen(
             accountDetailsEntity: accountDetailsEntity,
             preSelectedCategories: preSelectedCategories),
@@ -101,6 +110,7 @@ class NotificationListingScreenActions {
   Future<void> navigateToPISDetailsScreen({required String pisNumber}) async {
     collectionGlobalNavigatorKey.currentState?.push(
       MaterialPageRoute(
+        settings: RouteSettings(name: AppRouteNames.pISDetailsScreen),
         builder: (context) {
           return BlocProvider(
             create: (context) => PISDetailsBloc()

@@ -98,7 +98,12 @@ class SubDispositionWidget extends StatelessWidget {
           .where((element) =>
               element.contactMode == state.recordPtpEntity?.selectModeOfContact)
           .map((e) => e.name)
-          .toList();
+          .toList(); 
+          if(state.recordPtpEntity?.isUserResigned??false){
+            nameList.remove(kCash);
+            nameList.remove(kDD);
+            nameList.remove(kCheque);
+          }
       if (state.userInfoEntity?.userType == UserType.ldl ||
           state.userInfoEntity?.userType == UserType.lgl ||
           (state.recordPtpEntity?.isAccountDisposalLoss ?? false)) {

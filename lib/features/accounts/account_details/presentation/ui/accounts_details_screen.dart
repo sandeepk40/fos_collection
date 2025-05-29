@@ -20,6 +20,7 @@ import "../../../../../core/collection_enums.dart";
 import "../../../../../core/components/contact_list_bottom_sheet.dart";
 import "../../../../../core/constants/allocated_accounts_widget_keys.dart";
 import "../../../../../core/constants/app_constants.dart";
+import "../../../../../core/constants/app_route.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/entity/contact_number_entity.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
@@ -59,6 +60,7 @@ import "components/address_list_bottom_sheet.dart";
 import "components/customer_details_widget.dart";
 import "components/no_contact_number_found_bottomsheet.dart";
 import "view_legal_history_screen.dart";
+import "package:dynatrace_flutter_plugin/dynatrace_flutter_plugin.dart" as dt;
 
 class AccountDetailsScreen extends StatelessWidget {
   final String hpaNumber;
@@ -150,6 +152,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
   @override
   void initState() {
     super.initState();
+     dt.Dynatrace().enterAction("Entered Home Screen");
     activateBluetooth();
     BlocProvider.of<AccountDetailsBloc>(context).add(GetAccountDetailsEvent(
         listContactNumbers: widget.listContactNumber,
@@ -331,7 +334,9 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                           case 0:
                             {
                               collectionGlobalNavigatorKey.currentState
-                                  ?.push(MaterialPageRoute(builder: (context) {
+                                  ?.push(MaterialPageRoute(
+                                    settings: RouteSettings(name: AppRouteNames.raiseATicketScreen),
+                                    builder: (context) {
                                 return RaiseATicketScreen();
                               }));
                             }
@@ -344,7 +349,9 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                           case 2:
                             {
                               collectionGlobalNavigatorKey.currentState?.push(
-                                  MaterialPageRoute(builder: (buildContext) {
+                                  MaterialPageRoute(
+                                    settings: RouteSettings(name: AppRouteNames.addAddressScreen),
+                                    builder: (buildContext) {
                                 return AddAddressScreen(
                                   addressType: CommonUtils
                                       .getAddressTypeNotAddedAccountDetails(
@@ -498,6 +505,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                           Navigator.pop(context);
                           collectionGlobalNavigatorKey.currentState?.push(
                             MaterialPageRoute(
+                               settings: RouteSettings(name: AppRouteNames.viewLegalHistoryScreen),
                               builder: (context) {
                                 return ViewLegalHistoryScreen(
                                   fileDataList: state.legalHistoryDocs,
@@ -520,6 +528,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                           Navigator.pop(context);
                           collectionGlobalNavigatorKey.currentState?.push(
                             MaterialPageRoute(
+                              settings: RouteSettings(name: AppRouteNames.attachmentViewerScreen),
                               builder: (context) {
                                 return AttachmentViewerScreen(
                                     fileType: state.docType ?? FileType.pdf,
@@ -631,7 +640,6 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                     ],
                     child: BlocBuilder<AccountDetailsBloc,
                         AccountDetailsDataState>(
-                        
                       buildWhen: (preState, currentState) {
                         return (currentState.status != null &&
                             (currentState.status ==
@@ -896,6 +904,12 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                                             paymentHistoryEntity:
                                                 paymentHistoryEntity));
                                   },
+                                  viewReceiptCallback: (itemEntity) async {
+                                    BlocProvider.of<AccountDetailsBloc>(context)
+                                        .add(ViewReceiptEvent(
+                                      itemEntity: itemEntity,
+                                    ));
+                                  },
                                 ),
                                 const SizedBox(
                                   height: Constants.kSize48,
@@ -1096,7 +1110,9 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
   void _navigateToAddNewContactScreen(
       {required AccountDetailsDataState state}) {
     collectionGlobalNavigatorKey.currentState
-        ?.push(MaterialPageRoute(builder: (context) {
+        ?.push(MaterialPageRoute(
+          settings: RouteSettings(name: AppRouteNames.addContactScreen),
+          builder: (context) {
       return AddContactScreen(
           primaryAddressEntity: CommonUtils.getPrimaryAddressAccountDetails(
               state
@@ -1276,7 +1292,9 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
             } else {
               Navigator.of(context).pop();
               collectionGlobalNavigatorKey.currentState
-                  ?.push(MaterialPageRoute(builder: (context) {
+                  ?.push(MaterialPageRoute(
+                    settings: RouteSettings(name: AppRouteNames.aCHMandateScreen),
+                    builder: (context) {
                 return ACHMandateScreen(
                   listAddresses: accountState.accountDetailsEntity
                           ?.borrowerDetailsEntity?.contactAddress ??
@@ -1428,7 +1446,9 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
 
   void _openLinkedLoansPage(AccountDetailsEntity? accountDetailsEntity) {
     collectionGlobalNavigatorKey.currentState
-        ?.push(MaterialPageRoute(builder: (context) {
+        ?.push(MaterialPageRoute(
+          settings: RouteSettings(name: AppRouteNames.linkedLoanScreen),
+          builder: (context) {
       return LinkedLoanScreen(
           accountDetailsEntity: accountDetailsEntity ?? AccountDetailsEntity());
     }));
@@ -1490,7 +1510,9 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
         break;
       default:
         collectionGlobalNavigatorKey.currentState
-            ?.push(MaterialPageRoute(builder: (context) {
+            ?.push(MaterialPageRoute(
+               settings: RouteSettings(name: AppRouteNames.selectBankAccountScreen),
+              builder: (context) {
           return SelectBankAccountScreen(
             installmentAmount:
                 accountDetailsEntity?.loanDetailsEntity?.installmentAmount ??

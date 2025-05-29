@@ -5,6 +5,7 @@ import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 
 import "../../../../../core/constants/app_constants.dart";
+import "../../../../../core/constants/app_route.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../helpdesk/raise_ticket/presentation/ui/raise_a_ticket_screen.dart";
 import "../../../../widgets/custom_dialog_box_widget.dart";
@@ -22,7 +23,9 @@ class AddAddressScreenActions {
 
   Future<void> openRaiseTicketScreen() async {
     collectionGlobalNavigatorKey.currentState
-        ?.push(MaterialPageRoute(builder: (context) {
+        ?.push(MaterialPageRoute(
+          settings: RouteSettings(name: AppRouteNames.raiseATicketScreen),
+          builder: (context) {
       return RaiseATicketScreen();
     }));
   }
@@ -30,7 +33,9 @@ class AddAddressScreenActions {
   Future<void> openLocateOnMap(
       BuildContext context, double? latitude, double? longitude) async {
     collectionGlobalNavigatorKey.currentState
-        ?.push(MaterialPageRoute(builder: (context) {
+        ?.push(MaterialPageRoute(
+          settings: RouteSettings(name: AppRouteNames.locateOnMapScreen),       
+          builder: (context) {
       return LocateOnMapScreen(
         latitude: latitude,
         longitude: longitude,

@@ -1121,6 +1121,20 @@ class CommonUtils {
     return UserSessionInfo().userInfoEntity.isUserHasLimitedAccess;
   }
 
+  static bool checkIfEmployeeHasResigned({required int days}) {
+  final userEntity = UserSessionInfo().userInfoEntity;
+
+  if (userEntity.endDate == null || userEntity.endDate!.isEmpty) {
+    return false;
+  }
+  final parsedEndDate = DateFormat("dd-MM-yyyy").parse(userEntity.endDate!);
+  final todayStart = DateTime(DateTime.now().year, DateTime.now().month, DateTime.now().day);
+
+  final diff = todayStart.difference(parsedEndDate).abs();
+
+  return diff.inDays <= days;
+}
+
   static void _noNavigationAppDialogPopup(BuildContext context) {
     showDialog(
       context: context,

@@ -144,7 +144,7 @@ class AllocatedAccountsFilterBloc
 
     List<CategoryEntity>? filterCategories =
         _getUpdatedFilterData(selectedCategory);
-
+        
     emit(FilterDataState(
         filterList: filterCategories,
         status: FilterDataStatus.valueUpdated,

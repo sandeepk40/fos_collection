@@ -12,7 +12,9 @@ class BankBranchDepositionActions {
 
   Future<void> onHelpDeskKebabMenuTap() async {
     collectionGlobalNavigatorKey.currentState
-        ?.push(MaterialPageRoute(builder: (context) {
+        ?.push(MaterialPageRoute(
+          settings: RouteSettings(name: AppRouteNames.raiseATicketScreen),
+          builder: (context) {
       return RaiseATicketScreen();
     }));
   }

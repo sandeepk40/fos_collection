@@ -7,9 +7,13 @@ import "payment_history_list_item_widget.dart";
 class PaymentHistoryListWidget extends StatelessWidget {
   final PaymentHistoryEntity? paymentHistoryEntity;
   final Function(PaymentHistoryItemEntity, PaymentHistoryEntity) printData;
+  final Function(PaymentHistoryItemEntity) viewReceiptCallback;
 
   PaymentHistoryListWidget(
-      {super.key, required this.paymentHistoryEntity, required this.printData});
+      {super.key,
+      required this.paymentHistoryEntity,
+      required this.printData,
+      required this.viewReceiptCallback});
 
   @override
   Widget build(BuildContext context) {
@@ -27,7 +31,9 @@ class PaymentHistoryListWidget extends StatelessWidget {
                     itemEntity: paymentHistoryEntity!.payments![index],
                     showPrintReceipt:
                         index < kMaxTransactionsToShowPrintReceipt,
+                    showViewReceipt: index < kMaxTransactionsToShowViewReceipt,
                     printData: printData,
+                    viewReceiptCallback: viewReceiptCallback,
                   ),
                   const SizedBox(
                     height: Constants.kPadding16,

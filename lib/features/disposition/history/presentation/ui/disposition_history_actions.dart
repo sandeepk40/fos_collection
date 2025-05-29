@@ -3,6 +3,7 @@ import "package:flutter_bloc/flutter_bloc.dart";
 
 import "../../../../../core/collection_enums.dart";
 import "../../../../../core/constants/app_constants.dart";
+import "../../../../../core/constants/app_route.dart";
 import "../../../../helpdesk/raise_ticket/presentation/ui/raise_a_ticket_screen.dart";
 import "../../../history_details/presentation/bloc/disposition_history_details_bloc.dart";
 import "../../../history_details/presentation/ui/disposition_history_details_screen.dart";
@@ -17,7 +18,9 @@ class DispositionHistoryActions {
 
   void onTapRaiseTicketScreen() {
     collectionGlobalNavigatorKey.currentState
-        ?.push(MaterialPageRoute(builder: (context) {
+        ?.push(MaterialPageRoute(
+          settings: RouteSettings(name: AppRouteNames.raiseATicketScreen),
+          builder: (context) {
       return RaiseATicketScreen();
     }));
   }
@@ -25,7 +28,9 @@ class DispositionHistoryActions {
   Future<void> onTapPtpMomHistoryCard(
       BuildContext context, String hpaNumber, String refrenceNumber) async {
     collectionGlobalNavigatorKey.currentState
-        ?.push(MaterialPageRoute(builder: (context) {
+        ?.push(MaterialPageRoute(
+          settings: RouteSettings(name: AppRouteNames.dispositionHistoryDetailsScreen),
+          builder: (context) {
       return BlocProvider(
         create: (context) => DispositionHistoryDetailsBloc()
           ..add(IntialDataHistoryDetailsEvent(

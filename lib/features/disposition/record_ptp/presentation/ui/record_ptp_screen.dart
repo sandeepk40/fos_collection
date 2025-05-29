@@ -11,6 +11,7 @@ import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
 import "package:dls/widgets/buttons/filled_buttons/filled_button_widget.dart";
 import "package:dls/widgets/cards/deferred_card/kebab_menu_button.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
+import "../../../../../core/constants/app_route.dart";
 import "../../../../helpdesk/raise_ticket/presentation/ui/raise_a_ticket_screen.dart";
 import "../../../../common/add_address/presentation/ui/add_address_screen.dart";
 import "../../../../add_contact/add_number/presentation/ui/screens/add_contact_screen.dart";
@@ -160,7 +161,9 @@ class _RecordPtpViewState extends State<RecordPtpView> {
                           case 0:
                             {
                               collectionGlobalNavigatorKey.currentState?.push(
-                                  MaterialPageRoute(builder: (buildContext) {
+                                  MaterialPageRoute(
+                                    settings: RouteSettings(name: AppRouteNames.dispositionHistoryScreen),
+                                    builder: (buildContext) {
                                 return BlocProvider(
                                   create: (buildContext) =>
                                       DispositionHistoryBloc()
@@ -179,7 +182,9 @@ class _RecordPtpViewState extends State<RecordPtpView> {
                           case 1:
                             {
                               collectionGlobalNavigatorKey.currentState
-                                  ?.push(MaterialPageRoute(builder: (context) {
+                                  ?.push(MaterialPageRoute(
+                                     settings: RouteSettings(name: AppRouteNames.addContactScreen),
+                                    builder: (context) {
                                 return AddContactScreen(
                                     primaryAddressEntity:
                                         CommonUtils.getPrimaryAddress(state
@@ -209,7 +214,9 @@ class _RecordPtpViewState extends State<RecordPtpView> {
                             break;
                           case 2:
                             collectionGlobalNavigatorKey.currentState?.push(
-                                MaterialPageRoute(builder: (buildContext) {
+                                MaterialPageRoute(
+                                   settings: RouteSettings(name: AppRouteNames.addAddressScreen),
+                                  builder: (buildContext) {
                               return AddAddressScreen(
                                 addressType: CommonUtils.getAddressTypeNotAdded(
                                     state
@@ -245,7 +252,9 @@ class _RecordPtpViewState extends State<RecordPtpView> {
                           case 3:
                             {
                               collectionGlobalNavigatorKey.currentState
-                                  ?.push(MaterialPageRoute(builder: (context) {
+                                  ?.push(MaterialPageRoute(
+                                     settings: RouteSettings(name: AppRouteNames.raiseATicketScreen),
+                                    builder: (context) {
                                 return RaiseATicketScreen();
                               }));
                             }
@@ -428,6 +437,7 @@ class _RecordPtpViewState extends State<RecordPtpView> {
                                     onAddNumber: () {
                                       collectionGlobalNavigatorKey.currentState
                                           ?.push(MaterialPageRoute(
+                                             settings: RouteSettings(name: AppRouteNames.addContactScreen),
                                               builder: (context) {
                                         return AddContactScreen(
                                           primaryAddressEntity: CommonUtils

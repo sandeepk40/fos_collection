@@ -59,15 +59,18 @@ import 'allocated_accounts_localizations_en.dart';
 /// be consistent with the languages listed in the AllocatedAccountLocalizations.supportedLocales
 /// property.
 abstract class AllocatedAccountLocalizations {
-  AllocatedAccountLocalizations(String locale) : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+  AllocatedAccountLocalizations(String locale)
+      : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
   final String localeName;
 
   static AllocatedAccountLocalizations of(BuildContext context) {
-    return Localizations.of<AllocatedAccountLocalizations>(context, AllocatedAccountLocalizations)!;
+    return Localizations.of<AllocatedAccountLocalizations>(
+        context, AllocatedAccountLocalizations)!;
   }
 
-  static const LocalizationsDelegate<AllocatedAccountLocalizations> delegate = _AllocatedAccountLocalizationsDelegate();
+  static const LocalizationsDelegate<AllocatedAccountLocalizations> delegate =
+      _AllocatedAccountLocalizationsDelegate();
 
   /// A list of this localizations delegate along with the default localizations
   /// delegates.
@@ -79,7 +82,8 @@ abstract class AllocatedAccountLocalizations {
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
   /// of delegates is preferred or required.
-  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates = <LocalizationsDelegate<dynamic>>[
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
+      <LocalizationsDelegate<dynamic>>[
     delegate,
     GlobalMaterialLocalizations.delegate,
     GlobalCupertinoLocalizations.delegate,
@@ -87,9 +91,7 @@ abstract class AllocatedAccountLocalizations {
   ];
 
   /// A list of this localizations delegate's supported locales.
-  static const List<Locale> supportedLocales = <Locale>[
-    Locale('en')
-  ];
+  static const List<Locale> supportedLocales = <Locale>[Locale('en')];
 
   /// No description provided for @accountDetailsText.
   ///
@@ -1920,35 +1922,49 @@ abstract class AllocatedAccountLocalizations {
   /// In en, this message translates to:
   /// **'Focus Customer'**
   String get focusCustomer;
+
+  /// No description provided for @viewReceiptText.
+  ///
+  /// In en, this message translates to:
+  /// **'View receipt'**
+  String get viewReceiptText;
+
+  /// No description provided for @penalChargesText.
+  ///
+  /// In en, this message translates to:
+  /// **'Penal Charges:'**
+  String get penalChargesText;
 }
 
-class _AllocatedAccountLocalizationsDelegate extends LocalizationsDelegate<AllocatedAccountLocalizations> {
+class _AllocatedAccountLocalizationsDelegate
+    extends LocalizationsDelegate<AllocatedAccountLocalizations> {
   const _AllocatedAccountLocalizationsDelegate();
 
   @override
   Future<AllocatedAccountLocalizations> load(Locale locale) {
-    return SynchronousFuture<AllocatedAccountLocalizations>(lookupAllocatedAccountLocalizations(locale));
+    return SynchronousFuture<AllocatedAccountLocalizations>(
+        lookupAllocatedAccountLocalizations(locale));
   }
 
   @override
-  bool isSupported(Locale locale) => <String>['en'].contains(locale.languageCode);
+  bool isSupported(Locale locale) =>
+      <String>['en'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AllocatedAccountLocalizationsDelegate old) => false;
 }
 
-AllocatedAccountLocalizations lookupAllocatedAccountLocalizations(Locale locale) {
-
-
+AllocatedAccountLocalizations lookupAllocatedAccountLocalizations(
+    Locale locale) {
   // Lookup logic when only language code is specified.
   switch (locale.languageCode) {
-    case 'en': return AllocatedAccountLocalizationsEn();
+    case 'en':
+      return AllocatedAccountLocalizationsEn();
   }
 
   throw FlutterError(
-    'AllocatedAccountLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
-    'an issue with the localizations generation tool. Please file an issue '
-    'on GitHub with a reproducible sample app and the gen-l10n configuration '
-    'that was used.'
-  );
+      'AllocatedAccountLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
+      'an issue with the localizations generation tool. Please file an issue '
+      'on GitHub with a reproducible sample app and the gen-l10n configuration '
+      'that was used.');
 }

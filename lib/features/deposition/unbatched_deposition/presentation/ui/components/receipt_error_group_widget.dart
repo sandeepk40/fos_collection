@@ -9,10 +9,12 @@ import "../../../domain/entities/unbatched_payment_entity.dart";
 class ReceiptErrorGroupWidget extends StatelessWidget {
   final String paymentModeLabel;
   final List<ReceiptDataEntity>? receiptDataEntityList;
+  final Function onViewReceiptClick;
   const ReceiptErrorGroupWidget(
       {super.key,
       required this.paymentModeLabel,
-      required this.receiptDataEntityList});
+      required this.receiptDataEntityList,
+      required this.onViewReceiptClick});
 
   @override
   Widget build(BuildContext context) {
@@ -43,7 +45,7 @@ class ReceiptErrorGroupWidget extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     DepositionCardWidget(
-                        receiptDataEntity: receiptDataEntityList?[index]),
+                        receiptDataEntity: receiptDataEntityList?[index], onViewReceiptClick: onViewReceiptClick,),
                     Padding(
                       padding: const EdgeInsets.only(
                           top: Constants.kPadding8, left: Constants.kPadding16),

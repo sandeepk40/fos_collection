@@ -11,13 +11,15 @@ class AccountDetailsAccordionsWidget extends StatelessWidget {
   final Function(PaymentHistoryItemEntity, PaymentHistoryEntity) printData;
   final Function(PaymentHistoryEntity? paymentHistoryEntity)
       onPennyDropYesButtonTapped;
+  final Function(PaymentHistoryItemEntity) viewReceiptCallback;
 
   AccountDetailsAccordionsWidget(
       {super.key,
       required this.entity,
       required this.printData,
       this.listContactNumber,
-      required this.onPennyDropYesButtonTapped});
+      required this.onPennyDropYesButtonTapped,
+      required this.viewReceiptCallback});
 
   @override
   Widget build(BuildContext context) {
@@ -37,6 +39,7 @@ class AccountDetailsAccordionsWidget extends StatelessWidget {
               listContactNumber: listContactNumber,
               printData: printData,
               onPennyDropYesButtonTapped: onPennyDropYesButtonTapped,
+              viewReceiptCallback: viewReceiptCallback,
             ),
             const SizedBox(
               height: Constants.kPadding16,

@@ -12,6 +12,7 @@ import "package:flutter_bloc/flutter_bloc.dart";
 import "../../../../../core/components/custom_loading_indicator.dart";
 import "../../../../../core/components/no_data_found_widget.dart";
 import "../../../../../core/constants/app_constants.dart";
+import "../../../../../core/constants/app_route.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../raise_ticket/presentation/ui/raise_a_ticket_screen.dart";
 // import "../../../ticket_detail/presentation/ui/ticket_detail_screen.dart";
@@ -124,12 +125,15 @@ class _HelpDeskViewState extends State<HelpDeskView> {
                           Navigator.push(
                             context,
                             MaterialPageRoute(
+                                settings: RouteSettings(name: AppRouteNames.raiseATicketScreen),
                                 builder: (context) => RaiseATicketScreen(
                                     isBusiness: widget.isBusiness ?? false)),
                           );
                         }
                         collectionGlobalNavigatorKey.currentState
-                            ?.push(MaterialPageRoute(builder: (context) {
+                            ?.push(MaterialPageRoute(
+                              settings: RouteSettings(name: AppRouteNames.raiseATicketScreen),
+                              builder: (context) {
                           return RaiseATicketScreen(
                             isBusiness: widget.isBusiness ?? false,
                           );

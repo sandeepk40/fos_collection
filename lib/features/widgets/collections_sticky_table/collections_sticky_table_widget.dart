@@ -6,8 +6,10 @@ import "package:dls/widgets/sticky_table/sticky_column.dart";
 import "package:dls/widgets/sticky_table/sticky_row.dart";
 import "package:dls/widgets/sticky_table/sticky_table_widget.dart";
 import "package:flutter/material.dart";
+import "package:test/test.dart";
 
 import "../../../core/extensions/collection_localization_extension.dart";
+import "../../activities_list/presentation/activities_list_constants.dart";
 import "../../common/master_config.dart";
 import "collection_metric_entity.dart";
 import "collections_sticky_table_data_cell_widget.dart";
@@ -24,6 +26,8 @@ class CollectionsStickyTableWidget extends StatelessWidget {
   final Map<StickyColumn, List<StickyRow<CollectionsMetricEntity>>> bodyData;
   final int totalContract;
   final customFooterCalculus<CollectionsMetricEntity>? footerCalculation;
+  final bool showTotalFooter;
+  final bool isActivity;
 
   CollectionsStickyTableWidget({
     super.key,
@@ -31,6 +35,8 @@ class CollectionsStickyTableWidget extends StatelessWidget {
     required this.headers,
     required this.totalContract,
     this.footerCalculation,
+    this.showTotalFooter = true,
+    this.isActivity = false,
   });
 
   @override
@@ -73,7 +79,10 @@ class CollectionsStickyTableWidget extends StatelessWidget {
             ),
             child: Center(
               child: Text(
-                context.collectionCommonLocalization.collectionTableFieldsName,
+                isActivity
+                    ? ActivitiesListConstants.kContractNumber
+                    : context
+                        .collectionCommonLocalization.collectionTableFieldsName,
                 textAlign: TextAlign.center,
                 style: TextStyle(fontSize: 12.0, fontWeight: FontWeight.w500),
               ),
@@ -113,6 +122,7 @@ class CollectionsStickyTableWidget extends StatelessWidget {
           );
         },
         bodyData: bodyData,
+        showTotalFooter: showTotalFooter,
       ),
     );
   }
@@ -135,6 +145,7 @@ class CollectionsStickyTableWidget extends StatelessWidget {
         case HeaderFormatType.distance:
         case HeaderFormatType.checkBox:
         case HeaderFormatType.yesOrNo:
+        case HeaderFormatType.string:
         case HeaderFormatType.percent:
           num numberValue = element.value?.value as num;
           count = numberValue.clamp(0, double.infinity).toDouble();

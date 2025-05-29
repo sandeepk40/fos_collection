@@ -71,6 +71,7 @@ void main() {
                 child: AccountDetailsAccordionsWidget(
               entity: getAccountDetails(),
               printData: (paymentHistoryItemEntity, paymentHistoryEntity) {},
+              viewReceiptCallback: (paymentHistoryItemEntity) {},
               onPennyDropYesButtonTapped:
                   (PaymentHistoryEntity? paymentHistoryEntity) {},
             )))
@@ -80,6 +81,7 @@ void main() {
               child: AccountDetailsAccordionsWidget(
                 entity: getAccountDetails(isExpanded: true),
                 printData: (paymentHistoryItemEntity, paymentHistoryEntity) {},
+                viewReceiptCallback: (paymentHistoryItemEntity) {},
                 onPennyDropYesButtonTapped:
                     (PaymentHistoryEntity? paymentHistoryEntity) {},
               ),

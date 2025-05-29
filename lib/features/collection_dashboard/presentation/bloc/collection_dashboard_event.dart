@@ -37,10 +37,12 @@ final class VisitToBaseUploadEvent extends CollectionDashboardEvent {
   @override
   List<Object?> get props => [callbackFunction];
 }
+
 final class HandleReferToWin extends CollectionDashboardEvent {
   @override
   List<Object?> get props => [];
 }
+
 final class FetchNotificationEvent extends CollectionDashboardEvent {
   const FetchNotificationEvent();
   @override

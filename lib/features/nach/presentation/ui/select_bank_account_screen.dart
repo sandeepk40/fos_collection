@@ -15,6 +15,7 @@ import "../../../../core/components/custom_loading_indicator.dart";
 import "../../../../core/components/no_data_found_widget.dart";
 import "../../../../core/components/transperent_loader_widget.dart";
 import "../../../../core/constants/app_constants.dart";
+import "../../../../core/constants/app_route.dart";
 import "../../../../core/entity/contact_number_entity.dart";
 import "../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../core/extensions/context_extensions.dart";
@@ -142,7 +143,9 @@ class SelectBankAccountView extends StatelessWidget {
                     case 0:
                       {
                         collectionGlobalNavigatorKey.currentState
-                            ?.push(MaterialPageRoute(builder: (context) {
+                            ?.push(MaterialPageRoute(
+                              settings: RouteSettings(name: AppRouteNames.raiseATicketScreen),
+                              builder: (context) {
                           return RaiseATicketScreen();
                         }));
                       }
@@ -616,7 +619,9 @@ class SelectBankAccountView extends StatelessWidget {
                           .isNotEmpty ??
                       false)) {
                 collectionGlobalNavigatorKey.currentState
-                    ?.push(MaterialPageRoute(builder: (context) {
+                    ?.push(MaterialPageRoute(
+                      settings: RouteSettings(name: AppRouteNames.aCHMandateScreen),
+                      builder: (context) {
                   return ACHMandateScreen(
                     listAddresses: listContactAddresses,
                     loanAccountNumber: accountState.hpaNumber,

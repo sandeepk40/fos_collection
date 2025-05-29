@@ -8,6 +8,7 @@ import "package:dls/widgets/buttons/outlined_buttons/outlined_button_widget.dart
 import "package:dls/widgets/cards/deferred_card/kebab_menu_button.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
+import "../../../../core/constants/app_route.dart";
 import "../../../accounts/account_details/domain/entities/contact_address_entity.dart";
 import "../../../helpdesk/raise_ticket/presentation/ui/raise_a_ticket_screen.dart";
 import "select_bank_account_screen.dart";
@@ -101,7 +102,9 @@ class MandateRectificationView extends StatelessWidget {
                       case 0:
                         {
                           collectionGlobalNavigatorKey.currentState
-                              ?.push(MaterialPageRoute(builder: (context) {
+                              ?.push(MaterialPageRoute(
+                                settings: RouteSettings(name: AppRouteNames.raiseATicketScreen),
+                                builder: (context) {
                             return RaiseATicketScreen();
                           }));
                         }
@@ -215,7 +218,9 @@ class MandateRectificationView extends StatelessWidget {
                           width: Constants.kSize128,
                           onButtonPress: () {
                             collectionGlobalNavigatorKey.currentState
-                                ?.push(MaterialPageRoute(builder: (context) {
+                                ?.push(MaterialPageRoute(
+                                  settings: RouteSettings(name: AppRouteNames.selectBankAccountScreen),
+                                  builder: (context) {
                               return SelectBankAccountScreen(
                                 listContactAddresses: listContactAddresses,
                                 installmentAmount: installmentAmount,

@@ -15,7 +15,9 @@ class AllocatedAccountsActions {
 
   Future<void> onHelpDeskKebabMenuTap() async {
     collectionGlobalNavigatorKey.currentState
-        ?.push(MaterialPageRoute(builder: (context) {
+        ?.push(MaterialPageRoute(
+          settings: RouteSettings(name: AppRouteNames.raiseATicketScreen),
+          builder: (context) {
       return RaiseATicketScreen();
     }));
   }
@@ -26,7 +28,9 @@ class AllocatedAccountsActions {
 
   Future<void> openAddContactNumberScreen(BuildContext context) async {
     collectionGlobalNavigatorKey.currentState
-        ?.push(MaterialPageRoute(builder: (context) {
+        ?.push(MaterialPageRoute(
+          settings: RouteSettings(name: AppRouteNames.contactsHpaSearchScreen),
+          builder: (context) {
       return ContactsHpaSearchScreen(
         contactsHpaSearchType: ContactsHpaSearchType.contactNumber,
       );
@@ -35,7 +39,9 @@ class AllocatedAccountsActions {
 
   Future<void> openAddAddressScreen(BuildContext context) async {
     collectionGlobalNavigatorKey.currentState
-        ?.push(MaterialPageRoute(builder: (context) {
+        ?.push(MaterialPageRoute(
+          settings: RouteSettings(name: AppRouteNames.contactsHpaSearchScreen),
+          builder: (context) {
       return ContactsHpaSearchScreen(
         contactsHpaSearchType: ContactsHpaSearchType.contactAddress,
       );
@@ -63,7 +69,9 @@ class AllocatedAccountsActions {
 
   Future<void> navigateToRecordPTP(String hpaNumber) async {
     collectionGlobalNavigatorKey.currentState
-        ?.push(MaterialPageRoute(builder: (context) {
+        ?.push(MaterialPageRoute(
+          settings: RouteSettings(name: AppRouteNames.recordPtpScreen),
+          builder: (context) {
       return RecordPtpPage(hpaNumber: hpaNumber);
     }));
   }

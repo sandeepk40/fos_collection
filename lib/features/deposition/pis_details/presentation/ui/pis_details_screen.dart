@@ -28,6 +28,7 @@ import "../../../bank_branch_deposition/domain/entities/bank_branch_deposition_e
 import "../../../bank_branch_deposition/domain/entities/mapped_bank_detail_entity.dart";
 import "../../../common/components/deposition_card_widget.dart";
 import "../../../rectify_pis/update_bank_unclear_ack/presentation/ui/components/update_bank_unclear_ack_widget.dart";
+import "../../../unbatched_deposition/domain/entities/unbatched_payment_entity.dart";
 import "../../../view_pay_in_slip/domain/entities/view_pay_in_slip_entity.dart";
 import "../bloc/pis_details_bloc.dart";
 import "../bloc/pis_details_state.dart";
@@ -132,9 +133,15 @@ class PISDetailsScreen extends StatelessWidget {
                 state: state,
                 isFromNotification: isFromNotification);
           }
+          if (state.pisDetailsState == PISDetailsStatus.viewReceiptPDFSuccess) {
+            pisDetailsActions?.navigateToAttachmentViewerScreen(
+                context: context, state: state);
+          }
         },
         builder: (context, state) {
-          if (state.pisDetailsState == PISDetailsStatus.success &&
+          if ((state.pisDetailsState == PISDetailsStatus.success ||
+                  state.pisDetailsState ==
+                      PISDetailsStatus.viewReceiptPDFSuccess) &&
               isFromNotification &&
               state.pisDetailsEntity?.status?.toLowerCase() !=
                   kRejected.toLowerCase()) {
@@ -154,7 +161,8 @@ class PISDetailsScreen extends StatelessWidget {
               ),
             );
           } else if (state.pisDetailsState == PISDetailsStatus.success ||
-              state.pisDetailsState == PISDetailsStatus.rectifyPis) {
+              state.pisDetailsState == PISDetailsStatus.rectifyPis ||
+              state.pisDetailsState == PISDetailsStatus.viewReceiptPDFSuccess) {
             return SingleChildScrollView(
               padding: const EdgeInsets.all(Constants.kSize16),
               child: Column(
@@ -323,6 +331,12 @@ class PISDetailsScreen extends StatelessWidget {
                                       AppColor.primary_red_background1)
                                   : context.getColor(
                                       AppColor.secondary_light_green1),
+                              onViewReceiptClick:
+                                  (ReceiptDataEntity? receiptDataEntity) {
+                                BlocProvider.of<PISDetailsBloc>(context).add(
+                                    OnViewReceiptPDFClickEvent(
+                                        receiptDataEntity));
+                              },
                             );
                           },
                           separatorBuilder: (context, int index) {

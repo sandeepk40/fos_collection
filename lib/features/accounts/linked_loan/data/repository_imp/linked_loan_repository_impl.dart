@@ -1,6 +1,7 @@
 import "package:network/endpoints/common/error_response.dart";
 import "package:network/utils/connectivity_info.dart";
 import "../../../../../core/constants/app_strings.dart";
+import "../../../../../core/utils/common_utils.dart";
 import "../../../../../core/utils/date_time_helper.dart";
 import "../../../../../core/entity/contact_number_entity.dart";
 import "../../../../../network/network_service.dart";
@@ -64,6 +65,28 @@ class LinkedLoanRepositoryImpl extends LinkedLoanRepository {
         linkedLoans: dataModel?.linkedLoans
             .map(
               (e) => LinkedLoanItemEntity(
+                accountName: e.firstName.toString().isNotEmpty
+                    ? (e.firstName.toString().trim() +
+                        CommonUtils.appendLeadingSpace(
+                            (e.middleName?.trim() ?? "")) +
+                        CommonUtils.appendLeadingSpace(
+                            e.lastName?.trim() ?? ""))
+                    : e.entityName ?? "",
+                amount:
+                    CommonUtils.formatAmountWithCommas(e.overdueDemand ?? 0),
+                currentDemand:
+                    CommonUtils.formatAmountWithCommas(e.currentDemand ?? 0),
+                dDate: (e.contractStatus ==
+                        LinkedLoanContractStatus.disposalLoss.value)
+                    ? e.disposalLossDate ?? ""
+                    : e.contractStatus == LinkedLoanContractStatus.badDebt.value
+                        ? e.badDebtDate ?? ""
+                        : e.dueDate ?? "",
+                openingDPD: e.openingDPD,
+                currentDPD: e.currentDPD,
+                aic: CommonUtils.formatAmountWithCommas(e.aic ?? 0),
+                currentAgeing: e.currentAgeing.toString(),
+                openingAgeing: e.openingAgeing.toString(),
                 allocationUser: e.allocationUser,
                 contractStatusType:
                     LinkedLoanContractStatus.type(e.contractStatus ?? ""),

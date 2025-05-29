@@ -3,6 +3,7 @@ import "package:flutter_bloc/flutter_bloc.dart";
 import "../../../../../core/collection_enums.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_route.dart";
+import "../../../../common/attachments_viewer/attachment_view_screen.dart";
 import "../../../../helpdesk/raise_ticket/presentation/ui/raise_a_ticket_screen.dart";
 import "../../../bank_branch_deposition/domain/entities/bank_branch_adjusted_receipt_entity.dart";
 import "../../../bank_branch_deposition/domain/entities/bank_branch_deposition_entity.dart";
@@ -23,7 +24,9 @@ class UnbatchedDepositionActions {
 
   Future<void> onReportErrorKebabMenuTap(BuildContext ctx) async {
     collectionGlobalNavigatorKey.currentState
-        ?.push(MaterialPageRoute(builder: (context) {
+        ?.push(MaterialPageRoute(
+          settings: RouteSettings(name: AppRouteNames.reportErrorOnReceiptScreen),
+          builder: (context) {
       return BlocProvider(
         create: (context) =>
             ReportErrorOnReceiptBloc()..add(GetReportErrorOnReceiptsEvent()),
@@ -45,7 +48,9 @@ class UnbatchedDepositionActions {
 
   Future<void> onHelpDeskKebabMenuTap() async {
     collectionGlobalNavigatorKey.currentState
-        ?.push(MaterialPageRoute(builder: (context) {
+        ?.push(MaterialPageRoute(
+          settings: RouteSettings(name: AppRouteNames.raiseATicketScreen),
+          builder: (context) {
       return RaiseATicketScreen();
     }));
   }
@@ -68,6 +73,7 @@ class UnbatchedDepositionActions {
   Future<void> onCancelPISKebabMenuTap(context) async {
     collectionGlobalNavigatorKey.currentState?.push(
       MaterialPageRoute(
+        settings: RouteSettings(name: AppRouteNames.cancelPayInSlipScreen),
         builder: (context) {
           return BlocProvider(
             create: (context) => CancelPISBloc()..add(GetPISListEvent()),
@@ -87,6 +93,7 @@ class UnbatchedDepositionActions {
   Future<void> onRemoveErrReceiptsKebabMenuTap(context) async {
     collectionGlobalNavigatorKey.currentState?.push(
       MaterialPageRoute(
+        settings: RouteSettings(name: AppRouteNames.removeErrorReceiptsScreen),
         builder: (context) {
           return BlocProvider(
             create: (context) =>
@@ -112,7 +119,9 @@ class UnbatchedDepositionActions {
       {required DepositionDataState state,
       required double totalAmountSelectedReceipts}) async {
     collectionGlobalNavigatorKey.currentState
-        ?.push(MaterialPageRoute(builder: (pageRouteContext) {
+        ?.push(MaterialPageRoute(
+          settings: RouteSettings(name: AppRouteNames.bankBranchDepositionScreen),
+          builder: (pageRouteContext) {
       return BankBranchDepositionScreen(
         bankBranchDepositionEntity: BankBranchDepositionEntity(
             payInSlipNo: state.rejectedPisDetailsEntity?.payInSlipNo ?? "",
@@ -148,6 +157,24 @@ class UnbatchedDepositionActions {
         BlocProvider.of<DepositionBloc>(context)
             .add(GetDepositionUnBatchedPaymentsEvent());
       }
+    });
+  }
+
+  Future<void> navigateToAttachmentViewerScreen({
+    required BuildContext context,
+    required DepositionDataState state,
+  }) async {
+    collectionGlobalNavigatorKey.currentState?.push(
+      MaterialPageRoute(
+        builder: (context) {
+          return AttachmentViewerScreen(
+              fileType: state.docType ?? FileType.pdf,
+              base64Data: state.receiptPDFData ?? "",
+              fileName: state.fileName ?? "");
+        },
+      ),
+    ).then((value) {
+      context.read<DepositionBloc>().add(DepositionResetStateEvent());
     });
   }
 }

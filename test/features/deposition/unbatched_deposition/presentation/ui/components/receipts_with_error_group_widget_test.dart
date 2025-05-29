@@ -33,7 +33,8 @@ void main() {
                       receiptNo: "1004260262",
                       hasError: true,
                       errorReportedDate: "2023-06-19"),
-                ]));
+                ],
+                onViewReceiptClick: () {}));
       await tester.pumpWidgetBuilder(builder.build(),
           wrapper: collectionMaterialWidgetWrapper());
       await screenMatchesGolden(

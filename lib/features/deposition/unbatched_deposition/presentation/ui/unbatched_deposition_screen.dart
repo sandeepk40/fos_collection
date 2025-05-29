@@ -15,6 +15,7 @@ import "../../../../../core/collection_enums.dart";
 import "../../../../../core/components/custom_loading_indicator.dart";
 import "../../../../../core/components/no_data_found_widget.dart";
 import "../../../../../core/constants/app_constants.dart";
+import "../../../../../core/constants/app_route.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/constants/deposition_widget_keys.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
@@ -88,6 +89,11 @@ class DepositionScreen extends StatelessWidget {
         BatteryStatusDialogHelper.showLowBatteryDialog(
             buildContext: context,
             batteryLevelStatus: BatteryLevelStatus.danger);
+      }
+
+      if (state.depositionState == DepositionStatus.viewReceiptPDFSuccess) {
+        unbatchedDepositionActions?.navigateToAttachmentViewerScreen(
+            context: context, state: state);
       }
     }, builder: (context, state) {
       return Container(
@@ -205,7 +211,9 @@ class DepositionScreen extends StatelessWidget {
 
   void _navigateToBankBranchDeposition(DepositionDataState state) {
     collectionGlobalNavigatorKey.currentState
-        ?.push(MaterialPageRoute(builder: (pageRouteContext) {
+        ?.push(MaterialPageRoute(
+          settings: RouteSettings(name: AppRouteNames.bankBranchDepositionScreen),
+          builder: (pageRouteContext) {
       final selectedFilterType =
           state.unBatchedPaymentEntity?.selectedFilterType ??
               DepositionChipFilterType.cash;
@@ -440,8 +448,17 @@ class UnBatchedDepositionScreen extends StatelessWidget {
                                     children: [
                                       Expanded(
                                           child: ReceiptsWithErrorWidget(
-                                              unBatchedPaymentListEntity:
-                                                  unBatchedPaymentListEntity)),
+                                        unBatchedPaymentListEntity:
+                                            unBatchedPaymentListEntity,
+                                        onViewReceiptClick: (itemEntity) async {
+                                          BlocProvider.of<DepositionBloc>(
+                                                  context)
+                                              .add(
+                                                  OnViewDepositionReceiptPDFClickEvent(
+                                                      receiptDataEntity:
+                                                          itemEntity));
+                                        },
+                                      )),
                                       Container(
                                         decoration: BoxDecoration(
                                           color: context
@@ -523,6 +540,15 @@ class UnBatchedDepositionScreen extends StatelessWidget {
                                                                 .rectifyPisEntity
                                                                 ?.currentPisReceiptsEntity ??
                                                             [],
+                                                        onViewReceiptClick:
+                                                            (itemEntity) async {
+                                                          BlocProvider.of<
+                                                                      DepositionBloc>(
+                                                                  context)
+                                                              .add(OnViewDepositionReceiptPDFClickEvent(
+                                                                  receiptDataEntity:
+                                                                      itemEntity));
+                                                        },
                                                       ),
                                                     if (state
                                                             .rectifyPisEntity
@@ -571,6 +597,15 @@ class UnBatchedDepositionScreen extends StatelessWidget {
                                                                   rejectedPis
                                                                           .receiptDataEntity ??
                                                                       [],
+                                                              onViewReceiptClick:
+                                                                  (itemEntity) async {
+                                                                BlocProvider.of<
+                                                                            DepositionBloc>(
+                                                                        context)
+                                                                    .add(OnViewDepositionReceiptPDFClickEvent(
+                                                                        receiptDataEntity:
+                                                                            itemEntity));
+                                                              },
                                                             );
                                                           }),
                                                     if (state
@@ -608,6 +643,15 @@ class UnBatchedDepositionScreen extends StatelessWidget {
                                                                 ?.cashListDetails
                                                                 ?.paymentTypeList ??
                                                             [],
+                                                        onViewReceiptClick:
+                                                            (itemEntity) async {
+                                                          BlocProvider.of<
+                                                                      DepositionBloc>(
+                                                                  context)
+                                                              .add(OnViewDepositionReceiptPDFClickEvent(
+                                                                  receiptDataEntity:
+                                                                      itemEntity));
+                                                        },
                                                       ),
                                                   ],
                                                 ),
@@ -630,9 +674,18 @@ class UnBatchedDepositionScreen extends StatelessWidget {
                                                             bottom: Constants
                                                                 .kPadding16),
                                                     child: DepositionCardWidget(
-                                                        receiptDataEntity:
-                                                            receiptsList[
-                                                                index]),
+                                                      receiptDataEntity:
+                                                          receiptsList[index],
+                                                      onViewReceiptClick:
+                                                          (itemEntity) async {
+                                                        BlocProvider.of<
+                                                                    DepositionBloc>(
+                                                                context)
+                                                            .add(OnViewDepositionReceiptPDFClickEvent(
+                                                                receiptDataEntity:
+                                                                    itemEntity));
+                                                      },
+                                                    ),
                                                   );
                                                 },
                                               ),

@@ -1,5 +1,6 @@
 import "package:dls/assets/constants.dart";
 import "package:flutter/material.dart";
+import "../../../../../../core/constants/app_route.dart";
 import "../../../../../../core/constants/app_strings.dart";
 import "../../../domain/entities/bureau_history_entity.dart";
 import "no_data_found_widget.dart";
@@ -55,7 +56,9 @@ class BureauHistoryWidget extends StatelessWidget {
   }
 
   void onViewTapAddress(BuildContext context) {
-    Navigator.push(context, MaterialPageRoute(builder: (context) {
+    Navigator.push(context, MaterialPageRoute(
+      settings: RouteSettings(name: AppRouteNames.bureauAddressScreen),
+      builder: (context) {
       return BureauAddressView(
         bureauAddressEntity: bureauHistoryEntity?.bureauAddress,
       );
@@ -63,7 +66,9 @@ class BureauHistoryWidget extends StatelessWidget {
   }
 
   void onViewTapContact(BuildContext context) {
-    Navigator.push(context, MaterialPageRoute(builder: (context) {
+    Navigator.push(context, MaterialPageRoute(
+      settings: RouteSettings(name: AppRouteNames.bureauContactNumberScreen),
+      builder: (context) {
       return BureauContactNumberView(
         bureauContactDetailsEntity: bureauHistoryEntity?.bureauContactDetails,
       );

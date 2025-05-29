@@ -3,6 +3,7 @@ import "package:flutter_bloc/flutter_bloc.dart";
 import "package:table_calendar/table_calendar.dart";
 import "../../../../core/collection_enums.dart";
 import "../../../../core/constants/app_constants.dart";
+import "../../../../core/constants/app_route.dart";
 import "../../../disposition/record_ptp/presentation/ui/record_ptp_screen.dart";
 import "../../domain/entities/reportee_entity.dart";
 import "../bloc/my_calendar_bloc.dart";
@@ -16,7 +17,9 @@ class MyCalendarScreenActions {
 
   void navigateToRecordPTP(String hpaNumber) {
     collectionGlobalNavigatorKey.currentState
-        ?.push(MaterialPageRoute(builder: (context) {
+        ?.push(MaterialPageRoute(
+          settings: RouteSettings(name: AppRouteNames.recordPtpScreen),
+          builder: (context) {
       return RecordPtpPage(hpaNumber: hpaNumber);
     }));
   }

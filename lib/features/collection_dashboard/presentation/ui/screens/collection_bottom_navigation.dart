@@ -1,5 +1,5 @@
 import "dart:io";
-import 'package:url_launcher/url_launcher.dart' as urlLauncher;
+import "package:url_launcher/url_launcher.dart" as urlLauncher;
 import "package:dls/assets/app_asset.dart";
 import "package:dls/assets/constants.dart";
 import "package:dls/assets/f_o_s_icons_icons.dart";
@@ -14,7 +14,9 @@ import "package:flutter_bloc/flutter_bloc.dart";
 import "package:url_launcher/url_launcher.dart";
 import "../../../../../core/components/section_container.dart";
 import "../../../../../core/constants/app_constants.dart";
+import "../../../../../core/constants/app_route.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
+import "../../../../activities_list/presentation/ui/activities_list_screen.dart";
 import "../../../../claims/add_claims/presentation/ui/add_claims_screen.dart";
 import "../../../../common/services/data/respository_impl/remote_config_repository_impl.dart";
 import "../../../../common/services/domain/repository/remote_config_repository.dart";
@@ -49,7 +51,7 @@ class CollectionBottomNavigationView extends StatefulWidget {
 
 class _CollectionBottomNavigationViewState
     extends State<CollectionBottomNavigationView>
-    with  TickerProviderStateMixin  {
+    with TickerProviderStateMixin {
   late TabController _tabController;
   late final TabController _utilitiesTabController;
   final _currentPageNotifier = ValueNotifier<int>(0);
@@ -71,7 +73,7 @@ class _CollectionBottomNavigationViewState
     _tabController = TabController(
         length: 5, vsync: this, initialIndex: _currentPageNotifier.value);
     _utilitiesTabController = TabController(length: 2, vsync: this);
-    this.remoteConfigRepository = RemoteConfigRepositoryImpl();
+    remoteConfigRepository = RemoteConfigRepositoryImpl();
   }
 
   @override
@@ -87,10 +89,13 @@ class _CollectionBottomNavigationViewState
       listener: (context, state) {
         bool isOnline = state.isOffline;
         if (state.status == CollectionDashboardStatus.appInaccessible) {
-          collectionGlobalNavigatorKey.currentState
-              ?.pushReplacement(MaterialPageRoute(builder: (context) {
-            return AppInaccessibleScreen();
-          }));
+          collectionGlobalNavigatorKey.currentState?.pushReplacement(
+              MaterialPageRoute(
+                  settings:
+                      RouteSettings(name: AppRouteNames.appInaccessibleScreen),
+                  builder: (context) {
+                    return AppInaccessibleScreen();
+                  }));
         }
         if (state.tabIndex == 3) {
           _currentPageNotifier.value = state.tabIndex;
@@ -385,7 +390,8 @@ class _CollectionBottomNavigationViewState
     ];
 
     final List<IconData> utilitiesSecondPage = [
-      FOSIcons.handshake_black
+      FOSIcons.handshake_black,
+      FOSIcons.suggested_route_plan,
     ];
 
     final List<String> gridFirstTitleList = [
@@ -398,7 +404,8 @@ class _CollectionBottomNavigationViewState
     ];
 
     final List<String> gridSecondTitleList = [
-      context.collectionCommonLocalization.referToWin
+      context.collectionCommonLocalization.referToWin,
+      context.collectionCommonLocalization.myListOfActivities,
     ];
 
     final List<String> networkSensitiveMenuOptions = [
@@ -406,7 +413,7 @@ class _CollectionBottomNavigationViewState
       context.collectionCommonLocalization.helpdeskText,
       context.collectionCommonLocalization.quickLink,
       context.collectionCommonLocalization.pdd,
-      context.collectionCommonLocalization.referToWin
+      context.collectionCommonLocalization.referToWin,
     ];
 
     return ClipRRect(
@@ -466,77 +473,100 @@ class _CollectionBottomNavigationViewState
                       child: Column(
                         children: [
                           Expanded(
-                            child:TabBarView(
+                            child: TabBarView(
                                 controller: _utilitiesTabController,
-                                children:
-                                [
-                            UtilitiesGrid(
-                              isOnline: isOnline,
-                              networkSensitiveMenuOptions: networkSensitiveMenuOptions,
-                              gridFirstTitle: gridFirstTitleList,
-                              gridOneIconList: utilitiesFirstPage,
-                              onTap: (index) {
-                                switch (index) {
-                                  case 0:
-                                    Navigator.push(
-                                      context,
-                                      MaterialPageRoute(builder: (context) => SRPScreen()),
-                                    );
-                                    break;
-                                  case 1:
-                                    {
-                                      Navigator.push(
-                                        context,
-                                        MaterialPageRoute(
-                                            builder: (context) => const HelpDeskScreen()),
-                                      );
-                                    }
-                                    break;
-                                  case 2:
-                                    {
-                                      context
-                                          .read<CollectionDashboardBloc>()
-                                          .add(UploadDebugEvent());
-                                    }
-                                    break;
-                                  case 3:
-                                    {
-                                      collectionGlobalNavigatorKey.currentState
-                                          ?.push(MaterialPageRoute(builder: (context) {
-                                        return QuickLinksScreen();
-                                      }));
-                                    }
-                                    break;
-                                  case 4:
-                                    {
-                                      launchPDDUrl();
-                                    }
-                                  case 5:
-                                    {
-                                      showVisitToBaseDialog(context);
-                                    }
-                                    break;
-                                }
-                              },
-                            ),
+                                children: [
                                   UtilitiesGrid(
                                     isOnline: isOnline,
-                                    networkSensitiveMenuOptions: networkSensitiveMenuOptions,
+                                    networkSensitiveMenuOptions:
+                                        networkSensitiveMenuOptions,
+                                    gridFirstTitle: gridFirstTitleList,
+                                    gridOneIconList: utilitiesFirstPage,
+                                    onTap: (index) {
+                                      switch (index) {
+                                        case 0:
+                                          Navigator.push(
+                                            context,
+                                            MaterialPageRoute(
+                                                settings: RouteSettings(
+                                                    name: AppRouteNames
+                                                        .sRPScreen),
+                                                builder: (context) =>
+                                                    SRPScreen()),
+                                          );
+                                          break;
+                                        case 1:
+                                          {
+                                            Navigator.push(
+                                              context,
+                                              MaterialPageRoute(
+                                                  settings: RouteSettings(
+                                                      name: AppRouteNames
+                                                          .helpDeskScreen),
+                                                  builder: (context) =>
+                                                      const HelpDeskScreen()),
+                                            );
+                                          }
+                                          break;
+                                        case 2:
+                                          {
+                                            context
+                                                .read<CollectionDashboardBloc>()
+                                                .add(UploadDebugEvent());
+                                          }
+                                          break;
+                                        case 3:
+                                          {
+                                            collectionGlobalNavigatorKey
+                                                .currentState
+                                                ?.push(MaterialPageRoute(
+                                                    settings: RouteSettings(
+                                                        name: AppRouteNames
+                                                            .quickLinksScreen),
+                                                    builder: (context) {
+                                                      return QuickLinksScreen();
+                                                    }));
+                                          }
+                                          break;
+                                        case 4:
+                                          {
+                                            launchPDDUrl();
+                                          }
+                                        case 5:
+                                          {
+                                            showVisitToBaseDialog(context);
+                                          }
+                                          break;
+                                      }
+                                    },
+                                  ),
+                                
+                                  UtilitiesGrid(
+                                    isOnline: isOnline,
+                                    networkSensitiveMenuOptions:
+                                        networkSensitiveMenuOptions,
                                     gridOneIconList: utilitiesSecondPage,
-                                    gridFirstTitle:gridSecondTitleList,
-                                    onTap: (index){
+                                    gridFirstTitle: gridSecondTitleList,
+                                    onTap: (index) {
                                       switch (index) {
                                         case 0:
                                           context
                                               .read<CollectionDashboardBloc>()
                                               .add(HandleReferToWin());
                                           break;
+                                        case 1:
+                                          Navigator.push(
+                                            context,
+                                            MaterialPageRoute(
+                                                builder: (context) =>
+                                                    ActivitiesListScreen()),
+                                          );
+                                          break;
                                       }
                                     },
                                   )
-
-                          ]),
-                            ),
+                                ]),
+                          ),
                         ],
                       ),
                     ),
@@ -544,7 +574,7 @@ class _CollectionBottomNavigationViewState
                       child: TabPageSelector(
                         controller: _utilitiesTabController,
                         selectedColor:
-                        context.getColor(AppColor.secondary_blue),
+                            context.getColor(AppColor.secondary_blue),
                         borderStyle: BorderStyle.none,
                         color: context.getColor(AppColor.primary_light_grey1),
                       ),
@@ -581,7 +611,9 @@ class _CollectionBottomNavigationViewState
             onPrimaryButtonClick: () {
               Navigator.push(
                 context,
-                MaterialPageRoute(builder: (context) => const HelpDeskScreen()),
+                MaterialPageRoute(
+                    settings: RouteSettings(name: AppRouteNames.helpDeskScreen),
+                    builder: (context) => const HelpDeskScreen()),
               );
             },
           ),
@@ -590,6 +622,7 @@ class _CollectionBottomNavigationViewState
       barrierDismissible: false,
     );
   }
+
   Future<void> launchPDDUrl() async {
     String? pdd = (await remoteConfigRepository.getRemoteConfigData()).pddUrl;
     if (pdd!.isNotEmpty) {
@@ -603,6 +636,7 @@ class _CollectionBottomNavigationViewState
       return;
     }
   }
+
   Future showVisitToBaseDialog(BuildContext buildContext) {
     return showDialog(
       context: buildContext,

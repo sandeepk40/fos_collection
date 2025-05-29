@@ -24,3 +24,10 @@ final class SelectManuallyReceiptsEvent extends ReportErrorOnReceiptEvent {
   const SelectManuallyReceiptsEvent(
       {this.selectedValue, required this.index, this.isRecentReceipt = false});
 }
+
+final class OnViewReceiptPDFClickEvent extends ReportErrorOnReceiptEvent {
+  final ReceiptDataEntity? receiptDataEntity;
+  OnViewReceiptPDFClickEvent({this.receiptDataEntity});
+}
+
+final class ReportErrorResetStateEvent extends ReportErrorOnReceiptEvent {}

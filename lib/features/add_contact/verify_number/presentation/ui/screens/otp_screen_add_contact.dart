@@ -14,6 +14,7 @@ import "../../../../../../../core/extensions/collection_localization_extension.d
 import "../../../../../../core/collection_enums.dart";
 import "../../../../../../core/components/custom_loading_indicator.dart";
 import "../../../../../../core/constants/allocated_accounts_widget_keys.dart";
+import "../../../../../../core/constants/app_route.dart";
 import "../../../../../../core/entity/contact_number_entity.dart";
 import "../../../../../../core/extensions/context_extensions.dart";
 import "../../../../../../core/utils/add_contact_dialog_helper.dart";
@@ -138,7 +139,9 @@ class _OtpForAddContactScreenViewState
                     case 0:
                       {
                         collectionGlobalNavigatorKey.currentState
-                            ?.push(MaterialPageRoute(builder: (context) {
+                            ?.push(MaterialPageRoute(
+                              settings: RouteSettings(name: AppRouteNames.raiseATicketScreen),
+                              builder: (context) {
                           return RaiseATicketScreen();
                         }));
                       }

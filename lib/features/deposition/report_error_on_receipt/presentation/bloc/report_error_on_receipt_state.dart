@@ -5,6 +5,8 @@ enum ReportErrorOnReceiptStatus {
   success,
   reportErrSuccess,
   failure,
+  viewReceiptPDFSuccess,
+  viewReceiptPDFLoading
 }
 
 final class ReportErrorOnReceiptState extends Equatable {
@@ -16,6 +18,9 @@ final class ReportErrorOnReceiptState extends Equatable {
     final List<ReceiptDataEntity>? rejectedReceipts,
     final List<ReceiptDataEntity>? selectedReceipts,
     final bool? enableReportErrReceiptButton,
+    final FileType? docType,
+    final String? receiptPDFData,
+    final String? fileName,
   }) {
     return ReportErrorOnReceiptState(
       key: key ?? this.key,
@@ -27,6 +32,9 @@ final class ReportErrorOnReceiptState extends Equatable {
       selectedReceipts: selectedReceipts ?? this.selectedReceipts,
       enableReportErrReceiptButton:
           enableReportErrReceiptButton ?? this.enableReportErrReceiptButton,
+      docType: docType ?? this.docType,
+      receiptPDFData: receiptPDFData ?? this.receiptPDFData,
+      fileName: fileName ?? this.fileName,
     );
   }
 
@@ -37,7 +45,10 @@ final class ReportErrorOnReceiptState extends Equatable {
       this.errorMessage,
       this.rejectedReceipts,
       this.selectedReceipts = const [],
-      this.enableReportErrReceiptButton = false});
+      this.enableReportErrReceiptButton = false,
+      this.docType,
+      this.receiptPDFData,
+      this.fileName});
   final Key? key;
   final ReportErrorOnReceiptStatus? reportErrorOnReceiptState;
   final ReceiptDataEntity? receiptDataEntity;
@@ -45,6 +56,9 @@ final class ReportErrorOnReceiptState extends Equatable {
   final List<ReceiptDataEntity>? rejectedReceipts;
   final List<ReceiptDataEntity> selectedReceipts;
   final bool? enableReportErrReceiptButton;
+  final FileType? docType;
+  final String? receiptPDFData;
+  final String? fileName;
 
   @override
   List<Object?> get props => [
@@ -54,6 +68,9 @@ final class ReportErrorOnReceiptState extends Equatable {
         errorMessage,
         rejectedReceipts,
         selectedReceipts,
-        enableReportErrReceiptButton
+        enableReportErrReceiptButton,
+        docType,
+        fileName,
+        receiptPDFData
       ];
 }

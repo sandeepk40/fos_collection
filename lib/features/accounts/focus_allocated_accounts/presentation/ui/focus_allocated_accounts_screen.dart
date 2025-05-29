@@ -10,6 +10,7 @@ import "package:dls/widgets/image_view/image_view_widget.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "../../../../../core/constants/app_constants.dart";
+import "../../../../../core/constants/app_route.dart";
 import "../../../../collection_dashboard/presentation/bloc/collection_dashboard_bloc.dart";
 import "../../../../common/account_search/bloc/accounts_search_bloc.dart";
 import "../../../account_details/domain/entities/account_details_entity.dart";
@@ -209,7 +210,9 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
           if (state.status == AllocatedAccountsStatus.linkedLoan) {
             Navigator.pop(context);
             collectionGlobalNavigatorKey.currentState
-                ?.push(MaterialPageRoute(builder: (context) {
+                ?.push(MaterialPageRoute(
+                  settings: RouteSettings(name: AppRouteNames.linkedLoanScreen),
+                  builder: (context) {
               return LinkedLoanScreen(
                   accountDetailsEntity:
                       state.accountDetailsEntity ?? AccountDetailsEntity());

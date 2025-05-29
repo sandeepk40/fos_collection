@@ -1,5 +1,6 @@
 import "package:dls/assets/constants.dart";
 import "package:dls/assets/f_o_s_icons_icons.dart";
+import "package:dls/fonts/app_fonts.dart";
 import "package:dls/widgets/drop_down/drop_down_menu_widget.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
@@ -100,6 +101,43 @@ class RecordPtpMomFieldWidget extends StatelessWidget {
             state.recordPtpEntity?.selectDispositionEntity?.name !=
                 kCustomerReadyToSettle) ...[
           SubDispositionWidget(state: state),
+         if(state.recordPtpEntity?.selectDispositionEntity?.name == kCollectPayment && (state.recordPtpEntity?.isUserResigned ??false))...{
+            Padding(
+            padding: const EdgeInsets.only(
+                left: Constants.kPadding20,
+                right: Constants.kPadding20,
+                top: Constants.kPadding10,
+            ),
+            child: Container(
+              decoration: BoxDecoration(
+                  color: Color(0xffF0FAFF),
+                  borderRadius: BorderRadius.circular(Constants.kBorderRadius10)
+              ),
+              height: 64,
+              width: MediaQuery.sizeOf(context).width,
+              child: Padding(
+                padding: const EdgeInsets.only(
+                  left: Constants.kPadding8,
+                  right: Constants.kPadding8,
+                  top: Constants.kPadding10,
+                ),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: Constants.kSize5),
+                      child: Icon(FOSIcons.info_blue,color: Color(0xff1084CB),size: Constants.kSize24,),
+                    ),
+                    SizedBox(
+                      width: Constants.kSize5,
+                    ),
+                    Expanded(
+                        child: Text(kEmployeeResignedMessage,textAlign: TextAlign.start, style: AppFonts.georamaMedium14,))
+                  ],
+                ),
+              ),
+            )),}
+         
         ],
         PTPWidgetList(
           isAllocatedUser: isAllocatedUser,

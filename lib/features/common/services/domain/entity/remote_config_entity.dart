@@ -23,6 +23,10 @@ class RemoteConfigEntity with EquatableMixin {
   final int? sourceOfFundAmountDynamicQR;
   final String? pddUrl;
   final bool? shouldEnableLockUser;
+  final bool? isBroadCastEnable;
+  final String? broadCastMessage;
+  final int? broadCastVersion;
+  final int? resignedDays;
 
   RemoteConfigEntity(
       {this.forceUpdateTitle,
@@ -46,7 +50,11 @@ class RemoteConfigEntity with EquatableMixin {
       this.sourceOfFundAmountDD,
       this.sourceOfFundAmountDynamicQR,
       this.pddUrl,
-      this.shouldEnableLockUser});
+      this.shouldEnableLockUser,
+      this.isBroadCastEnable,
+      this.broadCastMessage,
+      this.broadCastVersion,
+      this.resignedDays});
 
   RemoteConfigEntity copyWith({
     String? forceUpdateTitle,
@@ -71,6 +79,10 @@ class RemoteConfigEntity with EquatableMixin {
     int? sourceOfFundAmountDynamicQR,
     String? pddUrl,
     bool? shouldEnableLockUser,
+    bool? isBroadCastEnable,
+    String? broadCastMessage,
+    int? broadCastVersion,
+    int? resignedDays
   }) {
     return RemoteConfigEntity(
         forceUpdateTitle: forceUpdateTitle ?? this.forceUpdateTitle,
@@ -100,7 +112,12 @@ class RemoteConfigEntity with EquatableMixin {
             sourceOfFundAmountDynamicQR ?? this.sourceOfFundAmountDynamicQR,
         pddUrl: pddUrl ?? this.pddUrl,
         shouldEnableLockUser:
-            shouldEnableLockUser ?? this.shouldEnableLockUser);
+        shouldEnableLockUser ?? this.shouldEnableLockUser,
+      broadCastMessage: broadCastMessage ?? this.broadCastMessage,
+      isBroadCastEnable: isBroadCastEnable ?? this.isBroadCastEnable,
+      broadCastVersion: broadCastVersion??this.broadCastVersion,
+            resignedDays: resignedDays??this.resignedDays
+            );
   }
 
   @override
@@ -126,6 +143,10 @@ class RemoteConfigEntity with EquatableMixin {
         sourceOfFundAmountDD,
         sourceOfFundAmountDynamicQR,
         pddUrl,
-        shouldEnableLockUser
+        shouldEnableLockUser,
+        broadCastMessage,
+        isBroadCastEnable,
+        broadCastVersion,
+        resignedDays
       ];
 }

@@ -19,6 +19,8 @@ extension DashboardItemFormatExt on DashboardItemFormat {
         return "$value";
       case DashboardItemFormat.checkBox:
         return "$value";
+      case DashboardItemFormat.string:
+        return "$value";
     }
   }
 }

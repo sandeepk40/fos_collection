@@ -34,7 +34,8 @@ class _AttachmentViewerScreenState extends State<AttachmentViewerScreen> {
   @override
   void initState() {
     super.initState();
-    if (widget.fileName.contains("Stat Card -")) {
+    if (widget.fileName.contains("Stat Card -") ||
+        widget.fileName.contains("Receipt -")) {
       SecureScreenHelper.instance.enable();
     }
   }
@@ -93,7 +94,8 @@ class _AttachmentViewerScreenState extends State<AttachmentViewerScreen> {
 
   @override
   void dispose() {
-    if (widget.fileName.contains("Stat Card -")) {
+    if (widget.fileName.contains("Stat Card -") ||
+        widget.fileName.contains("Receipt -")) {
       SecureScreenHelper.instance.disable();
     }
     super.dispose();

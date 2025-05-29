@@ -51,6 +51,7 @@ void main() {
                   ]
                 },
               ),
+              onViewReceiptClick: () {},
             ));
 
       await tester.pumpWidgetBuilder(builder.build(),

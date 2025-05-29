@@ -1,6 +1,7 @@
 import "package:dls/colors/app_color.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
+import "../../../../../../core/constants/app_route.dart";
 import "../../../../../../core/entity/contact_number_entity.dart";
 import "../../../../../add_contact/verify_number/presentation/ui/screens/otp_screen_add_contact.dart";
 import "../../../../../payment/presentation/ui/collect_payment_screen.dart";
@@ -128,7 +129,9 @@ class _PTPWidgetListState extends State<PTPWidgetList> {
             },
             onTapAddAddress: () {
               collectionGlobalNavigatorKey.currentState
-                  ?.push(MaterialPageRoute(builder: (context) {
+                  ?.push(MaterialPageRoute(
+                     settings: RouteSettings(name: AppRouteNames.addAddressScreen),
+                    builder: (context) {
                 return AddAddressScreen(
                   addressType: CommonUtils.getAddressTypeNotAdded(widget
                           .state
@@ -342,6 +345,7 @@ class _PTPWidgetListState extends State<PTPWidgetList> {
                 collectionGlobalNavigatorKey.currentState?.pop();
                 collectionGlobalNavigatorKey.currentState?.push(
                   MaterialPageRoute(
+                     settings: RouteSettings(name: AppRouteNames.otpForAddContactScreen),
                     builder: (context) {
                       return OtpForAddContactScreen(
                         mobileNumber: contactNumberEntity.phoneNumber ?? "",

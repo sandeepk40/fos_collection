@@ -68,6 +68,15 @@ enum LinkedLoanContractStatus {
 }
 
 class LinkedLoanItemEntity extends Equatable {
+  String? accountName;
+  String? currentDemand;
+  String? openingDPD;
+  String? currentDPD;
+  String? aic;
+  String? openingAgeing;
+  String? currentAgeing;
+  String? dDate;
+  String? amount;
   LinkedLoanContractStatus? contractStatusType;
   String? contractStatus;
   int? updatesCount;
@@ -93,22 +102,39 @@ class LinkedLoanItemEntity extends Equatable {
       this.dispositionAlert,
       this.nonDispositionAlert,
       this.allocatedUser,
-      this.isAllocatedToMyReportee});
+      this.isAllocatedToMyReportee,
+      this.accountName,
+      this.aic,
+      this.amount,
+      this.currentAgeing,
+      this.currentDPD,
+      this.currentDemand,
+      this.dDate,
+      this.openingAgeing,
+      this.openingDPD});
 
-  LinkedLoanItemEntity copyWith({
-    LinkedLoanContractStatus? contractStatusType,
-    String? contractStatus,
-    int? updatesCount,
-    String? lineOfBusiness,
-    String? hpaNo,
-    String? executiveName,
-    String? allocationUser,
-    String? executiveContactNumber,
-    DispositionAlertEntity? dispositionAlert,
-    NonDispositionAlertEntity? nonDispositionAlert,
-    bool? allocatedUser,
-    bool? isAllocatedToMyReportee,
-  }) {
+  LinkedLoanItemEntity copyWith(
+      {LinkedLoanContractStatus? contractStatusType,
+      String? contractStatus,
+      int? updatesCount,
+      String? lineOfBusiness,
+      String? hpaNo,
+      String? executiveName,
+      String? allocationUser,
+      String? executiveContactNumber,
+      DispositionAlertEntity? dispositionAlert,
+      NonDispositionAlertEntity? nonDispositionAlert,
+      bool? allocatedUser,
+      bool? isAllocatedToMyReportee,
+      String? accountName,
+      String? currentDemand,
+      String? openingDPD,
+      String? currentDPD,
+      String? aic,
+      String? openingAgeing,
+      String? currentAgeing,
+      String? dDate,
+      String? amount}) {
     return LinkedLoanItemEntity(
         contractStatusType: contractStatusType ?? this.contractStatusType,
         contractStatus: contractStatus ?? this.contractStatus,
@@ -123,7 +149,16 @@ class LinkedLoanItemEntity extends Equatable {
         nonDispositionAlert: nonDispositionAlert ?? this.nonDispositionAlert,
         allocatedUser: allocatedUser ?? this.allocatedUser,
         isAllocatedToMyReportee:
-            isAllocatedToMyReportee ?? this.isAllocatedToMyReportee);
+            isAllocatedToMyReportee ?? this.isAllocatedToMyReportee,
+        accountName: accountName ?? this.accountName,
+        currentDemand: currentDemand ?? this.currentDemand,
+        openingDPD: openingDPD ?? this.openingDPD,
+        openingAgeing: openingAgeing ?? this.openingAgeing,
+        currentDPD: currentDPD ?? this.currentDPD,
+        currentAgeing: currentDPD ?? this.currentDPD,
+        aic: aic ?? this.aic,
+        dDate: dDate ?? this.dDate,
+        amount: amount ?? this.amount);
   }
 
   @override
@@ -139,7 +174,16 @@ class LinkedLoanItemEntity extends Equatable {
         dispositionAlert,
         nonDispositionAlert,
         allocatedUser,
-        isAllocatedToMyReportee
+        isAllocatedToMyReportee,
+        accountName,
+        aic,
+        amount,
+        currentAgeing,
+        currentDPD,
+        currentDemand,
+        dDate,
+        openingAgeing,
+        openingDPD
       ];
 }
 

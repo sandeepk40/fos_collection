@@ -21,6 +21,8 @@ extension HeaderFormatTypeExt on DashboardItemFormat {
         return HeaderFormatType.distance;
       case DashboardItemFormat.checkBox:
         return HeaderFormatType.checkBox;
+      case DashboardItemFormat.string:
+        return HeaderFormatType.string;
     }
   }
 }
@@ -43,6 +45,8 @@ extension DashboardItemFormatExt on HeaderFormatType {
       case HeaderFormatType.none:
       case HeaderFormatType.numeric:
         return DashboardItemFormat.none;
+      case HeaderFormatType.string:
+        return DashboardItemFormat.string;
     }
   }
 }

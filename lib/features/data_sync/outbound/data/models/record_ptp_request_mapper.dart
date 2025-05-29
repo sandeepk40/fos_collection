@@ -79,6 +79,7 @@ class RecordPtpRequestMapper {
       isSupervisor: dbModel.isSupervisor,
       isContactUnverified: dbModel.isContactUnverified,
       primaryContactNo: dbModel.primaryContactNo,
+      dispositionSubmitDate: dbModel.dispositionSubmitDate,
     };
     if (dbModel.ptpAmount != null) {
       data[ptpAmount] = dbModel.ptpAmount;
@@ -339,6 +340,7 @@ class RecordPtpRequestMapper {
       vehicleSeizeImages: vehicleSeizeImageList,
       isSupervisor: json[isSupervisor],
       allowLinkedLoanDisposition: json[allowLinkedLoanDisposition],
+      dispositionSubmitDate: json[dispositionSubmitDate],
     );
   }
 

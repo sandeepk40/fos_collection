@@ -13,6 +13,7 @@ class SelectReceiptsWithCheckBoxWidget extends StatelessWidget {
   final Color? tagColor;
   final TextStyle? tagTextStyle;
   final TagType? tagType;
+  final Function onViewReceiptClick;
   SelectReceiptsWithCheckBoxWidget(
       {Key? key,
       this.label,
@@ -21,7 +22,8 @@ class SelectReceiptsWithCheckBoxWidget extends StatelessWidget {
       this.isTag = false,
       this.tagColor,
       this.tagTextStyle,
-      this.tagType})
+      this.tagType,
+      required this.onViewReceiptClick})
       : super(key: key);
 
   @override
@@ -64,6 +66,7 @@ class SelectReceiptsWithCheckBoxWidget extends StatelessWidget {
                             tagColor: tagColor,
                             tagTextStyle: tagTextStyle,
                             isTag: isTag,
+                            onViewReceiptClick: onViewReceiptClick,
                           ),
                         ),
                       ),

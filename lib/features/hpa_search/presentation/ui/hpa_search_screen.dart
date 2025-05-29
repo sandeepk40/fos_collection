@@ -11,6 +11,7 @@ import "../../../../core/collection_enums.dart";
 import "../../../../core/components/no_data_found_widget.dart";
 import "../../../../core/components/search_widget_component.dart";
 import "../../../../core/constants/app_constants.dart";
+import "../../../../core/constants/app_route.dart";
 import "../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../core/utils/common_utils.dart";
 import "../../../common/contacts_hpa_search/presentation/ui/contacts_hpa_search_screen.dart";
@@ -111,6 +112,7 @@ class _HpaSearchScreenState extends State<HpaSearchScreen> {
                                       NavigationFrom.ptpMomBottomTab
                                   ? collectionGlobalNavigatorKey.currentState
                                       ?.push(MaterialPageRoute(
+                                        settings: RouteSettings(name: AppRouteNames.dispositionHistoryScreen),
                                           builder: (buildContext) {
                                       return BlocProvider(
                                         create: (buildContext) =>
@@ -121,7 +123,9 @@ class _HpaSearchScreenState extends State<HpaSearchScreen> {
                                     }))
                                   : collectionGlobalNavigatorKey.currentState
                                       ?.push(
-                                          MaterialPageRoute(builder: (context) {
+                                          MaterialPageRoute(
+                                            settings: RouteSettings(name: AppRouteNames.raiseATicketScreen),
+                                            builder: (context) {
                                       return RaiseATicketScreen();
                                     }));
                             }
@@ -129,7 +133,9 @@ class _HpaSearchScreenState extends State<HpaSearchScreen> {
                           case 1:
                             {
                               collectionGlobalNavigatorKey.currentState
-                                  ?.push(MaterialPageRoute(builder: (context) {
+                                  ?.push(MaterialPageRoute(
+                                    settings: RouteSettings(name: AppRouteNames.contactsHpaSearchScreen),
+                                    builder: (context) {
                                 return ContactsHpaSearchScreen(
                                   contactsHpaSearchType:
                                       ContactsHpaSearchType.contactNumber,
@@ -140,7 +146,9 @@ class _HpaSearchScreenState extends State<HpaSearchScreen> {
                           case 2:
                             {
                               collectionGlobalNavigatorKey.currentState
-                                  ?.push(MaterialPageRoute(builder: (context) {
+                                  ?.push(MaterialPageRoute(
+                                    settings: RouteSettings(name: AppRouteNames.contactsHpaSearchScreen),
+                                    builder: (context) {
                                 return ContactsHpaSearchScreen(
                                   contactsHpaSearchType:
                                       ContactsHpaSearchType.contactAddress,
@@ -150,7 +158,9 @@ class _HpaSearchScreenState extends State<HpaSearchScreen> {
                             }
                           case 3:
                             collectionGlobalNavigatorKey.currentState
-                                ?.push(MaterialPageRoute(builder: (context) {
+                                ?.push(MaterialPageRoute(
+                                  settings: RouteSettings(name: AppRouteNames.raiseATicketScreen),
+                                  builder: (context) {
                               return RaiseATicketScreen();
                             }));
                             break;
@@ -181,7 +191,9 @@ class _HpaSearchScreenState extends State<HpaSearchScreen> {
                     if (widget.navigationFrom ==
                         NavigationFrom.paymentBottomTab) {
                       collectionGlobalNavigatorKey.currentState
-                          ?.push(MaterialPageRoute(builder: (context) {
+                          ?.push(MaterialPageRoute(
+                            settings: RouteSettings(name: AppRouteNames.paymentScreen),
+                            builder: (context) {
                         return PaymentScreen(
                           allocatedAccountEntity: state.allocatedAccountEntity!,
                           isSupervisor:
@@ -191,7 +203,9 @@ class _HpaSearchScreenState extends State<HpaSearchScreen> {
                     } else if (widget.navigationFrom ==
                         NavigationFrom.ptpMomBottomTab) {
                       collectionGlobalNavigatorKey.currentState
-                          ?.push(MaterialPageRoute(builder: (context) {
+                          ?.push(MaterialPageRoute(
+                            settings: RouteSettings(name: AppRouteNames.recordPtpScreen),
+                            builder: (context) {
                         return RecordPtpPage(
                           hpaNumber:
                               state.allocatedAccountEntity?.loanAccountNumber ??

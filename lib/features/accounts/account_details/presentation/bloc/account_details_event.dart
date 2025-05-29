@@ -136,3 +136,9 @@ final class ViewMoreOrLessEvent extends AccountDetailsEvent {
 final class ResetStateEvent extends AccountDetailsEvent {
   const ResetStateEvent();
 }
+
+final class ViewReceiptEvent extends AccountDetailsEvent {
+  final PaymentHistoryItemEntity itemEntity;
+
+  const ViewReceiptEvent({required this.itemEntity});
+}

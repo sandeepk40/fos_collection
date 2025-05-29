@@ -9,7 +9,8 @@ class MasterConfig {
   static final dispositionDropdown = _MasterDispositionDropdown();
   static final paymentDropdown = _MasterPaymentDropdown();
   static List<NestedConfigDropdown> helpdeskIssueTypesDropDropdownList = [];
-  static List<NestedConfigDropdown> businessHelpdeskIssueTypesDropDropdownList = [];
+  static List<NestedConfigDropdown> businessHelpdeskIssueTypesDropDropdownList =
+      [];
   static final _MasterClaimsDropdown masterClaimsDropdown =
       _MasterClaimsDropdown();
 }
@@ -63,7 +64,7 @@ class _MasterDataConfig {
   String viewSOASuccessFileName = "Success.html";
   String viewSOAContractNotExist = "ContractNotExist.html";
   String viewSOAUnderMaintenance = "ContrLvlMainatInProg.html";
-  int offlineUsageLockDays = 2;
+  int offlineUsageLockDays = 3;
   int kAddCommentsMaxLength = 500;
   int kAddressMaxLength = 500;
   int kPhoneNumberMaxLength = 10;
@@ -98,6 +99,7 @@ enum DashboardItemFormat {
   distance,
   checkBox,
   none,
+  string,
 }
 
 enum ScreenType {

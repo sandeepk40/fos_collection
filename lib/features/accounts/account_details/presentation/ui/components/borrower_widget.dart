@@ -2,6 +2,7 @@ import "dart:collection";
 
 import "package:dls/assets/constants.dart";
 import "package:flutter/material.dart";
+import "../../../../../../core/constants/app_route.dart";
 import "../../../../../../core/utils/common_utils.dart";
 import "../../../../../add_contact/verify_number/presentation/ui/screens/otp_screen_add_contact.dart";
 import "../../../../../../core/constants/app_constants.dart";
@@ -121,6 +122,7 @@ class BorrowerTableWidget extends StatelessWidget {
             collectionGlobalNavigatorKey.currentState?.pop();
             collectionGlobalNavigatorKey.currentState?.push(
               MaterialPageRoute(
+                settings: RouteSettings(name: AppRouteNames.otpForAddContactScreen),
                 builder: (context) {
                   return OtpForAddContactScreen(
                     mobileNumber: contactNumberEntity.phoneNumber ?? "",
@@ -146,6 +148,7 @@ class BorrowerTableWidget extends StatelessWidget {
             collectionGlobalNavigatorKey.currentState?.pop();
             collectionGlobalNavigatorKey.currentState?.push(
               MaterialPageRoute(
+                settings: RouteSettings(name: AppRouteNames.otpForAddContactScreen),
                 builder: (context) {
                   return OtpForAddContactScreen(
                     mobileNumber: contactNumberEntity.phoneNumber ?? "",
@@ -171,6 +174,7 @@ class BorrowerTableWidget extends StatelessWidget {
             Navigator.pop(context);
             collectionGlobalNavigatorKey.currentState?.push(
               MaterialPageRoute(
+                settings: RouteSettings(name: AppRouteNames.addContactScreen),
                 builder: (context) {
                   return AddContactScreen(
                     primaryAddressEntity:

@@ -19,6 +19,7 @@ class AccodionItemWidget extends StatelessWidget {
   final Function(PaymentHistoryItemEntity, PaymentHistoryEntity) printData;
   final Function(PaymentHistoryEntity? paymentHistoryEntity)
       onPennyDropYesButtonTapped;
+  final Function(PaymentHistoryItemEntity) viewReceiptCallback;
 
   const AccodionItemWidget({
     super.key,
@@ -29,6 +30,7 @@ class AccodionItemWidget extends StatelessWidget {
     required this.listContactNumber,
     required this.printData,
     required this.onPennyDropYesButtonTapped,
+    required this.viewReceiptCallback,
   });
 
   @override
@@ -49,8 +51,7 @@ class AccodionItemWidget extends StatelessWidget {
               isEnableLoanDetailsOffline(entity, index) ||
               isEnablefILocationHistoryOffline(entity, index) ||
               isEnableVehicleDetailsOffline(entity, index) ||
-              isEnableBorrowerOffline(entity, index)
-          ),
+              isEnableBorrowerOffline(entity, index)),
       title: accordions[index].title,
       content: AccordionItemContent(
         entity: entity,
@@ -58,6 +59,7 @@ class AccodionItemWidget extends StatelessWidget {
         listContactNumber: listContactNumber,
         printData: printData,
         onPennyDropYesButtonTapped: onPennyDropYesButtonTapped,
+        viewReceiptCallback: viewReceiptCallback,
       ),
       isExpanded: accordions[index].isExpanded,
       contentHeight:

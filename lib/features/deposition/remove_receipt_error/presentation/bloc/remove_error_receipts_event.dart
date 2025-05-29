@@ -29,3 +29,10 @@ final class SelectManuallyErrReceiptsEvent extends RemoveErrorReceiptsEvent {
   const SelectManuallyErrReceiptsEvent(
       {this.selectedValue, required this.index, required this.paymentMode});
 }
+
+final class OnViewReceiptPDFClickEvent extends RemoveErrorReceiptsEvent {
+  final ReceiptDataEntity? receiptDataEntity;
+  OnViewReceiptPDFClickEvent({this.receiptDataEntity});
+}
+
+final class RemoveErrorResetStateEvent extends RemoveErrorReceiptsEvent {}

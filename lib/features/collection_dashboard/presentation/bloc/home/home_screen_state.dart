@@ -36,7 +36,11 @@ class HomeScreenCompletedState extends HomeScreenState {
       this.showLoader = true,
       this.showWidgetLoader,
       this.enableDaemonApp = false,
-      this.demonAppVersion = 0});
+      this.demonAppVersion = 0,
+      this.isBroadCastEnabled = false,
+      this.isBroadCastHasSeen,
+      this.broadCastMessage = ""
+      });
 
   final List<AllocatedAccountEntity> listAccounts;
   final HomeScreenEntity? homeScreenEntity;
@@ -52,6 +56,9 @@ class HomeScreenCompletedState extends HomeScreenState {
   final bool? showWidgetLoader;
   final bool enableDaemonApp;
   final int? demonAppVersion;
+  final bool? isBroadCastEnabled;
+  final bool? isBroadCastHasSeen;
+  final String broadCastMessage;
 
   HomeScreenCompletedState copyWith(
       {List<AllocatedAccountEntity>? listAccounts,
@@ -67,7 +74,10 @@ class HomeScreenCompletedState extends HomeScreenState {
       bool? showLoader,
       bool? showWidgetLoader,
       bool? enableDaemonApp,
-      int? demonAppVersion}) {
+      int? demonAppVersion,
+      bool? isBroadCastEnabled,
+      bool? isBroadCastHasSeen = true,
+      String? broadCastMessage}) {
     return HomeScreenCompletedState(
         homeScreenEntity: homeScreenEntity ?? this.homeScreenEntity,
         listAccounts: listAccounts ?? this.listAccounts,
@@ -82,7 +92,11 @@ class HomeScreenCompletedState extends HomeScreenState {
         showLoader: showLoader ?? this.showLoader,
         showWidgetLoader: showWidgetLoader ?? this.showWidgetLoader,
         enableDaemonApp: enableDaemonApp ?? this.enableDaemonApp,
-        demonAppVersion: demonAppVersion ?? this.demonAppVersion);
+        demonAppVersion: demonAppVersion ?? this.demonAppVersion,
+        isBroadCastEnabled: isBroadCastEnabled ?? this.isBroadCastEnabled,
+        isBroadCastHasSeen: isBroadCastHasSeen ?? this.isBroadCastHasSeen,
+      broadCastMessage: broadCastMessage ?? this.broadCastMessage
+    );
   }
 
   @override
@@ -100,6 +114,9 @@ class HomeScreenCompletedState extends HomeScreenState {
         showLoader,
         showWidgetLoader,
         enableDaemonApp,
-        demonAppVersion
+        demonAppVersion,
+        isBroadCastEnabled,
+        isBroadCastHasSeen,
+        broadCastMessage
       ];
 }

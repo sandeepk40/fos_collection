@@ -72,7 +72,7 @@ class ViewSOAScreenState extends State<ViewSOAScreen> {
             child: SOAWidget(
               contractNo: contractNo,
               empCode: empCode,
-              contractType: widget.contractNo ?? "",
+              contractType: widget.contractType,
               webViewUrl: widget.webViewUrl,
             ),
           ),

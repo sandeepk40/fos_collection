@@ -235,11 +235,11 @@ class CollectPaymentBloc
       Emitter<CollectPaymentDataState> emit) async {
     if (paymentEntity.recordPtpEntity.longitude == null ||
         paymentEntity.recordPtpEntity.latitude == null) {
-     final position = await CommonUtils.getCurrentPosition();
-     if (position != null) {
-          paymentEntity.recordPtpEntity.latitude = position.latitude;
-          paymentEntity.recordPtpEntity.longitude = position.longitude;
-        }
+      final position = await CommonUtils.getCurrentPosition();
+      if (position != null) {
+        paymentEntity.recordPtpEntity.latitude = position.latitude;
+        paymentEntity.recordPtpEntity.longitude = position.longitude;
+      }
     }
     final UserInfoEntity userInfoEntity = UserSessionInfo().userInfoEntity;
     paymentEntity.branchId = userInfoEntity.branchCode;
@@ -345,11 +345,11 @@ class CollectPaymentBloc
   FutureOr<void> callSubmitApi(Emitter<CollectPaymentDataState> emit) async {
     final position = await CommonUtils.getCurrentPosition();
     if (position != null) {
-        userLocationDbDataSourceImpl.storeUserLocationData(
-            latitude: position.latitude,
-            longitude: position.longitude,
-            currentDate: DateTime.now());
-      }
+      userLocationDbDataSourceImpl.storeUserLocationData(
+          latitude: position.latitude,
+          longitude: position.longitude,
+          currentDate: DateTime.now());
+    }
     final Result result =
         await paymentRepository.submitCollectPayment(paymentEntity);
     if (result is Success<CollectPaymentResponseModel>) {
@@ -867,16 +867,25 @@ class CollectPaymentBloc
         paymentEntity.recordPtpEntity.selectSubDispositionEntity!.name
             .contains(kDD)) {
       String confirmAccountNumber = paymentEntity.confirmAccountNumber;
+      String accountNumber = paymentEntity.accountNumber ??"";
       if (confirmAccountNumber.isNotEmpty &&
-          confirmAccountNumber.length > kMaxLength16) {
+          confirmAccountNumber.length > kMaxLength25) {
         isDataValid = false;
         CollectionPaymentFieldError collectionPaymentFieldError =
             CollectionPaymentFieldError(
-                errorMessage: kAccountNumberCannotMoreThan16Digit,
+                errorMessage: kConfirmAccountNumberCannotMoreThan25Digit,
                 collectPaymentEnum: CollectPaymentEnum.confirmAccountNumber);
         listCollectionPaymentFieldError.add(collectionPaymentFieldError);
       }
-
+      if (accountNumber.isNotEmpty &&
+          accountNumber.length > kMaxLength25) {
+        isDataValid = false;
+        CollectionPaymentFieldError collectionPaymentFieldError =
+            CollectionPaymentFieldError(
+                errorMessage: kAccountNumberCannotMoreThan25Digit,
+                collectPaymentEnum: CollectPaymentEnum.accountNumber);
+        listCollectionPaymentFieldError.add(collectionPaymentFieldError);
+      }
       String accountHolderName = paymentEntity.accountHolderName ?? "";
       if (accountHolderName.isNotEmpty &&
           accountHolderName.length > kMaxLength255) {
@@ -1044,7 +1053,6 @@ class CollectPaymentBloc
 
   TransactionErrorData validateTransactionTypeAmount(
       {required String transactionType, required double amount}) {
-
     if (transactionType == kTravelDebt) {
       if (paymentEntity.recordPtpEntity.allocatedAccountEntity?.accountType ==
           kFinnone) {

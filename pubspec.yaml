@@ -82,6 +82,8 @@ dependencies:
   geocoding: ^3.0.0
   flutter_polyline_points: ^2.1.0
   google_maps_directions: ^0.0.4
+  dynatrace_flutter_plugin: 3.295.1
+  dynatrace_flutter_plugin_dio: ^3.295.1
 
 dev_dependencies:
   golden_toolkit: ^0.15.0

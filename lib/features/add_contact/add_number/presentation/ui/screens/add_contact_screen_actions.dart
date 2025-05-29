@@ -2,6 +2,7 @@ import "package:flutter/material.dart";
 
 import "../../../../../../core/collection_enums.dart";
 import "../../../../../../core/constants/app_constants.dart";
+import "../../../../../../core/constants/app_route.dart";
 import "../../../../../../core/entity/contact_number_entity.dart";
 import "../../../../../common/account/domain/entities/contact_address_entity.dart";
 import "../../../../../helpdesk/raise_ticket/presentation/ui/raise_a_ticket_screen.dart";
@@ -16,7 +17,9 @@ class AddContactScreenActions {
 
   Future<void> openRaiseTicketScreen() async {
     collectionGlobalNavigatorKey.currentState
-        ?.push(MaterialPageRoute(builder: (context) {
+        ?.push(MaterialPageRoute(
+          settings: RouteSettings(name: AppRouteNames.raiseATicketScreen),
+          builder: (context) {
       return RaiseATicketScreen();
     }));
   }
@@ -29,7 +32,9 @@ class AddContactScreenActions {
       required String mobileNumber,
       AddContactNumberOperations? addContactNumberOperations}) async {
     collectionGlobalNavigatorKey.currentState
-        ?.push(MaterialPageRoute(builder: (context) {
+        ?.push(MaterialPageRoute(
+          settings: RouteSettings(name: AppRouteNames.otpForAddContactScreen),
+          builder: (context) {
       return OtpForAddContactScreen(
         contactNumberEntity: contactNumberEntity,
         primaryAddressEntity: primaryAddressEntity,

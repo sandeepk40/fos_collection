@@ -99,19 +99,82 @@ class LinkedLoanItemModel {
   @JsonKey(name: "isAllocatedToMyReportee", defaultValue: false)
   final bool? isAllocatedToMyReportee;
 
-  LinkedLoanItemModel({
-    this.contractStatus,
-    this.updatesCount,
-    this.lineOfBusiness,
-    this.hpaNo,
-    this.executiveName,
-    this.allocationUser,
-    this.executiveContactNumber,
-    this.dispositionAlert,
-    this.nonDispositionAlert,
-    this.allocatedUser,
-    this.isAllocatedToMyReportee,
-  });
+  @JsonKey(name: "firstName", defaultValue: "")
+  final String? firstName;
+
+  @JsonKey(name: "middleName", defaultValue: "")
+  final String? middleName;
+
+  @JsonKey(name: "fatherName", defaultValue: "")
+  final String? fatherName;
+
+  @JsonKey(name: "lastName", defaultValue: "")
+  final String? lastName;
+
+  @JsonKey(name: "overdueDemand", defaultValue: 0.0)
+  final double? overdueDemand;
+
+  @JsonKey(name: "openingDPD", defaultValue: "")
+  final String? openingDPD;
+
+  @JsonKey(name: "currentDPD", defaultValue: "")
+  final String? currentDPD;
+
+  @JsonKey(name: "currentDemand", defaultValue: 0.0)
+  final double? currentDemand;
+
+  @JsonKey(name: "openingAgeing", defaultValue: 0)
+  late int? openingAgeing;
+
+  @JsonKey(name: "currentAgeing", defaultValue: 0)
+  late int? currentAgeing;
+
+  @JsonKey(name: "entityName", defaultValue: "")
+  final String? entityName;
+
+  @JsonKey(name: "disposalLossAmount", defaultValue: 0.0)
+  final double? disposalLossAmount;
+
+  @JsonKey(name: "disposalLossDate", defaultValue: "")
+  final String? disposalLossDate;
+
+  @JsonKey(name: "badDebtDate", defaultValue: "")
+  final String? badDebtDate;
+
+  @JsonKey(name: "dueDate", defaultValue: "")
+  final String? dueDate;
+
+  @JsonKey(name: "aic", defaultValue: 0.0)
+  final double? aic;
+
+  LinkedLoanItemModel(
+      {this.contractStatus,
+      this.updatesCount,
+      this.lineOfBusiness,
+      this.hpaNo,
+      this.executiveName,
+      this.allocationUser,
+      this.executiveContactNumber,
+      this.dispositionAlert,
+      this.nonDispositionAlert,
+      this.allocatedUser,
+      this.isAllocatedToMyReportee,
+      this.firstName,
+      this.middleName,
+      this.fatherName,
+      this.lastName,
+      this.overdueDemand,
+      this.currentDemand,
+      this.currentAgeing,
+      this.openingAgeing,
+      this.currentDPD,
+      this.openingDPD,
+      this.badDebtDate,
+      this.disposalLossAmount,
+      this.disposalLossDate,
+      this.entityName,
+      this.dueDate,
+      this.aic});
 
   factory LinkedLoanItemModel.fromJson(Map<String, dynamic> json) =>
       _$LinkedLoanItemModelFromJson(json);

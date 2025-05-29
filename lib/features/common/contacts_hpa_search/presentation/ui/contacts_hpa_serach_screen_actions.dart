@@ -1,6 +1,7 @@
 import "package:flutter/material.dart";
 
 import "../../../../../core/constants/app_constants.dart";
+import "../../../../../core/constants/app_route.dart";
 import "../../../../../core/entity/contact_number_entity.dart";
 import "../../../../../core/utils/common_utils.dart";
 import "../../../../add_contact/add_number/presentation/ui/screens/add_contact_screen.dart";
@@ -17,7 +18,9 @@ class ContactsHpaSearchScreenActions {
 
   Future<void> openRaiseTicketScreen() async {
     collectionGlobalNavigatorKey.currentState
-        ?.push(MaterialPageRoute(builder: (context) {
+        ?.push(MaterialPageRoute(
+          settings: RouteSettings(name: AppRouteNames.raiseATicketScreen),
+          builder: (context) {
       return RaiseATicketScreen();
     }));
   }
@@ -27,7 +30,9 @@ class ContactsHpaSearchScreenActions {
       List<AddressEntity>? addressEntityList,
       String? hpaNumber) async {
     collectionGlobalNavigatorKey.currentState
-        ?.push(MaterialPageRoute(builder: (context) {
+        ?.push(MaterialPageRoute(
+          settings: RouteSettings(name: AppRouteNames.addContactScreen),
+          builder: (context) {
       return AddContactScreen(
           primaryAddressEntity:
               CommonUtils.getPrimaryAddress(addressEntityList ?? []),
@@ -43,7 +48,9 @@ class ContactsHpaSearchScreenActions {
       String? clusterId,
       String? email) async {
     collectionGlobalNavigatorKey.currentState
-        ?.push(MaterialPageRoute(builder: (context) {
+        ?.push(MaterialPageRoute(
+          settings: RouteSettings(name: AppRouteNames.addAddressScreen),
+          builder: (context) {
       return AddAddressScreen(
         addressType: CommonUtils.getAddressTypeNotAdded(addressEntity ?? []),
         phoneNumber:

@@ -269,7 +269,8 @@ class AllocatedAccountLocalizationsEn extends AllocatedAccountLocalizations {
   String get customerSegmentationText => 'Customer segmentation';
 
   @override
-  String get customerSegmentationSubtypeText => 'Customer segmentation sub-type';
+  String get customerSegmentationSubtypeText =>
+      'Customer segmentation sub-type';
 
   @override
   String get entityNameText => 'Entity Name';
@@ -419,7 +420,8 @@ class AllocatedAccountLocalizationsEn extends AllocatedAccountLocalizations {
   String get ageingHighToLowText => 'Ageing (High to low)';
 
   @override
-  String get totalOverdueAmountHighToLowText => 'Total Overdue Amount (High to low)';
+  String get totalOverdueAmountHighToLowText =>
+      'Total Overdue Amount (High to low)';
 
   @override
   String get rollBackTextText => 'Rollback';
@@ -455,7 +457,8 @@ class AllocatedAccountLocalizationsEn extends AllocatedAccountLocalizations {
   String get supervisorVisitNeededTextText => 'Supervisor Visit Needed';
 
   @override
-  String get preApprovedSettlementOfferTextText => 'Pre-Approved settlement offer';
+  String get preApprovedSettlementOfferTextText =>
+      'Pre-Approved settlement offer';
 
   @override
   String get approvedSettlementTextText => 'Settlement approved';
@@ -593,7 +596,8 @@ class AllocatedAccountLocalizationsEn extends AllocatedAccountLocalizations {
   String get clearAllText => 'Clear all';
 
   @override
-  String get currentlyYouAreInOfflineModeText => 'Currently you are in an Offline Mode.';
+  String get currentlyYouAreInOfflineModeText =>
+      'Currently you are in an Offline Mode.';
 
   @override
   String get callInProgressText => 'Call In Progress';
@@ -611,7 +615,8 @@ class AllocatedAccountLocalizationsEn extends AllocatedAccountLocalizations {
   String get lastVisitAddressTitle => 'Last visit address';
 
   @override
-  String get lastReceiptGeneratedAddressTitle => 'Last receipt generation address';
+  String get lastReceiptGeneratedAddressTitle =>
+      'Last receipt generation address';
 
   @override
   String get viewOnMap => 'View on map';
@@ -620,7 +625,8 @@ class AllocatedAccountLocalizationsEn extends AllocatedAccountLocalizations {
   String get noNavigationAppTitle => 'Navigation App not found';
 
   @override
-  String get noNavigationAppMessage => 'Please install any navigation application to proceed further.';
+  String get noNavigationAppMessage =>
+      'Please install any navigation application to proceed further.';
 
   @override
   String get selectAddress => 'Select Address';
@@ -638,13 +644,16 @@ class AllocatedAccountLocalizationsEn extends AllocatedAccountLocalizations {
   String get wrongContactAddress => 'Wrong contact address.';
 
   @override
-  String get noMobileNumberforWhatsApp => 'No mobile number exists to contact borrower via WhatsApp';
+  String get noMobileNumberforWhatsApp =>
+      'No mobile number exists to contact borrower via WhatsApp';
 
   @override
-  String get noMobileNumberforSms => 'No mobile number exists to contact borrower via SMS';
+  String get noMobileNumberforSms =>
+      'No mobile number exists to contact borrower via SMS';
 
   @override
-  String get accountHolderNameCannotMoreThan255Digits => 'Account holder name cannot be more than 255 characters.';
+  String get accountHolderNameCannotMoreThan255Digits =>
+      'Account holder name cannot be more than 255 characters.';
 
   @override
   String get loanRecallNoticeText => 'Loan recall notice';
@@ -671,10 +680,12 @@ class AllocatedAccountLocalizationsEn extends AllocatedAccountLocalizations {
   String get selectRepaymentBankAccount => 'Select repayment bank account';
 
   @override
-  String get participatingBanksList => 'Participating banks list - E-nach/E-mandate/UPI';
+  String get participatingBanksList =>
+      'Participating banks list - E-nach/E-mandate/UPI';
 
   @override
-  String get customersAccountWillBeCredited => 'Customer’s account will be credited with ₹1.00,  which will be reversed.';
+  String get customersAccountWillBeCredited =>
+      'Customer’s account will be credited with ₹1.00,  which will be reversed.';
 
   @override
   String get addNewAccount => 'Add New Account';
@@ -731,7 +742,8 @@ class AllocatedAccountLocalizationsEn extends AllocatedAccountLocalizations {
   String get changeAccount => 'Change account';
 
   @override
-  String get pennyDropCheckBoxText => 'I hereby declare that I have verified the above mentioned Bank account details belong to the applicant';
+  String get pennyDropCheckBoxText =>
+      'I hereby declare that I have verified the above mentioned Bank account details belong to the applicant';
 
   @override
   String get pennyDropSuccess => 'Penny drop successful!';
@@ -773,7 +785,8 @@ class AllocatedAccountLocalizationsEn extends AllocatedAccountLocalizations {
   String get mobileNumber => 'Mobile Number';
 
   @override
-  String get eMandateENachUPILinkText => 'For E-mandate/ E-NACH/ UPI we will trigger a link to the customer\'s selected and registered mobile number.';
+  String get eMandateENachUPILinkText =>
+      'For E-mandate/ E-NACH/ UPI we will trigger a link to the customer\'s selected and registered mobile number.';
 
   @override
   String get nachForm => 'NACH Form';
@@ -782,19 +795,22 @@ class AllocatedAccountLocalizationsEn extends AllocatedAccountLocalizations {
   String get uploadNachForm => 'Upload NACH form';
 
   @override
-  String get uploadBankStatementCancelledCheque => 'Upload Bank Statement/Cancelled Cheque';
+  String get uploadBankStatementCancelledCheque =>
+      'Upload Bank Statement/Cancelled Cheque';
 
   @override
   String get bankStatementCancelledCheque => 'Bank Statement/Cancelled Cheque';
 
   @override
-  String get documentsUploadedSuccessfully => 'Documents uploaded successfully.';
+  String get documentsUploadedSuccessfully =>
+      'Documents uploaded successfully.';
 
   @override
   String get ok => 'Ok';
 
   @override
-  String get yourScanProcessHasBeenInitiatedUpdatedDays => 'Your Scan NACH process \n has been initiated . \n Details will be updated in XX days';
+  String get yourScanProcessHasBeenInitiatedUpdatedDays =>
+      'Your Scan NACH process \n has been initiated . \n Details will be updated in XX days';
 
   @override
   String get selectAchMandate => 'Select mode for ACH mandate';
@@ -818,7 +834,8 @@ class AllocatedAccountLocalizationsEn extends AllocatedAccountLocalizations {
   String get rejected => 'Rejected';
 
   @override
-  String get linkSentToRegisteredMobile => 'Link is sent to the selected/registered mobile number';
+  String get linkSentToRegisteredMobile =>
+      'Link is sent to the selected/registered mobile number';
 
   @override
   String get okText => 'Ok';
@@ -842,7 +859,8 @@ class AllocatedAccountLocalizationsEn extends AllocatedAccountLocalizations {
   String get beneficiaryAccountNo => 'Beneficiary Account No';
 
   @override
-  String get mandateSetUpOnTheSameAccount => 'Do you want to proceed with mandate set up on the same account?';
+  String get mandateSetUpOnTheSameAccount =>
+      'Do you want to proceed with mandate set up on the same account?';
 
   @override
   String get businessLine => 'Business line: ';
@@ -881,7 +899,8 @@ class AllocatedAccountLocalizationsEn extends AllocatedAccountLocalizations {
   String get settlementOfferAvailable => 'Settlement offer available';
 
   @override
-  String get preApprovedSettlementOfferAvailable => 'Pre-approved settlement offer available';
+  String get preApprovedSettlementOfferAvailable =>
+      'Pre-approved settlement offer available';
 
   @override
   String get settlementValidTill => 'Settlement valid till';
@@ -920,8 +939,15 @@ class AllocatedAccountLocalizationsEn extends AllocatedAccountLocalizations {
   String get yourLocation => 'Your location';
 
   @override
-  String get eNachAdditionalText => 'Details for e-NACH will be updated in 2-3 days post customer action';
+  String get eNachAdditionalText =>
+      'Details for e-NACH will be updated in 2-3 days post customer action';
 
   @override
   String get focusCustomer => 'Focus Customer';
+
+  @override
+  String get viewReceiptText => 'View receipt';
+
+  @override
+  String get penalChargesText => 'Penal Charges:';
 }

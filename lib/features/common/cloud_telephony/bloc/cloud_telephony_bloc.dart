@@ -79,7 +79,7 @@ class CloudTelephonyBloc
     contactNumberListEntity =
         allocatedAccountEntity?.contactNumberList ?? event.contactNumberEntity;
     validPhoneNumberList = contactNumberListEntity
-        .where((element) => element.phoneNumber?.isNotEmpty == true)
+        .where((element) => element.phoneNumber?.isNotEmpty == true && element.isUnverified == false)
         .toList();
     bool hasMultipleContactNumbers = validPhoneNumberList.length > 1;
     if (validPhoneNumberList.isEmpty) {

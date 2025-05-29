@@ -189,8 +189,9 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
         case APIStatus.success:
           List<AllocatedAccountEntity> accounts =
               mapAccountListingEntity(response.data?.allocatedAccounts ?? []);
-          return Result.success(
-              AllocatedAccountDataEntity(allocatedAccounts:  accounts,totalCount:  response.data?.totalCount));
+          return Result.success(AllocatedAccountDataEntity(
+              allocatedAccounts: accounts,
+              totalCount: response.data?.totalCount));
         case APIStatus.failure:
           return Result.failure(response.errorResponse);
       }
@@ -342,7 +343,11 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
               srVisitStatusExpDate: account.srVisitStatusExpDate,
               nachOfflineStatus: account.nachOfflineStatus,
               isRepaymentAboveTwoLakh: account.isRepaymentAboveTwoLakh,
-              aum: account.aum,openingAgeing: account.openingAgeing,currentAgeing: account.currentAgeing),
+              aum: account.aum,
+              openingAgeing: account.openingAgeing,
+              currentAgeing: account.currentAgeing,
+              penalCharges:
+                  CommonUtils.formatAmountWithCommas(account.aic ?? 0)),
         )
         .toList();
   }
@@ -418,7 +423,10 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
                     isUnverified: e.isUnverified,
                   ),
                 )
-                .toList(),currentAgeing: account.currentAgeing.toString(),openingAgeing:account.openingAgeing.toString() ))
+                .toList(),
+            currentAgeing: account.currentAgeing.toString(),
+            openingAgeing: account.openingAgeing.toString(),
+            penalCharges: CommonUtils.formatAmountWithCommas(account.aic ?? 0)))
         .toList();
   }
 

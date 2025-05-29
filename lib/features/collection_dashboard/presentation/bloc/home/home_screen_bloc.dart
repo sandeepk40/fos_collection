@@ -9,6 +9,8 @@ import "package:flutter/cupertino.dart";
 import "package:meta/meta.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
+import "package:storage/assets/local_storage_constants.dart";
+import "package:storage/storage_manager.dart";
 import "package:url_launcher/url_launcher.dart";
 import "package:fos_mobile_common/fos_mobile_common.dart";
 
@@ -55,6 +57,7 @@ class HomeScreenBloc extends Bloc<HomeScreenEvent, HomeScreenCompletedState> {
   late CollectionSummaryRepo collectionSummaryRepo;
   late RemoteConfigRepository remoteConfigRepository;
   CollectionDashboardStatus? dashboardStatus;
+  late Storage localStorage;
 
   HomeScreenBloc({
     UserInfoRepository? userInfoRepository,
@@ -65,7 +68,9 @@ class HomeScreenBloc extends Bloc<HomeScreenEvent, HomeScreenCompletedState> {
     URLLauncherHelper? urlLauncherHelper,
     CollectionSummaryRepo? collectionSummaryRepo,
     RemoteConfigRepository? remoteConfigRepository,
+    Storage? localStorage
   }) : super(HomeScreenCompletedState(status: HomeScreenStatus.initial)) {
+    this.localStorage = localStorage ?? Storage.localManager;
     this.urlLauncherHelper = urlLauncherHelper ?? URLLauncherHelper();
     this.networkConnectivityInfo =
         networkConnectivityInfo ?? NetworkConnectivityInfo();
@@ -101,6 +106,32 @@ class HomeScreenBloc extends Bloc<HomeScreenEvent, HomeScreenCompletedState> {
     on<FetchDashboardDetails>(_eventFetchDashboardDetails);
     on<CollectionInboundSyncStatusEvent>(_collectionInboundSyncStatus);
     on<CollectionsRefreshStatusEvent>(_collectionRefreshStatus);
+    on<CheckForBroadCast>(_checkBroadCastDialog);
+    on<SetBroadCastSeenEvent>(_setBroadCastHasSeen);
+  }
+
+  FutureOr<void> _checkBroadCastDialog(CheckForBroadCast event, Emitter<HomeScreenCompletedState> emit) async {
+    await remoteConfigRepository.storeRemoteConfigData();
+    final int? localVersion = await localStorage.getItem(key: LocalStorageConstants.broadCastVersion);
+
+    final int broadCastVersion = (await remoteConfigRepository.getRemoteConfigData()).broadCastVersion ?? 0;
+
+    final bool enableBroadCastWidget = (await remoteConfigRepository.getRemoteConfigData()).isBroadCastEnable ?? false;
+    final String broadCastMessage = (await remoteConfigRepository.getRemoteConfigData()).broadCastMessage ?? "";
+
+    emit(state.copyWith(
+      isBroadCastEnabled: enableBroadCastWidget,
+      broadCastMessage: broadCastMessage,
+      isBroadCastHasSeen:broadCastVersion == localVersion,
+    ));
+  }
+
+  FutureOr<void> _setBroadCastHasSeen(SetBroadCastSeenEvent event, Emitter<HomeScreenCompletedState> emit) async {
+    final int broadCastVersion = (await remoteConfigRepository.getRemoteConfigData()).broadCastVersion ?? 0;
+    await localStorage.setItem(key: LocalStorageConstants.broadCastVersion, value: broadCastVersion);
+    emit(state.copyWith(
+      isBroadCastHasSeen: true,
+    ));
   }
 
   FutureOr<void> _onFetchAllocatedAccountsOnSearch(

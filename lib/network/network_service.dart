@@ -1,5 +1,6 @@
 import "package:config/config.dart";
 import "package:dio/dio.dart";
+import "package:dynatrace_flutter_plugin_dio/dynatrace_flutter_plugin_dio.dart";
 import "package:firebase_analytics/firebase_analytics.dart";
 import "package:network/authorization/authorization_interceptor.dart";
 import "package:network/encryption/encryption_interceptor.dart";
@@ -33,7 +34,7 @@ class CollectionNetworkClient {
             milliseconds: config.getIntConfig(key: ConfigKeys.receiveTimeOut)),
       ),
     );
-
+  _dio.instrument();
     _dio.interceptors.add(AuthorizationInterceptor());
     _dio.interceptors.add(EncryptionInterceptor(
         isEncryptionEnabled: isEncryptionEnabled,

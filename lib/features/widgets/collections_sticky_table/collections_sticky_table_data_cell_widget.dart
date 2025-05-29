@@ -67,6 +67,7 @@ class CollectionsStickyTableDataCellWidget extends StatelessWidget {
       case DashboardItemFormat.invalid:
       case DashboardItemFormat.outOf:
       case DashboardItemFormat.distance:
+      case DashboardItemFormat.string:
       case DashboardItemFormat.none:
       case null:
         return DataTableCellWidget(
@@ -93,6 +94,8 @@ class CollectionsStickyTableDataCellWidget extends StatelessWidget {
           ),
           fontWeight: FontWeight.w600,
         );
+
+      // TODO: Handle this case.
     }
   }
 
@@ -130,9 +133,12 @@ class CollectionsStickyTableDataCellWidget extends StatelessWidget {
       case DashboardItemFormat.checkBox:
         return "${metricEntity.value.toStringAsFixed(0)}";
       case DashboardItemFormat.yesOrNo:
+      case DashboardItemFormat.string:
       case DashboardItemFormat.none:
         return metricEntity.format
             .applyTo(value: metricEntity.value.toStringAsFixed(0));
+
+      // TODO: Handle this case.
     }
   }
 
@@ -162,6 +168,9 @@ class CollectionsStickyTableDataCellWidget extends StatelessWidget {
 
       case DashboardItemFormat.outOf:
         return metricEntity.format.applyTo(value: metricEntity.value);
+
+      case DashboardItemFormat.string:
+        return metricEntity.value;
       case DashboardItemFormat.none:
         return metricEntity.format
             .applyTo(value: metricEntity.value.toStringAsFixed(0));

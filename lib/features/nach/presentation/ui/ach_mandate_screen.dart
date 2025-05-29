@@ -105,7 +105,9 @@ class ACHMandateView extends StatelessWidget {
                     case 0:
                       {
                         collectionGlobalNavigatorKey.currentState
-                            ?.push(MaterialPageRoute(builder: (context) {
+                            ?.push(MaterialPageRoute(
+                              settings: RouteSettings(name: AppRouteNames.raiseATicketScreen),
+                              builder: (context) {
                           return RaiseATicketScreen();
                         }));
                       }
@@ -213,6 +215,7 @@ class ACHMandateView extends StatelessWidget {
                                     onSelectedNewNumber: () {
                                       collectionGlobalNavigatorKey.currentState
                                           ?.push(MaterialPageRoute(
+                                            settings: RouteSettings(name: AppRouteNames.addContactScreen),
                                               builder: (context) {
                                         return AddContactScreen(
                                           primaryAddressEntity: CommonUtils
@@ -320,7 +323,9 @@ class ACHMandateView extends StatelessWidget {
       case NACHConstants.kScanNach:
         Navigator.push(
           context,
-          MaterialPageRoute(builder: (context) => const ScanNatchScreen()),
+          MaterialPageRoute(
+            settings: RouteSettings(name: AppRouteNames.scanNatchScreen),
+            builder: (context) => const ScanNatchScreen()),
         );
         break;
       case NACHConstants.kUpi:

@@ -38,6 +38,7 @@ class CollectionsStickyTableHeaderWidget extends StatelessWidget {
       case HeaderFormatType.yesOrNo:
       case HeaderFormatType.none:
       case HeaderFormatType.distance:
+      case HeaderFormatType.string:
       case HeaderFormatType.outOf:
         return headerRow.title;
     }

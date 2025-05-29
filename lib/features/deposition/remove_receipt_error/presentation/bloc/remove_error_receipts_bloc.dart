@@ -5,10 +5,15 @@ import "package:database/collection/data_sync/allocated_accountsync_db_source_im
 import "package:equatable/equatable.dart";
 import "package:flutter/material.dart";
 import "package:network/repository/models/result.dart";
+import "package:network/utils/connectivity_info.dart";
 
+import "../../../../../core/collection_enums.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../network/network_service.dart";
+import "../../../../accounts/account_details/data/repository_imp/receipt_pdf_repository_impl.dart";
+import "../../../../accounts/account_details/domain/entities/receipt_pdf_entity.dart";
+import "../../../../accounts/account_details/domain/repositories/receipt_pdf_repository.dart";
 import "../../../unbatched_deposition/domain/entities/unbatched_payment_entity.dart";
 import "../../data/datasource/remote/get_error_receipts_api.dart";
 import "../../data/datasource/remote/update_receipt_status_api.dart";
@@ -28,6 +33,7 @@ class RemoveErrorReceiptsBloc
   late GetErrorReceiptsRepository getErrorReceiptsRepository;
   late UpdateReceiptStatusRepository updateReceiptStatusRepository;
   late AllocatedAccountSyncDBSource _accountSyncDb;
+  late ReceiptPDFRepository _receiptPDFRepository;
 
   int stateCounter = 0;
 
@@ -35,6 +41,7 @@ class RemoveErrorReceiptsBloc
     GetErrorReceiptsRepository? getErrorReceiptsRepo,
     UpdateReceiptStatusRepository? updateReceiptStatusRepo,
     AllocatedAccountSyncDBSource? accountSyncDb,
+    ReceiptPDFRepository? receiptPDFRepo,
   }) : super(RemoveErrorReceiptsState()) {
     getErrorReceiptsRepository = getErrorReceiptsRepo ??
         GetErrorReceiptsRepositoryImpl(
@@ -48,10 +55,21 @@ class RemoveErrorReceiptsBloc
         );
     _accountSyncDb = accountSyncDb ??
         AllocatedAccountSyncDBSourceImpl(buildNumber: databaseSchemaVersion);
+    _receiptPDFRepository = receiptPDFRepo ??
+        ReceiptPDFRepositoryImpl(networkInfo: NetworkConnectivityInfo());
     on<GetErrorReceiptsEvent>(_getErrorReceipts);
     on<SelectAllErrReceiptsEvent>(_selectAllErrReceipts);
     on<SelectManuallyErrReceiptsEvent>(_selectManuallyErrReceipts);
     on<UpdateReceiptStatusEvent>(_updateReceiptStatusEvent);
+    on<OnViewReceiptPDFClickEvent>(_onViewReceiptPDFClick);
+    on<RemoveErrorResetStateEvent>(_resetStateStatusEvent);
+  }
+
+  FutureOr<void> _resetStateStatusEvent(RemoveErrorResetStateEvent event,
+      Emitter<RemoveErrorReceiptsState> emit) async {
+    emit(state.copyWith(
+      removeErrorReceiptsStatus: RemoveErrorReceiptsStatus.errReceiptsSuccess,
+    ));
   }
 
   int _uniqueStateCounter() {
@@ -187,6 +205,30 @@ class RemoveErrorReceiptsBloc
           key: ValueKey(_uniqueStateCounter()),
           removeErrorReceiptsStatus:
               RemoveErrorReceiptsStatus.updateReceiptStatusFailure,
+          errorMessage: (result as Fail).errorMessage ?? ""));
+    }
+  }
+
+  FutureOr<void> _onViewReceiptPDFClick(OnViewReceiptPDFClickEvent event,
+      Emitter<RemoveErrorReceiptsState> emit) async {
+    emit(state.copyWith(
+        removeErrorReceiptsStatus:
+            RemoveErrorReceiptsStatus.viewReceiptPDFLoading));
+    final Result<ReceiptPDFEntity> result = await _receiptPDFRepository
+        .getReceiptPDF(receiptNo: event.receiptDataEntity?.receiptNo ?? "");
+
+    if (result is Success<ReceiptPDFEntity>) {
+      emit(state.copyWith(
+        removeErrorReceiptsStatus:
+            RemoveErrorReceiptsStatus.viewReceiptPDFSuccess,
+        docType: FileType.pdf,
+        receiptPDFData: result.data.convertStatCardToBase64(),
+        fileName: "Receipt - ${event.receiptDataEntity?.receiptNo}",
+      ));
+    } else if (result is Fail) {
+      emit(state.copyWith(
+          key: ValueKey(_uniqueStateCounter()),
+          removeErrorReceiptsStatus: RemoveErrorReceiptsStatus.failure,
           errorMessage: (result as Fail).errorMessage ?? ""));
     }
   }

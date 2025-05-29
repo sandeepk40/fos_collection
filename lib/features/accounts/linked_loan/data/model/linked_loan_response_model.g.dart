@@ -31,8 +31,8 @@ Map<String, dynamic> _$LinkedLoanResponseModelToJson(
 LinkedLoanDataModel _$LinkedLoanDataModelFromJson(Map<String, dynamic> json) =>
     LinkedLoanDataModel(
       customerName: json['customerName'] as String? ?? '',
-      totalNoOfAccounts: json['totalNoOfAccounts'] as int? ?? 0,
-      totalCount: json['totalCount'] as int? ?? 0,
+      totalNoOfAccounts: (json['totalNoOfAccounts'] as num?)?.toInt() ?? 0,
+      totalCount: (json['totalCount'] as num?)?.toInt() ?? 0,
       linkedLoans: (json['linkedLoanDetails'] as List<dynamic>?)
               ?.map((e) =>
                   LinkedLoanItemModel.fromJson(e as Map<String, dynamic>))
@@ -65,7 +65,7 @@ Map<String, dynamic> _$LinkedLoanDataModelToJson(
 LinkedLoanItemModel _$LinkedLoanItemModelFromJson(Map<String, dynamic> json) =>
     LinkedLoanItemModel(
       contractStatus: json['contractStatus'] as String? ?? '',
-      updatesCount: json['updatesCount'] as int? ?? 0,
+      updatesCount: (json['updatesCount'] as num?)?.toInt() ?? 0,
       lineOfBusiness: json['lineOfBusiness'] as String? ?? '',
       hpaNo: json['hpaNo'] as String? ?? '',
       executiveName: json['executiveName'] as String? ?? '',
@@ -82,6 +82,23 @@ LinkedLoanItemModel _$LinkedLoanItemModelFromJson(Map<String, dynamic> json) =>
       allocatedUser: json['isAllocatedUser'] as bool? ?? false,
       isAllocatedToMyReportee:
           json['isAllocatedToMyReportee'] as bool? ?? false,
+      firstName: json['firstName'] as String? ?? '',
+      middleName: json['middleName'] as String? ?? '',
+      fatherName: json['fatherName'] as String? ?? '',
+      lastName: json['lastName'] as String? ?? '',
+      overdueDemand: (json['overdueDemand'] as num?)?.toDouble() ?? 0.0,
+      currentDemand: (json['currentDemand'] as num?)?.toDouble() ?? 0.0,
+      currentAgeing: (json['currentAgeing'] as num?)?.toInt() ?? 0,
+      openingAgeing: (json['openingAgeing'] as num?)?.toInt() ?? 0,
+      currentDPD: json['currentDPD'] as String? ?? '',
+      openingDPD: json['openingDPD'] as String? ?? '',
+      badDebtDate: json['badDebtDate'] as String? ?? '',
+      disposalLossAmount:
+          (json['disposalLossAmount'] as num?)?.toDouble() ?? 0.0,
+      disposalLossDate: json['disposalLossDate'] as String? ?? '',
+      entityName: json['entityName'] as String? ?? '',
+      dueDate: json['dueDate'] as String? ?? '',
+      aic: (json['aic'] as num?)?.toDouble() ?? 0.0,
     );
 
 Map<String, dynamic> _$LinkedLoanItemModelToJson(
@@ -98,6 +115,22 @@ Map<String, dynamic> _$LinkedLoanItemModelToJson(
       'nonDispositionAlerts': instance.nonDispositionAlert,
       'isAllocatedUser': instance.allocatedUser,
       'isAllocatedToMyReportee': instance.isAllocatedToMyReportee,
+      'firstName': instance.firstName,
+      'middleName': instance.middleName,
+      'fatherName': instance.fatherName,
+      'lastName': instance.lastName,
+      'overdueDemand': instance.overdueDemand,
+      'openingDPD': instance.openingDPD,
+      'currentDPD': instance.currentDPD,
+      'currentDemand': instance.currentDemand,
+      'openingAgeing': instance.openingAgeing,
+      'currentAgeing': instance.currentAgeing,
+      'entityName': instance.entityName,
+      'disposalLossAmount': instance.disposalLossAmount,
+      'disposalLossDate': instance.disposalLossDate,
+      'badDebtDate': instance.badDebtDate,
+      'dueDate': instance.dueDate,
+      'aic': instance.aic,
     };
 
 DispositionAlertModel _$DispositionAlertModelFromJson(
@@ -144,7 +177,7 @@ PrimaryBorrowerContactNumberList _$PrimaryBorrowerContactNumberListFromJson(
         Map<String, dynamic> json) =>
     PrimaryBorrowerContactNumberList(
       primaryBorrowerContactNumberId:
-          json['primaryBorrowerContactNumberId'] as int? ?? 0,
+          (json['primaryBorrowerContactNumberId'] as num?)?.toInt() ?? 0,
       primaryBorrowerContactNumberType:
           json['primaryBorrowerContactNumberType'] as String? ?? '',
       contactNumber: json['contactNumber'] as String? ?? '',
@@ -167,7 +200,8 @@ Map<String, dynamic> _$PrimaryBorrowerContactNumberListToJson(
 
 ContactAddressModel _$ContactAddressModelFromJson(Map<String, dynamic> json) =>
     ContactAddressModel(
-      primaryBorrowerAddressId: json['primaryBorrowerAddressId'] as int? ?? 0,
+      primaryBorrowerAddressId:
+          (json['primaryBorrowerAddressId'] as num?)?.toInt() ?? 0,
       primaryBorrowerAddressType:
           json['primaryBorrowerAddressType'] as String? ?? '',
       addressLine1: json['addressLine1'] as String? ?? '',

@@ -394,6 +394,10 @@ const String kRupees = "₹";
 const String kAccountNumberDoesNotMatched = "Account number does not match";
 const String kAccountNumberCannotMoreThan16Digit =
     "Account number cannot be more than 16 digits";
+const String kAccountNumberCannotMoreThan25Digit =
+    "Account number cannot be more than 25 digits";
+    const String kConfirmAccountNumberCannotMoreThan25Digit =
+    "Confirm Account number cannot be more than 25 digits";
 const String kIfscCodeNotValid = "IFSC code Not Valid";
 
 const String error = "error";
@@ -497,6 +501,8 @@ const String kfinOneNonDueCash = "FIN - NONDUE - CASH";
 const String kfinOneNonDueCheque = "FIN - NONDUE - CHEQUE";
 const String kfinOneNonDueDD = "FIN - NONDUE - DD";
 const String kfinOneNonDueDynamicQR = "FIN - NONDUE - Dynamic QR";
+
+const String kEmployeeResignedMessage = "Cash, Cheque, and DD payment modes are disabled for your profile. Please use Dynamic QR or Payment Link options.";
 
 String kTravelDebtErrorMessage() {
   return "Travel debit limit of ₹${MasterConfig.dataConfig.kTravelDebtExceedLimit} has exceeded";
@@ -665,6 +671,7 @@ const String kMahindraFinanceWebsiteInformation =
     "*** Kindly login to www.mahindrafinance.com for detailed Bill of Supply/Tax Invoice";
 
 const String kMyTeamsDetailsScaffold = "k_my_teams_details_scaffold";
+const String kActivitiesListScaffold = "k_activities_list_scaffold";
 const String kInfoKeyGesture = "info_key_gesture";
 const String kSettlementPreclosureAmount = "Settlement Preclosure Amount";
 const String kUnableToFetchPDF = "Unable to fetch the PDF";

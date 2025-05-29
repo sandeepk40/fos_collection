@@ -2,6 +2,7 @@ import "package:dls/assets/constants.dart";
 import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_colors.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
+import "package:dls/widgets/buttons/text_buttons/text_icon_button_widget.dart";
 import "package:flutter/material.dart";
 import "../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../core/utils/common_utils.dart";
@@ -17,12 +18,14 @@ class DepositionCardWidget extends StatelessWidget {
   final Color? tagColor;
   final TextStyle? tagTextStyle;
   final TagType? tagType;
+  final Function onViewReceiptClick;
   const DepositionCardWidget(
       {Key? key,
       this.receiptDataEntity,
       this.isTag = false,
       this.tagColor,
       this.tagTextStyle,
+      required this.onViewReceiptClick,
       this.tagType})
       : super(key: key);
 
@@ -156,6 +159,24 @@ class DepositionCardWidget extends StatelessWidget {
                       ),
                     )
                   ],
+                ),
+                Visibility(
+                  visible: (receiptDataEntity?.receiptNo?.length == 12 ||
+                      receiptDataEntity?.receiptNo?.length == 13),
+                  child: Padding(
+                    padding: const EdgeInsets.only(top: Constants.kPadding16),
+                    child: SizedBox(
+                        width: double.infinity,
+                        child: TextIconButtonWidget(
+                          onButtonPress: () {
+                            onViewReceiptClick(receiptDataEntity);
+                          },
+                          iconName: Icons.remove_red_eye_outlined,
+                          height: Constants.kSize28,
+                          title: context
+                              .allocatedAccountLocalization.viewReceiptText,
+                        )),
+                  ),
                 )
               ],
             ),

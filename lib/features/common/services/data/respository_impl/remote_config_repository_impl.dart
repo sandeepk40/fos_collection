@@ -78,7 +78,11 @@ class RemoteConfigRepositoryImpl extends RemoteConfigRepository {
             RemoteConfigConstants.ksourceOfFundAmountDynamicQR],
         pddUrl: remoteConfigValues[RemoteConfigConstants.kpddUrl],
         shouldEnableLockUser:
-            remoteConfigValues[RemoteConfigConstants.kEnableLockUser],
+        remoteConfigValues[RemoteConfigConstants.kEnableLockUser],
+        broadcastMessage: remoteConfigValues[RemoteConfigConstants.kBroadCastMessage],
+        isBroadCastEnable: remoteConfigValues[RemoteConfigConstants.kisBroadCastEnable],
+        broadCastVersion: remoteConfigValues[RemoteConfigConstants.kBroadCastVersion],
+            resignedDays: remoteConfigValues[RemoteConfigConstants.resignedDays]
       ));
       kOTPExpiryDuration =
           remoteConfigValues[RemoteConfigConstants.kOtpTimeOut];
@@ -129,6 +133,11 @@ class RemoteConfigRepositoryImpl extends RemoteConfigRepository {
         sourceOfFundAmountDynamicQR:
             remoteConfigData?.sourceOfFundAmountDynamicQR?.toInt(),
         pddUrl: remoteConfigData?.pddUrl,
-        shouldEnableLockUser: remoteConfigData?.shouldEnableLockUser);
+        shouldEnableLockUser: remoteConfigData?.shouldEnableLockUser,
+        broadCastMessage: remoteConfigData?.broadcastMessage,
+        isBroadCastEnable: remoteConfigData?.isBroadCastEnable,
+        broadCastVersion: remoteConfigData?.broadCastVersion,
+        resignedDays: remoteConfigData?.resignedDays
+        );
   }
 }

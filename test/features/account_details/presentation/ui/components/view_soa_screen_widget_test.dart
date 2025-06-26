@@ -63,7 +63,7 @@ void main() {
         systemStatusManager: MockSystemStatusManager(),
         configMasterDataRepository: MockConfigMasterDataRepository(),
         userLocationDbDataSourceImpl: MockUserLocationDbDataSourceImpl(),
-        remoteConfigRepository: MockRemoteConfigRepository());
+        );
     SOABloc soaBloc = SOABloc(
         soaRepository: SOARepositoryImpl(
       networkInfo: MockNetworkConnectivityInfo(),

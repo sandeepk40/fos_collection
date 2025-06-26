@@ -265,7 +265,9 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
         ),
         centerTitle: false,
         automaticallyImplyLeading: false,
-        leadingIcon: IconButton(
+        leadingIcon: BlocBuilder<CollectPaymentBloc, CollectPaymentDataState>(
+          builder: (context, state) {
+            return  IconButton(
           key: ValueKey("k_back_button"),
           icon: Icon(
             FOSIcons.back_icon,
@@ -273,7 +275,7 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
             color: Colors.black,
             semanticLabel: "backButton",
           ),
-          onPressed: () {
+          onPressed: state.showLoader == true ? null :  () {
             // var state = context.read<RecordPtpBloc>().state;
             // if (state.selectModeOfContact?.isNotEmpty ?? false) {
             // _onBackButtonPopup();
@@ -281,7 +283,9 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
             Navigator.of(context).pop();
             // }
           },
-        ),
+        );
+          },
+        ) ,
         trailingIcons: [
           IconButton(
             icon: Icon(

@@ -8,6 +8,8 @@ import "package:dls/widgets/buttons/filled_buttons/filled_button_widget.dart";
 import "package:dls/widgets/buttons/outlined_buttons/outlined_button_widget.dart";
 import "package:flutter/material.dart";
 
+import "../../core/constants/app_strings.dart";
+
 class CustomDialogBoxWidget extends StatefulWidget {
   final AppAsset? image;
   final String title;
@@ -25,24 +27,27 @@ class CustomDialogBoxWidget extends StatefulWidget {
   final VoidCallback? onCloseButtonClick;
   final TextStyle? titleTextStyle;
   final bool isColumnButton;
-
-  CustomDialogBoxWidget(
-      {Key? key,
-      this.image,
-      required this.title,
-      this.subTitle,
-      this.primaryButtonTitle,
-      this.primaryButtonWidth = Constants.buttonMinWidth,
-      this.onPrimaryButtonClick,
-      this.secondaryButtonTitle,
-      this.secondaryButtonWidth = Constants.buttonMinWidth,
-      this.onSecondaryButtonClick,
-      this.additionalText,
-      this.isCloseButtonVisible = false,
-      this.onCloseButtonClick,
-      this.titleTextStyle,
-      this.isColumnButton = false})
-      : super(key: key);
+  final bool isGlobalSearch;
+  final VoidCallback? onSoaButtonClick;
+  CustomDialogBoxWidget({
+    Key? key,
+    this.image,
+    required this.title,
+    this.subTitle,
+    this.primaryButtonTitle,
+    this.primaryButtonWidth = Constants.buttonMinWidth,
+    this.onPrimaryButtonClick,
+    this.secondaryButtonTitle,
+    this.secondaryButtonWidth = Constants.buttonMinWidth,
+    this.onSecondaryButtonClick,
+    this.additionalText,
+    this.isCloseButtonVisible = false,
+    this.onCloseButtonClick,
+    this.titleTextStyle,
+    this.isColumnButton = false,
+    this.isGlobalSearch = false,
+    this.onSoaButtonClick,
+  }) : super(key: key);
 
   @override
   State<CustomDialogBoxWidget> createState() => _CustomDialogBoxWidgetState();
@@ -51,6 +56,7 @@ class CustomDialogBoxWidget extends StatefulWidget {
 class _CustomDialogBoxWidgetState extends State<CustomDialogBoxWidget> {
   @override
   void initState() {
+    // print('value of soa is : ${widget.isSoa}');
     super.initState();
   }
 
@@ -161,41 +167,96 @@ class _CustomDialogBoxWidgetState extends State<CustomDialogBoxWidget> {
                   if (!widget.isColumnButton &&
                       widget.primaryButtonTitle != null &&
                       widget.secondaryButtonTitle != null)
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Expanded(
-                          child: Padding(
-                            padding: const EdgeInsets.only(
-                                top: Constants.kPadding20,
-                                left: Constants.kPadding12,
-                                bottom: Constants.kPadding28),
-                            child: OutlinedButtonWidget(
-                              title: widget.primaryButtonTitle ?? "",
-                              height: Constants.kSize40,
-                              width: Constants.kSize128,
-                              onButtonPress: widget.onPrimaryButtonClick,
-                            ),
-                          ),
-                        ),
-                        SizedBox(
-                          width: Constants.kSize8,
-                        ),
-                        Expanded(
-                          child: Padding(
-                            padding: const EdgeInsets.only(
-                                top: Constants.kPadding20,
-                                right: Constants.kPadding12,
-                                bottom: Constants.kPadding28),
-                            child: FilledButtonWidget(
-                              title: widget.secondaryButtonTitle ?? "",
-                              width: widget.secondaryButtonWidth,
-                              onButtonPress: widget.onSecondaryButtonClick,
-                            ),
-                          ),
-                        ),
-                      ],
-                    )
+                    widget.isGlobalSearch
+                        ? Column(
+                            children: [
+                              Row(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  Expanded(
+                                    child: Padding(
+                                      padding: const EdgeInsets.only(
+                                          top: Constants.kPadding20,
+                                          left: Constants.kPadding12,
+                                          bottom: Constants.kPadding16),
+                                      child: OutlinedButtonWidget(
+                                        title: widget.primaryButtonTitle ?? "",
+                                        height: Constants.kSize40,
+                                        width: Constants.kSize128,
+                                        onButtonPress:
+                                            widget.onPrimaryButtonClick,
+                                      ),
+                                    ),
+                                  ),
+                                  SizedBox(
+                                    width: Constants.kSize8,
+                                  ),
+                                  Expanded(
+                                    child: Padding(
+                                      padding: const EdgeInsets.only(
+                                          top: Constants.kPadding20,
+                                          right: Constants.kPadding12,
+                                          bottom: Constants.kPadding16),
+                                      child: OutlinedButtonWidget(
+                                        title: kViewSOA,
+                                        width: widget.secondaryButtonWidth,
+                                        onButtonPress: widget.onSoaButtonClick,
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              Padding(
+                                padding: const EdgeInsets.only(
+                                  // top: Constants.kPadding20,
+                                  right: Constants.kPadding12,
+                                  left: Constants.kPadding12,
+                                  bottom: Constants.kPadding16,
+                                ),
+                                child: FilledButtonWidget(
+                                  title: widget.secondaryButtonTitle ?? "",
+                                  width: Constants.kSize128,
+                                  onButtonPress: widget.onSecondaryButtonClick,
+                                ),
+                              ),
+                            ],
+                          )
+                        : Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Expanded(
+                                child: Padding(
+                                  padding: const EdgeInsets.only(
+                                      top: Constants.kPadding20,
+                                      left: Constants.kPadding12,
+                                      bottom: Constants.kPadding28),
+                                  child: OutlinedButtonWidget(
+                                    title: widget.primaryButtonTitle ?? "",
+                                    height: Constants.kSize40,
+                                    width: Constants.kSize128,
+                                    onButtonPress: widget.onPrimaryButtonClick,
+                                  ),
+                                ),
+                              ),
+                              SizedBox(
+                                width: Constants.kSize8,
+                              ),
+                              Expanded(
+                                child: Padding(
+                                  padding: const EdgeInsets.only(
+                                      top: Constants.kPadding20,
+                                      right: Constants.kPadding12,
+                                      bottom: Constants.kPadding28),
+                                  child: FilledButtonWidget(
+                                    title: widget.secondaryButtonTitle ?? "",
+                                    width: widget.secondaryButtonWidth,
+                                    onButtonPress:
+                                        widget.onSecondaryButtonClick,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          )
                   else if (widget.primaryButtonTitle != null &&
                       widget.secondaryButtonTitle == null)
                     Container(

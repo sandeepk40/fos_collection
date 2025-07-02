@@ -20,11 +20,14 @@ import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../core/extensions/context_extensions.dart";
 import "../../../../../core/utils/common_utils.dart";
 import "../../../../../core/utils/timer_service.dart";
+import "../../../../../core/utils/user_session_info.dart";
 import "../../../../accounts/account_details/presentation/ui/accounts_details_screen.dart";
+import "../../../../accounts/account_details/presentation/ui/view_soa_screen.dart";
 import "../../../../accounts/allocated_accounts/allocated_accounts_constants.dart";
 import "../../../../accounts/allocated_accounts/presentation/ui/components/allocated_account_card.dart";
 import "../../../../common/account/domain/entities/allocated_account_entity.dart";
 import "../../../../common/cloud_telephony/bloc/cloud_telephony_bloc.dart";
+import "../../../../common/soa/component/bloc/soa_bloc.dart";
 import "../../../../disposition/record_ptp/presentation/ui/record_ptp_screen.dart";
 import "../../../../widgets/custom_dialog_box_widget.dart";
 import "../../bloc/collection_dashboard_bloc.dart";
@@ -337,13 +340,19 @@ class AccountsListSearchWidget extends StatelessWidget {
                   _navigateToAccountDetailScreen(context, listAccount);
                 } else {
                   _nonAllocatedUserPopup(
-                      context, listAccount.loanAccountNumber);
+                      context,
+                      listAccount.loanAccountNumber,
+                      listAccount.accountType ?? "",
+                      UserSessionInfo().userInfoEntity.empCode ?? "");
                 }
               } else {
                 if (listAccount.allocatedUser != null &&
                     !listAccount.allocatedUser!) {
                   _nonAllocatedUserPopup(
-                      context, listAccount.loanAccountNumber);
+                      context,
+                      listAccount.loanAccountNumber,
+                      listAccount.accountType ?? "",
+                      UserSessionInfo().userInfoEntity.empCode ?? "");
                 } else {
                   _navigateToAccountDetailScreen(context, listAccount);
                 }
@@ -374,13 +383,15 @@ class AccountsListSearchWidget extends StatelessWidget {
             }));
   }
 
-  void _nonAllocatedUserPopup(BuildContext context, String hpaNumber) {
+  void _nonAllocatedUserPopup(BuildContext context, String hpaNumber,
+      String contractType, String empCode) {
     showDialog(
       context: context,
       builder: (BuildContext context) {
         return CustomDialogBoxWidget(
           key: ValueKey("k_DialogBoxWidget_UserType"),
           image: AppAsset.document_warning,
+          isGlobalSearch: true,
           title: context.dispositionAndDepositionLocalization.selectOneTaskText,
           primaryButtonTitle:
               context.collectionCommonLocalization.recordPTPOrMOMText,
@@ -395,6 +406,27 @@ class AccountsListSearchWidget extends StatelessWidget {
           isCloseButtonVisible: true,
           onCloseButtonClick: () {
             Navigator.pop(context);
+          },
+          onSoaButtonClick: () {
+            Navigator.pop(context);
+            collectionGlobalNavigatorKey.currentState?.push(
+              MaterialPageRoute(
+                settings: RouteSettings(name: AppRouteNames.viewSOAScreen),
+                builder: (buildContext) {
+                  return MultiBlocProvider(
+                    providers: [
+                      BlocProvider<SOABloc>(
+                        create: (BuildContext context) => SOABloc(),
+                      ),
+                    ],
+                    child: ViewSOAScreen(
+                        contractNo: hpaNumber,
+                        empCode: empCode,
+                        contractType: contractType),
+                  );
+                },
+              ),
+            );
           },
         );
       },

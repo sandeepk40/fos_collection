@@ -15,14 +15,17 @@ import "package:url_launcher/url_launcher.dart";
 import "../../../../../core/components/section_container.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_route.dart";
+import "../../../../../core/constants/app_strings.dart";
+import "../../../../../core/entity/collection_business_route/page_route_entity.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../activities_list/presentation/ui/activities_list_screen.dart";
-import "../../../../claims/add_claims/presentation/ui/add_claims_screen.dart";
+import "../../../../assigned_task/presentation/ui/assigned_task_screen.dart";
 import "../../../../common/services/data/respository_impl/remote_config_repository_impl.dart";
 import "../../../../common/services/domain/repository/remote_config_repository.dart";
 import "../../../../deposition/unbatched_deposition/presentation/bloc/deposition_bloc.dart";
 import "../../../../deposition/unbatched_deposition/presentation/ui/unbatched_deposition_screen.dart";
 import "../../../../helpdesk/helpdesk/presentation/ui/helpdesk_ticket_screen.dart";
+import "../../../../helpdesk/raise_ticket/presentation/ui/raise_a_ticket_screen.dart";
 import "../../../../hpa_search/presentation/bloc/hpa_search_bloc.dart";
 import "../../../../hpa_search/presentation/ui/hpa_search_screen.dart";
 import "../../../../quick_links/presentation/ui/quick_links_screen.dart";
@@ -39,9 +42,12 @@ class CollectionBottomNavigationView extends StatefulWidget {
   CollectionBottomNavigationView(
       {Key? key,
       required this.onCollectionToggleCallback,
-      required this.onLogout})
+      required this.onLogout,
+      this.routeBack})
       : super(key: key);
   final Function(int) onCollectionToggleCallback;
+  final void Function({required PageRouteEntity pageRoute})? routeBack;
+
   final Function onLogout;
 
   @override
@@ -384,7 +390,7 @@ class _CollectionBottomNavigationViewState
       FOSIcons.suggested_route_plan,
       FOSIcons.support_agent_black,
       FOSIcons.upload_icon,
-      FOSIcons.link,
+      FOSIcons.assignee_icon,
       FOSIcons.pending_actions_black,
       FOSIcons.ep_location,
     ];
@@ -392,13 +398,14 @@ class _CollectionBottomNavigationViewState
     final List<IconData> utilitiesSecondPage = [
       FOSIcons.handshake_black,
       FOSIcons.suggested_route_plan,
+      FOSIcons.link,
     ];
 
     final List<String> gridFirstTitleList = [
       context.collectionCommonLocalization.suggestedRoutePlan,
       context.collectionCommonLocalization.helpdeskText,
       context.collectionCommonLocalization.uploadDebugText,
-      context.collectionCommonLocalization.quickLink,
+      kAssignedTask,
       context.collectionCommonLocalization.pdd,
       context.collectionCommonLocalization.visitToBase,
     ];
@@ -406,6 +413,7 @@ class _CollectionBottomNavigationViewState
     final List<String> gridSecondTitleList = [
       context.collectionCommonLocalization.referToWin,
       context.collectionCommonLocalization.myListOfActivities,
+      context.collectionCommonLocalization.quickLink,
     ];
 
     final List<String> networkSensitiveMenuOptions = [
@@ -504,7 +512,8 @@ class _CollectionBottomNavigationViewState
                                                       name: AppRouteNames
                                                           .helpDeskScreen),
                                                   builder: (context) =>
-                                                      const HelpDeskScreen()),
+                                                      HelpDeskScreen(
+                                                          )),
                                             );
                                           }
                                           break;
@@ -517,16 +526,18 @@ class _CollectionBottomNavigationViewState
                                           break;
                                         case 3:
                                           {
-                                            collectionGlobalNavigatorKey
-                                                .currentState
-                                                ?.push(MaterialPageRoute(
-                                                    settings: RouteSettings(
-                                                        name: AppRouteNames
-                                                            .quickLinksScreen),
-                                                    builder: (context) {
-                                                      return QuickLinksScreen();
-                                                    }));
+                                            Navigator.push(
+                                              context,
+                                              MaterialPageRoute(
+                                                  settings: RouteSettings(
+                                                      name: AppRouteNames
+                                                          .helpDeskScreen),
+                                                  builder: (context) =>
+                                                      AssigendTaskScreen(
+                                                          routeBack: widget.routeBack)),
+                                            );
                                           }
+                                          
                                           break;
                                         case 4:
                                           {
@@ -561,6 +572,16 @@ class _CollectionBottomNavigationViewState
                                                 builder: (context) =>
                                                     ActivitiesListScreen()),
                                           );
+                                        case 2:
+                                        collectionGlobalNavigatorKey
+                                                .currentState
+                                                ?.push(MaterialPageRoute(
+                                                    settings: RouteSettings(
+                                                        name: AppRouteNames
+                                                            .quickLinksScreen),
+                                                    builder: (context) {
+                                                      return QuickLinksScreen();
+                                                    }));
                                           break;
                                       }
                                     },

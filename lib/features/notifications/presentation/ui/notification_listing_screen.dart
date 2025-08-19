@@ -13,10 +13,13 @@ import "package:storage/storage_manager.dart";
 import "package:url_launcher/url_launcher_string.dart";
 import "../../../../core/collection_enums.dart";
 import "../../../../core/constants/app_constants.dart";
+import "../../../../core/constants/app_route.dart";
 import "../../../../core/constants/app_strings.dart";
+import "../../../../core/entity/collection_business_route/page_route_entity.dart";
 import "../../../../core/extensions/collection_localization_extension.dart";
 import "../../../accounts/account_details/domain/entities/account_details_entity.dart";
 import "../../../accounts/linked_loan/domain/entities/linked_loan_entity.dart";
+import "../../../assigned_task/presentation/ui/assigned_task_screen.dart";
 import "../../../collection_dashboard/presentation/bloc/collection_dashboard_bloc.dart";
 import "../../../widgets/offline_widget.dart";
 import "../../domain/entities/notification_entity.dart";
@@ -25,10 +28,12 @@ import "component/un_read_notification_widget.dart";
 import "notification_listing_screen_actions.dart";
 
 class NotificationListingScreen extends StatelessWidget {
+  final void Function({required PageRouteEntity pageRoute})? routeBack;
   final NotificationListingScreenActions? notificationListingScreenActions;
 
   NotificationListingScreen(
       {super.key,
+      this.routeBack,
       NotificationListingScreenActions? notificationListingScreenActions})
       : notificationListingScreenActions = notificationListingScreenActions ??
             NotificationListingScreenActions();
@@ -38,6 +43,7 @@ class NotificationListingScreen extends StatelessWidget {
     return BlocProvider(
       create: (context) => NotificationBloc()..add(GetInitialValues()),
       child: NotificationListingScreenView(
+        routeBack: routeBack,
         notificationListingScreenActions: notificationListingScreenActions,
       ),
     );
@@ -46,8 +52,9 @@ class NotificationListingScreen extends StatelessWidget {
 
 class NotificationListingScreenView extends StatefulWidget {
   final NotificationListingScreenActions? notificationListingScreenActions;
+  final void Function({required PageRouteEntity pageRoute})? routeBack;
   const NotificationListingScreenView(
-      {Key? key, this.notificationListingScreenActions});
+      {Key? key, this.notificationListingScreenActions, this.routeBack});
 
   @override
   State<NotificationListingScreenView> createState() =>
@@ -284,6 +291,13 @@ class NotificationListingScreenViewState
         if (isOnline == true) {
           _navigateToSelectedScreen(item: item, isOnline: isOnline);
         }
+        break;
+      case kAssignTask:
+        collectionGlobalNavigatorKey.currentState?.push(MaterialPageRoute(
+            settings: RouteSettings(name: AppRouteNames.ticketDetailScreen),
+            builder: (context) {
+              return AssigendTaskScreen(routeBack: widget.routeBack);
+            }));
         break;
       case kCCReferredNotificationType:
         break;

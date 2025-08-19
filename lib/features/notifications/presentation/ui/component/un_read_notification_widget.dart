@@ -134,6 +134,9 @@ class UnReadNotificationCardWidget extends StatelessWidget {
             nachMode: notificationEntity.nachMode,
             loanAccountNumber: notificationEntity.loanAccountNumber);
 
+      case kAssignTask:
+        return notificationEntity.notificationTitle;
+
       case kFESRVisitNotificationType:
         return _getFESRVisitChangeTitle(context, notificationEntity);
 
@@ -218,6 +221,8 @@ class UnReadNotificationCardWidget extends StatelessWidget {
         );
       case kFESRVisitNotificationType:
         return _getFESRVisitChangeBody(context, notificationEntity);
+      case kAssignTask:
+        return notificationEntity.notificationSubtype;
 
       case kABMACMSRVisitNotificationType:
         return _getABMACMSRVisitChangeBody(context, notificationEntity);

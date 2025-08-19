@@ -35,6 +35,11 @@ class NotificationsRepositoryImpl extends NotificationsRepository {
 
       switch (checkResponseStatus(response.status)) {
         case APIStatus.success:
+          List<NotificationsListData> assignedTaskNotifications = [];
+          checkAndRemoveAssignedTask(
+              response: response,
+              assignedTaskNotifications: assignedTaskNotifications);
+
           List<CollectionsNotificationsDB> notifications =
               _transformNotifications(response.notificationData ?? []);
 
@@ -68,9 +73,12 @@ class NotificationsRepositoryImpl extends NotificationsRepository {
           notificationsDbDataSource.saveGroupNotifications(notifications);
           DateTime nDaysBeforeDate =
               _getNDaysBefore(kNotificationThresholdPeriod);
-          var notificationDBList = notificationsDbDataSource
-              .fetchReceivedNotifications(nDaysBeforeDate);
-
+          List<CollectionsNotificationsDB> notificationDBList =
+              notificationsDbDataSource
+                  .fetchReceivedNotifications(nDaysBeforeDate);
+          attachAssignTaskNotification(
+              notificationDBList: notificationDBList,
+              assignedTaskNotifications: assignedTaskNotifications);
           return Result.success(_userNotificationList(notificationDBList));
         case APIStatus.failure:
           return Result.failure(response.errorResponse);
@@ -94,6 +102,36 @@ class NotificationsRepositoryImpl extends NotificationsRepository {
     } else {
       return fetchNotifications();
     }
+  }
+
+  void attachAssignTaskNotification(
+      {required List<CollectionsNotificationsDB> notificationDBList,
+      required List<NotificationsListData> assignedTaskNotifications}) {
+    if (assignedTaskNotifications.isNotEmpty) {
+      for (NotificationsListData value in assignedTaskNotifications) {
+        notificationDBList.add(CollectionsNotificationsDB(
+          value.applicationId ?? "",
+          notificationType: kAssignTask,
+          notificationTitle: value.notificationtitle,
+          notificationSubtype: value.notificationSubtype,
+          notificationTime: value.notificationDateTime,
+        ));
+      }
+    }
+  }
+
+  //to avoid storing into localdb
+  void checkAndRemoveAssignedTask(
+      {required NotificationsResponseModel response,
+      required List<NotificationsListData> assignedTaskNotifications}) {
+    for (NotificationsData value in response.notificationData ?? []) {
+      if (value.notificationsType == kAssignTask) {
+        assignedTaskNotifications.addAll(value.notificationsListData ?? []);
+      }
+    }
+
+    response.notificationData
+        ?.removeWhere((value) => value.notificationsType == kAssignTask);
   }
 
   List<CollectionsNotificationsDB> _transformNotifications(

@@ -8,6 +8,7 @@ import "../../../accounts/account_details/presentation/ui/accounts_details_scree
 import "../../../accounts/allocated_accounts/presentation/ui/allocated_accounts_actions.dart";
 import "../../../accounts/allocated_accounts/presentation/ui/allocated_accounts_screen.dart";
 import "../../../accounts/linked_loan/presentation/ui/linked_loan_screen.dart";
+import "../../../assigned_task/presentation/ui/assigned_task_screen.dart";
 import "../../../deposition/pis_details/data/model/pis_details_request_model.dart";
 import "../../../deposition/pis_details/presentation/bloc/pis_details_bloc.dart";
 import "../../../deposition/pis_details/presentation/ui/pis_details_screen.dart";
@@ -36,37 +37,34 @@ class NotificationListingScreenActions {
 
   Future<void> navigateToDispositionHistoryScreen(
       {required String loanAccountNumber}) async {
-    collectionGlobalNavigatorKey.currentState
-        ?.push(MaterialPageRoute(
-          settings: RouteSettings(name: AppRouteNames.dispositionHistoryScreen),
-          builder: (buildContext) {
-      return BlocProvider(
-        create: (buildContext) => DispositionHistoryBloc()
-          ..add(IntialDataEvent(hpaNumber: loanAccountNumber)),
-        child: DispositionHistoryScreen(),
-      );
-    }));
+    collectionGlobalNavigatorKey.currentState?.push(MaterialPageRoute(
+        settings: RouteSettings(name: AppRouteNames.dispositionHistoryScreen),
+        builder: (buildContext) {
+          return BlocProvider(
+            create: (buildContext) => DispositionHistoryBloc()
+              ..add(IntialDataEvent(hpaNumber: loanAccountNumber)),
+            child: DispositionHistoryScreen(),
+          );
+        }));
   }
 
   Future<void> navigateToAllocatedAccountsScreen(
       {required String loanAccountNumber}) async {
-    collectionGlobalNavigatorKey.currentState
-        ?.push(MaterialPageRoute(
-          settings: RouteSettings(name: AppRouteNames.allocatedAccountsScreen),
-          builder: (context) {
-      return AllocatedAccountsPage(
-          allocatedAccountsActions: AllocatedAccountsActions(),
-          hpaNumbers: loanAccountNumber);
-    }));
+    collectionGlobalNavigatorKey.currentState?.push(MaterialPageRoute(
+        settings: RouteSettings(name: AppRouteNames.allocatedAccountsScreen),
+        builder: (context) {
+          return AllocatedAccountsPage(
+              allocatedAccountsActions: AllocatedAccountsActions(),
+              hpaNumbers: loanAccountNumber);
+        }));
   }
 
   Future<void> navigateToHelpDeskScreen({required String ticketId}) async {
-    collectionGlobalNavigatorKey.currentState
-        ?.push(MaterialPageRoute(
-          settings: RouteSettings(name: AppRouteNames.ticketDetailScreen),
-          builder: (context) {
-      return TicketDetailScreen(ticketId: ticketId);
-    }));
+    collectionGlobalNavigatorKey.currentState?.push(MaterialPageRoute(
+        settings: RouteSettings(name: AppRouteNames.ticketDetailScreen),
+        builder: (context) {
+          return TicketDetailScreen(ticketId: ticketId);
+        }));
   }
 
   Future<void> navigateToLinkedLoanScreen(

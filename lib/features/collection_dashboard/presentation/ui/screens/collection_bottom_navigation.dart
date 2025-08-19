@@ -160,6 +160,7 @@ class _CollectionBottomNavigationViewState
                                           context))
                             ],
                             child: HomeScreen(
+                              routeBack: widget.routeBack,
                               onToggleButtonTapped: (value) {
                                 widget.onCollectionToggleCallback(value);
                               },

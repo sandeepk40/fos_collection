@@ -74,7 +74,7 @@ NotificationsListData _$NotificationsListDataFromJson(
       notificationtitle: json['notificationtitle'] as String? ?? '',
       srVisitStatus: json['srVisitStatus'] as String? ?? '',
       srVisitActDate: json['srVisitActDate'] as String? ?? '',
-    );
+    )..applicationId = json['applicationId'] as String?;
 
 Map<String, dynamic> _$NotificationsListDataToJson(
         NotificationsListData instance) =>
@@ -83,6 +83,7 @@ Map<String, dynamic> _$NotificationsListDataToJson(
       'notificationdateepoch': instance.notificationDateEpoch,
       'loanaccountnumber': instance.loanAccountNumber,
       'notificationdatetime': instance.notificationDateTime?.toIso8601String(),
+      'applicationId': instance.applicationId,
       'receiptno': instance.receiptNo,
       'notificationtype': instance.notificationType,
       'errorreporteddate': instance.errorReportedDate,

@@ -59,6 +59,9 @@ class NotificationsListData {
   @JsonKey(name: "notificationdatetime")
   late DateTime? notificationDateTime;
 
+  @JsonKey(name: "applicationId")
+  late String? applicationId;
+
   @JsonKey(name: "receiptno", defaultValue: "")
   late String? receiptNo;
 

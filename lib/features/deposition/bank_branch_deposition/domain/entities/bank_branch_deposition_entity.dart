@@ -196,11 +196,11 @@ class BankBranchDepositionEntity with EquatableMixin {
 
   List<String> getPlaceOfDepositList() {
     final UserInfoEntity userInfoEntity = UserSessionInfo().userInfoEntity;
-    if (paymentMode == kCheque.toUpperCase() ||
+    if ((paymentMode == kCheque.toUpperCase() ||
         paymentMode == kDD ||
-        userInfoEntity.isUserHasLimitedAccess ||
+        (userInfoEntity.verticalCode== UserType.cam.name) ||
         (isCashCollectedOffline ?? false) ||
-        (userInfoEntity.userType == UserType.cas)) {
+        (userInfoEntity.userType == UserType.cas))) {
       return [kMMFSLBranch];
     } else {
       return [kBank, kMMFSLBranch];
@@ -220,11 +220,11 @@ class BankBranchDepositionEntity with EquatableMixin {
   bool isEnablePlaceOfDeposit() {
     final UserInfoEntity userInfoEntity = UserSessionInfo().userInfoEntity;
 
-    return (paymentMode == kCheque.toUpperCase() ||
+    return ((paymentMode == kCheque.toUpperCase() ||
             paymentMode == kDD ||
-            userInfoEntity.isUserHasLimitedAccess ||
+            (userInfoEntity.verticalCode== UserType.cam.name) ||
             (isCashCollectedOffline ?? false) ||
-            (userInfoEntity.userType == UserType.cas))
+            (userInfoEntity.userType == UserType.cas)))
         ? false
         : true;
   }

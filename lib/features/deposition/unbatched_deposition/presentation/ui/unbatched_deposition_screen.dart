@@ -93,6 +93,9 @@ class DepositionScreen extends StatelessWidget {
       }
 
       if (state.depositionState == DepositionStatus.getPisDetailsSuccess) {
+        context
+            .read<DepositionBloc>()
+            .add(GetDepositionUnBatchedPaymentsEvent());
         _navigateToBankBranchDeposition(state.createdPisDetailsEntity);
       }
 
@@ -188,9 +191,6 @@ class DepositionScreen extends StatelessWidget {
           },
           onSecondaryButtonClick: () {
             Navigator.pop(dialogContext);
-            context
-                .read<DepositionBloc>()
-                .add(GetDepositionUnBatchedPaymentsEvent());
             context.read<DepositionBloc>().add(
                   OnGoToSubmitPISEvent(
                     pisDetailsRequestModel: PISDetailsRequestModel(

@@ -58,3 +58,8 @@ final class OnViewDepositionReceiptPDFClickEvent extends DepositionEvent {
 }
 
 final class DepositionResetStateEvent extends DepositionEvent {}
+
+final class OnGoToSubmitPISEvent extends DepositionEvent {
+  final PISDetailsRequestModel pisDetailsRequestModel;
+  OnGoToSubmitPISEvent({required this.pisDetailsRequestModel});
+}

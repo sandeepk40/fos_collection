@@ -9,7 +9,8 @@ enum DepositionStatus {
   rectifyPisSuccess,
   failure,
   none,
-  viewReceiptPDFSuccess
+  viewReceiptPDFSuccess,
+  getPisDetailsSuccess,
 }
 
 enum DepositionListener {
@@ -37,6 +38,7 @@ final class DepositionDataState extends Equatable {
     final FileType? docType,
     final String? receiptPDFData,
     final String? fileName,
+    final PISDetailsEntity? createdPisDetailsEntity,
   }) {
     return DepositionDataState(
       key: key ?? this.key,
@@ -61,6 +63,8 @@ final class DepositionDataState extends Equatable {
       docType: docType ?? this.docType,
       receiptPDFData: receiptPDFData ?? this.receiptPDFData,
       fileName: fileName ?? this.fileName,
+      createdPisDetailsEntity:
+          createdPisDetailsEntity ?? this.createdPisDetailsEntity,
     );
   }
 
@@ -82,6 +86,7 @@ final class DepositionDataState extends Equatable {
   final FileType? docType;
   final String? receiptPDFData;
   final String? fileName;
+  final PISDetailsEntity? createdPisDetailsEntity;
 
   const DepositionDataState({
     this.depositionState = DepositionStatus.initial,
@@ -102,6 +107,7 @@ final class DepositionDataState extends Equatable {
     this.docType,
     this.receiptPDFData,
     this.fileName,
+    this.createdPisDetailsEntity,
   });
 
   @override

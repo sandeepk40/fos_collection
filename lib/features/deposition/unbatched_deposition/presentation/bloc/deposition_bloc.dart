@@ -19,7 +19,10 @@ import "../../../../common/services/domain/repository/battery_manager.dart";
 import "../../../../common/user_location/data/local/user_location_db_data_source.dart";
 import "../../../bank_branch_deposition/domain/entities/bank_branch_ack_pis_entity.dart";
 import "../../../bank_branch_deposition/domain/entities/bank_branch_deposition_entity.dart";
+import "../../../pis_details/data/model/pis_details_request_model.dart";
+import "../../../pis_details/data/repository_imp/pis_details_repository_impl.dart";
 import "../../../pis_details/domain/entities/pis_details_entity.dart";
+import "../../../pis_details/domain/repositories/pis_details_repository.dart";
 import "../../../rectify_pis/short_excess_amount/domain/enitities/rectify_pis_entity.dart";
 import "../../data/datasource/remote/create_pay_in_slip_api.dart";
 import "../../data/datasource/remote/payment_deposition_api.dart";
@@ -47,6 +50,7 @@ class DepositionBloc extends Bloc<DepositionEvent, DepositionDataState> {
   late UserLocationDbDataSourceImpl userLocationDbDataSourceImpl;
   final BatteryManager _batteryManager;
   late ReceiptPDFRepository receiptPDFRepository;
+  late PISDetailsRepository pisDetailsRepository;
 
   DepositionBloc({
     DepositionPaymentRepository? depositionUnBatchedPaymentRepo,
@@ -55,6 +59,7 @@ class DepositionBloc extends Bloc<DepositionEvent, DepositionDataState> {
     SystemStatusManager? systemStatusManagerImp,
     BatteryManager? batteryManager,
     ReceiptPDFRepository? receiptPDFRepo,
+    PISDetailsRepository? pisDetailsRepo,
   })  : _batteryManager = batteryManager ?? BatteryManagerImpl(),
         super(DepositionDataState(key: UniqueKey())) {
     depositionUnBatchedPaymentRepository = depositionUnBatchedPaymentRepo ??
@@ -94,6 +99,8 @@ class DepositionBloc extends Bloc<DepositionEvent, DepositionDataState> {
         userLocationDbDataSourceImpl ?? UserLocationDbDataSourceImpl();
     receiptPDFRepository = receiptPDFRepo ??
         ReceiptPDFRepositoryImpl(networkInfo: NetworkConnectivityInfo());
+    pisDetailsRepository = pisDetailsRepo ??
+        PISDetailsRepositoryImpl(networkInfo: NetworkConnectivityInfo());
 
     on<GetDepositionUnBatchedPaymentsEvent>(
         _getDepositionUnBatchedPaymentsEvent);
@@ -105,6 +112,7 @@ class DepositionBloc extends Bloc<DepositionEvent, DepositionDataState> {
     on<SelectManuallyReceiptsEvent>(_selectManuallyReceiptsEvent);
     on<OnViewDepositionReceiptPDFClickEvent>(_onViewReceiptPDFClick);
     on<DepositionResetStateEvent>(_resetStateStatusEvent);
+    on<OnGoToSubmitPISEvent>(_goToSubmitPisEvent);
   }
 
   FutureOr<void> _resetStateStatusEvent(DepositionResetStateEvent event,
@@ -419,6 +427,22 @@ class DepositionBloc extends Bloc<DepositionEvent, DepositionDataState> {
           key: ValueKey(_uniqueStateCounter()),
           depositionState: DepositionStatus.failure,
           errorMessage: (result as Fail).errorMessage ?? ""));
+    }
+  }
+
+  FutureOr<void> _goToSubmitPisEvent(
+      OnGoToSubmitPISEvent event, Emitter<DepositionDataState> emit) async {
+    emit(state.copyWith(
+        depositionState: DepositionStatus.initial, isButtonEnable: false));
+    final Result<PISDetailsEntity> result = await pisDetailsRepository
+        .fetchPISDetails(pisDetailsRequestModel: event.pisDetailsRequestModel);
+    if (result is Success<PISDetailsEntity>) {
+      emit(state.copyWith(
+          key: ValueKey(_uniqueStateCounter()),
+          depositionState: DepositionStatus.getPisDetailsSuccess,
+          createdPisDetailsEntity: result.data));
+    } else if (result is Fail) {
+      _handleDepositionFailure(emit, result as Fail);
     }
   }
 }

@@ -28,6 +28,7 @@ import "../../../../widgets/custom_dialog_box_widget.dart";
 import "../../../bank_branch_deposition/domain/entities/bank_branch_deposition_entity.dart";
 import "../../../bank_branch_deposition/presentation/ui/bank_branch_deposition_screen.dart";
 import "../../../common/components/deposition_card_widget.dart";
+import "../../../pis_details/data/model/pis_details_request_model.dart";
 import "../../../pis_details/domain/entities/pis_details_entity.dart";
 import "../../../pis_details/presentation/bloc/pis_details_bloc.dart";
 import "../../../pis_details/presentation/ui/pis_details_screen.dart";
@@ -89,6 +90,10 @@ class DepositionScreen extends StatelessWidget {
         BatteryStatusDialogHelper.showLowBatteryDialog(
             buildContext: context,
             batteryLevelStatus: BatteryLevelStatus.danger);
+      }
+
+      if (state.depositionState == DepositionStatus.getPisDetailsSuccess) {
+        _navigateToBankBranchDeposition(state.createdPisDetailsEntity);
       }
 
       if (state.depositionState == DepositionStatus.viewReceiptPDFSuccess) {
@@ -186,7 +191,14 @@ class DepositionScreen extends StatelessWidget {
             context
                 .read<DepositionBloc>()
                 .add(GetDepositionUnBatchedPaymentsEvent());
-            _navigateToBankBranchDeposition(state);
+            context.read<DepositionBloc>().add(
+                  OnGoToSubmitPISEvent(
+                    pisDetailsRequestModel: PISDetailsRequestModel(
+                        payInSlipNo:
+                            state.createPayInSlipEntity?.payInSlipNo?.first ??
+                                ""),
+                  ),
+                );
           },
           onPrimaryButtonClick: () {
             Navigator.pop(dialogContext);
@@ -209,35 +221,23 @@ class DepositionScreen extends StatelessWidget {
     );
   }
 
-  void _navigateToBankBranchDeposition(DepositionDataState state) {
-    collectionGlobalNavigatorKey.currentState
-        ?.push(MaterialPageRoute(
-          settings: RouteSettings(name: AppRouteNames.bankBranchDepositionScreen),
-          builder: (pageRouteContext) {
-      final selectedFilterType =
-          state.unBatchedPaymentEntity?.selectedFilterType ??
-              DepositionChipFilterType.cash;
-      final unBatchedPaymentEntity = state.unBatchedPaymentEntity
-          ?.getUnBatchedPaymentTypeEntityByType(selectedFilterType);
-
-      return BankBranchDepositionScreen(
-        bankBranchDepositionEntity: BankBranchDepositionEntity(
-          payInSlipNo: state.createPayInSlipEntity?.payInSlipNo?.first ?? "",
-          paymentMode: selectedFilterType.name.toUpperCase(),
-          totalNoOfReceipts: unBatchedPaymentEntity?.totalReceipts ?? 0,
-          payInSlipAmount: unBatchedPaymentEntity?.totalAmount ?? 0.0,
-          receiptDetails: unBatchedPaymentEntity?.paymentTypeList
-                  ?.where((element) => !(element.hasError ?? true))
-                  .toList() ??
-              [],
-          isRectify: false,
-          isCashCollectedOffline:
-              selectedFilterType == DepositionChipFilterType.cashOffline
-                  ? true
-                  : false,
-        ),
-      );
-    }));
+  void _navigateToBankBranchDeposition(PISDetailsEntity? pisDetailsEntity) {
+    collectionGlobalNavigatorKey.currentState?.push(MaterialPageRoute(
+        settings: RouteSettings(name: AppRouteNames.bankBranchDepositionScreen),
+        builder: (pageRouteContext) {
+          return BankBranchDepositionScreen(
+            bankBranchDepositionEntity: BankBranchDepositionEntity(
+              payInSlipNo: pisDetailsEntity?.payInSlipNo ?? "",
+              paymentMode: pisDetailsEntity?.paymentMode ?? "",
+              totalNoOfReceipts:
+                  pisDetailsEntity?.receiptDataEntity?.length ?? 0,
+              payInSlipAmount: pisDetailsEntity?.totalAmount ?? 0.0,
+              receiptDetails: pisDetailsEntity?.receiptDataEntity ?? [],
+              isRectify: false,
+              isCashCollectedOffline: pisDetailsEntity?.isCashCollectedOffline,
+            ),
+          );
+        }));
   }
 }
 

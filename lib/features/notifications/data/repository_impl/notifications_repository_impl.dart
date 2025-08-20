@@ -126,12 +126,15 @@ class NotificationsRepositoryImpl extends NotificationsRepository {
       required List<NotificationsListData> assignedTaskNotifications}) {
     for (NotificationsData value in response.notificationData ?? []) {
       if (value.notificationsType == kAssignTask) {
-        assignedTaskNotifications.addAll(value.notificationsListData ?? []);
+        if (value.notificationsListData?.isNotEmpty == true) {
+          assignedTaskNotifications.addAll(value.notificationsListData ?? []);
+        }
       }
     }
 
-    response.notificationData
-        ?.removeWhere((value) => value.notificationsType == kAssignTask);
+    response.notificationData?.removeWhere((value) =>
+        value.notificationsType == kAssignTask &&
+        value.notificationsListData?.isNotEmpty == true);
   }
 
   List<CollectionsNotificationsDB> _transformNotifications(

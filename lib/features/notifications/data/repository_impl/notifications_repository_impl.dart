@@ -79,6 +79,7 @@ class NotificationsRepositoryImpl extends NotificationsRepository {
           attachAssignTaskNotification(
               notificationDBList: notificationDBList,
               assignedTaskNotifications: assignedTaskNotifications);
+          sortNotificationByDate(notificationDBList: notificationDBList);
           return Result.success(_userNotificationList(notificationDBList));
         case APIStatus.failure:
           return Result.failure(response.errorResponse);
@@ -102,6 +103,13 @@ class NotificationsRepositoryImpl extends NotificationsRepository {
     } else {
       return fetchNotifications();
     }
+  }
+
+  void sortNotificationByDate(
+      {required List<CollectionsNotificationsDB> notificationDBList}) {
+    notificationDBList.sort((b, a) =>
+        a.notificationTime?.compareTo(b.notificationTime ?? DateTime.now()) ??
+        0);
   }
 
   void attachAssignTaskNotification(

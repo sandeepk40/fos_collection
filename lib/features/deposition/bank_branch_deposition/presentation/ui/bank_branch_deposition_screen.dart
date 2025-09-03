@@ -143,6 +143,7 @@ class _BankBranchDepositionViewState extends State<BankBranchDepositionView> {
                 BankBranchDepositionStateStatus.submitDepositionSuccess) {
               showDialog(
                 context: collectionGlobalNavigatorKey.currentContext!,
+                barrierDismissible: false,
                 builder: (context) {
                   return CustomDialogBoxWidget(
                     key: BankBranchDepositionWidgetKeys.dialogKey,

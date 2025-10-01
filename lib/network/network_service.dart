@@ -6,6 +6,7 @@ import "package:network/authorization/authorization_interceptor.dart";
 import "package:network/encryption/encryption_interceptor.dart";
 import "package:network/error_handler/error_interceptor.dart";
 import "package:network/networkmanager/firebase_performance_interceptor.dart";
+import "package:network/networkmanager/request_queue_interceptor.dart";
 import "package:network_logger/network_logger.dart";
 
 class CollectionNetworkClient {
@@ -34,12 +35,13 @@ class CollectionNetworkClient {
             milliseconds: config.getIntConfig(key: ConfigKeys.receiveTimeOut)),
       ),
     );
-  _dio.instrument();
+    _dio.instrument();
     _dio.interceptors.add(AuthorizationInterceptor());
     _dio.interceptors.add(EncryptionInterceptor(
         isEncryptionEnabled: isEncryptionEnabled,
         analytics: FirebaseAnalytics.instance,
         rsaKey: rsaKey));
+    _dio.interceptors.add(RequestQueueInterceptor());
     _dio.interceptors
         .add(ErrorInterceptor(analytics: FirebaseAnalytics.instance));
     _dio.interceptors.add(FirebasePerformanceInterceptor());

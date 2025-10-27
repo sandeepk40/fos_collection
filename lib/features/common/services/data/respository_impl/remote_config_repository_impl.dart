@@ -140,4 +140,13 @@ class RemoteConfigRepositoryImpl extends RemoteConfigRepository {
         resignedDays: remoteConfigData?.resignedDays
         );
   }
+
+  @override
+  Future<Map<String, dynamic>?> getRemoteConfigValues() async {
+    Map<String, dynamic>? remoteConfigValues;
+    try {
+      remoteConfigValues = await remoteConfigService.getAll();
+      return remoteConfigValues;
+    } catch (e) {debugPrint(e.toString());}
+  }
 }

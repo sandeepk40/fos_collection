@@ -91,7 +91,8 @@ class RecordPtpEntity with EquatableMixin {
     this.consumedLimitType = ConsumedLimitType.withInLimit,
     this.isContactUnverified = false,
     this.primaryContactNo = "",
-    this.isUserResigned = false
+    this.isUserResigned = false,
+    this.isSme = false,
   });
 
   AllocatedAccountEntity? allocatedAccountEntity;
@@ -169,6 +170,7 @@ class RecordPtpEntity with EquatableMixin {
   bool? isUserResigned;
   bool isContactUnverified;
   String primaryContactNo;
+  bool? isSme;
 
   @override
   List<Object?> get props => [
@@ -242,6 +244,7 @@ class RecordPtpEntity with EquatableMixin {
         consumedLimitType,
         isContactUnverified,
         primaryContactNo,
+        isSme,
       ];
 
   RecordPtpWhichForm? whichFormCase() {
@@ -359,6 +362,7 @@ class RecordPtpEntity with EquatableMixin {
       RecordPtpRequestMapper.isSupervisor: isSupervisor,
       RecordPtpRequestMapper.allowLinkedLoanDisposition:
           allowLinkedLoanDisposition,
+      RecordPtpRequestMapper.isSme: isSme,
     };
     data[RecordPtpRequestMapper.primaryContactNo] =
         CommonUtils.getPrimaryContactNumber(

@@ -16,12 +16,14 @@ class ContactAddressListWidget extends StatelessWidget {
   final List<AddressEntity>? listAddressEntity;
   final Function(int selectedIndex)? onTapAddressItem;
   final Function? onTapAddAddress;
+  final bool isSmeAccount;
 
   const ContactAddressListWidget({
     super.key,
     required this.listAddressEntity,
     this.onTapAddressItem,
     this.onTapAddAddress,
+    this.isSmeAccount = false,
   });
 
   @override
@@ -75,62 +77,65 @@ class ContactAddressListWidget extends StatelessWidget {
                   color: kLightGreyColor,
                 ),
               ),
-              Padding(
-                  padding: const EdgeInsets.only(
-                      top: Constants.kSize10, bottom: Constants.kSize10),
-                  child: FutureBuilder<bool>(
-                      future: CommonUtils.getNetworkStatus(),
-                      builder:
-                          (BuildContext context, AsyncSnapshot<bool> snapshot) {
-                        return InkWell(
-                          key: Key("on_Tap_Add_Address"),
-                          onTap: () {
-                            if ((snapshot.data ?? false) &&
-                                (listAddressEntity != null &&
-                                    listAddressEntity!.isNotEmpty &&
-                                    listAddressEntity!.length <
-                                        kAddressCount)) {
-                              Navigator.of(context).pop();
-                              onTapAddAddress?.call();
-                            }
-                          },
-                          child: Row(
-                            children: [
-                              IconButton(
-                                icon: Icon(
-                                  FOSIcons.plus_icon,
-                                  size: Constants.kSize16,
-                                  color: snapshot.data ?? false
-                                      ? listAddressEntity!.length < 6
-                                          ? context
-                                              .getColor(AppColor.secondary_blue)
-                                          : context.getColor(
-                                              AppColor.primary_disabled_grey)
-                                      : context.getColor(
-                                          AppColor.primary_disabled_grey),
-                                  semanticLabel:
-                                      AllocatedAccountsConstants.kMenuIconLabel,
+              Visibility(
+                visible: !isSmeAccount,
+                child: Padding(
+                    padding: const EdgeInsets.only(
+                        top: Constants.kSize10, bottom: Constants.kSize10),
+                    child: FutureBuilder<bool>(
+                        future: CommonUtils.getNetworkStatus(),
+                        builder: (BuildContext context,
+                            AsyncSnapshot<bool> snapshot) {
+                          return InkWell(
+                            key: Key("on_Tap_Add_Address"),
+                            onTap: () {
+                              if ((snapshot.data ?? false) &&
+                                  (listAddressEntity != null &&
+                                      listAddressEntity!.isNotEmpty &&
+                                      listAddressEntity!.length <
+                                          kAddressCount)) {
+                                Navigator.of(context).pop();
+                                onTapAddAddress?.call();
+                              }
+                            },
+                            child: Row(
+                              children: [
+                                IconButton(
+                                  icon: Icon(
+                                    FOSIcons.plus_icon,
+                                    size: Constants.kSize16,
+                                    color: snapshot.data ?? false
+                                        ? listAddressEntity!.length < 6
+                                            ? context.getColor(
+                                                AppColor.secondary_blue)
+                                            : context.getColor(
+                                                AppColor.primary_disabled_grey)
+                                        : context.getColor(
+                                            AppColor.primary_disabled_grey),
+                                    semanticLabel: AllocatedAccountsConstants
+                                        .kMenuIconLabel,
+                                  ),
+                                  onPressed: () {},
                                 ),
-                                onPressed: () {},
-                              ),
-                              Text(
-                                context.collectionCommonLocalization
-                                    .addNewAddressText,
-                                style: AppFonts.georamaMedium14.copyWith(
-                                  color: snapshot.data ?? false
-                                      ? listAddressEntity!.length < 6
-                                          ? context
-                                              .getColor(AppColor.secondary_blue)
-                                          : context.getColor(
-                                              AppColor.primary_disabled_grey)
-                                      : context.getColor(
-                                          AppColor.primary_disabled_grey),
+                                Text(
+                                  context.collectionCommonLocalization
+                                      .addNewAddressText,
+                                  style: AppFonts.georamaMedium14.copyWith(
+                                    color: snapshot.data ?? false
+                                        ? listAddressEntity!.length < 6
+                                            ? context.getColor(
+                                                AppColor.secondary_blue)
+                                            : context.getColor(
+                                                AppColor.primary_disabled_grey)
+                                        : context.getColor(
+                                            AppColor.primary_disabled_grey),
+                                  ),
                                 ),
-                              ),
-                            ],
-                          ),
-                        );
-                      })),
+                              ],
+                            ),
+                          );
+                        })),
+              ),
               ListView.separated(
                 separatorBuilder: (BuildContext context, int index) {
                   return Padding(

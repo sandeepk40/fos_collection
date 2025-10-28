@@ -51,6 +51,24 @@ class CoBorrowerEntity extends BorrowerInformationEntity {
     return borrowerTableData;
   }
 
+  LinkedHashMap<String, List<TableCell>> getSmeDetails(int index) {
+    LinkedHashMap<String, List<TableCell>> borrowerTableData = LinkedHashMap();
+    borrowerTableData["${title ?? ""}"] = [
+      TableCell(cellText: "", isHeader: true)
+    ];
+    borrowerTableData[kName] = [TableCell(cellText: name())];
+    borrowerTableData[kPermanentAddress] = [
+      TableCell(cellText: permanentAddress?.addressLine1 ?? "")
+    ];
+    borrowerTableData[kCurrentAddress] = [
+      TableCell(cellText: currentAddress?.addressLine1 ?? "")
+    ];
+    borrowerTableData[kMobileNumber] = [
+      TableCell(cellText: mobileNumber ?? "")
+    ];
+    return borrowerTableData;
+  }
+
   void setupAddressMobile() {
     permanentAddress =
         getAddress(contactAddresses ?? [], kPermanentAddressType);
@@ -73,7 +91,7 @@ class CoBorrowerEntity extends BorrowerInformationEntity {
     return ContactAddressEntity();
   }
 
-String getMobile(List<ContactNumberEntity> contactNumbers, String type) {
+  String getMobile(List<ContactNumberEntity> contactNumbers, String type) {
     for (var mobile in contactNumbers) {
       if (mobile.type?.toLowerCase() == type.toLowerCase()) {
         return mobile.phoneNumber ?? "";

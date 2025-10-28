@@ -72,6 +72,41 @@ class CustomerDetailsEntity {
     return contactActionItemModelList;
   }
 
+  List<ContactActionItemEntity>? getSmeContactActionItems(
+      {bool isOffline = false}) {
+    contactActionItemModelList = [
+      ContactActionItemEntity(
+          iconData: FOSIcons.phone_icon,
+          label: kCall,
+          contactActionItemType: ContactActionItemType.call),
+      ContactActionItemEntity(
+          iconData: FOSIcons.navigation,
+          label: kLocation,
+          isEnabled: false,
+          contactActionItemType: ContactActionItemType.location),
+      ContactActionItemEntity(
+          iconData: FOSIcons.assignment,
+          label: kViewStatCard,
+          isEnabled: false,
+          contactActionItemType: ContactActionItemType.viewStatCard),
+      ContactActionItemEntity(
+          iconData: FOSIcons.do_insurance_icon,
+          label: kRecordPtp,
+          contactActionItemType: ContactActionItemType.recordPTPMOM),
+      ContactActionItemEntity(
+          iconData: FOSIcons.collect_payment,
+          label: kCollectPayment,
+          isEnabled: false,
+          contactActionItemType: ContactActionItemType.collectPayment),
+      ContactActionItemEntity(
+          iconData: FOSIcons.link,
+          label: kPaymentLink,
+          isEnabled: false,
+          contactActionItemType: ContactActionItemType.paymentLink),
+    ];
+    return contactActionItemModelList;
+  }
+
   String name() {
     return "$firstName $middleName $lastName";
   }

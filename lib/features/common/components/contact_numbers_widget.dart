@@ -21,6 +21,7 @@ class ContactNumbersWidget extends StatelessWidget {
     this.isUnverified = false,
     this.onVerify,
     this.jsonKey,
+    this.isSmeAccount,
   });
 
   final List<ContactNumberEntity>? contactNumberList;
@@ -34,6 +35,7 @@ class ContactNumbersWidget extends StatelessWidget {
   final bool isUnverified;
   final Function(ContactNumberEntity contactNumberEntity)? onVerify;
   final String? jsonKey;
+  final bool? isSmeAccount;
 
   List<ContactNumberEntity>? getContactNumber({
     required List<ContactNumberEntity> contactNumberList,
@@ -85,6 +87,7 @@ class ContactNumbersWidget extends StatelessWidget {
           ),
           showAddContact ?? false,
           isContactVisible ?? false,
+          isSmeAccount ?? false,
         );
       },
     );
@@ -94,7 +97,8 @@ class ContactNumbersWidget extends StatelessWidget {
       BuildContext buildContext,
       List<ContactNumberEntity>? listContactsEntity,
       bool showAddContact,
-      bool isContactVisible) {
+      bool isContactVisible,
+      bool isSmeAccount) {
     showModalBottomSheet(
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.only(
@@ -109,6 +113,7 @@ class ContactNumbersWidget extends StatelessWidget {
           isUnverified: isUnverified,
           isContactVisible: isContactVisible,
           showAddContact: showAddContact,
+          isSmeAccount: isSmeAccount,
           listContactEntity: listContactsEntity,
           onTapContactItem: (contactNumberEntity, index) {
             onSelectedContactNumber(index);

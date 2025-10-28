@@ -5,7 +5,7 @@ import "../abstract_entities/borrower_information_abstract_entity.dart";
 import "contact_address_entity.dart";
 import "../../presentation/ui/components/table_widget.dart";
 
-class GuarantorEntity  extends BorrowerInformationEntity{
+class GuarantorEntity extends BorrowerInformationEntity {
   String? firstName;
   String? lastName;
   String? middleName;
@@ -44,6 +44,24 @@ class GuarantorEntity  extends BorrowerInformationEntity{
     ];
     borrowerTableData[kCurrentAddress] = [
       TableCell(cellText: currentAddress?.address() ?? "")
+    ];
+    borrowerTableData[kMobileNumber] = [
+      TableCell(cellText: mobileNumber ?? "")
+    ];
+    return borrowerTableData;
+  }
+
+  LinkedHashMap<String, List<TableCell>> getSmeDetails(int index) {
+    LinkedHashMap<String, List<TableCell>> borrowerTableData = LinkedHashMap();
+    borrowerTableData["${title ?? ""}"] = [
+      TableCell(cellText: "", isHeader: true)
+    ];
+    borrowerTableData[kName] = [TableCell(cellText: name())];
+    borrowerTableData[kPermanentAddress] = [
+      TableCell(cellText: permanentAddress?.addressLine1 ?? "")
+    ];
+    borrowerTableData[kCurrentAddress] = [
+      TableCell(cellText: currentAddress?.addressLine1 ?? "")
     ];
     borrowerTableData[kMobileNumber] = [
       TableCell(cellText: mobileNumber ?? "")

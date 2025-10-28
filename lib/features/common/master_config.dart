@@ -25,6 +25,7 @@ class _MasterDispositionDropdown {
   List<ConfigurationsDataCommonEntity> personContactedList = [];
   List<ConfigurationsDataCommonEntity> proofOfVisitList = [];
   List<ConfigurationsDataCommonEntity> vehicleWithList = [];
+  List<ConfigurationsDataCommonEntity> collateralWithList = [];
 }
 
 class _MasterPaymentDropdown {
@@ -64,7 +65,7 @@ class _MasterDataConfig {
   String viewSOASuccessFileName = "Success.html";
   String viewSOAContractNotExist = "ContractNotExist.html";
   String viewSOAUnderMaintenance = "ContrLvlMainatInProg.html";
-  int offlineUsageLockDays = 3;
+  int offlineUsageLockDays = 2;
   int kAddCommentsMaxLength = 500;
   int kAddressMaxLength = 500;
   int kPhoneNumberMaxLength = 10;

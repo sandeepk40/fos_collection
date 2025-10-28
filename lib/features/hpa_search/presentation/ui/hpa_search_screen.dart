@@ -24,6 +24,7 @@ import "../../../disposition/record_ptp/presentation/ui/record_ptp_screen.dart";
 import "../../../helpdesk/raise_ticket/presentation/ui/raise_a_ticket_screen.dart";
 import "../../../payment/presentation/ui/payment_screen.dart";
 
+import "../../../sme/features/disposition/sme_record_ptp/presentation/ui/sme_record_ptp_screen.dart";
 import "../bloc/hpa_search_bloc.dart";
 
 class HpaSearchScreen extends StatefulWidget {
@@ -39,7 +40,8 @@ class _HpaSearchScreenState extends State<HpaSearchScreen> {
   @override
   Widget build(BuildContext context) {
     var key = Key("HpaSearchScreen-Payment-VD-key");
-    if (widget.navigationFrom == NavigationFrom.ptpMomBottomTab) {
+    if (widget.navigationFrom == NavigationFrom.ptpMomBottomTab ||
+        widget.navigationFrom == NavigationFrom.smePtpMomBottomTab) {
       key = Key("HpaSearchScreen-Deposition-VD-key");
     }
     return VisibilityDetector(
@@ -60,7 +62,9 @@ class _HpaSearchScreenState extends State<HpaSearchScreen> {
             titleWidget: Padding(
               padding: const EdgeInsets.only(left: Constants.kSize20),
               child: Text(
-                widget.navigationFrom == NavigationFrom.ptpMomBottomTab
+                widget.navigationFrom == NavigationFrom.ptpMomBottomTab ||
+                        widget.navigationFrom ==
+                            NavigationFrom.smePtpMomBottomTab
                     ? context.collectionCommonLocalization.recordPTPOrMOMText
                     : context.collectionCommonLocalization.paymentBottomBarText,
                 style: AppFonts.georamaMedium16,
@@ -112,57 +116,67 @@ class _HpaSearchScreenState extends State<HpaSearchScreen> {
                                       NavigationFrom.ptpMomBottomTab
                                   ? collectionGlobalNavigatorKey.currentState
                                       ?.push(MaterialPageRoute(
-                                        settings: RouteSettings(name: AppRouteNames.dispositionHistoryScreen),
+                                          settings: RouteSettings(
+                                              name: AppRouteNames
+                                                  .dispositionHistoryScreen),
                                           builder: (buildContext) {
-                                      return BlocProvider(
-                                        create: (buildContext) =>
-                                            DispositionHistoryBloc()
-                                              ..add(IntialDataEvent()),
-                                        child: DispositionHistoryScreen(),
-                                      );
-                                    }))
+                                            return BlocProvider(
+                                              create: (buildContext) =>
+                                                  DispositionHistoryBloc()
+                                                    ..add(IntialDataEvent()),
+                                              child: DispositionHistoryScreen(),
+                                            );
+                                          }))
                                   : collectionGlobalNavigatorKey.currentState
-                                      ?.push(
-                                          MaterialPageRoute(
-                                            settings: RouteSettings(name: AppRouteNames.raiseATicketScreen),
-                                            builder: (context) {
-                                      return RaiseATicketScreen();
-                                    }));
+                                      ?.push(MaterialPageRoute(
+                                          settings: RouteSettings(
+                                              name: AppRouteNames
+                                                  .raiseATicketScreen),
+                                          builder: (context) {
+                                            return RaiseATicketScreen();
+                                          }));
                             }
                             break;
                           case 1:
                             {
-                              collectionGlobalNavigatorKey.currentState
-                                  ?.push(MaterialPageRoute(
-                                    settings: RouteSettings(name: AppRouteNames.contactsHpaSearchScreen),
-                                    builder: (context) {
-                                return ContactsHpaSearchScreen(
-                                  contactsHpaSearchType:
-                                      ContactsHpaSearchType.contactNumber,
-                                );
-                              }));
+                              collectionGlobalNavigatorKey.currentState?.push(
+                                  MaterialPageRoute(
+                                      settings: RouteSettings(
+                                          name: AppRouteNames
+                                              .contactsHpaSearchScreen),
+                                      builder: (context) {
+                                        return ContactsHpaSearchScreen(
+                                          contactsHpaSearchType:
+                                              ContactsHpaSearchType
+                                                  .contactNumber,
+                                        );
+                                      }));
                               break;
                             }
                           case 2:
                             {
-                              collectionGlobalNavigatorKey.currentState
-                                  ?.push(MaterialPageRoute(
-                                    settings: RouteSettings(name: AppRouteNames.contactsHpaSearchScreen),
-                                    builder: (context) {
-                                return ContactsHpaSearchScreen(
-                                  contactsHpaSearchType:
-                                      ContactsHpaSearchType.contactAddress,
-                                );
-                              }));
+                              collectionGlobalNavigatorKey.currentState?.push(
+                                  MaterialPageRoute(
+                                      settings: RouteSettings(
+                                          name: AppRouteNames
+                                              .contactsHpaSearchScreen),
+                                      builder: (context) {
+                                        return ContactsHpaSearchScreen(
+                                          contactsHpaSearchType:
+                                              ContactsHpaSearchType
+                                                  .contactAddress,
+                                        );
+                                      }));
                               break;
                             }
                           case 3:
-                            collectionGlobalNavigatorKey.currentState
-                                ?.push(MaterialPageRoute(
-                                  settings: RouteSettings(name: AppRouteNames.raiseATicketScreen),
-                                  builder: (context) {
-                              return RaiseATicketScreen();
-                            }));
+                            collectionGlobalNavigatorKey.currentState?.push(
+                                MaterialPageRoute(
+                                    settings: RouteSettings(
+                                        name: AppRouteNames.raiseATicketScreen),
+                                    builder: (context) {
+                                      return RaiseATicketScreen();
+                                    }));
                             break;
                         }
                       });
@@ -190,31 +204,51 @@ class _HpaSearchScreenState extends State<HpaSearchScreen> {
                   if (state.allocatedAccountEntity != null) {
                     if (widget.navigationFrom ==
                         NavigationFrom.paymentBottomTab) {
-                      collectionGlobalNavigatorKey.currentState
-                          ?.push(MaterialPageRoute(
-                            settings: RouteSettings(name: AppRouteNames.paymentScreen),
-                            builder: (context) {
-                        return PaymentScreen(
-                          allocatedAccountEntity: state.allocatedAccountEntity!,
-                          isSupervisor:
-                              state.userInfoEntity?.isSupervisor() ?? false,
-                        );
-                      }));
+                      collectionGlobalNavigatorKey.currentState?.push(
+                          MaterialPageRoute(
+                              settings: RouteSettings(
+                                  name: AppRouteNames.paymentScreen),
+                              builder: (context) {
+                                return PaymentScreen(
+                                  allocatedAccountEntity:
+                                      state.allocatedAccountEntity!,
+                                  isSupervisor:
+                                      state.userInfoEntity?.isSupervisor() ??
+                                          false,
+                                );
+                              }));
                     } else if (widget.navigationFrom ==
                         NavigationFrom.ptpMomBottomTab) {
-                      collectionGlobalNavigatorKey.currentState
-                          ?.push(MaterialPageRoute(
-                            settings: RouteSettings(name: AppRouteNames.recordPtpScreen),
-                            builder: (context) {
-                        return RecordPtpPage(
-                          hpaNumber:
-                              state.allocatedAccountEntity?.loanAccountNumber ??
-                                  "",
-                          isAllocatedUser:
-                              state.allocatedAccountEntity?.allocatedUser ??
-                                  true,
-                        );
-                      }));
+                      collectionGlobalNavigatorKey.currentState?.push(
+                          MaterialPageRoute(
+                              settings: RouteSettings(
+                                  name: AppRouteNames.recordPtpScreen),
+                              builder: (context) {
+                                return RecordPtpPage(
+                                  hpaNumber: state.allocatedAccountEntity
+                                          ?.loanAccountNumber ??
+                                      "",
+                                  isAllocatedUser: state.allocatedAccountEntity
+                                          ?.allocatedUser ??
+                                      true,
+                                );
+                              }));
+                    } else if (widget.navigationFrom ==
+                        NavigationFrom.smePtpMomBottomTab) {
+                      collectionGlobalNavigatorKey.currentState?.push(
+                          MaterialPageRoute(
+                              settings: RouteSettings(
+                                  name: AppRouteNames.recordPtpScreen),
+                              builder: (context) {
+                                return SmeRecordPtpPage(
+                                  hpaNumber: state.allocatedAccountEntity
+                                          ?.loanAccountNumber ??
+                                      "",
+                                  isAllocatedUser: state.allocatedAccountEntity
+                                          ?.allocatedUser ??
+                                      true,
+                                );
+                              }));
                     }
                   } else if (state.showMessage != null) {
                     CommonUtils.showSnackBar(

@@ -1260,6 +1260,47 @@ abstract class DispositionAndDepositionLocalizations {
   /// In en, this message translates to:
   /// **'Cash Payment mode not allowed for this case.'**
   String get cashPaymentModeNotAllowed;
+
+  /// No description provided for @attachImage.
+  ///
+  /// In en, this message translates to:
+  /// **'Attach Image'**
+  String get attachImage;
+
+  /// No description provided for @captureAdditionalCollateralImagesText.
+  ///
+  /// In en, this message translates to:
+  /// **'Capture Additional Collateral images'**
+  String get captureAdditionalCollateralImagesText;
+  /// No description provided for @captureAdditionalDeathCertificateImagesText.
+  ///
+  /// In en, this message translates to:
+  /// **'Capture Additional Death Certificate images'**
+  String get captureAdditionalDeathCertificateImagesText;
+
+  /// No description provided for @collateralTooltipText.
+  ///
+  /// In en, this message translates to:
+  /// **'Capture Collateral for all 4 sides \n(Front, back and both sides)'**
+  String get collateralTooltipText;
+
+  /// No description provided for @collateralImageText.
+  ///
+  /// In en, this message translates to:
+  /// **'Collateral Image'**
+  String get collateralImageText;
+
+  /// No description provided for @collateralWithText.
+  ///
+  /// In en, this message translates to:
+  /// **'Collateral is with'**
+  String get collateralWithText;
+
+  /// No description provided for @addImage.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Image'**
+  String get addImage;
 }
 
 class _DispositionAndDepositionLocalizationsDelegate extends LocalizationsDelegate<DispositionAndDepositionLocalizations> {

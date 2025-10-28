@@ -117,10 +117,17 @@ enum UserType {
   ccc,
   ldl,
   lgl,
+  cmsmr,
   unavailable
 }
 
-enum UserRole { businessAndCollections, collections, noAccess, none }
+enum UserRole {
+  businessAndCollections,
+  collections,
+  smeCollections,
+  noAccess,
+  none
+}
 
 enum UserLimitedAccessVerticals {
   ccc("ccc"),

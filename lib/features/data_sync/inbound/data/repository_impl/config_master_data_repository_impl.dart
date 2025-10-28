@@ -160,6 +160,11 @@ class ConfigMasterDataRepositoryImpl implements ConfigMasterDataRepository {
               getValueList(item.configValues);
           break;
 
+        case "CollateralWith":
+          MasterConfig.dispositionDropdown.collateralWithList =
+              getValueList(item.configValues);
+          break;
+
         case "denomination":
           MasterConfig.paymentDropdown.denominationsList =
               getValueListString(item.configValues);

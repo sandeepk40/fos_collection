@@ -28,6 +28,8 @@ extension UserTypeExtension on UserType {
       case UserType.b2w:
       case UserType.unavailable:
         return UserRole.noAccess;
+      case UserType.cmsmr:
+        return UserRole.smeCollections;
       default:
         return UserRole.businessAndCollections;
     }

@@ -21,6 +21,7 @@ class ContactNumberListWidget extends StatelessWidget {
   final bool? isContactVisible;
   final Function()? onTapAddNumber;
   final bool isUnverified;
+  final bool isSmeAccount;
   final Function(ContactNumberEntity contactNumberEntity)? onVerify;
 
   const ContactNumberListWidget({
@@ -33,6 +34,7 @@ class ContactNumberListWidget extends StatelessWidget {
     this.isUnverified = false,
     this.showAddContact = false,
     this.onVerify,
+    this.isSmeAccount = false,
   });
 
   @override
@@ -116,28 +118,32 @@ class ContactNumberListWidget extends StatelessWidget {
                   ),
                 ),
               ),
-              Padding(
-                padding: EdgeInsets.only(
-                    left: Constants.kSize6, bottom: Constants.kSize20),
-                child: GestureDetector(
-                  onTap: isContactVisible ?? false
-                      ? () => _onAddNewNumberTap(context)
-                      : null, // Only enable tap when text is enabled
-                  child: Row(
-                    children: [
-                      Icon(
-                        Icons.add,
-                        color: isContactVisible ?? false
-                            ? context.getColor(AppColor.secondary_blue)
-                            : context.getColor(AppColor.primary_disabled_grey),
-                      ),
-                      SizedBox(width: Constants.kSize4),
-                      Text(context.collectionCommonLocalization.addContact,
-                          style: isContactVisible ?? false
-                              ? AppFonts.georamaRegular14
-                                  .copyWith(color: AppColors.secondaryBlue)
-                              : AppFonts.georamaDisabledRegular16),
-                    ],
+              Visibility(
+                visible: !isSmeAccount,
+                child: Padding(
+                  padding: EdgeInsets.only(
+                      left: Constants.kSize6, bottom: Constants.kSize20),
+                  child: GestureDetector(
+                    onTap: isContactVisible ?? false
+                        ? () => _onAddNewNumberTap(context)
+                        : null, // Only enable tap when text is enabled
+                    child: Row(
+                      children: [
+                        Icon(
+                          Icons.add,
+                          color: isContactVisible ?? false
+                              ? context.getColor(AppColor.secondary_blue)
+                              : context
+                                  .getColor(AppColor.primary_disabled_grey),
+                        ),
+                        SizedBox(width: Constants.kSize4),
+                        Text(context.collectionCommonLocalization.addContact,
+                            style: isContactVisible ?? false
+                                ? AppFonts.georamaRegular14
+                                    .copyWith(color: AppColors.secondaryBlue)
+                                : AppFonts.georamaDisabledRegular16),
+                      ],
+                    ),
                   ),
                 ),
               ),

@@ -207,5 +207,11 @@
   "multiplePisExist":"Multiple rejected PIS exists:",
   "pisAlreadyRectifiedText":"PIS already rectified",
   "consumedLimitAPIFailureText": "Cash limit check failed. Please try again after some time",
-  "cashPaymentModeNotAllowed":"Cash Payment mode not allowed for this case."
+  "cashPaymentModeNotAllowed":"Cash Payment mode not allowed for this case.",
+  "attachImage":"Attach Image",
+"captureAdditionalCollateralImagesText":"Capture Additional Collateral images",
+  "collateralTooltipText":"Capture Collateral for all 4 sides \n(Front, back and both sides)",
+  "collateralImageText":"Collateral Image",
+  "collateralWithText":"Collateral is with",
+  "addImage":"Add Image"
 }

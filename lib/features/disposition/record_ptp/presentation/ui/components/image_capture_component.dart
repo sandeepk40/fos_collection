@@ -16,6 +16,8 @@ import "package:image_picker/image_picker.dart";
 import "../../../../../../core/constants/app_constants.dart";
 import "../../../../../../core/constants/app_strings.dart";
 import "../../../../../../core/extensions/collection_localization_extension.dart";
+import "../../../../../../core/utils/user_session_info.dart";
+import "../../../../../common/user/domain/entities/user_info_entity.dart";
 import "fc_capture_options.dart";
 
 class ImageCaptureWidget extends StatelessWidget {
@@ -125,7 +127,7 @@ class ImageCaptureWidget extends StatelessWidget {
     List<String> options = [
       context.dispositionAndDepositionLocalization.cameraText,
       context.dispositionAndDepositionLocalization.galleryText,
-      context.dispositionAndDepositionLocalization.pdfText
+      if(UserSessionInfo().userInfoEntity.userRole != UserRole.smeCollections) context.dispositionAndDepositionLocalization.pdfText
     ];
     String? result = await showModalBottomSheet(
         context: context,

@@ -11,7 +11,6 @@ import "../../../../common/user/user_info_imports.dart";
 import "../../bloc/collection_dashboard_bloc.dart";
 import "collection_bottom_navigation.dart";
 import "package:dynatrace_flutter_plugin/dynatrace_flutter_plugin.dart" as dt;
-
 class CollectionDashboard extends StatefulWidget {
   final int? appBuildNumber;
   final String userName;

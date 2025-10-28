@@ -11,12 +11,14 @@ class ContactAddressWidget extends StatelessWidget {
       this.addressEntity,
       this.contactAddressText,
       this.onTapAddAddress,
-      required this.onSelectedContactAddress});
+      required this.onSelectedContactAddress,
+      this.isSmeAccount});
 
   final List<AddressEntity>? addressEntity;
   final String? contactAddressText;
   final Function(int selectedIndex) onSelectedContactAddress;
   final Function? onTapAddAddress;
+  final bool? isSmeAccount;
 
   @override
   Widget build(BuildContext context) {
@@ -29,13 +31,13 @@ class ContactAddressWidget extends StatelessWidget {
       hintText: context.collectionCommonLocalization.chooseAddressText,
       isMandatoryField: true,
       openBottomSheet: () {
-        _showBottomSheetAddress(context, addressEntity);
+        _showBottomSheetAddress(context, addressEntity, isSmeAccount ?? false);
       },
     );
   }
 
-  void _showBottomSheetAddress(
-      BuildContext buildContext, List<AddressEntity>? listAdressEntity) {
+  void _showBottomSheetAddress(BuildContext buildContext,
+      List<AddressEntity>? listAdressEntity, bool isSmeAccount) {
     showModalBottomSheet(
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.only(
@@ -52,6 +54,7 @@ class ContactAddressWidget extends StatelessWidget {
           onTapAddressItem: (selectedIndex) {
             onSelectedContactAddress(selectedIndex);
           },
+          isSmeAccount: isSmeAccount,
           onTapAddAddress: onTapAddAddress,
         );
       },

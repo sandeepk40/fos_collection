@@ -65,6 +65,7 @@ class RecordPtpRequestMapper {
   static const String allowLinkedLoanDisposition = "allowLinkedLoanDisposition";
   static const String isContactUnverified = "isContactUnverified";
   static const String primaryContactNo = "primaryContactNo";
+  static const String isSme = "isSme";
 
   Future<Map<String, dynamic>> toJson({required RecordPtpDB dbModel}) async {
     Map<String, dynamic> data = {

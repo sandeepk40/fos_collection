@@ -38,4 +38,5 @@ class RecordPTPWidgetKeys {
   static final contactNumberListItemTappedWidgetKey =
       Key("k_contact_number_list_item_tapped");
   static final haveYouSeenVehicleWidgetKey = Key("k_have_you_seen_vehicle");
+  static final haveYouSeenCollateralWidgetKey = Key("k_have_you_seen_collateral");
 }

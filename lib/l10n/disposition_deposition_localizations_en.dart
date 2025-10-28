@@ -592,4 +592,28 @@ class DispositionAndDepositionLocalizationsEn extends DispositionAndDepositionLo
 
   @override
   String get cashPaymentModeNotAllowed => 'Cash Payment mode not allowed for this case.';
+
+  @override
+  String get attachImage => 'Attach Image';
+
+  @override
+  String get captureAdditionalCollateralImagesText => 'Capture Additional Collateral images';
+
+  @override
+  String get collateralTooltipText => 'Capture Collateral for all 4 sides \n(Front, back and both sides)';
+
+  @override
+  String get collateralImageText => 'Collateral Image';
+
+  @override
+  String get collateralWithText => 'Collateral is with';
+
+  @override
+  String get captureAdditionalDeathCertificateImagesText => 'Capture Additional images';
+
+  @override
+  String get deathCertificateTooltipText => 'Capture Collateral for all 4 sides \n(Front, back and both sides)';
+
+  @override
+  String get addImage => 'Add Image';
 }

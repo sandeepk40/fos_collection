@@ -1,5 +1,6 @@
 import "package:database/collection/data_sync/tables/ptp_mom_config_collections_data_db.dart";
 import "package:database/collection/data_sync/tables/ptp_mom_disposition_data_db.dart";
+import "package:database/collection/data_sync/tables/sme_ptp_mom_disposition_data_db.dart";
 
 import "../models/ptp_mom_master_data_offline_resp.dart";
 import "../../domain/entities/ptp_mom_master_data_offline_entity.dart";
@@ -14,6 +15,25 @@ class PTPMOMMasterDataEntityMapper {
         .map((e) => PTPMOMDispositionDataDB("${id++}", e.name, e.actionCode,
             subDispositionData: e.subDispositionDataEntity
                 .map((e) => PTPMOMSubDispositionDataDB(
+                      "${id++}",
+                      e.name,
+                      e.actionCode,
+                      e.contactMode,
+                      e.autoFollowupDays,
+                      e.autoFollowupUnpaid,
+                      e.autoFollowupMonthEnd,
+                      e.enableSupervisorFlag,
+                    ))
+                .toList()))
+        .toList();
+  }
+
+  static List<SMEPTPMOMDispositionDataDB> mapToSMEDispositionDbModel(
+      List<DispositionDataOfflineModelEntity>? dispositionModel) {
+    return dispositionModel!
+        .map((e) => SMEPTPMOMDispositionDataDB("${id++}", e.name, e.actionCode,
+            subDispositionData: e.subDispositionDataEntity
+                .map((e) => SMEPTPMOMSubDispositionDataDB(
                       "${id++}",
                       e.name,
                       e.actionCode,

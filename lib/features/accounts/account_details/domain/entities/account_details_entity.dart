@@ -196,6 +196,28 @@ class AccountDetailsEntity extends Equatable {
     return accordionsEntity;
   }
 
+  List<AccordionEntity>? getSmeAccordions(
+      {bool? paymentHistoryExpand = false, bool? isOffline = false}) {
+    accordionsEntity = [
+      AccordionEntity(
+          isEnable: true,
+          isExpanded: false,
+          title: kBorrowerLabel,
+          accordionType: AccAccordionType.borrowerDetails),
+      AccordionEntity(
+          isEnable: true,
+          isExpanded: false,
+          title: kLoanDetailsLabel,
+          accordionType: AccAccordionType.loanDetails),
+      AccordionEntity(
+          isEnable: true,
+          isExpanded: paymentHistoryExpand ?? false,
+          title: kPaymentHistoryLabel,
+          accordionType: AccAccordionType.paymentHistory),
+    ];
+    return accordionsEntity;
+  }
+
   List<String>? getBorrowerCoBorrowerTabs() {
     borrowerCoBorrowerTabs = ["Borrower", "Co-Borrower", "Guarantor"];
     return borrowerCoBorrowerTabs;

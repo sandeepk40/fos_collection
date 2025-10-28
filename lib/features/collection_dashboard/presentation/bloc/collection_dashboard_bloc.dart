@@ -70,7 +70,7 @@ class CollectionDashboardBloc
 
   CollectionDashboardBloc(
       {required URLLauncherHelper urlLauncherHelper,
-      NetworkConnectivityInfo? connectivityInfo,
+        NetworkConnectivityInfo? connectivityInfo,
       AllocatedAccountSyncManager? accountSyncManager,
       PTPMOMMasterDataRepository? ptpmomMasterDataRepository,
       NotificationsRepository? notificationsRepository,
@@ -265,7 +265,7 @@ class CollectionDashboardBloc
     DateTime lastAppAccessDate = await localStorage.getItem(
             key: LocalStorageConstants.lastAppAccessDateKey) ??
         clock.now();
-    if (userOfflineAppAccessCount >
+    if (userOfflineAppAccessCount >=
             MasterConfig.dataConfig.offlineUsageLockDays &&
         (getOnlyDate(clock.now())
                 .difference(getOnlyDate(lastAppAccessDate))

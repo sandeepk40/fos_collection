@@ -93,6 +93,7 @@ final GlobalKey bottomSheetScaffoldKey = GlobalKey();
 enum NavigationFrom {
   paymentBottomTab,
   ptpMomBottomTab,
+  smePtpMomBottomTab,
 }
 
 class LocalStorageKey {

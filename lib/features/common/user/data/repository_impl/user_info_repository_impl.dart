@@ -202,6 +202,8 @@ class UserInfoRepositoryImpl extends UserInfoRepository {
       case "ccc":
       case "cam":
         return UserType.ccc;
+      case "cmsmr":
+        return UserType.cmsmr;
       case "ldl":
         return UserType.ldl;
       case "lgl":
@@ -226,6 +228,8 @@ class UserInfoRepositoryImpl extends UserInfoRepository {
       case "bops":
       case "crm":
         return UserType.cas.name;
+      case "cmsmr":
+        return UserType.cmsmr.name;
       default:
         return UserType.unavailable.name;
     }

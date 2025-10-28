@@ -64,7 +64,9 @@ enum PTPMoMFields {
   fir,
   notaryAgreement,
   govtLetterForVehicleSeize,
-  none
+  haveYouSeenCollateral,
+  none,
+
 }
 
 enum DepositionChipFilterType {

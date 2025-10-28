@@ -178,4 +178,66 @@ class LoanDetailsEntity {
     ];
     return data;
   }
+
+  LinkedHashMap<String, List<TableCell>> smeLoanDetails() {
+    LinkedHashMap<String, List<TableCell>> data = LinkedHashMap();
+    data[kHpa] = [TableCell(cellText: hpa ?? "")];
+    data[kLineOfBusiness] = [TableCell(cellText: lineOfBusiness ?? "")];
+    data[kContractType] = [TableCell(cellText: contractType ?? "")];
+    data[kLoanDate] = [TableCell(cellText: loanDate ?? "")];
+    data[kLoanAmount] = [
+      TableCell(
+          cellText: "${CommonUtils.formatAmountWithCommas(loanAmount ?? 0.00)}")
+    ];
+    data[kNoOfInstallments] = [TableCell(cellText: "${noOfInstallments ?? 0}")];
+    data[kFrequency] = [TableCell(cellText: frequency ?? "")];
+    data[kInstallmentAmount] = [
+      TableCell(
+          cellText:
+              "${CommonUtils.formatAmountWithCommas(installmentAmount ?? 0.00)}")
+    ];
+    data[kDueDate] = [TableCell(cellText: dueDate ?? "")];
+    data[kNextInstallmentAmount] = [
+      TableCell(
+          cellText:
+              "${CommonUtils.formatAmountWithCommas(nextInstallmentAmount ?? 0.00)}")
+    ];
+    data[kNextInstallmentDate] = [
+      TableCell(cellText: nextInstallmentDate ?? "")
+    ];
+    data[kAUM] = [
+      TableCell(cellText: "${CommonUtils.formatAmountWithCommas(aum ?? 0.00)}")
+    ];
+    data[kContractStatus] = [TableCell(cellText: contractStatus ?? "")];
+    data[kOpeningDPD] = [
+      TableCell(cellText: "${openingDPD ?? ""} (${openingAgeing ?? 0})")
+    ];
+    data[kCurrentDPD] = [
+      TableCell(cellText: "${currentDPD ?? ""} (${currentAgeing ?? 0})")
+    ];
+    data[kAmountCollectedTillDate] = [
+      TableCell(
+          cellText:
+              "${CommonUtils.formatAmountWithCommas(amountCollectedTillDate ?? 0.00)}")
+    ];
+    data[kNoOfInstallmentsPaid] = [
+      TableCell(cellText: "${noOfInstallmentsPaid ?? 0}")
+    ];
+    data[kTotalOverdue] = [
+      TableCell(
+          cellText:
+              "${CommonUtils.formatAmountWithCommas(totalOverdue ?? 0.00)}")
+    ];
+    data[kChequeReturnCharges] = [
+      TableCell(
+          cellText:
+              "${CommonUtils.formatAmountWithCommas(chequeReturnCharges ?? 0.00)}")
+    ];
+    data[kSmePenalCharges] = [
+      TableCell(cellText: "${CommonUtils.formatAmountWithCommas(aic ?? 0.00)}")
+    ];
+    data[kDueDay] = [TableCell(cellText: dueDay ?? "")];
+    data[kNPACategory] = [TableCell(cellText: npaCategory ?? "")];
+    return data;
+  }
 }

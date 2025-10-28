@@ -37,34 +37,38 @@ class BorrowerDetailsEntity {
   List<ContactAddressEntity>? contactAddress;
   List<ContactNumberEntity>? contactNumbers;
 
-  BorrowerDetailsEntity(
-      {this.firstName,
-      this.lastName,
-      this.middleName,
-      this.fatherName,
-      this.permanentAddress,
-      this.currentAddress,
-      this.officeAddress,
-      this.mobileNumber,
-      this.altMobileNumber,
-      this.unverifiedContactNumbers,
-      this.segment,
-      this.segmentSubType,
-      this.clusterId,
-      this.borrowerTitle,
-      this.isIndividual = false,
-      this.representativeEmailId,
-      this.representativeMobileNo,
-      this.representativeDesignation,
-      this.representativeName,
-      this.officePhoneNo,
-      this.businessAddress,
-      this.registeredAddress,
-      this.constitution,
-      this.entityName,
-      this.contactNumbers,
-      this.contactAddress}) {
-    setupAddressMobile();
+  bool isSmeAccount;
+
+  BorrowerDetailsEntity({
+    this.firstName,
+    this.lastName,
+    this.middleName,
+    this.fatherName,
+    this.permanentAddress,
+    this.currentAddress,
+    this.officeAddress,
+    this.mobileNumber,
+    this.altMobileNumber,
+    this.unverifiedContactNumbers,
+    this.segment,
+    this.segmentSubType,
+    this.clusterId,
+    this.borrowerTitle,
+    this.isIndividual = false,
+    this.representativeEmailId,
+    this.representativeMobileNo,
+    this.representativeDesignation,
+    this.representativeName,
+    this.officePhoneNo,
+    this.businessAddress,
+    this.registeredAddress,
+    this.constitution,
+    this.entityName,
+    this.contactNumbers,
+    this.contactAddress,
+    this.isSmeAccount = false,
+  }) {
+    if (!isSmeAccount) setupAddressMobile();
   }
 
   String name() => "${firstName ?? ""} ${middleName ?? ""} ${lastName ?? ""}";
@@ -111,10 +115,16 @@ class BorrowerDetailsEntity {
         TableCell(cellText: constitution ?? "")
       ];
       borrowerTableData[kRegisteredAddress] = [
-        TableCell(cellText: registeredAddress?.address() ?? "")
+        TableCell(
+            cellText: isSmeAccount
+                ? registeredAddress?.addressLine1 ?? ""
+                : registeredAddress?.address() ?? "")
       ];
       borrowerTableData[kPlaceOfBusinessAddress] = [
-        TableCell(cellText: businessAddress?.address() ?? "")
+        TableCell(
+            cellText: isSmeAccount
+                ? businessAddress?.addressLine1 ?? ""
+                : businessAddress?.address() ?? "")
       ];
       borrowerTableData[kOfficePhoneNumber] = [
         TableCell(cellText: officePhoneNo ?? "")
@@ -132,6 +142,55 @@ class BorrowerDetailsEntity {
         TableCell(cellText: representativeEmailId ?? "")
       ];
     }
+    return borrowerTableData;
+  }
+
+  LinkedHashMap<String, List<TableCell>> smeBorrowerDetails() {
+    LinkedHashMap<String, List<TableCell>> borrowerTableData = LinkedHashMap();
+    borrowerTableData[kBorrowerTitle] = [
+      TableCell(cellText: "", isHeader: true)
+    ];
+    borrowerTableData[kClusterId] = [TableCell(cellText: clusterId ?? "")];
+    borrowerTableData[kName] = [TableCell(cellText: firstName ?? "")];
+    borrowerTableData[kFatherName] = [TableCell(cellText: fatherName ?? "")];
+    borrowerTableData[kPermanentAddress] = [
+      TableCell(cellText: permanentAddress?.addressLine1 ?? "")
+    ];
+    borrowerTableData[kCurrentAddress] = [
+      TableCell(cellText: currentAddress?.addressLine1 ?? "")
+    ];
+    borrowerTableData[kOfficeAddress] = [
+      TableCell(cellText: officeAddress?.addressLine1 ?? "")
+    ];
+    borrowerTableData[kMobileNumber] = [
+      TableCell(cellText: mobileNumber ?? "")
+    ];
+
+    borrowerTableData[kAltMobileNumber] = [
+      TableCell(cellText: altMobileNumber ?? "")
+    ];
+
+    borrowerTableData[kOfficePhoneNumber] = [
+      TableCell(cellText: officePhoneNo ?? "")
+    ];
+
+    borrowerTableData[kRepresentativeName] = [
+      TableCell(cellText: representativeName ?? "")
+    ];
+    borrowerTableData[kRepresentativeMobileNo] = [
+      TableCell(cellText: representativeMobileNo ?? "")
+    ];
+    borrowerTableData[kRepresentativeEmailId] = [
+      TableCell(cellText: representativeEmailId ?? "")
+    ];
+
+    borrowerTableData[kCustomerSegmentation] = [
+      TableCell(cellText: segment ?? "")
+    ];
+    borrowerTableData[kCustomerSegmentationSubtype] = [
+      TableCell(cellText: segmentSubType ?? "")
+    ];
+
     return borrowerTableData;
   }
 

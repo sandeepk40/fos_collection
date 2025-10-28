@@ -19,7 +19,7 @@ class FollowUpDateCalenderWidget extends StatelessWidget {
       isMandatory: true,
       isEditable: true,
       fieldLength: 12,
-      value: calenderDate ?? "",
+      value: calenderDate?.replaceAll("-", "/") ?? "",
       fieldRules: [],
       jsonKey: JsonKey.followUpDate.name,
       valRegex: "",

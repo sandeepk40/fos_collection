@@ -2,6 +2,7 @@ import "dart:async";
 import "dart:io";
 
 import "package:bloc/bloc.dart";
+
 import "package:database/user/user_account_database_connector_impl.dart";
 import "package:equatable/equatable.dart";
 import "package:firebase_crashlytics/firebase_crashlytics.dart";
@@ -59,17 +60,17 @@ class HomeScreenBloc extends Bloc<HomeScreenEvent, HomeScreenCompletedState> {
   CollectionDashboardStatus? dashboardStatus;
   late Storage localStorage;
 
-  HomeScreenBloc({
-    UserInfoRepository? userInfoRepository,
-    AllocatedAccountsRepository? accountListingRepo,
-    NotificationsRepository? notificationsRepo,
-    NetworkConnectivityInfo? networkConnectivityInfo,
-    DashboardRepository? dashboardRepository,
-    URLLauncherHelper? urlLauncherHelper,
-    CollectionSummaryRepo? collectionSummaryRepo,
-    RemoteConfigRepository? remoteConfigRepository,
-    Storage? localStorage
-  }) : super(HomeScreenCompletedState(status: HomeScreenStatus.initial)) {
+  HomeScreenBloc(
+      {UserInfoRepository? userInfoRepository,
+      AllocatedAccountsRepository? accountListingRepo,
+      NotificationsRepository? notificationsRepo,
+      NetworkConnectivityInfo? networkConnectivityInfo,
+      DashboardRepository? dashboardRepository,
+      URLLauncherHelper? urlLauncherHelper,
+      CollectionSummaryRepo? collectionSummaryRepo,
+      RemoteConfigRepository? remoteConfigRepository,
+      Storage? localStorage})
+      : super(HomeScreenCompletedState(status: HomeScreenStatus.initial)) {
     this.localStorage = localStorage ?? Storage.localManager;
     this.urlLauncherHelper = urlLauncherHelper ?? URLLauncherHelper();
     this.networkConnectivityInfo =
@@ -108,27 +109,41 @@ class HomeScreenBloc extends Bloc<HomeScreenEvent, HomeScreenCompletedState> {
     on<CollectionsRefreshStatusEvent>(_collectionRefreshStatus);
     on<CheckForBroadCast>(_checkBroadCastDialog);
     on<SetBroadCastSeenEvent>(_setBroadCastHasSeen);
+    on<FetchUserAccessDBEvent>(_fetchUserAccessDB);
   }
 
-  FutureOr<void> _checkBroadCastDialog(CheckForBroadCast event, Emitter<HomeScreenCompletedState> emit) async {
+  FutureOr<void> _checkBroadCastDialog(
+      CheckForBroadCast event, Emitter<HomeScreenCompletedState> emit) async {
     await remoteConfigRepository.storeRemoteConfigData();
-    final int? localVersion = await localStorage.getItem(key: LocalStorageConstants.broadCastVersion);
+    final int? localVersion =
+        await localStorage.getItem(key: LocalStorageConstants.broadCastVersion);
 
-    final int broadCastVersion = (await remoteConfigRepository.getRemoteConfigData()).broadCastVersion ?? 0;
+    final int broadCastVersion =
+        (await remoteConfigRepository.getRemoteConfigData()).broadCastVersion ??
+            0;
 
-    final bool enableBroadCastWidget = (await remoteConfigRepository.getRemoteConfigData()).isBroadCastEnable ?? false;
-    final String broadCastMessage = (await remoteConfigRepository.getRemoteConfigData()).broadCastMessage ?? "";
+    final bool enableBroadCastWidget =
+        (await remoteConfigRepository.getRemoteConfigData())
+                .isBroadCastEnable ??
+            false;
+    final String broadCastMessage =
+        (await remoteConfigRepository.getRemoteConfigData()).broadCastMessage ??
+            "";
 
     emit(state.copyWith(
       isBroadCastEnabled: enableBroadCastWidget,
       broadCastMessage: broadCastMessage,
-      isBroadCastHasSeen:broadCastVersion == localVersion,
+      isBroadCastHasSeen: broadCastVersion == localVersion,
     ));
   }
 
-  FutureOr<void> _setBroadCastHasSeen(SetBroadCastSeenEvent event, Emitter<HomeScreenCompletedState> emit) async {
-    final int broadCastVersion = (await remoteConfigRepository.getRemoteConfigData()).broadCastVersion ?? 0;
-    await localStorage.setItem(key: LocalStorageConstants.broadCastVersion, value: broadCastVersion);
+  FutureOr<void> _setBroadCastHasSeen(SetBroadCastSeenEvent event,
+      Emitter<HomeScreenCompletedState> emit) async {
+    final int broadCastVersion =
+        (await remoteConfigRepository.getRemoteConfigData()).broadCastVersion ??
+            0;
+    await localStorage.setItem(
+        key: LocalStorageConstants.broadCastVersion, value: broadCastVersion);
     emit(state.copyWith(
       isBroadCastHasSeen: true,
     ));
@@ -393,5 +408,11 @@ class HomeScreenBloc extends Bloc<HomeScreenEvent, HomeScreenCompletedState> {
   int uniqueStateCounter() {
     stateCounter = stateCounter + 1;
     return stateCounter;
+  }
+
+  Future<void> _fetchUserAccessDB(FetchUserAccessDBEvent event,
+      Emitter<HomeScreenCompletedState> emit) async {
+    await userInfoRepository.fetchUserLmsFinnoneAccess();
+    return;
   }
 }

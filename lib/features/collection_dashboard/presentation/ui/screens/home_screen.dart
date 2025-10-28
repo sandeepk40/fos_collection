@@ -112,12 +112,30 @@ class HomeScreenView extends StatefulWidget {
 
 class _HomeScreenViewState extends State<HomeScreenView> {
   bool isSwitched = true;
+
   final tileColors = [
     AppColors.primaryLightRed1,
     AppColors.primaryLightRed2,
     AppColors.primaryRedBackground1,
   ];
   TimerService? timerService;
+
+  void _showUserAccessDialog({
+    required String userAccessMessage,
+  }) {
+    showDialog(
+        context: context,
+        builder: (context) {
+          return CustomDialogBoxWidget(
+            title: userAccessMessage,
+            image: AppAsset.technical_error,
+            isCloseButtonVisible: true,
+            onCloseButtonClick: () {
+              Navigator.of(context).pop();
+            },
+          );
+        });
+  }
 
   @override
   void initState() {
@@ -127,6 +145,7 @@ class _HomeScreenViewState extends State<HomeScreenView> {
     myAction.leaveAction();
     context.read<HomeScreenBloc>().add(GetLandingCollectionsEvent());
     context.read<HomeScreenBloc>().add(UpdateNotificationCountEvent());
+    context.read<HomeScreenBloc>().add(FetchUserAccessDBEvent());
   }
 
   @override
@@ -139,6 +158,9 @@ class _HomeScreenViewState extends State<HomeScreenView> {
     }, builder: (dashboardContext, dashboardState) {
       return BlocConsumer<HomeScreenBloc, HomeScreenCompletedState>(
           listener: (context, state) async {
+        // if (state.userAccessMessage != "") {
+        //   _showUserAccessDialog(userAccessMessage: state.userAccessMessage);
+        // }
         if (state.isBroadCastHasSeen == false &&
             state.isBroadCastEnabled != false) {
           final blocContext = dashboardContext;

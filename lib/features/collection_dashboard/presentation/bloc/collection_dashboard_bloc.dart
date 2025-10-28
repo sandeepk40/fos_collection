@@ -136,6 +136,7 @@ class CollectionDashboardBloc
       TabChangeEvent event, Emitter<CollectionDashboardDataState> emit) async {
     emit(state.copyWith(key: UniqueKey()));
     bool isOffline = await getNetworkStatus();
+
     emit(state.copyWith(
         tabIndex: event.tabIndex,
         isOffline: isOffline,

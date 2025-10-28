@@ -99,20 +99,27 @@ class UserData {
   late String? active;
   @JsonKey(name: "operationCategory", defaultValue: "")
   late String? operationCategory;
+  @JsonKey(name: "isLmsActive", defaultValue: false)
+  late bool? isLmsActive;
+  @JsonKey(name: "isFinoneActive", defaultValue: false)
+  late bool? isFinoneActive;
 
-  UserData(
-      {required this.empCode,
-      required this.name,
-      required this.designationCode,
-      required this.branchCode,
-      required this.mailId,
-      required this.mobileNo,
-      required this.reportingTo,
-      required this.verticalCode,
-      required this.operationCategory,
-      required this.active,
-      required this.endDate,
-      required this.isConsentRequired});
+  UserData({
+    required this.empCode,
+    required this.name,
+    required this.designationCode,
+    required this.branchCode,
+    required this.mailId,
+    required this.mobileNo,
+    required this.reportingTo,
+    required this.verticalCode,
+    required this.operationCategory,
+    required this.active,
+    required this.endDate,
+    required this.isConsentRequired,
+    required this.isLmsActive,
+    required this.isFinoneActive,
+  });
 
   factory UserData.fromJson(Map<String, dynamic> json) =>
       _$UserDataFromJson(json);

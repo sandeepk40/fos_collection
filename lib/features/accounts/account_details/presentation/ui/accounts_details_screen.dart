@@ -28,6 +28,7 @@ import "../../../../../core/extensions/context_extensions.dart";
 import "../../../../../core/utils/common_utils.dart";
 import "../../../../../core/utils/timer_service.dart";
 import "../../../../../core/utils/user_session_info.dart";
+import "../../../../../network/network_service.dart";
 import "../../../../add_contact/add_number/presentation/ui/screens/add_contact_screen.dart";
 import "../../../../common/account/domain/entities/contact_address_entity.dart";
 import "../../../../common/add_address/presentation/ui/add_address_screen.dart";
@@ -35,6 +36,8 @@ import "../../../../common/attachments_viewer/attachment_view_screen.dart";
 import "../../../../common/components/contact_number_list_widget.dart";
 import "../../../../common/cloud_telephony/bloc/cloud_telephony_bloc.dart";
 import "../../../../common/services/domain/repository/battery_manager.dart";
+import "../../../../common/user/data/datasource/remote/user_info_api.dart";
+import "../../../../common/user/data/models/user_info_response_model.dart";
 import "../../../../common/utils/battery_status_dialog_helper.dart";
 import "../../../../nach/domain/entities/nach_enums.dart";
 import "../../../../nach/domain/entities/verify_account_status_response_entity.dart";
@@ -152,7 +155,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
   @override
   void initState() {
     super.initState();
-     dt.Dynatrace().enterAction("Entered Home Screen");
+    dt.Dynatrace().enterAction("Entered Home Screen");
     activateBluetooth();
     BlocProvider.of<AccountDetailsBloc>(context).add(GetAccountDetailsEvent(
         listContactNumbers: widget.listContactNumber,
@@ -333,12 +336,14 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                         switch (onItemSelected) {
                           case 0:
                             {
-                              collectionGlobalNavigatorKey.currentState
-                                  ?.push(MaterialPageRoute(
-                                    settings: RouteSettings(name: AppRouteNames.raiseATicketScreen),
-                                    builder: (context) {
-                                return RaiseATicketScreen();
-                              }));
+                              collectionGlobalNavigatorKey.currentState?.push(
+                                  MaterialPageRoute(
+                                      settings: RouteSettings(
+                                          name:
+                                              AppRouteNames.raiseATicketScreen),
+                                      builder: (context) {
+                                        return RaiseATicketScreen();
+                                      }));
                             }
                             break;
                           case 1:
@@ -348,30 +353,34 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                             }
                           case 2:
                             {
-                              collectionGlobalNavigatorKey.currentState?.push(
-                                  MaterialPageRoute(
-                                    settings: RouteSettings(name: AppRouteNames.addAddressScreen),
-                                    builder: (buildContext) {
-                                return AddAddressScreen(
-                                  addressType: CommonUtils
-                                      .getAddressTypeNotAddedAccountDetails(
-                                          state
-                                              .accountDetailsEntity
-                                              ?.borrowerDetailsEntity
-                                              ?.contactAddress),
-                                  phoneNumber: CommonUtils
-                                      .getPrimaryContactNumberAccountDetails(
-                                          state
-                                              .accountDetailsEntity
-                                              ?.borrowerDetailsEntity
-                                              ?.contactNumbers),
-                                  hpaNumber: widget.hpaNumber,
-                                  clusterId: state.accountDetailsEntity
-                                          ?.customerDetailsEntity?.clusterId ??
-                                      "",
-                                  email: widget.customerEmail,
-                                );
-                              })).then(
+                              collectionGlobalNavigatorKey.currentState
+                                  ?.push(MaterialPageRoute(
+                                      settings: RouteSettings(
+                                          name: AppRouteNames.addAddressScreen),
+                                      builder: (buildContext) {
+                                        return AddAddressScreen(
+                                          addressType: CommonUtils
+                                              .getAddressTypeNotAddedAccountDetails(
+                                                  state
+                                                      .accountDetailsEntity
+                                                      ?.borrowerDetailsEntity
+                                                      ?.contactAddress),
+                                          phoneNumber: CommonUtils
+                                              .getPrimaryContactNumberAccountDetails(
+                                                  state
+                                                      .accountDetailsEntity
+                                                      ?.borrowerDetailsEntity
+                                                      ?.contactNumbers),
+                                          hpaNumber: widget.hpaNumber,
+                                          clusterId: state
+                                                  .accountDetailsEntity
+                                                  ?.customerDetailsEntity
+                                                  ?.clusterId ??
+                                              "",
+                                          email: widget.customerEmail,
+                                        );
+                                      }))
+                                  .then(
                                 (value) {
                                   if (value != null) {
                                     context.read<AccountDetailsBloc>().add(
@@ -503,22 +512,27 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                         } else if (state.status ==
                             AccountDetailStatus.legalHistorySuccess) {
                           Navigator.pop(context);
-                          collectionGlobalNavigatorKey.currentState?.push(
-                            MaterialPageRoute(
-                               settings: RouteSettings(name: AppRouteNames.viewLegalHistoryScreen),
-                              builder: (context) {
-                                return ViewLegalHistoryScreen(
-                                  fileDataList: state.legalHistoryDocs,
-                                  pdfFileDataList: state.legalHistoryPDFDocs,
-                                  legalHistoryTitle: state.docSubType ??
-                                      context.allocatedAccountLocalization
-                                          .legalHistoryLabelText,
-                                );
-                              },
-                            ),
-                          ).then((value) => context
-                              .read<AccountDetailsBloc>()
-                              .add(ResetStateEvent()));
+                          collectionGlobalNavigatorKey.currentState
+                              ?.push(
+                                MaterialPageRoute(
+                                  settings: RouteSettings(
+                                      name:
+                                          AppRouteNames.viewLegalHistoryScreen),
+                                  builder: (context) {
+                                    return ViewLegalHistoryScreen(
+                                      fileDataList: state.legalHistoryDocs,
+                                      pdfFileDataList:
+                                          state.legalHistoryPDFDocs,
+                                      legalHistoryTitle: state.docSubType ??
+                                          context.allocatedAccountLocalization
+                                              .legalHistoryLabelText,
+                                    );
+                                  },
+                                ),
+                              )
+                              .then((value) => context
+                                  .read<AccountDetailsBloc>()
+                                  .add(ResetStateEvent()));
                         } else if (state.status ==
                             AccountDetailStatus.legalHistoryFailure) {
                           Navigator.pop(context);
@@ -526,9 +540,11 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                         } else if (state.status ==
                             AccountDetailStatus.getStatCardSuccess) {
                           Navigator.pop(context);
-                          collectionGlobalNavigatorKey.currentState?.push(
+                          collectionGlobalNavigatorKey.currentState
+                              ?.push(
                             MaterialPageRoute(
-                              settings: RouteSettings(name: AppRouteNames.attachmentViewerScreen),
+                              settings: RouteSettings(
+                                  name: AppRouteNames.attachmentViewerScreen),
                               builder: (context) {
                                 return AttachmentViewerScreen(
                                     fileType: state.docType ?? FileType.pdf,
@@ -536,7 +552,8 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                                     fileName: state.fileName ?? "");
                               },
                             ),
-                          ).then((value) {
+                          )
+                              .then((value) {
                             context
                                 .read<AccountDetailsBloc>()
                                 .add(ResetStateEvent());
@@ -1111,16 +1128,19 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
       {required AccountDetailsDataState state}) {
     collectionGlobalNavigatorKey.currentState
         ?.push(MaterialPageRoute(
-          settings: RouteSettings(name: AppRouteNames.addContactScreen),
-          builder: (context) {
-      return AddContactScreen(
-          primaryAddressEntity: CommonUtils.getPrimaryAddressAccountDetails(
-              state
-                  .accountDetailsEntity?.borrowerDetailsEntity?.contactAddress),
-          hpaNumber: widget.hpaNumber,
-          contactNumberList: state
-              .accountDetailsEntity?.borrowerDetailsEntity?.contactNumbers);
-    })).then((value) {
+            settings: RouteSettings(name: AppRouteNames.addContactScreen),
+            builder: (context) {
+              return AddContactScreen(
+                  primaryAddressEntity:
+                      CommonUtils.getPrimaryAddressAccountDetails(state
+                          .accountDetailsEntity
+                          ?.borrowerDetailsEntity
+                          ?.contactAddress),
+                  hpaNumber: widget.hpaNumber,
+                  contactNumberList: state.accountDetailsEntity
+                      ?.borrowerDetailsEntity?.contactNumbers);
+            }))
+        .then((value) {
       if (value != null) {
         context.read<AccountDetailsBloc>().add(GetAccountDetailsEvent(
             listContactNumbers: widget.listContactNumber,
@@ -1162,7 +1182,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
       required bool? allocatedToCurrentUser,
       List<ContactNumberEntity>? listContactNumberEntity,
       List<ContactAddressEntity>? contactAddressListEntity,
-      bool? isOffline}) {
+      bool? isOffline}) async {
     switch (actionItemType) {
       case ContactActionItemType.sms:
         listOfContactNumberBottomSheet(
@@ -1291,26 +1311,25 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                   accountDetailsEntity: accountState.accountDetailsEntity);
             } else {
               Navigator.of(context).pop();
-              collectionGlobalNavigatorKey.currentState
-                  ?.push(MaterialPageRoute(
-                    settings: RouteSettings(name: AppRouteNames.aCHMandateScreen),
-                    builder: (context) {
-                return ACHMandateScreen(
-                  listAddresses: accountState.accountDetailsEntity
-                          ?.borrowerDetailsEntity?.contactAddress ??
-                      [],
-                  loanAccountNumber: widget.hpaNumber,
-                  listContactNumber: accountState.accountDetailsEntity
-                          ?.borrowerDetailsEntity?.contactNumbers ??
-                      [],
-                  installmentAmount: accountState.accountDetailsEntity
-                          ?.loanDetailsEntity?.installmentAmount ??
-                      0.0,
-                  bankAccountNumber: accountState.accountDetailsEntity
-                          ?.loanBankAccountEntity?.bankAccountNumber ??
-                      "",
-                );
-              }));
+              collectionGlobalNavigatorKey.currentState?.push(MaterialPageRoute(
+                  settings: RouteSettings(name: AppRouteNames.aCHMandateScreen),
+                  builder: (context) {
+                    return ACHMandateScreen(
+                      listAddresses: accountState.accountDetailsEntity
+                              ?.borrowerDetailsEntity?.contactAddress ??
+                          [],
+                      loanAccountNumber: widget.hpaNumber,
+                      listContactNumber: accountState.accountDetailsEntity
+                              ?.borrowerDetailsEntity?.contactNumbers ??
+                          [],
+                      installmentAmount: accountState.accountDetailsEntity
+                              ?.loanDetailsEntity?.installmentAmount ??
+                          0.0,
+                      bankAccountNumber: accountState.accountDetailsEntity
+                              ?.loanBankAccountEntity?.bankAccountNumber ??
+                          "",
+                    );
+                  }));
             }
           },
           primaryButtonTitle: (errorMessage?.isNotEmpty ?? false) ||
@@ -1445,13 +1464,13 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
   }
 
   void _openLinkedLoansPage(AccountDetailsEntity? accountDetailsEntity) {
-    collectionGlobalNavigatorKey.currentState
-        ?.push(MaterialPageRoute(
-          settings: RouteSettings(name: AppRouteNames.linkedLoanScreen),
-          builder: (context) {
-      return LinkedLoanScreen(
-          accountDetailsEntity: accountDetailsEntity ?? AccountDetailsEntity());
-    }));
+    collectionGlobalNavigatorKey.currentState?.push(MaterialPageRoute(
+        settings: RouteSettings(name: AppRouteNames.linkedLoanScreen),
+        builder: (context) {
+          return LinkedLoanScreen(
+              accountDetailsEntity:
+                  accountDetailsEntity ?? AccountDetailsEntity());
+        }));
   }
 
   bool _getIndividual(AccountDetailsEntity? accountDetailsEntity) {
@@ -1509,24 +1528,24 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
             image: AppAsset.document_failed);
         break;
       default:
-        collectionGlobalNavigatorKey.currentState
-            ?.push(MaterialPageRoute(
-               settings: RouteSettings(name: AppRouteNames.selectBankAccountScreen),
-              builder: (context) {
-          return SelectBankAccountScreen(
-            installmentAmount:
-                accountDetailsEntity?.loanDetailsEntity?.installmentAmount ??
+        collectionGlobalNavigatorKey.currentState?.push(MaterialPageRoute(
+            settings:
+                RouteSettings(name: AppRouteNames.selectBankAccountScreen),
+            builder: (context) {
+              return SelectBankAccountScreen(
+                installmentAmount: accountDetailsEntity
+                        ?.loanDetailsEntity?.installmentAmount ??
                     0.0,
-            listContactNumber: widget.listContactNumber,
-            listContactAddresses:
-                accountDetailsEntity?.borrowerDetailsEntity?.contactAddress ??
+                listContactNumber: widget.listContactNumber,
+                listContactAddresses: accountDetailsEntity
+                        ?.borrowerDetailsEntity?.contactAddress ??
                     [],
-            hpaNumber: accountDetailsEntity?.hpaNumber ?? "",
-            borrowerCoBorrowersMap:
-                _getBorrowAndCoBorrowDetails(accountDetailsEntity),
-            isIndividual: _getIndividual(accountDetailsEntity),
-          );
-        }));
+                hpaNumber: accountDetailsEntity?.hpaNumber ?? "",
+                borrowerCoBorrowersMap:
+                    _getBorrowAndCoBorrowDetails(accountDetailsEntity),
+                isIndividual: _getIndividual(accountDetailsEntity),
+              );
+            }));
         break;
     }
   }

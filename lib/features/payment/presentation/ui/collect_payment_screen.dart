@@ -253,6 +253,25 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
         });
   }
 
+  void showCollectionLoader() {
+    showDialog(
+        context: context,
+        barrierDismissible: false,
+        builder: (context) {
+          return Container(
+            key: ValueKey("k_showLoader_ImageViewWidget"),
+            color: Colors.transparent,
+            child: Center(
+              child: ImageViewWidget(
+                asset: AppAsset.circular_loader,
+                height: Constants.kSize60,
+                width: Constants.kSize60,
+              ),
+            ),
+          );
+        });
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -267,25 +286,27 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
         automaticallyImplyLeading: false,
         leadingIcon: BlocBuilder<CollectPaymentBloc, CollectPaymentDataState>(
           builder: (context, state) {
-            return  IconButton(
-          key: ValueKey("k_back_button"),
-          icon: Icon(
-            FOSIcons.back_icon,
-            size: Constants.kSize16,
-            color: Colors.black,
-            semanticLabel: "backButton",
-          ),
-          onPressed: state.showLoader == true ? null :  () {
-            // var state = context.read<RecordPtpBloc>().state;
-            // if (state.selectModeOfContact?.isNotEmpty ?? false) {
-            // _onBackButtonPopup();
-            // } else {
-            Navigator.of(context).pop();
-            // }
+            return IconButton(
+              key: ValueKey("k_back_button"),
+              icon: Icon(
+                FOSIcons.back_icon,
+                size: Constants.kSize16,
+                color: Colors.black,
+                semanticLabel: "backButton",
+              ),
+              onPressed: state.showLoader == true
+                  ? null
+                  : () {
+                      // var state = context.read<RecordPtpBloc>().state;
+                      // if (state.selectModeOfContact?.isNotEmpty ?? false) {
+                      // _onBackButtonPopup();
+                      // } else {
+                      Navigator.of(context).pop();
+                      // }
+                    },
+            );
           },
-        );
-          },
-        ) ,
+        ),
         trailingIcons: [
           IconButton(
             icon: Icon(
@@ -352,6 +373,7 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                     "${state.paymentEntity?.totalTransactionAmount ?? 0}";
                 amountToBeReturnedController.text =
                     "${state.paymentEntity?.amountToBeReturned ?? 0}";
+
                 return Stack(
                   children: [
                     Container(

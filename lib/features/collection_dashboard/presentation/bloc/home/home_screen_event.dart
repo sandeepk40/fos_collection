@@ -69,16 +69,19 @@ class CollectionInboundSyncStatusEvent extends HomeScreenEvent {
   List<Object?> get props => [status];
 }
 
-
-
 final class CheckForBroadCast extends HomeScreenEvent {
   @override
   List<Object?> get props => [];
 }
 
-
-final class SetBroadCastSeenEvent extends HomeScreenEvent{
+final class SetBroadCastSeenEvent extends HomeScreenEvent {
   SetBroadCastSeenEvent();
+  @override
+  List<Object?> get props => [];
+}
+
+final class FetchUserAccessDBEvent extends HomeScreenEvent {
+  FetchUserAccessDBEvent();
   @override
   List<Object?> get props => [];
 }

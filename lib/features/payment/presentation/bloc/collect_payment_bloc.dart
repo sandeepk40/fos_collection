@@ -2,6 +2,7 @@ import "dart:async";
 import "package:connectivity_plus/connectivity_plus.dart";
 import "package:database/collection/remote_config/remote_config_db_source_impl.dart";
 import "package:database/master/tables/bank_master.dart";
+import "package:database/user/user_access_db.dart";
 import "package:equatable/equatable.dart";
 import "package:flutter/cupertino.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
@@ -24,7 +25,10 @@ import "../../../common/master_config.dart";
 import "../../../common/services/data/respository_impl/remote_config_repository_impl.dart";
 import "../../../common/services/domain/repository/remote_config_repository.dart";
 import "../../../common/services/remote_config/remote_config_manager.dart";
+import "../../../common/user/data/models/user_info_response_model.dart";
+// import "../../../common/user/data/models/user_lmsfinnoneaccess_reponse_model.dart";
 import "../../../common/user/domain/entities/user_info_entity.dart";
+import "../../../common/user/user_info_imports.dart";
 import "../../../common/user_location/data/local/user_location_db_data_source.dart";
 import "../../../disposition/record_ptp/data/datasource/remote/record_ptp_api.dart";
 import "../../../disposition/record_ptp/data/model/record_ptp_response_model.dart";
@@ -58,6 +62,7 @@ class CollectPaymentBloc
   late UserLocationDbDataSourceImpl userLocationDbDataSourceImpl;
   late AllocatedAccountsRepository allocatedAccountsRepository;
   late RemoteConfigRepository remoteConfigRepository;
+
   int sourceOfFundCash = 0;
   int sourceOfFundCheque = 0;
   int sourceOfFundDD = 0;
@@ -68,6 +73,7 @@ class CollectPaymentBloc
       UserLocationDbDataSourceImpl? userLocationDbDataSourceImpl,
       AllocatedAccountsRepository? allocatedAccountsRepository,
       RemoteConfigRepository? remoteConfigRepository,
+      UserInfoRepository? userInfoRepository,
       SystemStatusManager? systemStatusManager})
       : super(CollectPaymentDataState()) {
     on<InitialCollectPaymentEvent>(_initialSetup);
@@ -867,7 +873,7 @@ class CollectPaymentBloc
         paymentEntity.recordPtpEntity.selectSubDispositionEntity!.name
             .contains(kDD)) {
       String confirmAccountNumber = paymentEntity.confirmAccountNumber;
-      String accountNumber = paymentEntity.accountNumber ??"";
+      String accountNumber = paymentEntity.accountNumber ?? "";
       if (confirmAccountNumber.isNotEmpty &&
           confirmAccountNumber.length > kMaxLength25) {
         isDataValid = false;
@@ -877,8 +883,7 @@ class CollectPaymentBloc
                 collectPaymentEnum: CollectPaymentEnum.confirmAccountNumber);
         listCollectionPaymentFieldError.add(collectionPaymentFieldError);
       }
-      if (accountNumber.isNotEmpty &&
-          accountNumber.length > kMaxLength25) {
+      if (accountNumber.isNotEmpty && accountNumber.length > kMaxLength25) {
         isDataValid = false;
         CollectionPaymentFieldError collectionPaymentFieldError =
             CollectionPaymentFieldError(
@@ -1109,7 +1114,6 @@ class CollectPaymentBloc
         isOffline == false) {
       isContactAdd = true;
     }
-    emit(state.copyWith(key: UniqueKey(), addContact: isContactAdd));
   }
 
   FutureOr<void> _getNetworkStatus() async {

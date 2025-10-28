@@ -1,3 +1,4 @@
+import "package:database/user/user_account_database_connector_impl.dart";
 import "package:dls/assets/app_asset.dart";
 import "package:dls/widgets/image_view/image_view_widget.dart";
 import "package:flutter/material.dart";
@@ -12,6 +13,10 @@ import "package:dls/widgets/buttons/filled_buttons/filled_button_widget.dart";
 import "package:dls/widgets/cards/deferred_card/kebab_menu_button.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "../../../../../core/constants/app_route.dart";
+import "../../../../../network/network_service.dart";
+import "../../../../common/user/data/datasource/remote/user_info_api.dart";
+import "../../../../common/user/data/models/user_info_response_model.dart";
+// import "../../../../common/user/data/models/user_lmsfinnoneaccess_reponse_model.dart";
 import "../../../../helpdesk/raise_ticket/presentation/ui/raise_a_ticket_screen.dart";
 import "../../../../common/add_address/presentation/ui/add_address_screen.dart";
 import "../../../../add_contact/add_number/presentation/ui/screens/add_contact_screen.dart";
@@ -86,6 +91,33 @@ class RecordPtpView extends StatefulWidget {
 }
 
 class _RecordPtpViewState extends State<RecordPtpView> {
+  void _showUserAccessDialog({required String userMessage}) {
+    showDialog(
+        context: context,
+        barrierDismissible: false,
+        builder: (context) {
+          return CustomDialogBoxWidget(
+            title: userMessage,
+            image: AppAsset.lead_warning,
+            isCloseButtonVisible: true,
+            onCloseButtonClick: () {
+              Navigator.of(context).pop();
+            },
+          );
+        });
+  }
+
+  String getUserMessage(bool isLmsActive, bool isFinnoneActive) {
+    if (isLmsActive == false && isFinnoneActive == false) {
+      return kUserNotInLmsFinnone;
+    } else if (isLmsActive == false) {
+      return kUserNotInLms;
+    } else if (isFinnoneActive == false) {
+      return kUserNotInFinnone;
+    }
+    return "";
+  }
+
   @override
   void initState() {
     super.initState();
@@ -162,47 +194,52 @@ class _RecordPtpViewState extends State<RecordPtpView> {
                             {
                               collectionGlobalNavigatorKey.currentState?.push(
                                   MaterialPageRoute(
-                                    settings: RouteSettings(name: AppRouteNames.dispositionHistoryScreen),
-                                    builder: (buildContext) {
-                                return BlocProvider(
-                                  create: (buildContext) =>
-                                      DispositionHistoryBloc()
-                                        ..add(IntialDataEvent(
-                                            hpaNumber: context
-                                                    .read<RecordPtpBloc>()
-                                                    .recordPtpMomEntity
-                                                    .allocatedAccountEntity
-                                                    ?.loanAccountNumber ??
-                                                "")),
-                                  child: DispositionHistoryScreen(),
-                                );
-                              }));
+                                      settings: RouteSettings(
+                                          name: AppRouteNames
+                                              .dispositionHistoryScreen),
+                                      builder: (buildContext) {
+                                        return BlocProvider(
+                                          create: (buildContext) =>
+                                              DispositionHistoryBloc()
+                                                ..add(IntialDataEvent(
+                                                    hpaNumber: context
+                                                            .read<
+                                                                RecordPtpBloc>()
+                                                            .recordPtpMomEntity
+                                                            .allocatedAccountEntity
+                                                            ?.loanAccountNumber ??
+                                                        "")),
+                                          child: DispositionHistoryScreen(),
+                                        );
+                                      }));
                               break;
                             }
                           case 1:
                             {
                               collectionGlobalNavigatorKey.currentState
                                   ?.push(MaterialPageRoute(
-                                     settings: RouteSettings(name: AppRouteNames.addContactScreen),
-                                    builder: (context) {
-                                return AddContactScreen(
-                                    primaryAddressEntity:
-                                        CommonUtils.getPrimaryAddress(state
-                                                .recordPtpEntity
-                                                ?.allocatedAccountEntity
-                                                ?.addressEntity ??
-                                            []),
-                                    hpaNumber: state
-                                            .recordPtpEntity
-                                            ?.allocatedAccountEntity
-                                            ?.loanAccountNumber ??
-                                        "",
-                                    contactNumberList: state
-                                            .recordPtpEntity
-                                            ?.allocatedAccountEntity
-                                            ?.contactNumberList ??
-                                        []);
-                              })).then((isContactAdded) {
+                                      settings: RouteSettings(
+                                          name: AppRouteNames.addContactScreen),
+                                      builder: (context) {
+                                        return AddContactScreen(
+                                            primaryAddressEntity: CommonUtils
+                                                .getPrimaryAddress(state
+                                                        .recordPtpEntity
+                                                        ?.allocatedAccountEntity
+                                                        ?.addressEntity ??
+                                                    []),
+                                            hpaNumber: state
+                                                    .recordPtpEntity
+                                                    ?.allocatedAccountEntity
+                                                    ?.loanAccountNumber ??
+                                                "",
+                                            contactNumberList: state
+                                                    .recordPtpEntity
+                                                    ?.allocatedAccountEntity
+                                                    ?.contactNumberList ??
+                                                []);
+                                      }))
+                                  .then((isContactAdded) {
                                 if (isContactAdded != null) {
                                   context.read<RecordPtpBloc>().add(
                                       UpdateAddContactAddressEvent(
@@ -213,34 +250,40 @@ class _RecordPtpViewState extends State<RecordPtpView> {
                             }
                             break;
                           case 2:
-                            collectionGlobalNavigatorKey.currentState?.push(
-                                MaterialPageRoute(
-                                   settings: RouteSettings(name: AppRouteNames.addAddressScreen),
-                                  builder: (buildContext) {
-                              return AddAddressScreen(
-                                addressType: CommonUtils.getAddressTypeNotAdded(
-                                    state
-                                            .recordPtpEntity
-                                            ?.allocatedAccountEntity
-                                            ?.addressEntity ??
-                                        []),
-                                phoneNumber:
-                                    CommonUtils.getPrimaryContactNumber(state
-                                            .recordPtpEntity
-                                            ?.allocatedAccountEntity
-                                            ?.contactNumberList ??
-                                        []),
-                                hpaNumber: widget.hpaNumber,
-                                clusterId: state.recordPtpEntity
-                                        ?.allocatedAccountEntity?.clusterId ??
-                                    "",
-                                email: state
-                                        .recordPtpEntity
-                                        ?.allocatedAccountEntity
-                                        ?.customerEmail ??
-                                    "",
-                              );
-                            })).then((addAdressEntity) {
+                            collectionGlobalNavigatorKey.currentState
+                                ?.push(MaterialPageRoute(
+                                    settings: RouteSettings(
+                                        name: AppRouteNames.addAddressScreen),
+                                    builder: (buildContext) {
+                                      return AddAddressScreen(
+                                        addressType:
+                                            CommonUtils.getAddressTypeNotAdded(
+                                                state
+                                                        .recordPtpEntity
+                                                        ?.allocatedAccountEntity
+                                                        ?.addressEntity ??
+                                                    []),
+                                        phoneNumber:
+                                            CommonUtils.getPrimaryContactNumber(
+                                                state
+                                                        .recordPtpEntity
+                                                        ?.allocatedAccountEntity
+                                                        ?.contactNumberList ??
+                                                    []),
+                                        hpaNumber: widget.hpaNumber,
+                                        clusterId: state
+                                                .recordPtpEntity
+                                                ?.allocatedAccountEntity
+                                                ?.clusterId ??
+                                            "",
+                                        email: state
+                                                .recordPtpEntity
+                                                ?.allocatedAccountEntity
+                                                ?.customerEmail ??
+                                            "",
+                                      );
+                                    }))
+                                .then((addAdressEntity) {
                               if (addAdressEntity != null) {
                                 context.read<RecordPtpBloc>().add(
                                     UpdateAddContactAddressEvent(
@@ -251,12 +294,14 @@ class _RecordPtpViewState extends State<RecordPtpView> {
                             break;
                           case 3:
                             {
-                              collectionGlobalNavigatorKey.currentState
-                                  ?.push(MaterialPageRoute(
-                                     settings: RouteSettings(name: AppRouteNames.raiseATicketScreen),
-                                    builder: (context) {
-                                return RaiseATicketScreen();
-                              }));
+                              collectionGlobalNavigatorKey.currentState?.push(
+                                  MaterialPageRoute(
+                                      settings: RouteSettings(
+                                          name:
+                                              AppRouteNames.raiseATicketScreen),
+                                      builder: (context) {
+                                        return RaiseATicketScreen();
+                                      }));
                             }
                             break;
                         }
@@ -271,6 +316,10 @@ class _RecordPtpViewState extends State<RecordPtpView> {
         listener: (context, state) {
           if (state.recordPtpMomAlert != null) {
             _recordDialogPopup(state.recordPtpMomAlert!);
+          }
+          if ((state.isLmsActive == false || state.isFinnoneActive == false) &&
+              state.showAcessPopup == true) {
+            _showUserAccessDialog(userMessage: state.userAccessMessage ?? "");
           }
           if (state.showMessage != null) {
             CommonUtils.showSnackBar(state.showMessage.toString(), context);
@@ -437,27 +486,30 @@ class _RecordPtpViewState extends State<RecordPtpView> {
                                     onAddNumber: () {
                                       collectionGlobalNavigatorKey.currentState
                                           ?.push(MaterialPageRoute(
-                                             settings: RouteSettings(name: AppRouteNames.addContactScreen),
+                                              settings: RouteSettings(
+                                                  name: AppRouteNames
+                                                      .addContactScreen),
                                               builder: (context) {
-                                        return AddContactScreen(
-                                          primaryAddressEntity: CommonUtils
-                                              .getPrimaryAddress(state
-                                                      .recordPtpEntity
-                                                      ?.allocatedAccountEntity
-                                                      ?.addressEntity ??
-                                                  []),
-                                          hpaNumber: state
-                                                  .recordPtpEntity
-                                                  ?.allocatedAccountEntity
-                                                  ?.loanAccountNumber ??
-                                              "",
-                                          contactNumberList: state
-                                                  .recordPtpEntity
-                                                  ?.allocatedAccountEntity
-                                                  ?.contactNumberList ??
-                                              [],
-                                        );
-                                      })).then((isContactAdded) {
+                                                return AddContactScreen(
+                                                  primaryAddressEntity: CommonUtils
+                                                      .getPrimaryAddress(state
+                                                              .recordPtpEntity
+                                                              ?.allocatedAccountEntity
+                                                              ?.addressEntity ??
+                                                          []),
+                                                  hpaNumber: state
+                                                          .recordPtpEntity
+                                                          ?.allocatedAccountEntity
+                                                          ?.loanAccountNumber ??
+                                                      "",
+                                                  contactNumberList: state
+                                                          .recordPtpEntity
+                                                          ?.allocatedAccountEntity
+                                                          ?.contactNumberList ??
+                                                      [],
+                                                );
+                                              }))
+                                          .then((isContactAdded) {
                                         if (isContactAdded != null) {
                                           context.read<RecordPtpBloc>().add(
                                               UpdateAddContactAddressEvent(
@@ -481,7 +533,7 @@ class _RecordPtpViewState extends State<RecordPtpView> {
                           bottom: Constants.kPadding20),
                       child: BlocBuilder<RecordPtpBloc, RecordPtpDataState>(
                         builder: (context, state) {
-                                                    bool? isShowSubmit =
+                          bool? isShowSubmit =
                               state.recordPtpEntity?.isSubmitEnable == true
                                   ? state.recordPtpEntity?.isSubmitEnable
                                   : state.submitButtonEnable;
@@ -518,16 +570,38 @@ class _RecordPtpViewState extends State<RecordPtpView> {
                                         break;
                                       case kProceed:
                                         if (disposition == kSendPaymentLink) {
+                                          if (state.isFinnoneActive == false) {
+                                            _showUserAccessDialog(
+                                                userMessage: getUserMessage(
+                                                    state.isLmsActive!,
+                                                    state.isFinnoneActive!));
+                                            break;
+                                          }
                                           widget.recordPtpScreenActions
                                               ?.paymentLinkANavigation(
                                                   recordPtpEntity);
                                         } else if (disposition ==
                                             kCollectPayment) {
-                                          context.read<RecordPtpBloc>().add(
-                                              RecordPtpCollectPaymentProceedEvent());
+                                          if (state.isLmsActive == true &&
+                                              state.isFinnoneActive == true) {
+                                            context.read<RecordPtpBloc>().add(
+                                                RecordPtpCollectPaymentProceedEvent());
+                                          } else {
+                                            _showUserAccessDialog(
+                                                userMessage: getUserMessage(
+                                                    state.isLmsActive!,
+                                                    state.isFinnoneActive!));
+                                          }
                                         }
                                         break;
                                       default:
+                                        if (state.isFinnoneActive == false) {
+                                          _showUserAccessDialog(
+                                              userMessage: getUserMessage(
+                                                  state.isLmsActive!,
+                                                  state.isFinnoneActive!));
+                                          break;
+                                        }
                                         context.read<RecordPtpBloc>().add(
                                             RecordPtpFieldSubmitEvent(
                                                 hpaNumber: hpaNo ?? ""));

@@ -80,6 +80,8 @@ UserData _$UserDataFromJson(Map<String, dynamic> json) => UserData(
       active: json['active'] as String? ?? 'A',
       endDate: json['endDate'] as String? ?? '',
       isConsentRequired: json['isConsentRequired'] as bool? ?? true,
+      isLmsActive: json['isLmsActive'] as bool? ?? false,
+      isFinoneActive: json['isFinoneActive'] as bool? ?? false,
     );
 
 Map<String, dynamic> _$UserDataToJson(UserData instance) => <String, dynamic>{
@@ -95,4 +97,6 @@ Map<String, dynamic> _$UserDataToJson(UserData instance) => <String, dynamic>{
       'endDate': instance.endDate,
       'active': instance.active,
       'operationCategory': instance.operationCategory,
+      'isLmsActive': instance.isLmsActive,
+      'isFinoneActive': instance.isFinoneActive,
     };

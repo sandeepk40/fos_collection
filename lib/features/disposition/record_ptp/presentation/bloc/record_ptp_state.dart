@@ -1,25 +1,28 @@
 part of "record_ptp_bloc.dart";
 
 final class RecordPtpDataState extends Equatable {
-  RecordPtpDataState({
-    this.ptpMomState = RecordPtpStateStatus.initial,
-    this.recordPtpEntity,
-    this.fieldError,
-    this.showMessage,
-    this.showLoader,
-    this.submitButtonEnable,
-    this.recordPtpMomAlert,
-    this.collectPaymentScreenNavigation = false,
-    this.stateCounter = 0,
-    this.restriction,
-    this.isUnDepositedPayments = false,
-    this.unDepositedPaymentsErrMsg,
-    this.isAddNumber,
-    this.isAddAddress,
-    this.userInfoEntity,
-    this.isOffline,
-    this.key,
-  });
+  RecordPtpDataState(
+      {this.ptpMomState = RecordPtpStateStatus.initial,
+      this.recordPtpEntity,
+      this.fieldError,
+      this.showMessage,
+      this.showLoader,
+      this.submitButtonEnable,
+      this.recordPtpMomAlert,
+      this.collectPaymentScreenNavigation = false,
+      this.stateCounter = 0,
+      this.restriction,
+      this.isUnDepositedPayments = false,
+      this.unDepositedPaymentsErrMsg,
+      this.isAddNumber,
+      this.isAddAddress,
+      this.userInfoEntity,
+      this.isOffline,
+      this.isLmsActive,
+      this.isFinnoneActive,
+      this.userAccessMessage,
+      this.showAcessPopup,
+      this.key});
 
   final RecordPtpStateStatus ptpMomState;
   final RecordPtpEntity? recordPtpEntity;
@@ -38,26 +41,36 @@ final class RecordPtpDataState extends Equatable {
   UserInfoEntity? userInfoEntity;
   final bool? isAddAddress;
   final bool? isOffline;
+  bool? isLmsActive;
+  bool? isFinnoneActive;
+  String? userAccessMessage;
+  bool? showAcessPopup;
+
   Key? key;
 
-  RecordPtpDataState copyWith(
-      {Key? key,
-      RecordPtpEntity? recordPtpEntity,
-      PtpMomFieldError? fieldError,
-      bool? showLoader,
-      String? showMessage,
-      bool? submitButtonEnable,
-      RecordPtpAlert? recordPtpMomAlert,
-      RecordPtpStateStatus? ptpMomState,
-      bool? collectPaymentScreenNavigation,
-      List<RestrictionType>? restriction,
-      bool? isUnDepositedPayments,
-      String? unDepositedPaymentsErrMsg,
-      bool? isAddNumber,
-      bool? isAddAddress,
-      UserInfoEntity? userInfoEntity,
-      bool? isOffline,
-      int? stateCounter}) {
+  RecordPtpDataState copyWith({
+    Key? key,
+    RecordPtpEntity? recordPtpEntity,
+    PtpMomFieldError? fieldError,
+    bool? showLoader,
+    String? showMessage,
+    bool? submitButtonEnable,
+    RecordPtpAlert? recordPtpMomAlert,
+    RecordPtpStateStatus? ptpMomState,
+    bool? collectPaymentScreenNavigation,
+    List<RestrictionType>? restriction,
+    bool? isUnDepositedPayments,
+    String? unDepositedPaymentsErrMsg,
+    bool? isAddNumber,
+    bool? isAddAddress,
+    UserInfoEntity? userInfoEntity,
+    bool? isOffline,
+    int? stateCounter,
+    bool? isLmsActive,
+    bool? isFinnoneActive,
+    String? userAccessMessage,
+    bool? showAccessPopup,
+  }) {
     return RecordPtpDataState(
       key: key ?? this.key,
       ptpMomState: ptpMomState ?? this.ptpMomState,
@@ -77,6 +90,10 @@ final class RecordPtpDataState extends Equatable {
       isOffline: isOffline ?? this.isOffline,
       userInfoEntity: userInfoEntity ?? this.userInfoEntity,
       restriction: restriction ?? null,
+      isLmsActive: isLmsActive ?? true,
+      isFinnoneActive: isFinnoneActive ?? true,
+      userAccessMessage: userAccessMessage ?? "",
+      showAcessPopup: showAccessPopup ?? false,
     );
   }
 
@@ -97,6 +114,10 @@ final class RecordPtpDataState extends Equatable {
         isOffline,
         userInfoEntity,
         submitButtonEnable,
+        isLmsActive,
+        isFinnoneActive,
+        userAccessMessage,
+        showAcessPopup,
         key,
       ];
 }

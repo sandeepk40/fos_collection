@@ -1,3 +1,4 @@
+import "package:database/user/user_access_db.dart";
 import "package:database/user/user_account_database_connector.dart";
 import "package:database/user/user_account_database_connector_impl.dart";
 import "package:database/user/user_profile_db.dart";
@@ -9,11 +10,13 @@ import "package:realm/realm.dart";
 import "package:storage/storage.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
+import "../../../../../core/utils/user_session_info.dart";
 import "../../../../../network/network_service.dart";
 import "../../domain/entities/user_info_entity.dart";
 import "../../domain/repository/user_info_repository.dart";
 import "../../domain/user_info_enum_extensions.dart";
 import "../datasource/remote/user_info_api.dart";
+import "../models/user_access_reponse_model.dart";
 import "../models/user_info_response_model.dart";
 import "package:storage/storage_manager.dart";
 
@@ -96,6 +99,7 @@ class UserInfoRepositoryImpl extends UserInfoRepository {
                   endDate: userData?.endDate ?? "",
                   userAccessType: userAccessType,
                   reporteesList: modelMapToDB(reporteesList));
+
           if (!userProfileData) {
             return Result.apiFailure(kUserDataStorageFailure);
           }
@@ -239,5 +243,40 @@ class UserInfoRepositoryImpl extends UserInfoRepository {
     return dbModels
         .map((e) => Reportee(sapCode: e.sapCode, userName: e.userName))
         .toList();
+  }
+
+  UserAccessDB? storeUserAccessToDB({required UserAccessResponseModel data}) {
+    return _userAccountDatabaseConnector.storeUserAccessToDatabase(
+        userId: data.data?.userId ?? "",
+        lmsAccess: data.data?.isLmsActive ?? true,
+        finnoneAccess: data.data?.isFinnoneActive ?? true);
+  }
+
+  Future<UserAccessDB> fetchUserAccessDB() async {
+    return _userAccountDatabaseConnector.getUserAccessInfo();
+  }
+
+  @override
+  Future<Result<UserAccessDB?>> fetchUserLmsFinnoneAccess() async {
+    if (await networkInfo?.isInternetAvailable() == false) {
+      return Result.success(_userAccountDatabaseConnector.getUserAccessInfo());
+    }
+
+    try {
+      UserAccessResponseModel response =
+          await _userInfoApi.fetchUserLmsFinnoneAccessData(
+        userId: UserSessionInfo().userInfoEntity.empCode ?? "",
+      );
+
+      switch (checkResponseStatus(response.status)) {
+        case APIStatus.success:
+          UserAccessDB? userAccessDB = storeUserAccessToDB(data: response);
+          return Result.success(userAccessDB);
+        case APIStatus.failure:
+          return Result.failure(response.errorResponse);
+      }
+    } catch (e) {
+      return Result.apiFailure(e);
+    }
   }
 }

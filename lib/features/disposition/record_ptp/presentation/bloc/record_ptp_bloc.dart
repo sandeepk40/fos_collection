@@ -3,6 +3,8 @@ import "package:bloc/bloc.dart";
 import "package:connectivity_plus/connectivity_plus.dart";
 import "package:database/collection/data_sync/ptp_mom_master_data_db_source_impl.dart";
 import "package:database/collection/undeposited_payments/undeposited_payments_db_source_impl.dart";
+import "package:database/user/user_access_db.dart";
+import "package:database/user/user_account_database_connector_impl.dart";
 import "package:dls/assets/app_asset.dart";
 import "package:equatable/equatable.dart";
 import "package:firebase_crashlytics/firebase_crashlytics.dart";
@@ -33,7 +35,12 @@ import "../../../../common/account/domain/repositories/allocated_accounts_reposi
 import "../../../../common/master_config.dart";
 import "../../../../common/services/data/respository_impl/remote_config_repository_impl.dart";
 import "../../../../common/services/domain/repository/remote_config_repository.dart";
+import "../../../../common/user/data/datasource/remote/user_info_api.dart";
+import "../../../../common/user/data/models/user_info_response_model.dart";
+// import "../../../../common/user/data/models/user_lmsfinnoneaccess_reponse_model.dart";
+import "../../../../common/user/data/repository_impl/user_info_repository_impl.dart";
 import "../../../../common/user/domain/entities/user_info_entity.dart";
+import "../../../../common/user/domain/repository/user_info_repository.dart";
 import "../../../../common/user_location/data/local/user_location_db_data_source.dart";
 import "../../../../data_sync/inbound/data/repository_impl/config_master_data_repository_impl.dart";
 import "../../../../data_sync/inbound/data/repository_impl/record_ptp_master_data_repository_impl.dart";
@@ -104,10 +111,13 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
   PtpMomFieldError? fieldError;
   UserInfoEntity? userInfoEntity;
   int counter = 0;
+  bool isLmsActive = true;
+  bool isFinnoneActive = true;
   late SystemStatusManager systemStatusManager;
   late ConfigMasterDataRepository configMasterDataRepository;
   late UserLocationDbDataSourceImpl userLocationDbDataSourceImpl;
   late RemoteConfigRepository remoteConfigRepository;
+  late UserInfoRepository userInfoRepository;
 
   RecordPtpBloc({
     RecordPtpRepositoryManager? recordPtpMomRepository,
@@ -120,6 +130,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     UserLocationDbDataSourceImpl? userLocationDbDataSourceImpl,
     ConfigMasterDataRepository? configMasterDataRepository,
     RemoteConfigRepository? remoteConfigRepository,
+    UserInfoRepository? userInfoRepository,
   }) : super(RecordPtpDataState()) {
     userInfoEntity = UserSessionInfo().userInfoEntity;
     state.userInfoEntity = userInfoEntity;
@@ -137,6 +148,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
         RecordPtpRepositoryManagerImpl(
             networkInfo: NetworkConnectivityInfo(),
             recordPtpMomApi: RecordPtpApi(CollectionNetworkClient().dio));
+    this.userInfoRepository = userInfoRepository ?? UserInfoRepositoryImpl();
     this.accountDetailsRepository = accountDetailsRepository ??
         AccountDetailsRepositoryImpl(
             accountListingDbDataSource: AllocatedAccountsDbDataSourceImpl(),
@@ -295,6 +307,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
       recordPtpMomEntity.selectedVehicleSeenOption = "";
       recordPtpMomEntity.dispositionEntities =
           result.data.dispositionDataEntity;
+
       recordPtpMomEntity.subDispositionEntities = recordPtpMomEntity
           .dispositionEntities
           .map((e) => e.subDispositionDataEntity)
@@ -358,6 +371,35 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
   FutureOr<void> _getAllocatedAccounts(
       GetAllocatedAccountEvent event, Emitter<RecordPtpDataState> emit) async {
     UserInfoEntity userInfoEntity = UserSessionInfo().userInfoEntity;
+    try {
+      Result<UserAccessDB?> collectionOperationAccessResult =
+          await userInfoRepository.fetchUserLmsFinnoneAccess();
+
+      final UserAccessDB userAccessDB =
+          await userInfoRepository.fetchUserAccessDB();
+
+      final bool lmsActive = userAccessDB.isLmsActive;
+      final bool finnoneActive = userAccessDB.isFinoneActive;
+
+      isLmsActive = lmsActive;
+      isFinnoneActive = finnoneActive;
+
+      String userMessage = getUserMessage(lmsActive, finnoneActive);
+
+      emit(state.copyWith(
+        isLmsActive: isLmsActive,
+        isFinnoneActive: isFinnoneActive,
+        userAccessMessage: userMessage,
+        showAccessPopup: true,
+      ));
+    } catch (e) {
+      emit(state.copyWith(
+        isLmsActive: true,
+        isFinnoneActive: true,
+        userAccessMessage: "",
+        showAccessPopup: false,
+      ));
+    }
 
     recordPtpMomEntity.userId = await storage.getItem(key: userID);
     recordPtpMomEntity.selectAddressEntity = null;
@@ -1510,15 +1552,19 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     final contactNumberList = _getContacts();
     _getContactNumberText(contactNumberList);
     return RecordPtpDataState(
-        stateCounter: uniqueStateCounter(),
-        recordPtpEntity: recordPtpMomEntity,
-        ptpMomState: RecordPtpStateStatus.updateField,
-        fieldError: fieldError,
-        showLoader: isShowLoader,
-        isAddNumber: _isAddContactNumber(),
-        isAddAddress: _isAddAddress(),
-        userInfoEntity: userInfoEntity,
-        isOffline: recordPtpMomEntity.isOffline);
+      stateCounter: uniqueStateCounter(),
+      recordPtpEntity: recordPtpMomEntity,
+      ptpMomState: RecordPtpStateStatus.updateField,
+      fieldError: fieldError,
+      showLoader: isShowLoader,
+      isAddNumber: _isAddContactNumber(),
+      isAddAddress: _isAddAddress(),
+      userInfoEntity: userInfoEntity,
+      isOffline: recordPtpMomEntity.isOffline,
+      isFinnoneActive: isFinnoneActive,
+      isLmsActive: isLmsActive,
+      showAcessPopup: false,
+    );
   }
 
   FutureOr<void> _restrictNonDigitalPayment(emit) async {
@@ -1592,6 +1638,17 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
       errorMessage = kChequeDdDueDayErrorMessage(chequeDdDueDayMaxLimit);
     }
     return errorMessage;
+  }
+
+  String getUserMessage(bool isLmsActive, bool isFinnoneActive) {
+    if (isLmsActive == false && isFinnoneActive == false) {
+      return kUserNotInLmsFinnone;
+    } else if (isLmsActive == false) {
+      return kUserNotInLms;
+    } else if (isFinnoneActive == false) {
+      return kUserNotInFinnone;
+    }
+    return "";
   }
 }
 

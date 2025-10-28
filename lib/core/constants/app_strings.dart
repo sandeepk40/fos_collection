@@ -137,6 +137,13 @@ const String clearAll = "Clear all";
 const String kSubmit = "Submit";
 const String kVisit = "Visit";
 
+//User Restriction Message
+const String kUserNotInFinnone =
+    "Onboarding issue detected - user not onboarded in Finn-One. Please contact the IGA team for assistance";
+const String kUserNotInLms =
+    "Onboarding issue detected - user not onboarded in LMS++. Please contact the IGA team for assistance";
+const String kUserNotInLmsFinnone =
+    "Onboarding issue detected - user not onboarded in Finn-one and LMS++. Please contact the IGA team for assistance";
 // Action for launcher
 const String kPhoneCallAction = "tel://";
 // common_utils

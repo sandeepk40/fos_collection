@@ -277,12 +277,12 @@ void main() {
 
     final textField =
         find.byType(OutlinedTextFieldWidgetV2, skipOffstage: false);
-    expect(textField, findsOneWidget);
+    expect(textField, findsNWidgets(5));
     // Tap on Submit button
-    await tester.tap(textField, warnIfMissed: false);
+    await tester.tap(textField.first, warnIfMissed: false);
     await tester.pumpAndSettle();
     expect(find.byType(OverDueDetailWidget), findsOneWidget);
-    await tester.tap(textField, warnIfMissed: false);
+    await tester.tap(textField.first, warnIfMissed: false);
   });
   testWidgets("Collect Payment select contact number tap State",
       (WidgetTester tester) async {

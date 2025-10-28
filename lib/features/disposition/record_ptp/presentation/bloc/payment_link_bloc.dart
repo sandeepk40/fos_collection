@@ -11,6 +11,8 @@ import "../../../../common/account/data/datasource/local/allocated_accounts_db_d
 import "../../../../common/account/data/datasource/remote/allocated_account_api.dart";
 import "../../../../common/account/data/repository_imp/allocated_accounts_repository_impl.dart";
 import "../../../../common/account/domain/repositories/allocated_accounts_repository.dart";
+import "../../../../payment/presentation/bloc/collect_payment_bloc.dart";
+import "../../domain/entities/quick_pay_entity.dart";
 import "record_ptp_bloc.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
@@ -92,20 +94,52 @@ class PaymentLinkBloc extends Bloc<PaymentLinkEvent, PaymentLinkDataState> {
   FutureOr<void> _initialSetup(
       InitialPaymentLinkEvent event, Emitter<PaymentLinkDataState> emit) async {
     ptpEntity = event.recordPtpEntity;
+    ptpEntity?.quickPayData = null;
     emit(state.copyWith(
         key: UniqueKey(),
         isAddNumber: await _isAddContactNumber(),
-        isSubmitEnable: validateContact(),
+        isSubmitEnable: validateContact() && validateFields(),
         ptpEntity: ptpEntity));
   }
 
   FutureOr<void> _getFieldChange(PaymentLinkFieldChangeEvent event,
       Emitter<PaymentLinkDataState> emit) async {
+    ptpEntity?.quickPayData ??= QuickPayData(
+      hpaNo: ptpEntity?.allocatedAccountEntity?.loanAccountNumber ?? "",
+      phoneNumber: ptpEntity?.primaryContactNo ?? "",
+      penalCharges: 0.0,
+      crcAmount: 0.0,
+      emiAmount: 0.0,
+    );
     ptpEntity?.selectedPhoneIndex = event.selectedContactNumberIndex;
+
     _getContactNumberText();
+    if (ptpEntity
+            ?.allocatedAccountEntity
+            ?.contactNumberList?[ptpEntity?.selectedPhoneIndex ?? 0]
+            .phoneNumber !=
+        null) {
+      ptpEntity?.quickPayData?.phoneNumber =
+          CommonUtils.getPrimaryContactNumber(state
+                  .recordPtpEntity?.allocatedAccountEntity?.contactNumberList ??
+              []);
+    }
+    if (ptpEntity?.allocatedAccountEntity?.loanAccountNumber != null) {
+      ptpEntity?.quickPayData?.hpaNo =
+          ptpEntity!.allocatedAccountEntity!.loanAccountNumber;
+    }
+    if (event.afcAmount != null) {
+      ptpEntity?.quickPayData?.penalCharges = event.afcAmount ?? 0;
+    }
+    if (event.craAmount != null) {
+      ptpEntity?.quickPayData?.crcAmount = event.craAmount ?? 0;
+    }
+    if (event.installmentAmount != null) {
+      ptpEntity?.quickPayData?.emiAmount = event.installmentAmount ?? 0;
+    }
     emit(state.copyWith(
         key: UniqueKey(),
-        isSubmitEnable: validateContact(),
+        isSubmitEnable: validateContact() && validateFields(),
         isAddNumber: await _isAddContactNumber(),
         ptpEntity: ptpEntity));
   }
@@ -123,11 +157,11 @@ class PaymentLinkBloc extends Bloc<PaymentLinkEvent, PaymentLinkDataState> {
     emit(state.copyWith(showLoader: true));
     if (ptpEntity?.selectModeOfContact == kVisit &&
         (ptpEntity?.longitude == null || ptpEntity?.latitude == null)) {
-     final position = await CommonUtils.getCurrentPosition();
-     if (position != null) {
-          ptpEntity?.latitude = position.latitude;
-          ptpEntity?.longitude = position.longitude;
-        }
+      final position = await CommonUtils.getCurrentPosition();
+      if (position != null) {
+        ptpEntity?.latitude = position.latitude;
+        ptpEntity?.longitude = position.longitude;
+      }
     }
     final Result<RecordPtpResponseModel> result =
         await recordPtpMomRepository.recordPtpMom(recordPtpEntity: ptpEntity);
@@ -201,6 +235,30 @@ class PaymentLinkBloc extends Bloc<PaymentLinkEvent, PaymentLinkDataState> {
       return true;
     }
     return false;
+  }
+
+  bool validateFields() {
+    final afcAmount = ptpEntity!.quickPayData!.penalCharges;
+    final craAmount = ptpEntity!.quickPayData!.crcAmount;
+    final installmentAmount = ptpEntity!.quickPayData!.emiAmount;
+    final amountNotZero =
+        afcAmount > 0 || craAmount > 0 || installmentAmount > 0;
+    final afcAmountFilled = (ptpEntity?.quickPayData?.penalCharges != null &&
+        ptpEntity!.quickPayData!.penalCharges <=
+            (state.recordPtpEntity?.allocatedAccountEntity?.aic ?? 0));
+    final craAmountFilled = (ptpEntity?.quickPayData?.crcAmount != null &&
+        ptpEntity!.quickPayData!.crcAmount <=
+            (state.recordPtpEntity?.allocatedAccountEntity
+                    ?.chequeReturnCharges ??
+                0));
+    final installmentAmountFilled =
+        (ptpEntity?.quickPayData?.emiAmount != null &&
+            ptpEntity!.quickPayData!.emiAmount >= 0);
+
+    return afcAmountFilled &&
+        craAmountFilled &&
+        installmentAmountFilled &&
+        amountNotZero;
   }
 
   FutureOr<void> _getNetworkStatus() async {

@@ -156,6 +156,7 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
       var is3BrokenPTP =
           accountListingReqModel?.additionalFilterAttributes?[kIs3BrokenPTP];
       String? sortOrder = AllocatedAccountsConstants.sortOrderMap[valueSortBy];
+
       AllocatedAccountRespModel response =
           await _allocatedAccountApi.fetchAllocatedAccounts(
         pageNumber: accountListingReqModel?.pageNumber,

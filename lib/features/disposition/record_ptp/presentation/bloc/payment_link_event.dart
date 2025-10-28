@@ -6,11 +6,25 @@ sealed class PaymentLinkEvent extends Equatable {
 }
 
 final class PaymentLinkFieldChangeEvent extends PaymentLinkEvent {
-  PaymentLinkFieldChangeEvent({this.selectedContactNumberIndex});
+  PaymentLinkFieldChangeEvent({
+    this.selectedContactNumberIndex,
+    this.afcAmount,
+    this.installmentAmount,
+    this.craAmount,
+  });
   final int? selectedContactNumberIndex;
 
+  double? afcAmount;
+  double? installmentAmount;
+  double? craAmount;
+
   @override
-  List<Object?> get props => [selectedContactNumberIndex];
+  List<Object?> get props => [
+        selectedContactNumberIndex,
+        afcAmount,
+        installmentAmount,
+        craAmount,
+      ];
 }
 
 final class InitialPaymentLinkEvent extends PaymentLinkEvent {

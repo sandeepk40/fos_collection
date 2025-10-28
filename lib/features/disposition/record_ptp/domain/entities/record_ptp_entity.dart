@@ -11,6 +11,7 @@ import "../../../../data_sync/inbound/domain/entities/ptp_mom_master_data_offlin
 import "../../../../data_sync/outbound/data/models/record_ptp_request_mapper.dart";
 import "../../../../payment/domain/entities/transaction_type_entity.dart";
 import "media_upload_entity.dart";
+import "quick_pay_entity.dart";
 import "record_ptp_enums.dart";
 import "package:image_picker/image_picker.dart";
 import "package:collection/collection.dart";
@@ -93,6 +94,8 @@ class RecordPtpEntity with EquatableMixin {
     this.primaryContactNo = "",
     this.isUserResigned = false,
     this.isSme = false,
+    this.afcAmount,
+    this.quickPayData,
   });
 
   AllocatedAccountEntity? allocatedAccountEntity;
@@ -171,6 +174,8 @@ class RecordPtpEntity with EquatableMixin {
   bool isContactUnverified;
   String primaryContactNo;
   bool? isSme;
+  double? afcAmount;
+  QuickPayData? quickPayData;
 
   @override
   List<Object?> get props => [
@@ -245,6 +250,8 @@ class RecordPtpEntity with EquatableMixin {
         isContactUnverified,
         primaryContactNo,
         isSme,
+        afcAmount,
+        quickPayData,
       ];
 
   RecordPtpWhichForm? whichFormCase() {
@@ -751,12 +758,18 @@ class RecordPtpEntity with EquatableMixin {
         }
         break;
       case RecordPtpWhichForm.sendPaymentLinkCall:
+        if (quickPayData != null) {
+          data[RecordPtpRequestMapper.quickPayData] = quickPayData!.toJson();
+        }
         break;
       case RecordPtpWhichForm.sendPaymentLinkVisit:
         data[RecordPtpRequestMapper.personContacted] =
             selectPersonContactedEntity?.name ?? "";
         data[RecordPtpRequestMapper.isVehicleSeen] =
             selectedVehicleSeenOption == kYes ? true : false;
+        if (quickPayData != null) {
+          data[RecordPtpRequestMapper.quickPayData] = quickPayData!.toJson();
+        }
         if (selectedVehicleSeenOption == kYes) {
           data[RecordPtpRequestMapper.vehicleIsWith] =
               selectVehicleWithEntity?.name ?? "";

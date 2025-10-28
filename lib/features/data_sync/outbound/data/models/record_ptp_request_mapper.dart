@@ -6,6 +6,7 @@ import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/utils/common_utils.dart";
 import "../../../../../core/utils/file_handler/file_handler.dart";
 import "../../../../disposition/record_ptp/domain/entities/media_upload_entity.dart";
+import "../../../../disposition/record_ptp/domain/entities/quick_pay_entity.dart";
 import "../../../../disposition/record_ptp/domain/entities/record_ptp_entity.dart";
 
 class RecordPtpRequestMapper {
@@ -66,6 +67,7 @@ class RecordPtpRequestMapper {
   static const String isContactUnverified = "isContactUnverified";
   static const String primaryContactNo = "primaryContactNo";
   static const String isSme = "isSme";
+  static const String quickPayData = "quickPayData";
 
   Future<Map<String, dynamic>> toJson({required RecordPtpDB dbModel}) async {
     Map<String, dynamic> data = {
@@ -175,6 +177,11 @@ class RecordPtpRequestMapper {
     data[transactionDetails] = _createTransactionDetails(
         transactionDetails: dbModel.transactionDetails);
 
+    if (dbModel.quickPayData != null) {
+      data[quickPayData] =
+          _createQuickPayData(quickPayData: dbModel.quickPayData);
+    }
+
     var vehicleInsuranceImageList =
         _createUploadFileRecords(fileRecords: dbModel.vehicleInsuranceImages);
     data[vehicleInsuranceImageData] = vehicleInsuranceImageList;
@@ -204,6 +211,19 @@ class RecordPtpRequestMapper {
               transactionAmount: e.transactionAmount,
             })
         .toList();
+  }
+
+  Map<String, dynamic>? _createQuickPayData({
+    required QuickPayData? quickPayData,
+  }) {
+    if (quickPayData == null) return null;
+    return {
+      "hpaNo": quickPayData.hpaNo,
+      "phoneNumber": quickPayData.phoneNumber,
+      "penalCharges": quickPayData.penalCharges,
+      "crcAmount": quickPayData.crcAmount,
+      "emiAmount": quickPayData.emiAmount,
+    };
   }
 
   List<Map<String, dynamic>> _createUploadFileRecords(
@@ -294,6 +314,20 @@ class RecordPtpRequestMapper {
           fileHandler: fileHandler);
     }
 
+    QuickPayData? quickPayDataObj;
+    var quickPayMap = json[quickPayData] as Map<String, dynamic>?;
+
+    if (quickPayMap != null) {
+      quickPayDataObj = QuickPayData(
+        
+        quickPayMap["hpaNo"] as String,
+        quickPayMap["phoneNumber"] as String,
+        (quickPayMap["penalCharges"] as num?)?.toDouble() ?? 0.0,
+        (quickPayMap["crcAmount"] as num?)?.toDouble() ?? 0.0,
+        (quickPayMap["emiAmount"] as num?)?.toDouble() ?? 0.0,
+      );
+    }
+
     return RecordPtpDB(
       ObjectId().toString(),
       primaryContactNo: json[primaryContactNo],
@@ -342,6 +376,7 @@ class RecordPtpRequestMapper {
       isSupervisor: json[isSupervisor],
       allowLinkedLoanDisposition: json[allowLinkedLoanDisposition],
       dispositionSubmitDate: json[dispositionSubmitDate],
+      quickPayData: quickPayDataObj,
     );
   }
 

@@ -12,6 +12,7 @@ import "package:dls/widgets/drop_down/drop_down_widget.dart";
 import "package:dls/widgets/image_view/image_view_widget.dart";
 import "package:dls/widgets/text_field/outlined_text_field_widget_v2.dart";
 import "package:flutter/material.dart";
+import "package:flutter/services.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
 import "package:fos_mobile_common/fos_mobile_common.dart";
@@ -44,17 +45,94 @@ class PaymentLinkScreen extends StatefulWidget {
 
 class _PaymentLinkScreenState extends State<PaymentLinkScreen> {
   late TextEditingController overdueAmountController;
+  late TextEditingController mobileNumberController;
+  late TextEditingController installmentAmountController;
+  late TextEditingController afcController;
+  late TextEditingController craController;
+  late TextEditingController amountCalculatedController;
+
+  double amountCalculated = 0;
+
+  void updateAmountCalculated() {
+    double installmentAmount =
+        double.tryParse(installmentAmountController.text) ?? 0;
+    double afc = double.tryParse(afcController.text) ?? 0;
+    double cra = double.tryParse(craController.text) ?? 0;
+    amountCalculated = installmentAmount + afc + cra;
+
+    amountCalculatedController.text = amountCalculated.toString();
+  }
 
   @override
   void initState() {
     super.initState();
     overdueAmountController = TextEditingController();
+    mobileNumberController = TextEditingController();
+    installmentAmountController = TextEditingController(text: "0");
+    afcController = TextEditingController(text: "0");
+    craController = TextEditingController(text: "0");
+    amountCalculatedController =
+        TextEditingController(text: amountCalculated.toString());
+    installmentAmountController.addListener(updateAmountCalculated);
+    afcController.addListener(updateAmountCalculated);
+    craController.addListener(updateAmountCalculated);
   }
 
   @override
   void dispose() {
     super.dispose();
     overdueAmountController.dispose();
+    mobileNumberController.dispose();
+    installmentAmountController.dispose();
+    afcController.dispose();
+    craController.dispose();
+    amountCalculatedController.dispose();
+  }
+
+  String getAfcHelperText(PaymentLinkDataState state) {
+    final double afcValue =
+        state.recordPtpEntity?.allocatedAccountEntity?.aic ?? 0;
+    if (afcValue == 0 && (double.tryParse(afcController.text) ?? 0) > 0) {
+      return "No charges due";
+    } else if (afcController.text.isNotEmpty &&
+        (double.tryParse(afcController.text) ?? 0) > afcValue) {
+      return "Amount cannot exceed ₹$afcValue";
+    } else {
+      return "";
+    }
+  }
+
+  bool getAfcIsError(PaymentLinkDataState state) {
+    final double afcValue =
+        state.recordPtpEntity?.allocatedAccountEntity?.aic ?? 0;
+    if (afcController.text.isNotEmpty &&
+        (double.tryParse(afcController.text) ?? 0) > afcValue) {
+      return true;
+    }
+    return false;
+  }
+
+  String getCraHelperText(PaymentLinkDataState state) {
+    final double craValue =
+        state.recordPtpEntity?.allocatedAccountEntity?.chequeReturnCharges ?? 0;
+    if (craValue == 0 && (double.tryParse(craController.text) ?? 0) > 0) {
+      return "No charges due";
+    } else if (craController.text.isNotEmpty &&
+        (double.tryParse(craController.text) ?? 0) > craValue) {
+      return "Amount cannot exceed ₹$craValue";
+    } else {
+      return "";
+    }
+  }
+
+  bool getCraIsError(PaymentLinkDataState state) {
+    final double craValue =
+        state.recordPtpEntity?.allocatedAccountEntity?.chequeReturnCharges ?? 0;
+    if (craController.text.isNotEmpty &&
+        (double.tryParse(craController.text) ?? 0) > craValue) {
+      return true;
+    }
+    return false;
   }
 
   @override
@@ -90,7 +168,8 @@ class _PaymentLinkScreenState extends State<PaymentLinkScreen> {
                     {
                       collectionGlobalNavigatorKey.currentState?.push(
                         MaterialPageRoute(
-                          settings: RouteSettings(name: AppRouteNames.raiseATicketScreen),
+                          settings: RouteSettings(
+                              name: AppRouteNames.raiseATicketScreen),
                           builder: (context) => RaiseATicketScreen(),
                         ),
                       );
@@ -135,6 +214,10 @@ class _PaymentLinkScreenState extends State<PaymentLinkScreen> {
                 overdueAmountController.text =
                     CommonUtils.computeTotalOverDueAmount(state.recordPtpEntity)
                         .toString();
+                mobileNumberController.text = CommonUtils.getMaskedNumber(
+                    CommonUtils.getPrimaryContactNumber(state.recordPtpEntity
+                            ?.allocatedAccountEntity?.contactNumberList ??
+                        []));
                 return Container(
                   color: AppColors.primaryBackgroundWhite,
                   child: Stack(
@@ -248,56 +331,108 @@ class _PaymentLinkScreenState extends State<PaymentLinkScreen> {
                                       isMandatory: true,
                                       onDropDownSelection: (value) {},
                                     ),
-                                    ContactNumbersWidget(
-                                        isContactNumberMasked: state
-                                                .recordPtpEntity
-                                                ?.isUserHasLimitedAccess ??
-                                            false,
-                                        isContactVisible:
-                                            state.isAddNumber ?? false,
-                                        hintText: kMobileNumber,
-                                        contactNumberList: state
-                                                .recordPtpEntity
-                                                ?.allocatedAccountEntity
-                                                ?.contactNumberList ??
-                                            [],
-                                        contactNumberText: state
-                                            .recordPtpEntity?.contactNumberText,
-                                        onSelectedContactNumber:
-                                            (selectedIndex) {
-                                          context.read<PaymentLinkBloc>().add(
-                                                PaymentLinkFieldChangeEvent(
-                                                  selectedContactNumberIndex:
-                                                      selectedIndex,
-                                                ),
-                                              );
-                                        },
-                                        onSelectedNewNumber: () {
-                                          collectionGlobalNavigatorKey
-                                              .currentState
-                                              ?.push(MaterialPageRoute(
-                                                settings: RouteSettings(name: AppRouteNames.addContactScreen),
-                                                  builder: (context) {
-                                            return AddContactScreen(
-                                              hpaNumber: state
-                                                      .recordPtpEntity
-                                                      ?.allocatedAccountEntity
-                                                      ?.loanAccountNumber ??
-                                                  "",
-                                              contactNumberList: state
-                                                      .recordPtpEntity
-                                                      ?.allocatedAccountEntity
-                                                      ?.contactNumberList ??
-                                                  [],
-                                              primaryAddressEntity: CommonUtils
-                                                  .getPrimaryAddress(state
-                                                          .recordPtpEntity
-                                                          ?.allocatedAccountEntity
-                                                          ?.addressEntity ??
-                                                      []),
+                                    OutlinedTextFieldWidgetV2(
+                                      labelText: kMobileNumber,
+                                      hintText: "",
+                                      textEditingController:
+                                          mobileNumberController,
+                                      inputText: CommonUtils.getMaskedNumber(
+                                        CommonUtils.getPrimaryContactNumber(
+                                            state
+                                                    .recordPtpEntity
+                                                    ?.allocatedAccountEntity
+                                                    ?.contactNumberList ??
+                                                []),
+                                      ),
+                                      readOnly: true,
+                                      editEnabled: false,
+                                    ),
+                                    OutlinedTextFieldWidgetV2(
+                                      labelText: context
+                                          .dispositionAndDepositionLocalization
+                                          .installmentAmountText,
+                                      hintText: "",
+                                      inputFormatters: [
+                                        FilteringTextInputFormatter.digitsOnly
+                                      ],
+                                      keyBoardType: TextInputType.number,
+                                      isMandatory: true,
+                                      textEditingController:
+                                          installmentAmountController,
+                                      prefixText: kRupees,
+                                      onChanged: (value) {
+                                        updateAmountCalculated();
+                                        final parsedValue =
+                                            double.tryParse(value) ?? 0.0;
+                                        context.read<PaymentLinkBloc>().add(
+                                              PaymentLinkFieldChangeEvent(
+                                                  installmentAmount:
+                                                      parsedValue),
                                             );
-                                          }));
-                                        }),
+                                      },
+                                    ),
+                                    OutlinedTextFieldWidgetV2(
+                                      labelText: context
+                                          .dispositionAndDepositionLocalization
+                                          .afcText,
+                                      hintText: "",
+                                      inputFormatters: [
+                                        FilteringTextInputFormatter.digitsOnly
+                                      ],
+                                      keyBoardType: TextInputType.number,
+                                      isMandatory: true,
+                                      textEditingController: afcController,
+                                      isError: getAfcIsError(state),
+                                      helperText: getAfcHelperText(state),
+                                      prefixText: kRupees,
+                                      onChanged: (value) {
+                                        updateAmountCalculated();
+                                        final parsedValue =
+                                            double.tryParse(value) ?? 0.0;
+                                        context.read<PaymentLinkBloc>().add(
+                                              PaymentLinkFieldChangeEvent(
+                                                  afcAmount: parsedValue),
+                                            );
+                                      },
+                                    ),
+                                    OutlinedTextFieldWidgetV2(
+                                      labelText: context
+                                          .dispositionAndDepositionLocalization
+                                          .craText,
+                                      hintText: "",
+                                      inputFormatters: [
+                                        FilteringTextInputFormatter.digitsOnly
+                                      ],
+                                      keyBoardType: TextInputType.number,
+                                      isMandatory: true,
+                                      textEditingController: craController,
+                                      isError: getCraIsError(state),
+                                      helperText: getCraHelperText(state),
+                                      prefixText: kRupees,
+                                      onChanged: (value) {
+                                        updateAmountCalculated();
+                                        final parsedValue =
+                                            double.tryParse(value) ?? 0.0;
+                                        context.read<PaymentLinkBloc>().add(
+                                              PaymentLinkFieldChangeEvent(
+                                                  craAmount: parsedValue),
+                                            );
+                                      },
+                                    ),
+                                    OutlinedTextFieldWidgetV2(
+                                      labelText: context
+                                          .dispositionAndDepositionLocalization
+                                          .amountToBeCalculatedText,
+                                      hintText: "",
+                                      inputFormatters: [
+                                        FilteringTextInputFormatter.digitsOnly
+                                      ],
+                                      isMandatory: true,
+                                      readOnly: true,
+                                      textEditingController:
+                                          amountCalculatedController,
+                                      prefixText: kRupees,
+                                    ),
                                   ],
                                 ),
                               ),

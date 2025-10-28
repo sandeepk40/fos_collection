@@ -294,6 +294,13 @@ class SmeAccountDetailsRepositoryImpl extends SmeAccountDetailsRepository {
                           .smeAccountDetails?.nextInstallmentAmount ??
                       0)
                   .toDouble(),
+              aum: double.parse(accountDetailsData.smeAccountDetails
+                          ?.aumAssetUnderManagement?.isNotEmpty ??
+                      false
+                  ? accountDetailsData
+                          .smeAccountDetails?.aumAssetUnderManagement ??
+                      "0"
+                  : "0"),
             )
           : null,
     );

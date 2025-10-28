@@ -16,17 +16,12 @@ class SmeCollateralImageWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.only(
-          left: Constants.kPadding20,
-          right: Constants.kPadding20,
-          bottom: Constants.kPadding20),
+      padding: const EdgeInsets.all(Constants.kPadding20),
       child: ImageCaptureWidget(
         isMultipleImageRequired: false,
         maxImagesCount: 1,
         title: context.dispositionAndDepositionLocalization.addImage,
         subTitle: "",
-        isCameraOnly:
-            state.recordPtpEntity?.selectModeOfContact == kVisit ? true : false,
         imageList: state.recordPtpEntity?.selectedVehicleImages ?? [],
         onCaptureSuccess: (imageList) {
           context.read<SmeRecordPtpBloc>().add(RecordPtpFieldChangeEvent(

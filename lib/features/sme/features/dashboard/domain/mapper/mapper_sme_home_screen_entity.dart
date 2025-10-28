@@ -12,7 +12,7 @@ class MapperSmeHomeScreenEntity {
       customerVisited: collectionDashboard.customerVisited,
       ptpCount: collectionDashboard.ptpCount,
       ptpDueVsBroken:
-          "${collectionDashboard.ptpDue}/${collectionDashboard.brokenPtp}",
+          "${collectionDashboard.brokenPtp}/${collectionDashboard.ptpDue}",
       overallCase: collectionDashboard.overallCase,
     );
 

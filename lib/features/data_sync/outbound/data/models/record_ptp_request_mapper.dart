@@ -214,7 +214,7 @@ class RecordPtpRequestMapper {
   }
 
   Map<String, dynamic>? _createQuickPayData({
-    required QuickPayData? quickPayData,
+    required QuickPayDataDB? quickPayData,
   }) {
     if (quickPayData == null) return null;
     return {
@@ -314,12 +314,11 @@ class RecordPtpRequestMapper {
           fileHandler: fileHandler);
     }
 
-    QuickPayData? quickPayDataObj;
+    QuickPayDataDB? quickPayDataObj;
     var quickPayMap = json[quickPayData] as Map<String, dynamic>?;
 
     if (quickPayMap != null) {
-      quickPayDataObj = QuickPayData(
-        
+      quickPayDataObj = QuickPayDataDB(
         quickPayMap["hpaNo"] as String,
         quickPayMap["phoneNumber"] as String,
         (quickPayMap["penalCharges"] as num?)?.toDouble() ?? 0.0,

@@ -88,7 +88,9 @@ void main() {
       verticalCode: "blm",
       active: "A",
       endDate: "",
-      operationCategory: "");
+      operationCategory: "",
+      isLmsActive: true,
+      isFinoneActive: true);
   UserInfoResponseData userInfoResponseData = UserInfoResponseData(
       reporteesList: [], rolesData: [], userData: userData, directReports: []);
 

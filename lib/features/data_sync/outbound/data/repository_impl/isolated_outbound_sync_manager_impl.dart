@@ -197,6 +197,13 @@ class InitiateOutboundSync {
     await initHive();
     await createBox("mm-fsl_local");
 
+    await RemoteConfigRepositoryImpl().storeRemoteConfigData();
+
+    Map<String, dynamic>? remoteConfigValues =
+        await RemoteConfigRepositoryImpl().getRemoteConfigValues();
+    Config.manager
+        .setRemoteConfigValues(remoteConfigValues: remoteConfigValues ?? {});
+
     // Enabling SSL Pinning
     HttpOverrides.global = MyHttpOverrides();
 

@@ -813,6 +813,453 @@ class RecordPtpEntity with EquatableMixin {
     return data;
   }
 
+  Map<String, dynamic> toSmeJson() {
+    RecordPtpWhichForm? whichCase = whichFormCase();
+    Map<String, dynamic> data = {
+      RecordPtpRequestMapper.hpaNo:
+          allocatedAccountEntity?.loanAccountNumber ?? "",
+      RecordPtpRequestMapper.contactMode:
+          selectModeOfContact.toString().toUpperCase(),
+      RecordPtpRequestMapper.disposition: selectDispositionEntity?.name ?? "",
+      RecordPtpRequestMapper.dispositionSubmitDate:
+          DateTimeHelper.getCurrentCreationDate(),
+      RecordPtpRequestMapper.isSupervisor: isSupervisor,
+      RecordPtpRequestMapper.allowLinkedLoanDisposition:
+          allowLinkedLoanDisposition,
+      RecordPtpRequestMapper.isSme: isSme,
+    };
+    data[RecordPtpRequestMapper.primaryContactNo] =
+        CommonUtils.getPrimaryContactNumber(
+      allocatedAccountEntity?.contactNumberList ?? [],
+    );
+    data[RecordPtpRequestMapper.isContactUnverified] = isContactUnverified;
+    if (comments != null) {
+      data[RecordPtpRequestMapper.comments] = comments;
+    }
+    if (allocatedAccountEntity?.customerEmail != null) {
+      data[RecordPtpRequestMapper.customerEmail] =
+          allocatedAccountEntity?.customerEmail?.trim();
+    }
+    if (allocatedAccountEntity?.clusterId != null) {
+      data[RecordPtpRequestMapper.clusterId] =
+          allocatedAccountEntity?.clusterId;
+    }
+
+    if (allocatedAccountEntity?.customerName != null &&
+        allocatedAccountEntity?.customerName?.isNotEmpty == true) {
+      data[RecordPtpRequestMapper.customerName] =
+          allocatedAccountEntity?.customerName?.trim();
+    } else if (allocatedAccountEntity?.accountName != null) {
+      data[RecordPtpRequestMapper.customerName] =
+          allocatedAccountEntity?.accountName.trim();
+    }
+
+    data[RecordPtpRequestMapper.allocatedUser] = userId;
+    if (selectModeOfContact == kVisit) {
+      data[RecordPtpRequestMapper.longitude] = longitude.toString();
+      data[RecordPtpRequestMapper.latitude] = latitude.toString();
+    }
+    if (selectSubDispositionEntity?.name != null) {
+      data[RecordPtpRequestMapper.subDisposition] =
+          selectSubDispositionEntity?.name ?? "";
+    }
+    if (selectDispositionEntity?.actionCode != null &&
+        (selectDispositionEntity?.actionCode ?? "").isNotEmpty) {
+      data[RecordPtpRequestMapper.actionCode] =
+          selectDispositionEntity?.actionCode ?? "";
+    } else if (selectSubDispositionEntity?.actionCode != null) {
+      data[RecordPtpRequestMapper.actionCode] =
+          selectSubDispositionEntity?.actionCode ?? "";
+    }
+
+    data[RecordPtpRequestMapper.autoFollowupDays] =
+        selectSubDispositionEntity?.autoFollowupDays;
+    data[RecordPtpRequestMapper.autoFollowupUnpaid] =
+        selectSubDispositionEntity?.autoFollowupUnpaid;
+    data[RecordPtpRequestMapper.autoFollowupMonthEnd] =
+        selectSubDispositionEntity?.autoFollowupMonthEnd;
+    data[RecordPtpRequestMapper.enableSupervisorVisitFlag] =
+        selectSubDispositionEntity?.enableSupervisorFlag;
+    if (selectedSupervisorVisitStatus ?? false) {
+      data[RecordPtpRequestMapper.enableSRVisit] =
+          selectedSupervisorVisitStatus;
+    }
+
+    ContactNumberEntity? contactNumberEntity =
+        allocatedAccountEntity?.contactNumberList?.firstWhereOrNull((element) =>
+            element.type?.toLowerCase() == kPrimaryNumber.toLowerCase());
+    if ((contactNumberEntity?.phoneNumber ?? "").isNotEmpty) {
+      data[RecordPtpRequestMapper.contactNo] =
+          contactNumberEntity?.phoneNumber.toString();
+    }
+
+    if (selectedPhoneIndex != -1 &&
+        selectDispositionEntity?.name != kCustomerNonContactble) {
+      ContactNumberEntity? invalidContactNumberEntity =
+          allocatedAccountEntity?.contactNumberList?[selectedPhoneIndex ?? 0];
+      if (invalidContactNumberEntity?.isInvalidContactNumber ?? false) {
+        data[RecordPtpRequestMapper.isValidContactNumber] = true;
+      }
+    }
+    switch (whichCase) {
+      case RecordPtpWhichForm.promiseToPayCall:
+        data[RecordPtpRequestMapper.ptpAmount] = amount?.toDouble();
+        data[RecordPtpRequestMapper.ptpDate] =
+            calenderDate?.replaceAll("/", "-");
+        data[RecordPtpRequestMapper.time] = time;
+        data[RecordPtpRequestMapper.address] = contactFullAddress;
+        break;
+      case RecordPtpWhichForm.promiseToPayWalkInBranchCall:
+        data[RecordPtpRequestMapper.ptpAmount] = amount?.toDouble();
+        data[RecordPtpRequestMapper.ptpDate] =
+            calenderDate?.replaceAll("/", "-");
+        break;
+      case RecordPtpWhichForm.followupCall:
+        data[RecordPtpRequestMapper.followUpDate] =
+            calenderDate?.replaceAll("/", "-");
+        data[RecordPtpRequestMapper.contactNo] = contactNumberText;
+        break;
+      case RecordPtpWhichForm.promiseToPayVisit:
+        data[RecordPtpRequestMapper.personContacted] =
+            selectPersonContactedEntity?.name ?? "";
+        data[RecordPtpRequestMapper.ptpAmount] = amount?.toDouble();
+        data[RecordPtpRequestMapper.ptpDate] =
+            calenderDate?.replaceAll("/", "-");
+        data[RecordPtpRequestMapper.time] = time;
+        data[RecordPtpRequestMapper.address] = contactFullAddress;
+        data[RecordPtpRequestMapper.isVehicleSeen] =
+            selectedVehicleSeenOption == kYes ? true : false;
+        if (selectedVehicleSeenOption == kYes) {
+          data[RecordPtpRequestMapper.vehicleIsWith] =
+              selectVehicleWithEntity?.name ?? "";
+        }
+        if (selectedVehicleSeenOption == kYes &&
+            selectedVehicleImages.isNotEmpty) {
+          data[RecordPtpRequestMapper.vehicleImageData] =
+              uploadedVehicleImages?.map((e) => e.toMap()).toList() ?? [];
+        }
+        break;
+      case RecordPtpWhichForm.promiseToPayWalkInBranchVisit:
+        data[RecordPtpRequestMapper.personContacted] =
+            selectPersonContactedEntity?.name ?? "";
+        data[RecordPtpRequestMapper.ptpAmount] = amount?.toDouble();
+        data[RecordPtpRequestMapper.ptpDate] =
+            calenderDate?.replaceAll("/", "-");
+        data[RecordPtpRequestMapper.isVehicleSeen] =
+            selectedVehicleSeenOption == kYes ? true : false;
+        if (selectedVehicleSeenOption == kYes) {
+          data[RecordPtpRequestMapper.vehicleIsWith] =
+              selectVehicleWithEntity?.name ?? "";
+        }
+        if (selectedVehicleSeenOption == kYes &&
+            selectedVehicleImages.isNotEmpty) {
+          data[RecordPtpRequestMapper.vehicleImageData] =
+              uploadedVehicleImages?.map((e) => e.toMap()).toList() ?? [];
+        }
+        break;
+      case RecordPtpWhichForm.followupVisit:
+        data[RecordPtpRequestMapper.personContacted] =
+            selectPersonContactedEntity?.name ?? "";
+        data[RecordPtpRequestMapper.address] = contactFullAddress;
+        data[RecordPtpRequestMapper.followUpDate] =
+            calenderDate?.replaceAll("/", "-");
+        data[RecordPtpRequestMapper.isVehicleSeen] =
+            selectedVehicleSeenOption == kYes ? true : false;
+        if (selectedVehicleSeenOption == kYes) {
+          data[RecordPtpRequestMapper.vehicleIsWith] =
+              selectVehicleWithEntity?.name ?? "";
+        }
+        if (selectedVehicleSeenOption == kYes &&
+            selectedVehicleImages.isNotEmpty) {
+          data[RecordPtpRequestMapper.vehicleImageData] =
+              uploadedVehicleImages?.map((e) => e.toMap()).toList() ?? [];
+        }
+        break;
+      case RecordPtpWhichForm.willNotPayCall:
+        break;
+      case RecordPtpWhichForm.willNotPayVisit:
+        data[RecordPtpRequestMapper.personContacted] =
+            selectPersonContactedEntity?.name ?? "";
+        data[RecordPtpRequestMapper.isVehicleSeen] =
+            selectedVehicleSeenOption == kYes ? true : false;
+        data[RecordPtpRequestMapper.isInsuranceClaimSeen] =
+            selectedInsuranceClaimFormOption == kYes ? true : false;
+        data[RecordPtpRequestMapper.isFIRSeen] =
+            selectedHaveSeenFIROption == kYes ? true : false;
+        if (selectSubDispositionEntity?.name == kInsuranceClaimPending) {
+          if (selectedInsuranceClaimFormOption == kYes &&
+              selectedInsuranceClaimFormImages.isNotEmpty) {
+            data[RecordPtpRequestMapper.insuranceClaimFormImageData] =
+                uploadedInsuranceClaimFormImages
+                        ?.map((e) => e.toMap())
+                        .toList() ??
+                    [];
+          }
+        }
+        if (selectSubDispositionEntity?.name.toLowerCase() ==
+            "${kWillNotPayVehicleTheftStolen.toLowerCase()}") {
+          if (selectedHaveSeenFIROption == kYes &&
+              selectedFIRImages.isNotEmpty) {
+            data[RecordPtpRequestMapper.firData] =
+                uploadedFIRImages?.map((e) => e.toMap()).toList() ?? [];
+          }
+        }
+        if ((selectSubDispositionEntity?.name.toLowerCase() ==
+                    "${kVehicleAccident.toLowerCase()}" ||
+                selectSubDispositionEntity?.name.toLowerCase() ==
+                    "${kWillNotPayVehicleTheftStolen.toLowerCase()}" ||
+                selectSubDispositionEntity?.name.toLowerCase() ==
+                    "${kInsuranceClaimRejected.toLowerCase()}" ||
+                selectSubDispositionEntity?.name.toLowerCase() ==
+                    "${kInsuranceClaimPending.toLowerCase()}") &&
+            selectedVehicleInsuranceImages.isNotEmpty) {
+          data[RecordPtpRequestMapper.vehicleInsuranceImageData] =
+              uploadedVehicleInsuranceImages?.map((e) => e.toMap()).toList() ??
+                  [];
+        }
+        if (selectedVehicleSeenOption == kYes &&
+            selectedVehicleImages.isNotEmpty) {
+          data[RecordPtpRequestMapper.vehicleImageData] =
+              uploadedVehicleImages?.map((e) => e.toMap()).toList() ?? [];
+        }
+        if (selectedVehicleSeenOption == kYes) {
+          data[RecordPtpRequestMapper.vehicleIsWith] =
+              selectVehicleWithEntity?.name ?? "";
+        }
+
+        if (selectSubDispositionEntity?.name.toLowerCase() ==
+            "${kCustomerCriticallyIll.toLowerCase()}") {
+          data[RecordPtpRequestMapper.medicalReportImageData] =
+              uploadMedicalReportsImages?.map((e) => e.toMap()).toList() ?? [];
+        }
+        if (selectSubDispositionEntity?.name.toLowerCase() ==
+            "${kCustomerInJail.toLowerCase()}") {
+          data[RecordPtpRequestMapper.firData] =
+              uploadedFIRImages?.map((e) => e.toMap()).toList() ?? [];
+        }
+        if (selectSubDispositionEntity?.name.toLowerCase() ==
+            "${kCustomerHasSubleasedTheVehicle.toLowerCase()}") {
+          data[RecordPtpRequestMapper.notaryAgreementImageData] =
+              uploadNotaryAgreementImages?.map((e) => e.toMap()).toList() ?? [];
+        }
+        if (selectSubDispositionEntity?.name.toLowerCase() ==
+                "${kVehicleSeizedByGovt.toLowerCase()}" ||
+            selectSubDispositionEntity?.name.toLowerCase() ==
+                "${kVehicleSeizedAgency.toLowerCase()}") {
+          data[RecordPtpRequestMapper.vehicleSeizeImageData] =
+              uploadGovtLetterImages?.map((e) => e.toMap()).toList() ?? [];
+        }
+        break;
+      case RecordPtpWhichForm.canNotPayCall:
+        if (selectSubDispositionEntity?.name == kCustomerExpired) {
+          if (selectedDeathCertificateImages.isNotEmpty) {
+            data[RecordPtpRequestMapper.deathCertificateImageData] =
+                uploadedDeathCertificateImages
+                        ?.map((e) => e.toMap())
+                        .toList() ??
+                    [];
+          }
+        }
+        break;
+      case RecordPtpWhichForm.canNotPayVisit:
+        data[RecordPtpRequestMapper.personContacted] =
+            selectPersonContactedEntity?.name ?? "";
+        data[RecordPtpRequestMapper.isVehicleSeen] =
+            selectedVehicleSeenOption == kYes ? true : false;
+        data[RecordPtpRequestMapper.isInsuranceClaimSeen] =
+            selectedInsuranceClaimFormOption == kYes ? true : false;
+        data[RecordPtpRequestMapper.isFIRSeen] =
+            selectedHaveSeenFIROption == kYes ? true : false;
+        if (selectSubDispositionEntity?.name == kInsuranceClaimPending) {
+          if (selectedInsuranceClaimFormOption == kYes &&
+              selectedInsuranceClaimFormImages.isNotEmpty) {
+            data[RecordPtpRequestMapper.insuranceClaimFormImageData] =
+                uploadedInsuranceClaimFormImages
+                        ?.map((e) => e.toMap())
+                        .toList() ??
+                    [];
+          }
+        }
+        if (selectSubDispositionEntity?.name.toLowerCase() ==
+            "${kCanNotPayVehicleTheftStolen.toLowerCase()}") {
+          if (selectedHaveSeenFIROption == kYes &&
+              selectedFIRImages.isNotEmpty) {
+            data[RecordPtpRequestMapper.firData] =
+                uploadedFIRImages?.map((e) => e.toMap()).toList() ?? [];
+          }
+        }
+        if (selectSubDispositionEntity?.name == kCustomerExpired) {
+          if (selectedDeathCertificateImages.isNotEmpty) {
+            data[RecordPtpRequestMapper.deathCertificateImageData] =
+                uploadedDeathCertificateImages
+                        ?.map((e) => e.toMap())
+                        .toList() ??
+                    [];
+          }
+        }
+        if ((selectSubDispositionEntity?.name.toLowerCase() ==
+                    "${kVehicleAccident.toLowerCase()}" ||
+                selectSubDispositionEntity?.name.toLowerCase() ==
+                    "${kCanNotPayVehicleTheftStolen.toLowerCase()}" ||
+                selectSubDispositionEntity?.name.toLowerCase() ==
+                    "${kInsuranceClaimRejected.toLowerCase()}" ||
+                selectSubDispositionEntity?.name.toLowerCase() ==
+                    "${kInsuranceClaimPending.toLowerCase()}") &&
+            selectedVehicleInsuranceImages.isNotEmpty) {
+          data[RecordPtpRequestMapper.vehicleInsuranceImageData] =
+              uploadedVehicleInsuranceImages?.map((e) => e.toMap()).toList() ??
+                  [];
+        }
+
+        if (selectedVehicleSeenOption == kYes &&
+            selectedVehicleImages.isNotEmpty) {
+          data[RecordPtpRequestMapper.vehicleImageData] =
+              uploadedVehicleImages?.map((e) => e.toMap()).toList() ?? [];
+        }
+        if (selectedVehicleSeenOption == kYes) {
+          data[RecordPtpRequestMapper.vehicleIsWith] =
+              selectVehicleWithEntity?.name ?? "";
+        }
+        if (selectSubDispositionEntity?.name.toLowerCase() ==
+            "${kCustomerCriticallyIll.toLowerCase()}") {
+          data[RecordPtpRequestMapper.medicalReportImageData] =
+              uploadMedicalReportsImages?.map((e) => e.toMap()).toList() ?? [];
+        }
+        if (selectSubDispositionEntity?.name.toLowerCase() ==
+            "${kCustomerInJail.toLowerCase()}") {
+          data[RecordPtpRequestMapper.firData] =
+              uploadedFIRImages?.map((e) => e.toMap()).toList() ?? [];
+        }
+        if (selectSubDispositionEntity?.name.toLowerCase() ==
+            "${kCustomerHasSubleasedTheVehicle.toLowerCase()}") {
+          data[RecordPtpRequestMapper.notaryAgreementImageData] =
+              uploadNotaryAgreementImages?.map((e) => e.toMap()).toList() ?? [];
+        }
+        if (selectSubDispositionEntity?.name.toLowerCase() ==
+                "${kVehicleSeizedByGovt.toLowerCase()}" ||
+            selectSubDispositionEntity?.name.toLowerCase() ==
+                "${kVehicleSeizedAgency.toLowerCase()}") {
+          data[RecordPtpRequestMapper.vehicleSeizeImageData] =
+              uploadGovtLetterImages?.map((e) => e.toMap()).toList() ?? [];
+        }
+
+        break;
+      case RecordPtpWhichForm.customerNonContactableCall:
+        data[RecordPtpRequestMapper.contactNo] = contactNumberText;
+        break;
+      case RecordPtpWhichForm.customerNonContactableVisit:
+        data[RecordPtpRequestMapper.personContacted] =
+            selectPersonContactedEntity?.name ?? "";
+        data[RecordPtpRequestMapper.address] = contactFullAddress;
+        if (selectSubDispositionEntity?.name == kDoorLocked) {
+          data[RecordPtpRequestMapper.visitTypeProof] =
+              selectProofOfVisitEntity?.name ?? "";
+          if (selectProofOfVisitEntity?.name == kOther) {
+            data[RecordPtpRequestMapper.mentionText] = mentionText ?? "";
+          }
+          data[RecordPtpRequestMapper.imageProofData] =
+              uploadedProofOfImages?.map((e) => e.toMap()).toList() ?? [];
+          data[RecordPtpRequestMapper.isVehicleSeen] =
+              selectedVehicleSeenOption == kYes ? true : false;
+          if (selectedVehicleSeenOption == kYes) {
+            data[RecordPtpRequestMapper.vehicleIsWith] =
+                selectVehicleWithEntity?.name ?? "";
+            if (selectedVehicleImages.isNotEmpty) {
+              data[RecordPtpRequestMapper.vehicleImageData] =
+                  uploadedVehicleImages?.map((e) => e.toMap()).toList() ?? [];
+            }
+          }
+        }
+        if (selectSubDispositionEntity?.name == kCustomerNotAvailableAddress ||
+            selectSubDispositionEntity?.name == kCustomerOutOFStation ||
+            selectSubDispositionEntity?.name ==
+                kCustomerNotTrackableAndVehicleTraceable ||
+            selectSubDispositionEntity?.name ==
+                kCustomerNotTraceableAndVehicleTraceable) {
+          data[RecordPtpRequestMapper.isVehicleSeen] =
+              selectedVehicleSeenOption == kYes ? true : false;
+          if (selectedVehicleSeenOption == kYes) {
+            data[RecordPtpRequestMapper.vehicleIsWith] =
+                selectVehicleWithEntity?.name ?? "";
+            if (selectedVehicleImages.isNotEmpty) {
+              data[RecordPtpRequestMapper.vehicleImageData] =
+                  uploadedVehicleImages?.map((e) => e.toMap()).toList() ?? [];
+            }
+          }
+        }
+        break;
+      case RecordPtpWhichForm.paymentDoneByCustomerCall:
+        break;
+      case RecordPtpWhichForm.paymentDoneByCustomerVisit:
+        data[RecordPtpRequestMapper.personContacted] =
+            selectPersonContactedEntity?.name ?? "";
+        data[RecordPtpRequestMapper.isVehicleSeen] =
+            selectedVehicleSeenOption == kYes ? true : false;
+        if (selectedVehicleSeenOption == kYes) {
+          data[RecordPtpRequestMapper.vehicleIsWith] =
+              selectVehicleWithEntity?.name ?? "";
+          if (selectedVehicleImages.isNotEmpty) {
+            data[RecordPtpRequestMapper.vehicleImageData] =
+                uploadedVehicleImages?.map((e) => e.toMap()).toList() ?? [];
+          }
+        }
+        break;
+      case RecordPtpWhichForm.sendPaymentLinkCall:
+        if (quickPayData != null) {
+          data[RecordPtpRequestMapper.quickPayData] = quickPayData!.toJson();
+        }
+        break;
+      case RecordPtpWhichForm.sendPaymentLinkVisit:
+        data[RecordPtpRequestMapper.personContacted] =
+            selectPersonContactedEntity?.name ?? "";
+        data[RecordPtpRequestMapper.isVehicleSeen] =
+            selectedVehicleSeenOption == kYes ? true : false;
+        if (quickPayData != null) {
+          data[RecordPtpRequestMapper.quickPayData] = quickPayData!.toJson();
+        }
+        if (selectedVehicleSeenOption == kYes) {
+          data[RecordPtpRequestMapper.vehicleIsWith] =
+              selectVehicleWithEntity?.name ?? "";
+          if (selectedVehicleImages.isNotEmpty) {
+            data[RecordPtpRequestMapper.vehicleImageData] =
+                uploadedVehicleImages?.map((e) => e.toMap()).toList() ?? [];
+          }
+        }
+        break;
+      case RecordPtpWhichForm.collectPaymentVisit:
+        data[RecordPtpRequestMapper.personContacted] =
+            selectPersonContactedEntity?.name ?? "";
+        data[RecordPtpRequestMapper.isVehicleSeen] =
+            selectedVehicleSeenOption == kYes ? true : false;
+        if (selectedVehicleSeenOption == kYes) {
+          data[RecordPtpRequestMapper.vehicleIsWith] =
+              selectVehicleWithEntity?.name ?? "";
+          if (selectedVehicleImages.isNotEmpty) {
+            data[RecordPtpRequestMapper.vehicleImageData] =
+                uploadedVehicleImages?.map((e) => e.toMap()).toList() ?? [];
+          }
+        }
+        List<Map<String, dynamic>> listTransactionDetails = [];
+        transactionType?.forEach(
+          (element) {
+            Map<String, dynamic> transactionDetail = {
+              RecordPtpRequestMapper.transactionTypeDesc: element.name,
+              RecordPtpRequestMapper.transactionAmount: element.value,
+            };
+            listTransactionDetails.add(transactionDetail);
+          },
+        );
+        if (listTransactionDetails.isNotEmpty) {
+          data[RecordPtpRequestMapper.transactionDetails] =
+              listTransactionDetails;
+        }
+        break;
+      default:
+        break;
+    }
+    return data;
+  }
+
   List<UploadMediaS3Model> getMediaFiles() {
     List<UploadMediaS3Model> uploadFiles = [];
     RecordPtpWhichForm? whichCase = whichFormCase();

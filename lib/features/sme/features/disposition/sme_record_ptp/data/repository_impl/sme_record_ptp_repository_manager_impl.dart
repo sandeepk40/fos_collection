@@ -80,7 +80,7 @@ class SmeRecordPtpRepositoryManagerImpl extends SmeRecordPtpRepositoryManager {
             ErrorResponse(result.errorCode ?? "", [result.errorMessage ?? ""]));
       }
 
-      var requestBody = recordPtpEntity.toJson();
+      var requestBody = recordPtpEntity.toSmeJson();
       var httpResponse = await _recordPtpMomApi.recordPtp(
           idempotencyId: idempotentId, requestValues: requestBody);
       RecordPtpResponseModel responseModel = httpResponse.data;

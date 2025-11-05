@@ -8,6 +8,7 @@ import "package:firebase_crashlytics/firebase_crashlytics.dart";
 import "package:flutter/foundation.dart";
 import "package:flutter/services.dart";
 import "../../features/common/services/data/respository_impl/remote_config_repository_impl.dart";
+import "../../features/common/services/remote_config/remote_config_manager.dart";
 import "../../features/data_sync/inbound/data/models/allocated_account_offline_resp.dart";
 import "../../features/common/utils/logger_env_parsing.dart";
 import "package:logger/logger.dart";
@@ -32,10 +33,8 @@ class Worker {
     await createBox("mm-fsl_local");
     await Firebase.initializeApp();
 
-    await RemoteConfigRepositoryImpl().storeRemoteConfigData();
-
-    Map<String, dynamic>? remoteConfigValues =
-        await RemoteConfigRepositoryImpl().getRemoteConfigValues();
+    final remoteConfigService = RemoteConfigManager.shared;
+    final remoteConfigValues = await remoteConfigService.getAll();
     Config.manager
         .setRemoteConfigValues(remoteConfigValues: remoteConfigValues ?? {});
     if (kReleaseMode) {
@@ -145,10 +144,8 @@ class Worker {
       await createBox("mm-fsl_local");
       await Firebase.initializeApp();
 
-      await RemoteConfigRepositoryImpl().storeRemoteConfigData();
-
-      Map<String, dynamic>? remoteConfigValues =
-          await RemoteConfigRepositoryImpl().getRemoteConfigValues();
+      final remoteConfigService = RemoteConfigManager.shared;
+      final remoteConfigValues = await remoteConfigService.getAll();
 
       Config.manager
           .setRemoteConfigValues(remoteConfigValues: remoteConfigValues ?? {});

@@ -196,18 +196,26 @@ class InitiateOutboundSync {
     /**/
     await initHive();
     await createBox("mm-fsl_local");
+    await Firebase.initializeApp();
+    // await RemoteConfigRepositoryImpl().storeRemoteConfigData();
 
-    await RemoteConfigRepositoryImpl().storeRemoteConfigData();
+    // Map<String, dynamic>? remoteConfigValues =
+    //     await RemoteConfigRepositoryImpl().getRemoteConfigValues();
+    // Config.manager
+    //     .setRemoteConfigValues(remoteConfigValues: remoteConfigValues ?? {});
 
-    Map<String, dynamic>? remoteConfigValues =
-        await RemoteConfigRepositoryImpl().getRemoteConfigValues();
-    Config.manager
-        .setRemoteConfigValues(remoteConfigValues: remoteConfigValues ?? {});
+    
 
     // Enabling SSL Pinning
     HttpOverrides.global = MyHttpOverrides();
 
-    await Firebase.initializeApp();
+    
+    final remoteConfigService = RemoteConfigManager.shared;
+    final remoteConfigValues = await remoteConfigService.getAll();
+    
+    
+    Config.manager
+        .setRemoteConfigValues(remoteConfigValues: remoteConfigValues ?? {});
     if (kReleaseMode) {
       FlutterError.onError =
           FirebaseCrashlytics.instance.recordFlutterFatalError;

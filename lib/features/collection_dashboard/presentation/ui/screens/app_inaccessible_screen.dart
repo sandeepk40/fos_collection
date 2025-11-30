@@ -34,7 +34,7 @@ class _AppInaccessibleScreenState extends State<AppInaccessibleScreen> {
       context: buildContext,
       builder: (context) {
         return PopScope(
-          onPopInvoked: (didPop) async {
+          onPopInvokedWithResult: (bool didPop, Object? result) async {
             return Future.value(false);
           },
           canPop: false,

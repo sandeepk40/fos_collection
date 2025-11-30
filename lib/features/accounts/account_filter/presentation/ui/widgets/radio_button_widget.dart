@@ -24,16 +24,18 @@ class RadioButtonView extends StatelessWidget {
               subFilterCategory?[index].name ?? "",
               style: AppFonts.georamaRegular14,
             ),
-            trailing: Radio<int>(
+            trailing: RadioGroup<int>(
               key: AllocatedAccountsWidgetKeys.subFilterRadioBoxKey,
-              value: index,
-              activeColor: AppColors.secondaryBlue,
               groupValue: subFilterCategory
                   ?.indexWhere((item) => item.isOptionSelected),
               onChanged: (value) {
                 SubCategoryEntity? selectedSubCat = subFilterCategory?[index];
                 onSubCategorySelected!(selectedSubCat!);
               },
+              child: Radio<int>(
+                value: index,
+                activeColor: AppColors.secondaryBlue,
+              ),
             ),
           );
         },

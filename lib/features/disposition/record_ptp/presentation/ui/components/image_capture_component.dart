@@ -102,11 +102,9 @@ class ImageCaptureWidget extends StatelessWidget {
                 leadingTitleWidget: leadingTitleWidget,
                 contentPaddingTitleWidget: contentPaddingTitleWidget)
             : DottedBorder(
-                dashPattern: [6, 6],
+                options: RectDottedBorderOptions(strokeWidth: Constants.kSize2,
                 color: AppColors.primaryBackgroundGrey,
-                strokeWidth: Constants.kSize2,
-                borderType: BorderType.RRect,
-                radius: Radius.circular(Constants.kPadding8),
+                dashPattern:[6, 6],),
                 child: ClipRRect(
                     child: EmptyCaptureWidget(
                   title,

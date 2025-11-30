@@ -21,7 +21,12 @@ class ACHMandateWidget extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: Constants.kSize8),
         child: Row(
           children: [
-            Radio<String>(
+            RadioGroup<String>(
+              groupValue: selectedAchValue,
+              onChanged: (value) {
+                onNachSelectedValue!(value ?? "");
+              },
+              child: Radio<String>(
                 fillColor: WidgetStateColor.resolveWith((states) => (achName ==
                                 NACHConstants.kUpi &&
                             isValidACH) ||
@@ -31,10 +36,8 @@ class ACHMandateWidget extends StatelessWidget {
                         ? AppColors.secondaryBlue
                         : AppColors.primaryGrey),
                 value: achName,
-                groupValue: selectedAchValue,
-                onChanged: (value) {
-                  onNachSelectedValue!(value ?? "");
-                }),
+              ),
+            ),
             Text(
               achName,
               style: Theme.of(context).textTheme.bodyMedium!.copyWith(

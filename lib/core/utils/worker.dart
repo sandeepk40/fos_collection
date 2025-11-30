@@ -11,7 +11,7 @@ import "../../features/common/services/data/respository_impl/remote_config_repos
 import "../../features/common/services/remote_config/remote_config_manager.dart";
 import "../../features/data_sync/inbound/data/models/allocated_account_offline_resp.dart";
 import "../../features/common/utils/logger_env_parsing.dart";
-import "package:logger/logger.dart";
+import "package:fos_logger/logger.dart";
 import "package:storage/storage.dart";
 import "../../network/network_service.dart";
 import "../../features/data_sync/inbound/data/datasource/allocated_accountsync_api.dart";

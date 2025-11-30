@@ -71,15 +71,18 @@ class CustomRadioButtonState extends State<CustomRadioButton> {
         visible: widget.isSubtitleVisible ?? false,
         child: widget.subTitleWidget ?? IgnorePointer(),
       ),
-      leading: Radio<String>(
-        fillColor: WidgetStateColor.resolveWith((states) => widget.radioColor!),
-        value: widget.actualValue!,
+      leading: RadioGroup<String>(
         groupValue: widget.group!,
         onChanged: (value) {
           if (widget.onPressed != null) {
             widget.onPressed!();
           }
         },
+        child: Radio<String>(
+          fillColor:
+              WidgetStateColor.resolveWith((states) => widget.radioColor!),
+          value: widget.actualValue!,
+        ),
       ),
       trailing: Visibility(
         visible: widget.showMainContract,

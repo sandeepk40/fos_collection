@@ -764,7 +764,7 @@ class _HomeScreenViewState extends State<HomeScreenView> {
       context: buildContext,
       builder: (BuildContext context) {
         return PopScope(
-          onPopInvoked: (didPop) => false,
+          onPopInvokedWithResult: (bool didPop, Object? result) => false,
           child: CustomDialogBoxWidget(
             image: AppAsset.technical_error,
             title: context.collectionCommonLocalization.deamonAppErrorTitle,

@@ -407,13 +407,13 @@ class _CollectionBottomNavigationViewState
       context.collectionCommonLocalization.helpdeskText,
       context.collectionCommonLocalization.uploadDebugText,
       kAssignedTask,
-      context.collectionCommonLocalization.pdd,
+      pdd,
       context.collectionCommonLocalization.visitToBase,
     ];
 
     final List<String> gridSecondTitleList = [
       context.collectionCommonLocalization.referToWin,
-      context.collectionCommonLocalization.myListOfActivities,
+      listOfActivities,
       context.collectionCommonLocalization.quickLink,
     ];
 
@@ -421,7 +421,7 @@ class _CollectionBottomNavigationViewState
       context.collectionCommonLocalization.suggestedRoutePlan,
       context.collectionCommonLocalization.helpdeskText,
       context.collectionCommonLocalization.quickLink,
-      context.collectionCommonLocalization.pdd,
+      pdd,
       context.collectionCommonLocalization.referToWin,
     ];
 

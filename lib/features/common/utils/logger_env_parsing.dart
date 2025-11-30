@@ -1,4 +1,4 @@
-import "package:logger/logger.dart";
+import "package:fos_logger/logger.dart";
 
 LoggerEnvironment parseEnv(String appEnv) {
   if (appEnv == "dev") return LoggerEnvironment.dev;

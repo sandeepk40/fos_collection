@@ -1,11 +1,13 @@
-import "dart:async";
+import 'dart:async';
 
-import "package:flutter/foundation.dart";
-import "package:flutter/widgets.dart";
-import "package:flutter_localizations/flutter_localizations.dart";
-import "package:intl/intl.dart" as intl;
+import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:intl/intl.dart' as intl;
 
-import "collection_common_localizations_en.dart";
+import 'collection_common_localizations_en.dart';
+
+// ignore_for_file: type=lint
 
 /// Callers can lookup localized strings with an instance of CollectionCommonLocalizations
 /// returned by `CollectionCommonLocalizations.of(context)`.
@@ -91,7 +93,7 @@ abstract class CollectionCommonLocalizations {
   ];
 
   /// A list of this localizations delegate's supported locales.
-  static const List<Locale> supportedLocales = <Locale>[Locale("en")];
+  static const List<Locale> supportedLocales = <Locale>[Locale('en')];
 
   /// No description provided for @noInternetConnectionMessage.
   ///
@@ -1275,20 +1277,6 @@ abstract class CollectionCommonLocalizations {
   /// **'This message is to confirm that we have resolved and closed your ticket Number'**
   String get ticketResolvedSubtitle;
 
-  /// No description provided for @pdd.
-  ///
-  /// In en, this message translates to:
-  /// **'PDD'**
-  String get pdd;
-
-  /// No description provided for @rcUpdateNo.
-  ///
-  /// In en, this message translates to:
-  /// **'Register rcUpdateNo'**
-  String get rcUpdateNo;
-
-  String get myListOfActivities;
-
   /// No description provided for @nachInActive.
   ///
   /// In en, this message translates to:
@@ -2220,7 +2208,7 @@ class _CollectionCommonLocalizationsDelegate
 
   @override
   bool isSupported(Locale locale) =>
-      <String>["en"].contains(locale.languageCode);
+      <String>['en'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_CollectionCommonLocalizationsDelegate old) => false;
@@ -2230,13 +2218,13 @@ CollectionCommonLocalizations lookupCollectionCommonLocalizations(
     Locale locale) {
   // Lookup logic when only language code is specified.
   switch (locale.languageCode) {
-    case "en":
+    case 'en':
       return CollectionCommonLocalizationsEn();
   }
 
   throw FlutterError(
       'CollectionCommonLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
-      "an issue with the localizations generation tool. Please file an issue "
-      "on GitHub with a reproducible sample app and the gen-l10n configuration "
-      "that was used.");
+      'an issue with the localizations generation tool. Please file an issue '
+      'on GitHub with a reproducible sample app and the gen-l10n configuration '
+      'that was used.');
 }

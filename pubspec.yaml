@@ -40,7 +40,6 @@ dependencies:
   fos_mobile_plugin:
     git:
       url: git@bitbucket.org:mmfss/fos-mobile-plugin.git
-      ref: feature/MT-11755
       ver: 0.0.1
   # Internal plugins <-
 

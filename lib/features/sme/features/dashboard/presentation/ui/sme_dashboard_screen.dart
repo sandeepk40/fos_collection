@@ -14,6 +14,7 @@ import "../../../../../../core/constants/app_constants.dart";
 
 import "../../../../../../core/components/section_container.dart";
 import "../../../../../../core/constants/app_route.dart";
+import "../../../../../../core/constants/app_strings.dart";
 import "../../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../helpdesk/helpdesk/presentation/ui/helpdesk_ticket_screen.dart";
 import "../../../../../hpa_search/presentation/bloc/hpa_search_bloc.dart";
@@ -213,7 +214,7 @@ class _SmeCollectionDashboardState extends State<SmeCollectionDashboard>
     final List<String> networkSensitiveMenuOptions = [
       context.collectionCommonLocalization.suggestedRoutePlan,
       context.collectionCommonLocalization.quickLink,
-      context.collectionCommonLocalization.pdd,
+      pdd,
       context.collectionCommonLocalization.referToWin
     ];
 

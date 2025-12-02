@@ -230,7 +230,7 @@ class SRPBloc extends Bloc<SRPEvent, SRPState> {
         googleAPIKey: GoogleMapInfo.mapKey);
     DirectionRoute route = directions.shortestRoute;
 
-    return PolylinePoints()
+    return PolylinePoints
         .decodePolyline(route.overviewPolyline.points)
         .map((point) => LatLng(point.latitude, point.longitude))
         .toList();

@@ -31,7 +31,7 @@ class BatteryStatusDialogHelper {
       context: buildContext,
       builder: (BuildContext context) {
         return PopScope(
-          onPopInvoked: (didPop) => false,
+          onPopInvokedWithResult: (bool didPop, Object? result) => false,
           child: CustomDialogBoxWidget(
             image: AppAsset.withdraw_prompt,
             title: titleText,

@@ -353,7 +353,7 @@ class _AddClaimsViewState extends State<AddClaimsView> {
       context: context,
       builder: (BuildContext context) {
         return PopScope(
-          onPopInvoked: (didPop) => false,
+          onPopInvokedWithResult: (bool didPop, Object? result) => false,
           child: DialogBoxWidget(
             image: AppAsset.circular_loader,
             title: "",

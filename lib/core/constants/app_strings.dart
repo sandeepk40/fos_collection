@@ -690,3 +690,6 @@ const String kUnableToFetchPDF = "Unable to fetch the PDF";
 const String kAssignedTask = "Assigned Task";
 const String kOfflineErrMsg = "This feature requires internet connectivity";
 const String kAssignTask = "ASSIGNED_TASK";
+
+const String pdd = "PDD";
+const String listOfActivities = "My List of Activities";

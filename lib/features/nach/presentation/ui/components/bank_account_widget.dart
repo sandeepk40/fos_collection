@@ -56,16 +56,18 @@ class BankAccountWidget extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     if (!hideCheckBoxSelection) ...[
-                      Radio<String>(
-                        fillColor: WidgetStateColor.resolveWith(
-                            (states) => radioButtonColor()),
-                        value:
-                            selectBankAccountEntity?.accountNumber.toString() ??
-                                "",
+                      RadioGroup<String>(
                         groupValue: selectedAccount ?? "",
                         onChanged: (value) {
                           selectBankAccount!(value!);
                         },
+                        child: Radio<String>(
+                          fillColor: WidgetStateColor.resolveWith(
+                              (states) => radioButtonColor()),
+                          value: selectBankAccountEntity?.accountNumber
+                                  .toString() ??
+                              "",
+                        ),
                       ),
                     ] else ...[
                       SizedBox(width: Constants.kSize8),

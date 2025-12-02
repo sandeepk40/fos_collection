@@ -12,7 +12,7 @@ import "package:firebase_core/firebase_core.dart";
 import "package:firebase_crashlytics/firebase_crashlytics.dart";
 import "package:flutter/foundation.dart";
 import "package:flutter/services.dart";
-import "package:logger/logger.dart";
+import "package:fos_logger/logger.dart";
 import "package:network/networkmanager/http_override.dart";
 import "../../../../claims/add_claims/data/datasource/add_claims_api.dart";
 import "../../../../common/services/data/respository_impl/remote_config_repository_impl.dart";

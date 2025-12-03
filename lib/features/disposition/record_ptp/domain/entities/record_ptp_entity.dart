@@ -96,6 +96,8 @@ class RecordPtpEntity with EquatableMixin {
     this.isSme = false,
     this.afcAmount,
     this.quickPayData,
+    this.selectedSurrenderLetterImages = const [],
+    this.uploadedSurrenderLetterImages,
   });
 
   AllocatedAccountEntity? allocatedAccountEntity;
@@ -134,6 +136,7 @@ class RecordPtpEntity with EquatableMixin {
   List<XFile> selectedMedicalReportsImages;
   List<XFile> selectedGovtLetterImages;
   List<XFile> selectedNotaryAgreementImages;
+  List<XFile> selectedSurrenderLetterImages;
   List<MediaUploadEntity>? uploadedVehicleImages;
   List<MediaUploadEntity>? uploadedVehicleInsuranceImages;
   List<MediaUploadEntity>? uploadedInsuranceClaimFormImages;
@@ -144,6 +147,7 @@ class RecordPtpEntity with EquatableMixin {
   List<MediaUploadEntity>? uploadMedicalReportsImages;
   List<MediaUploadEntity>? uploadGovtLetterImages;
   List<MediaUploadEntity>? uploadNotaryAgreementImages;
+  List<MediaUploadEntity>? uploadedSurrenderLetterImages;
   bool? selectedSupervisorVisitStatus;
   double? longitude;
   double? latitude;
@@ -207,12 +211,14 @@ class RecordPtpEntity with EquatableMixin {
         selectProofOfVisitEntity,
         selectedInsuranceClaimFormOption,
         selectedInsuranceClaimFormImages,
+        selectedSurrenderLetterImages,
         uploadedVehicleImages,
         uploadedVehicleInsuranceImages,
         uploadedInsuranceClaimFormImages,
         uploadedDeathCertificateImages,
         uploadedProofOfImages,
         uploadedFIRImages,
+        uploadedSurrenderLetterImages,
         selectedHaveSeenFIROption,
         selectedFIRImages,
         selectedSupervisorVisitStatus,
@@ -694,6 +700,14 @@ class RecordPtpEntity with EquatableMixin {
                 "${kVehicleSeizedAgency.toLowerCase()}") {
           data[RecordPtpRequestMapper.vehicleSeizeImageData] =
               uploadGovtLetterImages?.map((e) => e.toMap()).toList() ?? [];
+        }
+        if (selectSubDispositionEntity?.name.toLowerCase() ==
+            "${kCustomerInterestedToSurrender.toLowerCase()}") {
+          if (selectedSurrenderLetterImages.isNotEmpty) {
+            data[RecordPtpRequestMapper.surrenderLetterData] =
+                uploadedSurrenderLetterImages?.map((e) => e.toMap()).toList() ??
+                    [];
+          }
         }
 
         break;
@@ -1378,6 +1392,15 @@ class RecordPtpEntity with EquatableMixin {
           }
         }
 
+        if (selectSubDispositionEntity?.name ==
+            kCustomerInterestedToSurrender) {
+          if (selectedSurrenderLetterImages.isNotEmpty) {
+            uploadFiles.add(UploadMediaS3Model(
+                mediaFilesList: selectedSurrenderLetterImages,
+                uploadMediaType: UploadMediaType.surrenderLetterImages));
+          }
+        }
+
         if (selectSubDispositionEntity?.name.toLowerCase() ==
             kCustomerCriticallyIll.toLowerCase()) {
           if (selectedMedicalReportsImages.isNotEmpty) {
@@ -1509,6 +1532,9 @@ class RecordPtpEntity with EquatableMixin {
           break;
         case UploadMediaType.notaryAgreementImages:
           uploadNotaryAgreementImages = element.value;
+          break;
+        case UploadMediaType.surrenderLetterImages:
+          uploadedSurrenderLetterImages = element.value;
           break;
         case UploadMediaType.govtLetterImage:
           uploadGovtLetterImages = element.value;

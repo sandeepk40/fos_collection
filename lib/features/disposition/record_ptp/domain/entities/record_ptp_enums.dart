@@ -26,7 +26,8 @@ enum RecordPtpFieldSelect {
   medicalReports,
   notaryAgreement,
   govtLetter,
-  consentLetterImages
+  consentLetterImages,
+  surrenderLetterImages,
 }
 
 enum RecordPtpWhichForm {
@@ -71,4 +72,5 @@ enum UploadMediaType {
   notaryAgreementImages,
   govtLetterImage,
   consentLetterImages,
+  surrenderLetterImages,
 }

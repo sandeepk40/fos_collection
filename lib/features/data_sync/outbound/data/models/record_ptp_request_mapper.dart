@@ -39,6 +39,7 @@ class RecordPtpRequestMapper {
       "insuranceClaimFormImageData";
   static const String isFIRSeen = "isFIRSeen";
   static const String firData = "firData";
+  static const String surrenderLetterData = "surrenderLetterData";
   static const String deathCertificateImageData = "deathCertificateImageData";
   static const String vehicleInsuranceImageData = "vehicleInsuranceImageData";
   static const String visitTypeProof = "visitTypeProof";
@@ -134,6 +135,10 @@ class RecordPtpRequestMapper {
     }
     var firImageList = _createUploadFileRecords(fileRecords: dbModel.firImages);
     data[firData] = firImageList;
+
+    var surrenderLetterImageList =
+        _createUploadFileRecords(fileRecords: dbModel.surrenderLetterImages);
+    data[surrenderLetterData] = surrenderLetterImageList;
 
     var deathCertificateImageList =
         _createUploadFileRecords(fileRecords: dbModel.deathCertificateImages);
@@ -260,6 +265,12 @@ class RecordPtpRequestMapper {
       firImageList = await _createFiles(
           files: recordPtpEntity.selectedFIRImages, fileHandler: fileHandler);
     }
+    List<RecordPtpFileDB> surrenderLetterImageList = [];
+    if ((json[surrenderLetterData] as List<dynamic>?) != null) {
+      surrenderLetterImageList = await _createFiles(
+          files: recordPtpEntity.selectedSurrenderLetterImages,
+          fileHandler: fileHandler);
+    }
     List<RecordPtpFileDB> deathCertificateImageList = [];
     if ((json[deathCertificateImageData] as List<dynamic>?) != null) {
       deathCertificateImageList = await _createFiles(
@@ -354,6 +365,7 @@ class RecordPtpRequestMapper {
       insuranceClaimFormImages: insuranceClaimFormImageList,
       isFIRSeen: json[isFIRSeen] as bool?,
       firImages: firImageList,
+      surrenderLetterImages: surrenderLetterImageList,
       deathCertificateImages: deathCertificateImageList,
       visitTypeProof: json[visitTypeProof] as String?,
       visitProofImages: imageProofList,

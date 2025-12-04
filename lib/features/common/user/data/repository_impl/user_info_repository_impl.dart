@@ -233,6 +233,11 @@ class UserInfoRepositoryImpl extends UserInfoRepository {
       case "crm":
         return UserType.cas.name;
       case "cmsmr":
+      case "blam":
+      case "lapam":
+      case "mtlam":
+      case "rec":
+      case "rcmsmr":
         return UserType.cmsmr.name;
       default:
         return UserType.unavailable.name;

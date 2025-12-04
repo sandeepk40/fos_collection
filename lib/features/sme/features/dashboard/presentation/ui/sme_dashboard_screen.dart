@@ -22,8 +22,11 @@ import "../../../../../hpa_search/presentation/ui/hpa_search_screen.dart";
 import "tabs/sme_home_screen.dart";
 
 class SmeCollectionDashboard extends StatefulWidget {
-  const SmeCollectionDashboard({super.key, this.userName = ""});
+  const SmeCollectionDashboard(
+      {super.key, this.userName = "", required this.onLogout});
   final String userName;
+  final Function onLogout;
+
   @override
   State<SmeCollectionDashboard> createState() => _SmeCollectionDashboardState();
 }
@@ -43,7 +46,7 @@ class _SmeCollectionDashboardState extends State<SmeCollectionDashboard>
   void initState() {
     _tabController = TabController(
         length: 3, vsync: this, initialIndex: _currentPageNotifier.value);
-    _utilitiesTabController = TabController(length: 2, vsync: this);
+    _utilitiesTabController = TabController(length: 1, vsync: this);
     super.initState();
   }
 
@@ -123,7 +126,9 @@ class _SmeCollectionDashboardState extends State<SmeCollectionDashboard>
                 children: [
                   SectionContainer(
                     navigatorKey: homeNavigatorKey,
-                    childWidget: HomeScreen(),
+                    childWidget: HomeScreen(
+                      onLogout: () => widget.onLogout.call(),
+                    ),
                   ),
                   SectionContainer(
                     navigatorKey: dispositionNavigatorKey,
@@ -253,7 +258,7 @@ class _SmeCollectionDashboardState extends State<SmeCollectionDashboard>
                     onPressed: () {
                       tabIndexOnChanged = previousTabIndex;
                       _currentPageNotifier.value = previousTabIndex;
-                      Navigator.pop(context);
+                      collectionGlobalNavigatorKey.currentState?.pop();
                       _tabController.animateTo(previousTabIndex);
                     },
                     icon: Icon(
@@ -299,48 +304,12 @@ class _SmeCollectionDashboardState extends State<SmeCollectionDashboard>
                                                     )),
                                           );
                                           break;
-                                        case 1:
-                                          {}
-                                          break;
-                                        case 2:
-                                          {}
-                                          break;
-                                        case 3:
-                                          {}
-                                          break;
-                                        case 4:
-                                          {}
-                                        case 5:
-                                          {}
-                                          break;
                                       }
                                     },
                                   ),
-                                  UtilitiesGrid(
-                                    isOnline: isOnline,
-                                    networkSensitiveMenuOptions:
-                                        networkSensitiveMenuOptions,
-                                    gridOneIconList: utilitiesSecondPage,
-                                    gridFirstTitle: gridSecondTitleList,
-                                    onTap: (index) {
-                                      switch (index) {
-                                        case 0:
-                                          break;
-                                      }
-                                    },
-                                  )
                                 ]),
                           ),
                         ],
-                      ),
-                    ),
-                    Expanded(
-                      child: TabPageSelector(
-                        controller: _utilitiesTabController,
-                        selectedColor:
-                            context.getColor(AppColor.secondary_blue),
-                        borderStyle: BorderStyle.none,
-                        color: context.getColor(AppColor.primary_light_grey1),
                       ),
                     ),
                   ],

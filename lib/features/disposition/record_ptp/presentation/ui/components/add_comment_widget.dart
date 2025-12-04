@@ -15,7 +15,7 @@ class AddCommentWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return TextAreaWithCharacterCountWidget(
-      maxLength: MasterConfig.dataConfig.kAddCommentsMaxLength,
+      maxLength: kPTPAddCommentsMaxLength,
       maxLines: kAddCommentsMinLength,
       labelText: kAddComments,
       textValue: comments ?? "",

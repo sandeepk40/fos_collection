@@ -7,6 +7,7 @@ int kEndTime = 19;
 int kNextOneMonth = 30;
 double kValueOne = 1;
 int kAddCommentsMaxLength = 500;
+int kPTPAddCommentsMaxLength = 4000;
 int kAddClaimsTextFieldMaxLength = 200;
 int kMaxFileLength = 4;
 int kSingleImageLength = 1;

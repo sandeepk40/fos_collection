@@ -45,6 +45,8 @@ class DispositionUtils {
         return PTPMoMFields.govtLetterForVehicleSeize;
       case kCustomerInJail:
         return PTPMoMFields.fir;
+      case kCustomerInterestedToSurrender:
+        return PTPMoMFields.surrenderLetter;
       default:
         return PTPMoMFields.none;
     }
@@ -326,6 +328,17 @@ class DispositionUtils {
         kHaveYouSeenVehicle,
       ];
     }
+
+    if (subDisposition.toLowerCase() ==
+        "${kCustomerInterestedToSurrender.toLowerCase()}") {
+      uiControls[kCanNotPay + kVisitText] = [
+        kAddComments,
+        kRequestSuperVisorVisit,
+        kCustomerInterestedToSurrender,
+        kHaveYouSeenVehicle,
+      ];
+    }
+
     if (subDisposition.toLowerCase() ==
         "${kCustomerHasSubleasedTheVehicle.toLowerCase()}") {
       uiControls[kWillNotPay + kVisitText] = [

@@ -16,6 +16,7 @@ import "govt_letter_image_widget.dart";
 import "medical_report_image_widget.dart";
 import "notary_agreement_image_widget.dart";
 import "supervisor_visit_widget.dart";
+import "surrender_letter_image_widget.dart";
 import "vehicle_insurance_image_widget.dart";
 import "../../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../disposition_widget_keys.dart";
@@ -401,6 +402,17 @@ class _PTPWidgetListState extends State<PTPWidgetList> {
               FIRImageCopyWidget(
                   selectedFIRImages:
                       widget.state.recordPtpEntity?.selectedFIRImages ?? [],
+                  showDivider: true),
+            ],
+          ));
+          break;
+        case PTPMoMFields.surrenderLetter:
+          widgetList.add(Column(
+            children: [
+              SurrenderLetterImageWidget(
+                  selectedSurrenderLetterImages: widget.state.recordPtpEntity
+                          ?.selectedSurrenderLetterImages ??
+                      [],
                   showDivider: true),
             ],
           ));

@@ -659,4 +659,6 @@ class DispositionAndDepositionLocalizationsEn
 
   @override
   String get amountToBeCalculatedText => 'Amount to be calculated';
+  @override
+  String get uploadSurrenderLetter => 'Upload Surrender Letter';
 }

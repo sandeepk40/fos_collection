@@ -213,5 +213,6 @@
   "collateralTooltipText":"Capture Collateral for all 4 sides \n(Front, back and both sides)",
   "collateralImageText":"Collateral Image",
   "collateralWithText":"Collateral is with",
-  "addImage":"Add Image"
+  "addImage":"Add Image",
+  "uploadSurrenderLetter":"Upload Surrender Letter"
 }

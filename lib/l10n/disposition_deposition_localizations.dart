@@ -1327,6 +1327,11 @@ abstract class DispositionAndDepositionLocalizations {
   /// In en, this message translates to:
   /// **'Add Image'**
   String get addImage;
+  /// No description provided for @uploadSurrenderLetter.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload Surrender Letter'**
+  String get uploadSurrenderLetter;
 }
 
 class _DispositionAndDepositionLocalizationsDelegate

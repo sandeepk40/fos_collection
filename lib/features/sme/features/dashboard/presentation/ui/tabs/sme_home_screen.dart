@@ -27,7 +27,9 @@ import "../widgets/sme_home_collection_summery_widget.dart";
 import "../widgets/sme_quick_utilities_widget.dart";
 
 class HomeScreen extends StatelessWidget {
-  const HomeScreen({super.key});
+  final Function()? onLogout;
+
+  const HomeScreen({super.key, required this.onLogout});
 
   @override
   Widget build(BuildContext context) {
@@ -50,6 +52,7 @@ class HomeScreen extends StatelessWidget {
             hasBellIcon: true,
             onlineVisibility: true,
             isOnline: true,
+            onLogout: onLogout,
           ),
           body: state.status == SmeHomeScreenStatus.success
               ? SingleChildScrollView(

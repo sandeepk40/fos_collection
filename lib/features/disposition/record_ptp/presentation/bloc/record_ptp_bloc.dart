@@ -838,6 +838,10 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
         recordPtpMomEntity.selectedDeathCertificateImages =
             event.selectedDeathCertificateImages ?? [];
         break;
+      case RecordPtpFieldSelect.surrenderLetterImages:
+        recordPtpMomEntity.selectedSurrenderLetterImages =
+            event.selectedSurrenderLetterImages ?? [];
+        break;
       case RecordPtpFieldSelect.consentLetterImages:
         recordPtpMomEntity.selectedConsentLetterImages =
             event.selectedConsentLetterImages ?? [];

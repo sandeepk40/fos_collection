@@ -18,16 +18,20 @@ import "../../../../../core/constants/app_route.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/entity/collection_business_route/page_route_entity.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
+import "../../../../../core/utils/user_session_info.dart";
 import "../../../../activities_list/presentation/ui/activities_list_screen.dart";
 import "../../../../assigned_task/presentation/ui/assigned_task_screen.dart";
 import "../../../../common/services/data/respository_impl/remote_config_repository_impl.dart";
 import "../../../../common/services/domain/repository/remote_config_repository.dart";
+import "../../../../common/user/data/models/user_info_response_model.dart";
+import "../../../../common/user/user_info_imports.dart";
 import "../../../../deposition/unbatched_deposition/presentation/bloc/deposition_bloc.dart";
 import "../../../../deposition/unbatched_deposition/presentation/ui/unbatched_deposition_screen.dart";
 import "../../../../helpdesk/helpdesk/presentation/ui/helpdesk_ticket_screen.dart";
 import "../../../../helpdesk/raise_ticket/presentation/ui/raise_a_ticket_screen.dart";
 import "../../../../hpa_search/presentation/bloc/hpa_search_bloc.dart";
 import "../../../../hpa_search/presentation/ui/hpa_search_screen.dart";
+import "../../../../non_customer_visit/presentation/ui/non_customer_visit_screen.dart";
 import "../../../../quick_links/presentation/ui/quick_links_screen.dart";
 import "../../../../srp/presentation/ui/srp_screen.dart";
 import "../../../../widgets/custom_dialog_box_widget.dart";
@@ -387,6 +391,9 @@ class _CollectionBottomNavigationViewState
   }
 
   ClipRRect getBottomSheetWidget({required bool isOnline}) {
+    final userInfoEntity = UserSessionInfo().userInfoEntity;
+    List<Reportee> reporteeList = userInfoEntity.reporteesList ?? [];
+    final bool addNonCustomerVisitUtility = reporteeList.isNotEmpty;
     final List<IconData> utilitiesFirstPage = [
       FOSIcons.suggested_route_plan,
       FOSIcons.support_agent_black,
@@ -400,6 +407,7 @@ class _CollectionBottomNavigationViewState
       FOSIcons.handshake_black,
       FOSIcons.suggested_route_plan,
       FOSIcons.link,
+      if (addNonCustomerVisitUtility) FOSIcons.ep_location,
     ];
 
     final List<String> gridFirstTitleList = [
@@ -415,6 +423,8 @@ class _CollectionBottomNavigationViewState
       context.collectionCommonLocalization.referToWin,
       listOfActivities,
       context.collectionCommonLocalization.quickLink,
+      if (addNonCustomerVisitUtility)
+        context.collectionCommonLocalization.nonCustomerVisit,
     ];
 
     final List<String> networkSensitiveMenuOptions = [
@@ -513,8 +523,7 @@ class _CollectionBottomNavigationViewState
                                                       name: AppRouteNames
                                                           .helpDeskScreen),
                                                   builder: (context) =>
-                                                      HelpDeskScreen(
-                                                          )),
+                                                      HelpDeskScreen()),
                                             );
                                           }
                                           break;
@@ -535,10 +544,11 @@ class _CollectionBottomNavigationViewState
                                                           .helpDeskScreen),
                                                   builder: (context) =>
                                                       AssigendTaskScreen(
-                                                          routeBack: widget.routeBack)),
+                                                          routeBack: widget
+                                                              .routeBack)),
                                             );
                                           }
-                                          
+
                                           break;
                                         case 4:
                                           {
@@ -552,7 +562,6 @@ class _CollectionBottomNavigationViewState
                                       }
                                     },
                                   ),
-                                
                                   UtilitiesGrid(
                                     isOnline: isOnline,
                                     networkSensitiveMenuOptions:
@@ -574,15 +583,30 @@ class _CollectionBottomNavigationViewState
                                                     ActivitiesListScreen()),
                                           );
                                         case 2:
-                                        collectionGlobalNavigatorKey
-                                                .currentState
-                                                ?.push(MaterialPageRoute(
-                                                    settings: RouteSettings(
-                                                        name: AppRouteNames
-                                                            .quickLinksScreen),
-                                                    builder: (context) {
-                                                      return QuickLinksScreen();
-                                                    }));
+                                          collectionGlobalNavigatorKey
+                                              .currentState
+                                              ?.push(MaterialPageRoute(
+                                                  settings: RouteSettings(
+                                                      name: AppRouteNames
+                                                          .quickLinksScreen),
+                                                  builder: (context) {
+                                                    return QuickLinksScreen();
+                                                  }));
+                                          break;
+                                        case 3:
+                                          if (addNonCustomerVisitUtility ==
+                                              false) {
+                                            return;
+                                          }
+                                          collectionGlobalNavigatorKey
+                                              .currentState
+                                              ?.push(MaterialPageRoute(
+                                                  settings: RouteSettings(
+                                                      name: AppRouteNames
+                                                          .nonCustomerVisitScreen),
+                                                  builder: (context) {
+                                                    return NonCustomerVisitPage();
+                                                  }));
                                           break;
                                       }
                                     },

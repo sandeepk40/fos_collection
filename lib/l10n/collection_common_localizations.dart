@@ -2194,6 +2194,60 @@ abstract class CollectionCommonLocalizations {
   /// In en, this message translates to:
   /// **'Geo-coordinated capture failed'**
   String get visitToBaseFailure;
+
+  /// No description provided for @nonCustomerVisit.
+  ///
+  /// In en, this message translates to:
+  /// **'Non-customer visit'**
+  String get nonCustomerVisit;
+
+  /// No description provided for @visitTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Visit to'**
+  String get visitTo;
+
+  /// No description provided for @hpaNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'HPA Number'**
+  String get hpaNumber;
+
+  /// No description provided for @policeStationName.
+  ///
+  /// In en, this message translates to:
+  /// **'Police Station Name'**
+  String get policeStationName;
+
+  /// No description provided for @courtName.
+  ///
+  /// In en, this message translates to:
+  /// **'Court Name'**
+  String get courtName;
+
+  /// No description provided for @yardName.
+  ///
+  /// In en, this message translates to:
+  /// **'Yard Name'**
+  String get yardName;
+
+  /// No description provided for @branchName.
+  ///
+  /// In en, this message translates to:
+  /// **'Branch Name'**
+  String get branchName;
+
+  /// No description provided for @nonCustomerVisitSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Non Customer Visit Recorded Successfully'**
+  String get nonCustomerVisitSuccess;
+
+  /// No description provided for @nonCustomerVisitFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to record Non Customer Visit'**
+  String get nonCustomerVisitFailed;
 }
 
 class _CollectionCommonLocalizationsDelegate

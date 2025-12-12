@@ -10,6 +10,7 @@ class OutboundSyncManagerImpl implements OutboundSyncManager {
   late PaymentOutboundSyncEvent paymentOutboundSyncEvent;
   late PostEventOutboundSyncEvent postEventOutboundSyncEvent;
   late MediaUploadOutboundSyncEvent mediaUploadOutboundSyncEvent;
+  late NonCustomerVisitOutboundSyncEvent nonCustomerVisitOutboundSyncEvent;
   late OutboundSyncEventDBSource dbSource;
 
   OutboundSyncManagerImpl({
@@ -17,14 +18,15 @@ class OutboundSyncManagerImpl implements OutboundSyncManager {
     required this.paymentOutboundSyncEvent,
     required this.postEventOutboundSyncEvent,
     required this.mediaUploadOutboundSyncEvent,
+    required this.nonCustomerVisitOutboundSyncEvent,
     required this.dbSource,
   });
 
   @override
   Future<bool> execute({Function(OutboundSyncStatus status)? sendInfo}) async {
     // check is there any pending event id available
-    List<OutboundSyncEventDB> pendingSyncEvents =
-        dbSource.getPendingSyncEvents();
+    List<OutboundSyncEventDB> pendingSyncEvents = dbSource
+        .getPendingSyncEvents();
     if (pendingSyncEvents.isNotEmpty) {
       sendInfo?.call(OutboundSyncStatus.started);
     } else {
@@ -52,15 +54,24 @@ class OutboundSyncManagerImpl implements OutboundSyncManager {
         awaitList.add(value);
       } else if (syncEvent.recordType ==
           OutboundSyncEventDBConstants.postEvent) {
-        Future<bool> value =
-            postEventOutboundSyncEvent.execute(id: syncEvent.id);
+        Future<bool> value = postEventOutboundSyncEvent.execute(
+          id: syncEvent.id,
+        );
         awaitList.add(value);
       } else if (syncEvent.recordType ==
           OutboundSyncEventDBConstants.postEvent) {
-        Future<bool> value =
-            postEventOutboundSyncEvent.execute(id: syncEvent.id);
+        Future<bool> value = postEventOutboundSyncEvent.execute(
+          id: syncEvent.id,
+        );
+        awaitList.add(value);
+      } else if (syncEvent.recordType ==
+          OutboundSyncEventDBConstants.nonCustomerVisit) {
+        Future<bool> value = nonCustomerVisitOutboundSyncEvent.execute(
+          id: syncEvent.id,
+        );
         awaitList.add(value);
       }
+
       if (awaitList.length == awaitCount ||
           (index + 1) == pendingSyncEvents.length) {
         await Future.wait(awaitList).then((values) {
@@ -87,14 +98,17 @@ class OutboundSyncManagerImpl implements OutboundSyncManager {
   }
 
   Future<bool> _getMediaFilesFromDb(
-      List<OutboundSyncEventDB> pendingSyncEvents) async {
+    List<OutboundSyncEventDB> pendingSyncEvents,
+  ) async {
     var awaitCount = 5;
     List<Future<bool>> awaitList = [];
     bool anyFailure = false;
     for (var index = 0; index < pendingSyncEvents.length; index++) {
       var syncEvent = pendingSyncEvents[index];
       Future<bool> value = mediaUploadOutboundSyncEvent.execute(
-          id: syncEvent.id, recordType: syncEvent.recordType);
+        id: syncEvent.id,
+        recordType: syncEvent.recordType,
+      );
       awaitList.add(value);
       if (awaitList.length == awaitCount ||
           (index + 1) == pendingSyncEvents.length) {

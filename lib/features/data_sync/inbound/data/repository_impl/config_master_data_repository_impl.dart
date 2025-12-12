@@ -903,6 +903,10 @@ class ConfigMasterDataRepositoryImpl implements ConfigMasterDataRepository {
           MasterConfig.dataConfig.souceOfFund =
               getNestDropdownValueWithCodeList(item.configValues);
           break;
+        case "NonCustomerVisitType":
+          MasterConfig.dataConfig.nonCustomerVisitType =
+              getValueListString(item.configValues);
+          break;
         default:
           break;
       }

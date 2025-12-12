@@ -357,7 +357,16 @@
   "visitToBaseTitle":"Additional information required",
   "visitToBaseSubtitle":"Your location will be captured for conveyance purpose, Are you sure?",
   "visitToBaseSuccess":"Geo-coordinates captured successfully!",
-  "visitToBaseFailure":"Geo-coordinated capture failed"
+  "visitToBaseFailure":"Geo-coordinated capture failed",
+  "hpaNumber": "HPA Number",
+  "policeStationName": "Police Station Name",
+  "courtName": "Court Name",
+  "yardName": "Yard Name",
+  "branchName": "Branch Name",
+  "visitTo": "Visit to",
+  "nonCustomerVisit": "Non Customer Visit",
+  "nonCustomerVisitSuccess": "Non Customer Visit Recorded Successfully",
+  "nonCustomerVisitFailed": "Failed to record Non Customer Visit"
 }
 
 

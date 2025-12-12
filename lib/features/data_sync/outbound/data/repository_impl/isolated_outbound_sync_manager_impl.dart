@@ -20,6 +20,8 @@ import "../../../../common/services/domain/repository/remote_config_repository.d
 import "../../../../common/services/remote_config/remote_config_manager.dart";
 import "../../../../common/user/user_info_imports.dart";
 import "../../../../common/utils/logger_env_parsing.dart";
+import "../../../../non_customer_visit/data/data_source/non_customer_visit_api.dart";
+import "non_customer_outbound_sync_event.dart";
 import "post_event_outbound_sync_event.dart";
 import "package:fos_mobile_common/fos_mobile_common.dart";
 import "package:storage/storage.dart";
@@ -204,16 +206,12 @@ class InitiateOutboundSync {
     // Config.manager
     //     .setRemoteConfigValues(remoteConfigValues: remoteConfigValues ?? {});
 
-    
-
     // Enabling SSL Pinning
     HttpOverrides.global = MyHttpOverrides();
 
-    
     final remoteConfigService = RemoteConfigManager.shared;
     final remoteConfigValues = await remoteConfigService.getAll();
-    
-    
+
     Config.manager
         .setRemoteConfigValues(remoteConfigValues: remoteConfigValues ?? {});
     if (kReleaseMode) {
@@ -242,6 +240,7 @@ class InitiateOutboundSync {
     RecordPrintApi recordPrintApi = RecordPrintApi(dio);
     AddClaimsApi addClaimsApi = AddClaimsApi(dio);
     CollectPaymentApi collectPaymentApi = CollectPaymentApi(dio);
+    NonCustomerVisitApi nonCustomerVisitApi = NonCustomerVisitApi(dio);
     FileHandler fileHandler = FileHandler(fileSystem: FileSystem());
     var commonServiceRepository = CommonServiceRepositoryImpl(
         commonServiceApi: CommonServiceApi(dio),
@@ -273,6 +272,10 @@ class InitiateOutboundSync {
         paymentApi: collectPaymentApi,
         fileHandler: fileHandler,
         commonServiceRepository: commonServiceRepository,
+      ),
+      nonCustomerVisitOutboundSyncEvent: NonCustomerVisitOutboundSyncEventImpl(
+        dbSource: dataSource,
+        api: nonCustomerVisitApi,
       ),
     );
     developer.log("Start sync time = ${DateTime.now()}", name: "Outbound Sync");

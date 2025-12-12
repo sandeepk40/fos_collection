@@ -1161,4 +1161,32 @@ class CollectionCommonLocalizationsEn extends CollectionCommonLocalizations {
 
   @override
   String get visitToBaseFailure => 'Geo-coordinated capture failed';
+
+  @override
+  String get nonCustomerVisit => 'Non-customer visit';
+
+  @override
+  String get branchName => 'Branch Name';
+
+  @override
+  String get courtName => 'Court Name';
+
+  @override
+  String get hpaNumber => 'HPA Number';
+
+  @override
+  String get policeStationName => 'Police Station Name';
+
+  @override
+  String get visitTo => 'Visit to';
+
+  @override
+  String get yardName => 'Yard Name';
+
+  @override
+  String get nonCustomerVisitSuccess =>
+      'Non Customer Visit Recorded Successfully';
+
+  @override
+  String get nonCustomerVisitFailed => 'Failed to record Non Customer Visit';
 }

@@ -11,3 +11,5 @@ abstract class PtpOutboundSyncEvent implements OutboundSyncEvent {}
 abstract class PaymentOutboundSyncEvent implements OutboundSyncEvent {}
 
 abstract class PostEventOutboundSyncEvent implements OutboundSyncEvent {}
+
+abstract class NonCustomerVisitOutboundSyncEvent implements OutboundSyncEvent {}

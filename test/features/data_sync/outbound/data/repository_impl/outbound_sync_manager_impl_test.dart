@@ -21,6 +21,9 @@ class MockOutboundSyncEventDBSource extends Mock
 class MockPostEventOutboundSyncEvent extends Mock
     implements PostEventOutboundSyncEvent {}
 
+class MockNonCustomerVisitOutboundSyncEvent extends Mock
+    implements NonCustomerVisitOutboundSyncEvent {}
+
 void main() {
   late OutboundSyncManager manager;
   late MockPtpOutboundSyncEvent mockPtpSyncEvent;
@@ -28,6 +31,7 @@ void main() {
   late MockOutboundSyncEventDBSource mockDBSource;
   late MockMediaUploadOutboundSyncEvent mockMediaUploadOutboundSyncEvent;
   late MockPostEventOutboundSyncEvent mockPostEventOutboundSyncEvent;
+  late MockNonCustomerVisitOutboundSyncEvent mockNonCustomerVisitSyncEvent;
 
   setUp(() {
     mockPtpSyncEvent = MockPtpOutboundSyncEvent();
@@ -35,12 +39,16 @@ void main() {
     mockDBSource = MockOutboundSyncEventDBSource();
     mockMediaUploadOutboundSyncEvent = MockMediaUploadOutboundSyncEvent();
     mockPostEventOutboundSyncEvent = MockPostEventOutboundSyncEvent();
+    mockNonCustomerVisitSyncEvent = MockNonCustomerVisitOutboundSyncEvent();
+
     manager = OutboundSyncManagerImpl(
-        ptpOutboundSyncEvent: mockPtpSyncEvent,
-        paymentOutboundSyncEvent: mockPaymentSyncEvent,
-        dbSource: mockDBSource,
-        mediaUploadOutboundSyncEvent: mockMediaUploadOutboundSyncEvent,
-        postEventOutboundSyncEvent: mockPostEventOutboundSyncEvent);
+      ptpOutboundSyncEvent: mockPtpSyncEvent,
+      paymentOutboundSyncEvent: mockPaymentSyncEvent,
+      dbSource: mockDBSource,
+      mediaUploadOutboundSyncEvent: mockMediaUploadOutboundSyncEvent,
+      postEventOutboundSyncEvent: mockPostEventOutboundSyncEvent,
+      nonCustomerVisitOutboundSyncEvent: mockNonCustomerVisitSyncEvent,
+    );
   });
 
   test("n numbers operation execute parallel, outbound sync is finished",

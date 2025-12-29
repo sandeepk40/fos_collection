@@ -41,49 +41,47 @@ class RemoteConfigRepositoryImpl extends RemoteConfigRepository {
           await remoteConfigService.getAll();
       debugPrint("the remote config values are -->$remoteConfigValues");
 
-      final remoteConfigData =
-          await remoteConfigDataDBSource.storeRemoteConfigData(
-              remoteConfigData: RemoteConfigData(
-        ObjectId(),
-        forceUpdate: remoteConfigValues[RemoteConfigConstants.kForceUpdate],
-        enableRootDetection:
-            remoteConfigValues[RemoteConfigConstants.kEnableRootDetection],
-        forceUpdateTitle:
-            remoteConfigValues[RemoteConfigConstants.kForceUpdateTitle],
-        fosAppMaintanceMode:
-            remoteConfigValues[RemoteConfigConstants.kFosAppMaintanceMode],
-        fosAppVersion: remoteConfigValues[RemoteConfigConstants.kFosAppVersion],
-        maintanceTitle:
-            remoteConfigValues[RemoteConfigConstants.kMaintanceTitle],
-        offlineMode: remoteConfigValues[RemoteConfigConstants.kOfflineMode],
-        refreshCollectionData:
-            remoteConfigValues[RemoteConfigConstants.kRefreshCollectionData],
-        enableDaemonApp:
-            remoteConfigValues[RemoteConfigConstants.kEnableDaemonApp],
-        demonAppVersion:
-            remoteConfigValues[RemoteConfigConstants.kDemonAppVersion],
-        cashDueDayMaxLimit:
-            remoteConfigValues[RemoteConfigConstants.kCashDueDayMaxLimit],
-        chequeDdDueDayMaxLimit:
-            remoteConfigValues[RemoteConfigConstants.kChequeDdDueDayMaxLimit],
-        isAppInaccessible:
-            remoteConfigValues[RemoteConfigConstants.kIsAppInaccessible],
-        sourceOfFundAmountCash:
-            remoteConfigValues[RemoteConfigConstants.ksourceOfFundAmountCash],
-        sourceOfFundAmountCheque:
-            remoteConfigValues[RemoteConfigConstants.ksourceOfFundAmountcheque],
-        sourceOfFundAmountDD:
-            remoteConfigValues[RemoteConfigConstants.ksourceOfFundAmountDD],
-        sourceOfFundAmountDynamicQR: remoteConfigValues[
-            RemoteConfigConstants.ksourceOfFundAmountDynamicQR],
-        pddUrl: remoteConfigValues[RemoteConfigConstants.kpddUrl],
-        shouldEnableLockUser:
-        remoteConfigValues[RemoteConfigConstants.kEnableLockUser],
-        broadcastMessage: remoteConfigValues[RemoteConfigConstants.kBroadCastMessage],
-        isBroadCastEnable: remoteConfigValues[RemoteConfigConstants.kisBroadCastEnable],
-        broadCastVersion: remoteConfigValues[RemoteConfigConstants.kBroadCastVersion],
-            resignedDays: remoteConfigValues[RemoteConfigConstants.resignedDays]
-      ));
+      final remoteConfigData = await remoteConfigDataDBSource.storeRemoteConfigData(
+          remoteConfigData: RemoteConfigData(ObjectId(),
+              forceUpdate:
+                  remoteConfigValues[RemoteConfigConstants.kForceUpdate],
+              enableRootDetection: remoteConfigValues[
+                  RemoteConfigConstants.kEnableRootDetection],
+              forceUpdateTitle:
+                  remoteConfigValues[RemoteConfigConstants.kForceUpdateTitle],
+              fosAppMaintanceMode: remoteConfigValues[
+                  RemoteConfigConstants.kFosAppMaintanceMode],
+              fosAppVersion:
+                  remoteConfigValues[RemoteConfigConstants.kFosAppVersion],
+              maintanceTitle:
+                  remoteConfigValues[RemoteConfigConstants.kMaintanceTitle],
+              offlineMode:
+                  remoteConfigValues[RemoteConfigConstants.kOfflineMode],
+              refreshCollectionData: remoteConfigValues[
+                  RemoteConfigConstants.kRefreshCollectionData],
+              enableDaemonApp:
+                  remoteConfigValues[RemoteConfigConstants.kEnableDaemonApp],
+              demonAppVersion:
+                  remoteConfigValues[RemoteConfigConstants.kDemonAppVersion],
+              cashDueDayMaxLimit:
+                  remoteConfigValues[RemoteConfigConstants.kCashDueDayMaxLimit],
+              chequeDdDueDayMaxLimit: remoteConfigValues[
+                  RemoteConfigConstants.kChequeDdDueDayMaxLimit],
+              isAppInaccessible:
+                  remoteConfigValues[RemoteConfigConstants.kIsAppInaccessible],
+              sourceOfFundAmountCash: remoteConfigValues[
+                  RemoteConfigConstants.ksourceOfFundAmountCash],
+              sourceOfFundAmountCheque: remoteConfigValues[
+                  RemoteConfigConstants.ksourceOfFundAmountcheque],
+              sourceOfFundAmountDD: remoteConfigValues[
+                  RemoteConfigConstants.ksourceOfFundAmountDD],
+              sourceOfFundAmountDynamicQR: remoteConfigValues[RemoteConfigConstants.ksourceOfFundAmountDynamicQR],
+              pddUrl: remoteConfigValues[RemoteConfigConstants.kpddUrl],
+              shouldEnableLockUser: remoteConfigValues[RemoteConfigConstants.kEnableLockUser],
+              broadcastMessage: remoteConfigValues[RemoteConfigConstants.kBroadCastMessage],
+              isBroadCastEnable: remoteConfigValues[RemoteConfigConstants.kisBroadCastEnable],
+              broadCastVersion: remoteConfigValues[RemoteConfigConstants.kBroadCastVersion],
+              resignedDays: remoteConfigValues[RemoteConfigConstants.resignedDays]));
       kOTPExpiryDuration =
           remoteConfigValues[RemoteConfigConstants.kOtpTimeOut];
       if (!remoteConfigData) {
@@ -97,7 +95,8 @@ class RemoteConfigRepositoryImpl extends RemoteConfigRepository {
           value: remoteConfigValues[RemoteConfigConstants.kDemonClientId]);
       Storage.secureManager.setItem(
           key: RemoteConfigConstants.kDemonClientSecret,
-          value: remoteConfigValues[RemoteConfigConstants.kDemonClientSecret]);
+          value:
+              "8WPMROaobaXmjmJfCCSLl14FCv5mFaje5qz8iVoGkHe04uDbw4z8yfuZfipvQHza"); //remoteConfigValues[RemoteConfigConstants.kDemonClientSecret]);
       Storage.secureManager.setItem(
           key: RemoteConfigConstants.kSmsNumber,
           value:
@@ -137,8 +136,7 @@ class RemoteConfigRepositoryImpl extends RemoteConfigRepository {
         broadCastMessage: remoteConfigData?.broadcastMessage,
         isBroadCastEnable: remoteConfigData?.isBroadCastEnable,
         broadCastVersion: remoteConfigData?.broadCastVersion,
-        resignedDays: remoteConfigData?.resignedDays
-        );
+        resignedDays: remoteConfigData?.resignedDays);
   }
 
   @override
@@ -147,6 +145,8 @@ class RemoteConfigRepositoryImpl extends RemoteConfigRepository {
     try {
       remoteConfigValues = await remoteConfigService.getAll();
       return remoteConfigValues;
-    } catch (e) {debugPrint(e.toString());}
+    } catch (e) {
+      debugPrint(e.toString());
+    }
   }
 }

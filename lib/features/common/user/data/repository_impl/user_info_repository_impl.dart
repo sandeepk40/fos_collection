@@ -86,6 +86,8 @@ class UserInfoRepositoryImpl extends UserInfoRepository {
           // await _setUserVerticalCodeInSecureStorage(verticalCode: verticalCode);
           final userProfileData =
               await _userAccountDatabaseConnector.updateUserProfileData(
+                  name: userData?.name ?? "",
+                  email: userData?.mailId ?? "",
                   sub: userData?.empCode ?? "",
                   verticalCode: verticalCode.toLowerCase(),
                   userRole: userRole,

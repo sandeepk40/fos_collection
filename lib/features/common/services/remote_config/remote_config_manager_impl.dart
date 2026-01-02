@@ -28,11 +28,16 @@ class RemoteConfigManagerImpl extends RemoteConfigManager {
     final remoteObjects = remoteConfig.getAll();
     for (var key in remoteObjects.keys) {
       dynamic value;
-      try {
-        value = json.decode(remoteObjects[key]!.asString());
-      } catch (e) {
-        value = remoteObjects[key]!.asString();
+      if (["DMS_SITE_ID", "DMS_VOLUME_ID"].contains(key)) {
+        value = remoteObjects[key]?.asString() ?? "1";
+      } else {
+        try {
+          value = json.decode(remoteObjects[key]!.asString());
+        } catch (e) {
+          value = remoteObjects[key]!.asString();
+        }
       }
+
       remoteConfigDetails[key] = value;
     }
     return remoteConfigDetails;

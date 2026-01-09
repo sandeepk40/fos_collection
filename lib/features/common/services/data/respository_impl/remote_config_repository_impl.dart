@@ -81,7 +81,8 @@ class RemoteConfigRepositoryImpl extends RemoteConfigRepository {
               broadcastMessage: remoteConfigValues[RemoteConfigConstants.kBroadCastMessage],
               isBroadCastEnable: remoteConfigValues[RemoteConfigConstants.kisBroadCastEnable],
               broadCastVersion: remoteConfigValues[RemoteConfigConstants.kBroadCastVersion],
-              resignedDays: remoteConfigValues[RemoteConfigConstants.resignedDays]));
+              resignedDays: remoteConfigValues[RemoteConfigConstants.resignedDays],
+              enableSsoOTPLoginFlow: remoteConfigValues[RemoteConfigConstants.enableSsoOTPLoginFlow]));
       kOTPExpiryDuration =
           remoteConfigValues[RemoteConfigConstants.kOtpTimeOut];
       if (!remoteConfigData) {
@@ -90,6 +91,10 @@ class RemoteConfigRepositoryImpl extends RemoteConfigRepository {
       Storage.secureManager.setItem(
           key: RemoteConfigConstants.kDemonRSAKey,
           value: remoteConfigValues[RemoteConfigConstants.kDemonRSAKey]);
+      Storage.secureManager.setItem(
+          key: RemoteConfigConstants.enableSsoOTPLoginFlow,
+          value:
+              remoteConfigValues[RemoteConfigConstants.enableSsoOTPLoginFlow]);
       Storage.secureManager.setItem(
           key: RemoteConfigConstants.kDemonClientId,
           value: remoteConfigValues[RemoteConfigConstants.kDemonClientId]);
@@ -136,7 +141,8 @@ class RemoteConfigRepositoryImpl extends RemoteConfigRepository {
         broadCastMessage: remoteConfigData?.broadcastMessage,
         isBroadCastEnable: remoteConfigData?.isBroadCastEnable,
         broadCastVersion: remoteConfigData?.broadCastVersion,
-        resignedDays: remoteConfigData?.resignedDays);
+        resignedDays: remoteConfigData?.resignedDays,
+        enableSsoOTPLoginFlow: remoteConfigData?.enableSsoOTPLoginFlow);
   }
 
   @override

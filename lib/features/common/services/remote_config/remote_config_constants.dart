@@ -29,4 +29,5 @@ class RemoteConfigConstants {
   static const String kisBroadCastEnable = "isBroadCastEnable";
   static const String kBroadCastVersion = "broadCastVersion";
   static const String resignedDays = "employee_resign_days";
+  static const String enableSsoOTPLoginFlow = "ENABLE_SSO_OTP_FLOW";
 }

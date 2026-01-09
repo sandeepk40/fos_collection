@@ -23,6 +23,7 @@ class RemoteConfigEntity with EquatableMixin {
   final int? sourceOfFundAmountDynamicQR;
   final String? pddUrl;
   final bool? shouldEnableLockUser;
+  final bool? enableSsoOTPLoginFlow;
   final bool? isBroadCastEnable;
   final String? broadCastMessage;
   final int? broadCastVersion;
@@ -52,72 +53,74 @@ class RemoteConfigEntity with EquatableMixin {
       this.pddUrl,
       this.shouldEnableLockUser,
       this.isBroadCastEnable,
+      this.enableSsoOTPLoginFlow,
       this.broadCastMessage,
       this.broadCastVersion,
       this.resignedDays});
 
-  RemoteConfigEntity copyWith({
-    String? forceUpdateTitle,
-    String? fosAppVersion,
-    String? maintanceTitle,
-    bool? refreshCollectionData,
-    bool? offlineMode,
-    bool? forceUpdate,
-    bool? fosAppMaintanceMode,
-    bool? enableRootDetection,
-    bool? enableDaemonApp,
-    String? clientId,
-    String? clientSecret,
-    String? smsNumber,
-    int? demonAppVersion,
-    int? cashDueDayMaxLimit,
-    int? chequeDdDueDayMaxLimit,
-    bool? isAppInaccessible,
-    int? sourceOfFundAmountCash,
-    int? sourceOfFundAmountCheque,
-    int? sourceOfFundAmountDD,
-    int? sourceOfFundAmountDynamicQR,
-    String? pddUrl,
-    bool? shouldEnableLockUser,
-    bool? isBroadCastEnable,
-    String? broadCastMessage,
-    int? broadCastVersion,
-    int? resignedDays
-  }) {
+  RemoteConfigEntity copyWith(
+      {String? forceUpdateTitle,
+      String? fosAppVersion,
+      String? maintanceTitle,
+      bool? refreshCollectionData,
+      bool? offlineMode,
+      bool? forceUpdate,
+      bool? fosAppMaintanceMode,
+      bool? enableRootDetection,
+      bool? enableDaemonApp,
+      String? clientId,
+      String? clientSecret,
+      String? smsNumber,
+      int? demonAppVersion,
+      int? cashDueDayMaxLimit,
+      int? chequeDdDueDayMaxLimit,
+      bool? isAppInaccessible,
+      int? sourceOfFundAmountCash,
+      int? sourceOfFundAmountCheque,
+      int? sourceOfFundAmountDD,
+      int? sourceOfFundAmountDynamicQR,
+      String? pddUrl,
+      bool? shouldEnableLockUser,
+      bool? isBroadCastEnable,
+      bool? enableSsoOTPLoginFlow,
+      String? broadCastMessage,
+      int? broadCastVersion,
+      int? resignedDays}) {
     return RemoteConfigEntity(
-        forceUpdateTitle: forceUpdateTitle ?? this.forceUpdateTitle,
-        fosAppVersion: fosAppVersion ?? this.fosAppVersion,
-        maintanceTitle: maintanceTitle ?? this.maintanceTitle,
-        refreshCollectionData:
-            refreshCollectionData ?? this.refreshCollectionData,
-        offlineMode: offlineMode ?? this.offlineMode,
-        forceUpdate: forceUpdate ?? this.forceUpdate,
-        fosAppMaintanceMode: fosAppMaintanceMode ?? this.fosAppMaintanceMode,
-        enableRootDetection: enableRootDetection ?? this.enableRootDetection,
-        clientId: clientId ?? this.clientId,
-        clientSecret: clientSecret ?? this.clientSecret,
-        smsNumber: smsNumber ?? this.smsNumber,
-        enableDaemonApp: enableDaemonApp ?? this.enableDaemonApp,
-        demonAppVersion: demonAppVersion ?? this.demonAppVersion,
-        cashDueDayMaxLimit: cashDueDayMaxLimit ?? this.cashDueDayMaxLimit,
-        chequeDdDueDayMaxLimit:
-            chequeDdDueDayMaxLimit ?? this.chequeDdDueDayMaxLimit,
-        isAppInaccessible: isAppInaccessible ?? this.isAppInaccessible,
-        sourceOfFundAmountCash:
-            sourceOfFundAmountCash ?? this.sourceOfFundAmountCash,
-        sourceOfFundAmountCheque:
-            sourceOfFundAmountCheque ?? this.sourceOfFundAmountCheque,
-        sourceOfFundAmountDD: sourceOfFundAmountDD ?? this.sourceOfFundAmountDD,
-        sourceOfFundAmountDynamicQR:
-            sourceOfFundAmountDynamicQR ?? this.sourceOfFundAmountDynamicQR,
-        pddUrl: pddUrl ?? this.pddUrl,
-        shouldEnableLockUser:
-        shouldEnableLockUser ?? this.shouldEnableLockUser,
+      forceUpdateTitle: forceUpdateTitle ?? this.forceUpdateTitle,
+      fosAppVersion: fosAppVersion ?? this.fosAppVersion,
+      maintanceTitle: maintanceTitle ?? this.maintanceTitle,
+      refreshCollectionData:
+          refreshCollectionData ?? this.refreshCollectionData,
+      offlineMode: offlineMode ?? this.offlineMode,
+      forceUpdate: forceUpdate ?? this.forceUpdate,
+      fosAppMaintanceMode: fosAppMaintanceMode ?? this.fosAppMaintanceMode,
+      enableRootDetection: enableRootDetection ?? this.enableRootDetection,
+      clientId: clientId ?? this.clientId,
+      clientSecret: clientSecret ?? this.clientSecret,
+      smsNumber: smsNumber ?? this.smsNumber,
+      enableDaemonApp: enableDaemonApp ?? this.enableDaemonApp,
+      demonAppVersion: demonAppVersion ?? this.demonAppVersion,
+      cashDueDayMaxLimit: cashDueDayMaxLimit ?? this.cashDueDayMaxLimit,
+      chequeDdDueDayMaxLimit:
+          chequeDdDueDayMaxLimit ?? this.chequeDdDueDayMaxLimit,
+      isAppInaccessible: isAppInaccessible ?? this.isAppInaccessible,
+      sourceOfFundAmountCash:
+          sourceOfFundAmountCash ?? this.sourceOfFundAmountCash,
+      sourceOfFundAmountCheque:
+          sourceOfFundAmountCheque ?? this.sourceOfFundAmountCheque,
+      sourceOfFundAmountDD: sourceOfFundAmountDD ?? this.sourceOfFundAmountDD,
+      sourceOfFundAmountDynamicQR:
+          sourceOfFundAmountDynamicQR ?? this.sourceOfFundAmountDynamicQR,
+      pddUrl: pddUrl ?? this.pddUrl,
+      shouldEnableLockUser: shouldEnableLockUser ?? this.shouldEnableLockUser,
       broadCastMessage: broadCastMessage ?? this.broadCastMessage,
       isBroadCastEnable: isBroadCastEnable ?? this.isBroadCastEnable,
-      broadCastVersion: broadCastVersion??this.broadCastVersion,
-            resignedDays: resignedDays??this.resignedDays
-            );
+      broadCastVersion: broadCastVersion ?? this.broadCastVersion,
+      resignedDays: resignedDays ?? this.resignedDays,
+      enableSsoOTPLoginFlow:
+          enableSsoOTPLoginFlow ?? this.enableSsoOTPLoginFlow,
+    );
   }
 
   @override
@@ -147,6 +150,7 @@ class RemoteConfigEntity with EquatableMixin {
         broadCastMessage,
         isBroadCastEnable,
         broadCastVersion,
-        resignedDays
+        resignedDays,
+        enableSsoOTPLoginFlow
       ];
 }

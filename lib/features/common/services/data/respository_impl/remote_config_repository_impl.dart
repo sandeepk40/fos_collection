@@ -92,10 +92,6 @@ class RemoteConfigRepositoryImpl extends RemoteConfigRepository {
           key: RemoteConfigConstants.kDemonRSAKey,
           value: remoteConfigValues[RemoteConfigConstants.kDemonRSAKey]);
       Storage.secureManager.setItem(
-          key: RemoteConfigConstants.enableSsoOTPLoginFlow,
-          value:
-              remoteConfigValues[RemoteConfigConstants.enableSsoOTPLoginFlow]);
-      Storage.secureManager.setItem(
           key: RemoteConfigConstants.kDemonClientId,
           value: remoteConfigValues[RemoteConfigConstants.kDemonClientId]);
       Storage.secureManager.setItem(

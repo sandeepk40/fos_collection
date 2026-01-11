@@ -2195,18 +2195,6 @@ abstract class CollectionCommonLocalizations {
   /// **'Geo-coordinated capture failed'**
   String get visitToBaseFailure;
 
-  /// No description provided for @nonCustomerVisit.
-  ///
-  /// In en, this message translates to:
-  /// **'Non-customer visit'**
-  String get nonCustomerVisit;
-
-  /// No description provided for @visitTo.
-  ///
-  /// In en, this message translates to:
-  /// **'Visit to'**
-  String get visitTo;
-
   /// No description provided for @hpaNumber.
   ///
   /// In en, this message translates to:
@@ -2236,6 +2224,18 @@ abstract class CollectionCommonLocalizations {
   /// In en, this message translates to:
   /// **'Branch Name'**
   String get branchName;
+
+  /// No description provided for @visitTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Visit to'**
+  String get visitTo;
+
+  /// No description provided for @nonCustomerVisit.
+  ///
+  /// In en, this message translates to:
+  /// **'Non Customer Visit'**
+  String get nonCustomerVisit;
 
   /// No description provided for @nonCustomerVisitSuccess.
   ///

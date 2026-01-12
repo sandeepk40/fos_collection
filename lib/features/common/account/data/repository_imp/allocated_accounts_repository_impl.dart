@@ -1,4 +1,6 @@
 import "package:database/collection/data_sync/allocated_accountsync_db_source_impl.dart";
+import "../../../../accounts/account_details/data/model/account_details_response_model.dart";
+import "../../../../accounts/account_details/domain/entities/account_details_alert_entity.dart";
 import "../../../../accounts/account_details/domain/entities/collateral_details_entity.dart";
 import "../../../../accounts/account_details/domain/entities/loan_details_entity.dart";
 
@@ -369,8 +371,7 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
                         account.lastName?.trim() ?? ""))
                 : account.entityName ?? "",
             amount: CommonUtils.formatAmountWithCommas(
-                (account.accountStatus.toString() ==
-                        CaseType.dl.name.toUpperCase())
+                (account.accountStatus.toString() == CaseType.dl.name.toUpperCase())
                     ? account.disposalLossAmount ?? 0
                     : account.overdueDemand ?? 0),
             currentDemand: account.currentDemand,
@@ -427,8 +428,36 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
                 .toList(),
             currentAgeing: account.currentAgeing.toString(),
             openingAgeing: account.openingAgeing.toString(),
-            penalCharges: CommonUtils.formatAmountWithCommas(account.aic ?? 0)))
+            penalCharges: CommonUtils.formatAmountWithCommas(account.aic ?? 0),
+            nachStatus: AccountDetailsAlertEntity(
+                loanBankAccount: LoanBankAccount(nachStatus: account.nachStatus),
+                alertType: AlertType.nachStatus,
+                nachCurrentStatusTypes: _getNachType(account.nachStatus ?? ""))))
         .toList();
+  }
+
+  NachCurrentStatusTypes _getNachType(String currentNACHMandateStatus) {
+    NachCurrentStatusTypes nachCurrentStatusTypes = NachCurrentStatusTypes.none;
+    if (currentNACHMandateStatus.isNotEmpty) {
+      switch (currentNACHMandateStatus.capitalizeWithLowercase()) {
+        case kActive:
+          nachCurrentStatusTypes = NachCurrentStatusTypes.active;
+          break;
+        case kInActive:
+          nachCurrentStatusTypes = NachCurrentStatusTypes.inActive;
+          break;
+        case kDeclined:
+          nachCurrentStatusTypes = NachCurrentStatusTypes.declined;
+          break;
+        case kPending:
+          nachCurrentStatusTypes = NachCurrentStatusTypes.pending;
+          break;
+        case kRejected:
+          nachCurrentStatusTypes = NachCurrentStatusTypes.rejected;
+          break;
+      }
+    }
+    return nachCurrentStatusTypes;
   }
 
   @override

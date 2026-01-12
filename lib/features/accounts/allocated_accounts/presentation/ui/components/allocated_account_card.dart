@@ -1,4 +1,5 @@
 import "package:dls/assets/constants.dart";
+import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_colors.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
@@ -9,11 +10,17 @@ import "package:fos_collection/features/accounts/allocated_accounts/presentation
 import "../../../../../../core/collection_enums.dart";
 import "../../../../../../core/constants/allocated_accounts_widget_keys.dart";
 import "../../../../../../core/constants/app_colors.dart";
+import "../../../../../../core/constants/app_constants.dart";
+import "../../../../../../core/constants/app_route.dart";
 import "../../../../../../core/entity/contact_number_entity.dart";
 import "../../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../common/cloud_telephony/bloc/cloud_telephony_bloc.dart";
 import "../../../../../common/cloud_telephony/widget/call_widget.dart";
+import "../../../../../nach/nach_constants.dart";
+import "../../../../../nach/presentation/ui/select_bank_account_screen.dart";
 import "../../../../../widgets/key_value_widget.dart";
+import "../../../../account_details/domain/entities/account_details_alert_entity.dart";
+import "../../../../account_details/presentation/ui/components/customer_card_alert_list_item_alert_widget.dart";
 import "../../../allocated_accounts_constants.dart";
 import "risk_type_widget.dart";
 
@@ -44,7 +51,9 @@ class AllocatedAccountCard extends StatelessWidget {
       this.is3BrokenPTP = false,
       this.currentAgeing,
       this.openAgeing,
-      this.focusCustomerTag});
+      this.focusCustomerTag,
+      this.isIndividual,
+      this.nachStatus});
 
   final Function()? onTapCard;
   final bool? isGlobalSearch;
@@ -71,6 +80,8 @@ class AllocatedAccountCard extends StatelessWidget {
   final String? currentAgeing;
   final bool? isFocusCustomer;
   final String? penalCharges;
+  final bool? isIndividual;
+  final AccountDetailsAlertEntity? nachStatus;
 
   @override
   Widget build(BuildContext context) {
@@ -220,6 +231,41 @@ class AllocatedAccountCard extends StatelessWidget {
                           text: focusCustomerTag ?? "",
                         )
                       ],
+                    )
+                  ],
+                  if ((isGlobalSearch ?? false) &&
+                      nachStatus?.nachCurrentStatusTypes !=
+                          NachCurrentStatusTypes.active) ...[
+                    Padding(
+                      padding: const EdgeInsets.only(
+                        right: Constants.kPadding20,
+                        top: Constants.kPadding10,
+                      ),
+                      child: CustomerCardAlertListItemWidget(
+                        suffixIcon: FOSIcons.arrow_icon,
+                        prefixIcon: FOSIcons.error_icon,
+                        isEnable: true,
+                        alertEntity: nachStatus,
+                        onClickAlert: (alertType) {
+                          collectionGlobalNavigatorKey.currentState?.push(
+                              MaterialPageRoute(
+                                  settings: RouteSettings(
+                                      name: AppRouteNames
+                                          .selectBankAccountScreen),
+                                  builder: (context) {
+                                    return SelectBankAccountScreen(
+                                      installmentAmount:
+                                          double.tryParse(amount) ?? 0,
+                                      listContactNumber: contactNumberEntity,
+                                      hpaNumber: loanAccountNumber,
+                                      borrowerCoBorrowersMap: {
+                                        NACHConstants.kBorrower: accountName
+                                      },
+                                      isIndividual: isIndividual ?? false,
+                                    );
+                                  }));
+                        },
+                      ),
                     )
                   ]
                 ],

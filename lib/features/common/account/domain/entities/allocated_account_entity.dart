@@ -1,5 +1,6 @@
 import "package:equatable/equatable.dart";
 import "package:flutter/material.dart";
+import "../../../../accounts/account_details/domain/entities/account_details_alert_entity.dart";
 import "../../../../accounts/account_details/domain/entities/collateral_details_entity.dart";
 import "../../../../accounts/account_details/domain/entities/loan_details_entity.dart";
 import "contact_address_entity.dart";
@@ -80,6 +81,7 @@ class AllocatedAccountEntity with EquatableMixin {
     this.openingAgeing,
     this.focusCustomerTag,
     this.penalCharges,
+    this.nachStatus,
   });
 
   final String accountName;
@@ -142,6 +144,7 @@ class AllocatedAccountEntity with EquatableMixin {
   final String? openingAgeing;
   final String? currentAgeing;
   final String? penalCharges;
+  final AccountDetailsAlertEntity? nachStatus;
 
   AllocatedAccountEntity copyWith({
     String? accountName,
@@ -205,6 +208,7 @@ class AllocatedAccountEntity with EquatableMixin {
     String? openingAgeing,
     String? currentAgeing,
     String? penalCharges,
+    AccountDetailsAlertEntity? nachStatus,
   }) {
     return AllocatedAccountEntity(
         accountName: accountName ?? this.accountName,
@@ -274,7 +278,8 @@ class AllocatedAccountEntity with EquatableMixin {
         currentAgeing: currentAgeing ?? this.currentAgeing,
         openingAgeing: openingAgeing ?? this.openingAgeing,
         focusCustomerTag: focusCustomerTag ?? this.focusCustomerTag,
-        penalCharges: penalCharges ?? this.penalCharges);
+        penalCharges: penalCharges ?? this.penalCharges,
+        nachStatus: nachStatus ?? this.nachStatus);
   }
 
   @override
@@ -327,6 +332,7 @@ class AllocatedAccountEntity with EquatableMixin {
         currentAgeing,
         openingAgeing,
         focusCustomerTag,
-        penalCharges
+        penalCharges,
+        nachStatus
       ];
 }

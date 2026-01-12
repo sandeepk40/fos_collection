@@ -61,11 +61,13 @@ class SelectBankAccountScreen extends StatelessWidget {
             hpaNumber: hpaNumber,
             borrowerCoBorrowersMap: borrowerCoBorrowersMap,
             isIndividual: isIndividual)),
-      child: SelectBankAccountView(
-        listContactAddresses: listContactAddresses,
-        borrowerCoBorrowersMap: borrowerCoBorrowersMap,
-        listContactNumber: listContactNumber,
-        installmentAmount: installmentAmount,
+      child: SafeArea(
+        child: SelectBankAccountView(
+          listContactAddresses: listContactAddresses,
+          borrowerCoBorrowersMap: borrowerCoBorrowersMap,
+          listContactNumber: listContactNumber,
+          installmentAmount: installmentAmount,
+        ),
       ),
     );
   }
@@ -142,12 +144,13 @@ class SelectBankAccountView extends StatelessWidget {
                   switch (onItemSelected) {
                     case 0:
                       {
-                        collectionGlobalNavigatorKey.currentState
-                            ?.push(MaterialPageRoute(
-                              settings: RouteSettings(name: AppRouteNames.raiseATicketScreen),
-                              builder: (context) {
-                          return RaiseATicketScreen();
-                        }));
+                        collectionGlobalNavigatorKey.currentState?.push(
+                            MaterialPageRoute(
+                                settings: RouteSettings(
+                                    name: AppRouteNames.raiseATicketScreen),
+                                builder: (context) {
+                                  return RaiseATicketScreen();
+                                }));
                       }
                   }
                 }),
@@ -618,22 +621,24 @@ class SelectBankAccountView extends StatelessWidget {
                   (accountState.selectBankAccountListEntity?.accountList
                           .isNotEmpty ??
                       false)) {
-                collectionGlobalNavigatorKey.currentState
-                    ?.push(MaterialPageRoute(
-                      settings: RouteSettings(name: AppRouteNames.aCHMandateScreen),
-                      builder: (context) {
-                  return ACHMandateScreen(
-                    listAddresses: listContactAddresses,
-                    loanAccountNumber: accountState.hpaNumber,
-                    listContactNumber: listContactNumber ?? [],
-                    installmentAmount: installmentAmount ?? 0.0,
-                    bankAccountNumber: accountState
-                            .selectBankAccountListEntity
-                            ?.accountList[accountState.selectAccountIndex]
-                            .accountNumber ??
-                        "",
-                  );
-                }));
+                collectionGlobalNavigatorKey.currentState?.push(
+                    MaterialPageRoute(
+                        settings:
+                            RouteSettings(name: AppRouteNames.aCHMandateScreen),
+                        builder: (context) {
+                          return ACHMandateScreen(
+                            listAddresses: listContactAddresses,
+                            loanAccountNumber: accountState.hpaNumber,
+                            listContactNumber: listContactNumber ?? [],
+                            installmentAmount: installmentAmount ?? 0.0,
+                            bankAccountNumber: accountState
+                                    .selectBankAccountListEntity
+                                    ?.accountList[
+                                        accountState.selectAccountIndex]
+                                    .accountNumber ??
+                                "",
+                          );
+                        }));
               }
             }
           },

@@ -108,6 +108,7 @@ AllocatedAccountModel _$AllocatedAccountModelFromJson(
       openingAgeing: (json['openingAgeing'] as num?)?.toInt() ?? 0,
       focusFlag: json['focusFlag'] as String? ?? '',
       currentAgeing: (json['currentAgeing'] as num?)?.toInt() ?? 0,
+      nachStatus: json['nachStatus'] as String? ?? 'Inactive',
     );
 
 Map<String, dynamic> _$AllocatedAccountModelToJson(
@@ -155,6 +156,7 @@ Map<String, dynamic> _$AllocatedAccountModelToJson(
       'aum': instance.aum,
       'openingAgeing': instance.openingAgeing,
       'currentAgeing': instance.currentAgeing,
+      'nachStatus': instance.nachStatus,
     };
 
 ContactNumberListModel _$ContactNumberListModelFromJson(

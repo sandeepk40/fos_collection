@@ -331,6 +331,8 @@ class AccountsListSearchWidget extends StatelessWidget {
             is3BrokenPTP: listAccounts[index].is3BrokenPTP ?? false,
             penalCharges: listAccounts[index].penalCharges,
             key: const ValueKey("k_home_screen_search_account_card"),
+            nachStatus: listAccounts[index].nachStatus,
+            isIndividual: listAccounts[index].isIndividual,
             onTapCard: () {
               final listAccount = listAccounts[index];
               if (isSupervisor) {

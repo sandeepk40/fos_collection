@@ -181,6 +181,9 @@ class AllocatedAccountModel {
   @JsonKey(name: "currentAgeing", defaultValue: 0)
   late int? currentAgeing;
 
+  @JsonKey(name: "nachStatus", defaultValue: "Inactive")
+  late String? nachStatus;
+
   AllocatedAccountModel(
       {required this.loanAccountNumber,
       required this.accountType,
@@ -223,7 +226,8 @@ class AllocatedAccountModel {
       this.aum,
       this.openingAgeing,
       this.focusFlag,
-      this.currentAgeing});
+      this.currentAgeing,
+      this.nachStatus});
 
   factory AllocatedAccountModel.fromJson(Map<String, dynamic> json) =>
       _$AllocatedAccountModelFromJson(json);

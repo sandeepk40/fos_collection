@@ -330,7 +330,7 @@ class _TransactionRowState extends State<_TransactionRow> {
           setState(() {
             widget.onValueChanged.call();
             if (selectedValue == kPenalCharges) {
-              selectedValue = kAIC;
+              // selectedValue = kAIC;
             }
             TransactionTypeData? temp = widget.insurancelist
                 .firstWhereOrNull((e) => e.name.contains(selectedValue ?? ""));

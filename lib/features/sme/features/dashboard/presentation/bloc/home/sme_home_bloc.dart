@@ -121,7 +121,7 @@ class SmeHomeBloc
     UserInfoEntity? userInfoEntity,
   }) async {
     if (userInfoEntity == null) {
-      userInfoEntity = UserSessionInfo().userInfoEntity;
+      // userInfoEntity = UserSessionInfo().userInfoEntity;
     }
     emit(state.copyWith(
       status: status,

@@ -345,7 +345,7 @@ class HomeScreenBloc extends Bloc<HomeScreenEvent, HomeScreenCompletedState> {
     bool isNetworkStatus = await _getNetworkStatus();
     //Check if user info entity is null then call local db
     if (userInfoEntity == null) {
-      userInfoEntity = UserSessionInfo().userInfoEntity;
+      // userInfoEntity = UserSessionInfo().userInfoEntity;
     }
 
     int? unReadNotificationCount =
